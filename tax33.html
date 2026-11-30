@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJWRXJFWK0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NJWRXJFWK0');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사업소득 3.3% 원천징수 계산기 | 드림 종합법률세무사무소</title>
+<meta name="description" content="프리랜서·외주 인력에게 사업소득을 지급할 때 3.3% 원천징수 세액과 실지급액(이체금액)을 바로 계산합니다. 실지급액에서 세전 금액 역산까지. 드림 종합법률세무사무소 (변호사 김치현).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1D34'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23E5B542' text-anchor='middle'%3E%EB%93%9C%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0E1D34;
+    --navy-soft:#1B3054;
+    --gold:#E5B542;
+    --gold-soft:#FBF1D8;
+    --ink:#16202F;
+    --muted:#4F586C;
+    --line:#DDE3EE;
+    --bg:#F4F6FA;
+    --white:#fff;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(14,29,52,.05), 0 8px 24px rgba(14,29,52,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:17px;
+    line-height:1.7;
+    -webkit-text-size-adjust:100%;
+    -webkit-font-smoothing:antialiased;
+  }
+  b,strong{font-weight:700}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+  /* ---------- header ---------- */
+  .site-header{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+  .site-header .inner{
+    max-width:760px;margin:0 auto;padding:16px 18px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
+  .brand .mark{
+    width:44px;height:44px;border-radius:11px;background:var(--gold);
+    color:var(--navy);font-weight:800;font-size:17px;letter-spacing:-.05em;
+    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .brand .name{
+    font-size:clamp(22px,5.6vw,25px);font-weight:800;letter-spacing:-.02em;line-height:1.28;color:#fff;
+  }
+  .brand .sub{font-size:15px;font-weight:600;color:#C2CEDF;line-height:1.3;margin-top:3px}
+  /* 상단 3버튼 한 줄: 전화 · 카톡 · 간편 상담 (네이비 & 골드 2색) */
+  .site-header .head-cta{
+    flex:1 1 100%;display:flex;align-items:stretch;gap:8px;min-width:0;
+  }
+  .head-cta a{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;
+    height:42px;padding:0 10px;border-radius:10px;text-decoration:none;
+    font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1;
+    white-space:nowrap;overflow:hidden;
+    transition:background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .head-tel,.head-kakao{
+    flex:1 1 0;min-width:0;
+    background:rgba(255,255,255,.06);border:1px solid rgba(226,185,76,.45);
+  }
+  .head-tel{flex:1.4 1 0;padding:0 8px;color:#fff;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .head-kakao{color:#EADFBF}
+  .head-simple{
+    flex:1 1 0;min-width:0;
+    background:#E2B94C;border:1px solid #E2B94C;color:var(--navy);font-weight:800;
+    box-shadow:0 0 0 1px rgba(226,185,76,.40),0 0 12px 1px rgba(240,166,0,.45);
+  }
+  .head-simple::after{
+    content:"";position:absolute;top:-40%;bottom:-40%;left:-65%;width:60%;
+    background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.72) 50%,transparent 80%);
+    transform:skewX(-16deg);pointer-events:none;
+    animation:headSheen 2.4s ease-in-out infinite;
+  }
+  .head-tel:hover,.head-kakao:hover{background:rgba(255,255,255,.12);border-color:rgba(226,185,76,.72)}
+  .head-simple:hover{background:#EDC65F;border-color:#EDC65F;box-shadow:0 0 0 1px rgba(255,255,255,.38),0 0 16px 2px rgba(255,214,110,.62)}
+  .head-cta a:active{transform:translateY(1px)}
+  .head-cta a:focus-visible{outline:2px solid #FBF1D8;outline-offset:2px}
+  @keyframes headSheen{
+    0%,42%{left:-65%}
+    78%,100%{left:132%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .head-simple::after{animation:none}
+  }
+  @media (max-width:360px){
+    .head-cta a{font-size:12px;padding:0 8px;height:40px}
+  }
+  @media (min-width:620px){
+    .site-header .inner{flex-wrap:nowrap;gap:16px;padding:12px 18px}
+    .brand .name{font-size:22px}
+    .site-header .head-cta{flex:0 0 auto}
+    .head-cta a{height:40px;border-radius:999px;padding:0 15px;font-size:13.5px}
+    .head-tel,.head-kakao,.head-simple{flex:0 0 auto}
+  }
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 40px}
+  .hero{padding:28px 0 16px}
+  .hero h1{
+    margin:0 0 10px;font-size:clamp(24px,6vw,27px);line-height:1.3;
+    letter-spacing:-.02em;font-weight:800;color:var(--navy);
+  }
+  .hero h1 .accent{color:#98670C}
+  .hero p{margin:0;color:#334056;font-size:16.5px;line-height:1.72}
+  .hero .meta{margin-top:12px;font-size:14.5px;color:var(--muted);line-height:1.6}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    display:grid;grid-template-columns:1fr 1fr;gap:7px;
+    background:#E6EAF2;padding:6px;border-radius:16px;margin:18px 0 20px;
+  }
+  .tab{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    font:inherit;font-weight:800;font-size:16.5px;color:#414B60;
+    min-height:54px;padding:11px 8px;border-radius:12px;line-height:1.32;letter-spacing:-.015em;
+  }
+  .tab[aria-selected="true"]{background:var(--white);color:var(--navy);box-shadow:0 1px 4px rgba(14,29,52,.16)}
+  .tab .t-num{display:block;font-size:13px;font-weight:800;color:#586275;letter-spacing:.04em;margin-bottom:2px}
+  .tab[aria-selected="true"] .t-num{color:#8A5F0A}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px;
+  }
+  .card h2{
+    margin:0 0 6px;font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35;
+    display:flex;align-items:center;gap:9px;
+  }
+  .card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+  .card .lead{margin:0 0 20px;font-size:15px;color:#525C70;line-height:1.65}
+
+  .field{margin-bottom:24px}
+  .field:last-child{margin-bottom:2px}
+  .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px}
+  .field-head label{font-size:16.5px;font-weight:800;color:#1E2839;line-height:1.4}
+  .field-head .hint{font-size:13.5px;color:#5A6478;text-align:right;line-height:1.45;font-weight:600}
+  .field .desc{margin:2px 0 0;font-size:14.5px;color:#525C70;line-height:1.65}
+
+  .input-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .input-line .box{
+    display:flex;align-items:center;gap:8px;flex:1 1 190px;min-width:0;
+    border:1.5px solid #C9D1E0;border-radius:12px;background:#FBFCFE;padding:0 14px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .input-line .box:focus-within{border-color:#C39418;box-shadow:0 0 0 3px rgba(229,181,66,.28);background:#fff}
+  .input-line input[type="text"],
+  .input-line input[type="number"]{
+    appearance:none;-moz-appearance:textfield;border:0;background:transparent;outline:0;
+    font:inherit;font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.01em;
+    padding:13px 0;flex:1 1 auto;width:100%;min-width:0;max-width:100%;
+    text-align:right;font-variant-numeric:tabular-nums;
+  }
+  @media (min-width:620px){
+    .input-line .box{flex:0 1 340px}
+  }
+  .input-line input[type="number"]::-webkit-outer-spin-button,
+  .input-line input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .input-line .unit{font-size:15.5px;font-weight:800;color:#4F586C;flex:0 0 auto}
+  .input-line .chips{display:flex;gap:6px;flex:0 0 auto}
+  .chip{
+    appearance:none;border:1.5px solid #CBD3E1;background:#fff;border-radius:9px;
+    font:inherit;font-size:15px;font-weight:800;color:#3E4859;
+    padding:11px 12px;min-height:48px;cursor:pointer;line-height:1.2;
+  }
+  .chip:hover{border-color:#C39418;color:var(--navy);background:#FFFCF4}
+  /* 금액 입력칸 바로 아래 실시간 한글 금액 힌트 (예: 약 1억 7,000만 원) */
+  .amount-hint{
+    margin:10px 0 0;font-size:17px;font-weight:800;line-height:1.45;color:#4F586C;
+    letter-spacing:-.005em;min-height:1.45em;
+  }
+  .amount-hint b{
+    color:#8A5F0A;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  }
+
+  input[type="range"]{
+    -webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;
+    margin:6px 0 0;display:block;cursor:pointer;
+    /* 가로 드래그는 슬라이더가, 세로는 페이지 스크롤이 맡도록 (iOS 터치 대응) */
+    touch-action:pan-y;-webkit-user-select:none;user-select:none;
+  }
+  input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#DCE2EC}
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;
+    background:var(--white);border:4px solid #C39418;box-shadow:0 2px 6px rgba(14,29,52,.28);margin-top:-10px;
+  }
+  input[type="range"]::-moz-range-track{height:8px;border-radius:999px;background:#DCE2EC}
+  input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #C39418}
+  .range-scale{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:#4F586C;margin-top:2px}
+  .range-note{display:block;margin:8px 0 0;font-size:13.5px;font-weight:700;color:#8A5F0A;line-height:1.55}
+  .range-note[hidden]{display:none}
+
+  select{
+    appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-weight:800;font-size:17px;color:var(--navy);
+    background:#FBFCFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%234F586C' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 15px center/13px 9px;
+    border:1.5px solid #C9D1E0;border-radius:12px;padding:15px 42px 15px 14px;min-height:56px;
+  }
+
+  .segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#E9EDF4;padding:5px;border-radius:13px}
+  .segmented label{position:relative;display:flex}
+  .segmented input{position:absolute;opacity:0;width:1px;height:1px}
+  .segmented span{
+    display:flex;align-items:center;justify-content:center;text-align:center;flex:1 1 auto;
+    font-size:16px;font-weight:800;color:#414B60;line-height:1.35;
+    min-height:52px;padding:10px 6px;border-radius:10px;cursor:pointer;
+    word-break:keep-all;
+  }
+  .segmented input:checked + span{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(14,29,52,.16)}
+  .segmented input:focus-visible + span{outline:2px solid #C39418;outline-offset:2px}
+
+  .radio-cards{display:grid;gap:10px}
+  .radio-card{position:relative;display:block}
+  .radio-card input{position:absolute;opacity:0;width:1px;height:1px}
+  .radio-card .body{
+    display:block;border:1.5px solid #CDD5E3;border-radius:13px;padding:15px 16px 15px 46px;
+    cursor:pointer;background:#FBFCFE;position:relative;
+  }
+  .radio-card .body::before{
+    content:"";position:absolute;left:15px;top:18px;width:19px;height:19px;border-radius:50%;
+    border:2px solid #A7B1C4;background:#fff;
+  }
+  .radio-card input:checked + .body{border-color:#C39418;background:var(--gold-soft)}
+  .radio-card input:checked + .body::before{border-color:#A8760F;box-shadow:inset 0 0 0 4px #A8760F}
+  .radio-card input:focus-visible + .body{outline:2px solid #C39418;outline-offset:2px}
+  .radio-card .t{display:block;font-size:17px;font-weight:800;color:var(--navy);line-height:1.4}
+  .radio-card .d{display:block;font-size:14.5px;color:#525C70;margin-top:4px;line-height:1.6;word-break:keep-all}
+
+  .check{display:flex;align-items:flex-start;gap:11px;margin-top:14px}
+  .check input{width:22px;height:22px;margin:2px 0 0;accent-color:#A8760F;flex:0 0 auto}
+  .check label{font-size:15px;color:#39445A;line-height:1.65;word-break:keep-all}
+  .check label b{color:var(--navy)}
+
+  /* ---------- results ---------- */
+  .results-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin:26px 0 12px;padding:0 2px;
+  }
+  .results-head h2{margin:0;font-size:15px;font-weight:800;color:#4F586C;letter-spacing:.08em}
+
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  @media (max-width:620px){.result-grid{grid-template-columns:1fr}}
+
+  .result-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin:0}
+  .result-card.is-corp{border-color:#E4D6B2;background:linear-gradient(180deg,#FFFDF7 0%,#fff 55%)}
+  .result-card .r-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:19px;font-weight:800;color:var(--navy);margin-bottom:3px;line-height:1.4}
+  .result-card .r-title .badge{
+    font-size:13px;font-weight:800;color:#5E4713;background:#F7E7BF;
+    border-radius:7px;padding:3px 8px;letter-spacing:.01em;line-height:1.4;
+  }
+  .result-card .r-sub{font-size:14.5px;color:#525C70;margin-bottom:14px;line-height:1.55}
+  .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;font-size:16.5px;color:#3E4859}
+  .row > span{min-width:0;line-height:1.5}
+  .row > b{font-weight:800;color:#1A2333;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:17px}
+  .row.total{border-top:2px solid #E2E7F0;margin-top:9px;padding-top:12px;font-size:17px;color:var(--navy);font-weight:800}
+  .row.total > b{color:var(--navy);font-weight:800;font-size:22px;letter-spacing:-.01em}
+  .row.muted > span,.row.muted > b{color:#525C70;font-weight:700}
+  .row.warn > b{color:#A8431B}
+
+  .diff-card{
+    background:var(--navy);color:#fff;border:0;border-radius:var(--radius);
+    padding:22px;box-shadow:0 10px 26px rgba(14,29,52,.22);margin-bottom:16px;
+  }
+  .diff-card .k{font-size:14px;font-weight:800;color:var(--gold);letter-spacing:.09em}
+  .diff-card .v{
+    font-size:clamp(28px,7.4vw,34px);font-weight:800;letter-spacing:-.025em;margin:8px 0 4px;
+    line-height:1.24;font-variant-numeric:tabular-nums;
+  }
+  .diff-card .v small{font-size:.54em;font-weight:700;color:#CFD9E8;margin-left:5px}
+  .diff-card p{margin:8px 0 0;font-size:16.5px;color:#E1E8F3;line-height:1.7}
+  .diff-card p .hl{color:#F2CD72;font-weight:800}
+  .diff-card .split{
+    display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:14px;
+    border-top:1px solid rgba(255,255,255,.18);font-size:14.5px;color:#BDCAE0;line-height:1.6;
+  }
+  .diff-card .split b{color:#fff;font-weight:800}
+
+  .alert{
+    display:flex;gap:10px;background:#FFF6EC;border:1.5px solid #EFD3B6;color:#6E4413;
+    border-radius:12px;padding:14px 15px;font-size:15px;line-height:1.65;margin-bottom:14px;
+  }
+  .alert b{color:#5E3810}
+
+  /* ---------- 상담 신청 CTA (계산기 3종 공통) ---------- */
+  .cta{margin:6px 0 0}
+  .cta .cta-lead{font-size:15px;color:#525C70;text-align:center;margin:0 0 14px;line-height:1.6;font-weight:600}
+  .cta-apply{
+    display:flex;align-items:center;justify-content:center;gap:13px;
+    width:100%;min-height:76px;padding:15px 16px;border-radius:16px;
+    background:linear-gradient(180deg,#FFC61A 0%,#F0A400 100%);
+    color:#0F1E36;text-decoration:none;text-align:left;
+    border:3px solid #0F1E36;
+    box-shadow:0 5px 0 #0F1E36, 0 14px 26px rgba(14,29,52,.26);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .cta-apply:hover{background:linear-gradient(180deg,#FFD34D 0%,#F7AF0C 100%)}
+  .cta-apply:active{transform:translateY(4px);box-shadow:0 1px 0 #0F1E36, 0 6px 14px rgba(14,29,52,.28)}
+  .cta-apply .cta-hand{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:50%;background:#fff;border:2.5px solid #0F1E36;
+  }
+  .cta-apply .cta-hand svg{width:26px;height:26px;display:block;fill:#0F1E36}
+  .cta-apply .cta-txt{display:block;min-width:0;text-align:left}
+  .cta-apply .cta-brand{display:block;font-size:13.5px;font-weight:800;color:#6B4600;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
+  .cta-apply .cta-act{display:block;margin-top:2px;font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.2;word-break:keep-all}
+  .cta-note{margin:10px 0 0;text-align:center;font-size:13px;font-weight:600;color:#5A6478;line-height:1.5;word-break:keep-all}
+  .cta-tel{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    min-height:58px;margin-top:12px;border-radius:14px;text-decoration:none;
+    background:#fff;color:var(--navy);border:2px solid var(--navy);
+    font-size:17px;font-weight:800;letter-spacing:-.01em;
+  }
+  .cta-tel svg{width:20px;height:20px;fill:var(--navy);flex:0 0 auto}
+  .cta-tel:hover{background:#F4F7FC}
+  .apply-cta{margin:18px 0 18px}
+  @keyframes ctaTwinkle{
+    0%,100%{color:#C93B3B;text-shadow:0 0 0 rgba(201,59,59,0);box-shadow:0 0 0 0 rgba(201,59,59,.28)}
+    50%{color:#F01414;text-shadow:0 0 10px rgba(240,20,20,.38);box-shadow:0 0 0 6px rgba(201,59,59,0)}
+  }
+  .cta-lead-red{
+    font-size:15.5px;color:#C93B3B;text-align:center;margin:0 0 14px;line-height:1.6;
+    font-weight:800;padding:11px 13px;border-radius:12px;background:#FFF3F3;
+    border:2px solid #E58A8A;animation:ctaTwinkle 1.6s ease-in-out infinite;word-break:keep-all;
+  }
+  .addr-box{margin-bottom:10px}
+  .addr-box input{
+    width:100%;height:48px;padding:0 14px;border-radius:12px;
+    border:1.5px solid #CFD8E6;background:#F9FBFF;font:inherit;font-size:15.5px;font-weight:700;color:var(--ink);
+  }
+  .addr-box input:focus{outline:none;border-color:#0F2A52;background:#fff;box-shadow:0 0 0 3px rgba(15,42,82,.1)}
+  .addr-hint{font-size:13px;font-weight:700;margin:6px 2px 10px;line-height:1.45;color:#475569}
+  .addr-hint.over{color:#B91C1C}
+  .addr-hint.normal{color:#047857}
+  @media (max-width:400px){
+    .cta-apply{padding:14px 12px;gap:10px}
+    .cta-apply .cta-act{font-size:20px}
+    .cta-apply .cta-hand{width:40px;height:40px}
+    .cta-apply .cta-hand svg{width:24px;height:24px}
+  }
+
+  /* ---------- 하단 고정 상담 버튼 (스크롤해도 따라다니는 플로팅 바) ---------- */
+  body{padding-bottom:96px}
+  .float-cta{
+    position:fixed;left:50%;bottom:max(16px, env(safe-area-inset-bottom));
+    transform:translateX(-50%);z-index:60;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:min(420px,calc(100% - 28px));min-height:58px;padding:11px 20px 11px 14px;
+    border-radius:999px;text-decoration:none;
+    background:linear-gradient(180deg,#FFC61A 0%,#F0A400 100%);
+    color:#0F1E36;border:3px solid #10243E;
+    box-shadow:0 4px 0 #10243E, 0 12px 22px rgba(14,29,52,.26);
+    font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1.25;word-break:keep-all;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .float-cta:hover{background:linear-gradient(180deg,#FFD34D 0%,#F7AF0C 100%)}
+  .float-cta:active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 #10243E, 0 6px 14px rgba(14,29,52,.24)}
+  .float-cta .fc-ico{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid #10243E;
+  }
+  .float-cta .fc-ico svg{width:18px;height:18px;display:block;fill:#10243E}
+  .float-cta .fc-txt{display:block;min-width:0}
+  @media (max-width:400px){
+    .float-cta{min-height:54px;padding:9px 16px 9px 11px;gap:9px;font-size:17px}
+    .float-cta .fc-ico{width:30px;height:30px}
+    .float-cta .fc-ico svg{width:17px;height:17px}
+  }
+  @media print{.float-cta{display:none}body{padding-bottom:0}}
+
+  /* ---------- 계산기 3종 이동 ---------- */
+  .calc-switch{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    background:#fff;border:1px solid var(--line);border-radius:15px;padding:7px;
+    box-shadow:var(--shadow);margin:14px 0 0;
+  }
+  .calc-switch a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    min-height:60px;padding:8px 6px;border-radius:11px;text-decoration:none;
+    font-size:14px;font-weight:800;color:#4A5568;line-height:1.28;text-align:center;
+    letter-spacing:-.015em;word-break:keep-all;border:1.5px solid transparent;
+  }
+  .calc-switch a .n{
+    display:flex;align-items:center;justify-content:center;
+    width:21px;height:21px;border-radius:50%;background:#E8ECF4;color:#3E4859;
+    font-size:12px;font-weight:900;line-height:1;flex:0 0 auto;
+  }
+  .calc-switch a:hover{background:#F7F9FC;color:var(--navy)}
+  .calc-switch a[aria-current="page"]{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(14,29,52,.24)}
+  .calc-switch a[aria-current="page"] .n{background:var(--gold);color:var(--navy)}
+  @media (max-width:400px){
+    .calc-switch a{font-size:12.5px;min-height:58px;padding:7px 4px;letter-spacing:-.04em;white-space:nowrap}
+  }
+  @media (max-width:420px){
+    #panel-2 .segmented span{font-size:15px;letter-spacing:-.02em;padding:10px 4px}
+  }
+  .diff-card p{word-break:keep-all}
+
+  /* ---------- notes ---------- */
+  details.notes{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;margin-bottom:16px}
+  details.notes summary{
+    cursor:pointer;list-style:none;padding:18px 20px;font-size:16.5px;font-weight:800;color:#2A3446;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.45;min-height:60px;
+  }
+  details.notes summary::-webkit-details-marker{display:none}
+  details.notes summary::after{content:"＋";color:#A8760F;font-weight:800;font-size:20px;line-height:1}
+  details.notes[open] summary::after{content:"−"}
+  details.notes ul{margin:0;padding:0 20px 20px 38px;font-size:15px;color:#414B60;line-height:1.85}
+  details.notes li{margin-bottom:7px}
+
+  .disclaimer{
+    background:#fff;border:1.5px dashed #C6CFDD;border-radius:14px;padding:18px 18px;margin-top:8px;
+    font-size:14.5px;color:#414B60;line-height:1.85;
+  }
+  .disclaimer b{color:#1E2839}
+
+  .site-footer{
+    background:var(--navy);color:#C9D4E4;margin-top:24px;padding:26px 18px 34px;font-size:15px;line-height:1.9;
+  }
+  .site-footer .inner{max-width:760px;margin:0 auto}
+  .site-footer .f-name{color:#fff;font-weight:800;font-size:19px;margin-bottom:4px;line-height:1.4}
+  .site-footer a{color:#F2CD72;text-decoration:none;font-weight:800}
+  .site-footer .f-line{color:#B4C1D6}
+  .site-footer .f-copy{margin-top:14px;font-size:14px;color:#A5B4CB;line-height:1.8}
+
+  .nowrap,.t-keep{white-space:nowrap}
+  .result-note{margin:0 2px 14px;font-size:13px;color:#5A6478;line-height:1.6}
+  /* 공과금 합계에 대한 보수 별도 안내 */
+  .fee-notice{
+    display:flex;gap:9px;align-items:flex-start;
+    background:#FFF8E8;border:2px solid #DFB347;border-left-width:6px;border-radius:13px;
+    padding:15px 16px;margin:0 0 14px;
+    font-size:16px;font-weight:800;color:#54340A;line-height:1.7;letter-spacing:-.005em;word-break:keep-all;
+  }
+  .fee-notice .mark{flex:0 0 auto;font-size:16px;line-height:1.7;color:#9A6710}
+  /* 상담 안내(절세·변제 판단은 상담에서 확인) */
+  .consult-note{
+    display:flex;gap:9px;align-items:flex-start;
+    background:#EDF2FA;border:2px solid #AEC1DE;border-left-width:6px;border-radius:13px;
+    padding:15px 16px;margin:0 0 16px;
+    font-size:15.5px;font-weight:700;color:#1F2F49;line-height:1.75;letter-spacing:-.005em;word-break:keep-all;
+  }
+  .consult-note .mark{flex:0 0 auto;font-size:16px;line-height:1.75;color:#3B5580}
+  .consult-note b{color:#0F2A52}
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  :focus-visible{outline:3px solid #C39418;outline-offset:2px}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+  /* ================= 3.3% 원천징수 계산기 전용 ================= */
+  .calc-switch.is-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:430px){
+    .calc-switch.is-4 a{font-size:11.5px;min-height:66px;padding:7px 2px;letter-spacing:-.05em;line-height:1.25}
+    .calc-switch.is-4 a .n{width:19px;height:19px;font-size:11px}
+  }
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip-row .chip{flex:0 0 auto;padding:11px 11px}
+  .chip-row .chip.reset{border-color:#C6CFDD;color:#4F586C;background:#F6F8FC}
+  .chip-row .chip.reset:hover{background:#EEF2F9;color:var(--navy)}
+  .mode-note{margin:12px 0 0;font-size:14.5px;color:#525C70;line-height:1.68;font-weight:600}
+  .mode-note b{color:var(--navy)}
+
+  .badge-line{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;border-radius:999px;
+    padding:8px 14px;font-size:13.5px;font-weight:800;line-height:1.4;border:1.5px solid;
+    letter-spacing:-.01em;word-break:keep-all;
+  }
+  .pill.ok{background:#EEF7F0;border-color:#8FC3A0;color:#1B5B31}
+  .pill.warn{background:#FFF6EC;border-color:#EFD3B6;color:#6E4413}
+  .pill.info{background:#EDF2FA;border-color:#AEC1DE;color:#1F2F49}
+
+  .diff-card .v.is-refund{color:#F2CD72}
+  .copy-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;
+    margin-top:18px;min-height:58px;border-radius:13px;cursor:pointer;font:inherit;
+    border:2px solid var(--gold);background:rgba(255,255,255,.10);color:#fff;
+    font-size:16.5px;font-weight:800;letter-spacing:-.01em;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.18)}
+  .copy-btn:active{transform:translateY(1px)}
+  .copy-btn svg{width:19px;height:19px;fill:currentColor;flex:0 0 auto}
+  .copy-btn.done{border-color:#8FC3A0;background:rgba(143,195,160,.22);color:#E4F6E9}
+
+  .verify-line{
+    display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;
+    font-size:14.5px;font-weight:800;color:#1B5B31;line-height:1.65;word-break:keep-all;
+  }
+  .verify-line .mark{flex:0 0 auto}
+  .verify-line.bad{color:#A8431B}
+
+  .practice{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);margin:16px 0;
+  }
+  .practice h2{
+    margin:0 0 4px;font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35;
+    display:flex;align-items:center;gap:9px;
+  }
+  .practice h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+  .practice .lead{margin:0 0 16px;font-size:15px;color:#525C70;line-height:1.65}
+  .practice ol{margin:0;padding:0;list-style:none}
+  .practice li{
+    position:relative;padding:14px 0 14px 34px;border-top:1px solid #E7ECF4;
+    font-size:15.5px;color:#2A3446;line-height:1.72;word-break:keep-all;
+  }
+  .practice li:first-child{border-top:0;padding-top:2px}
+  .practice li::before{
+    content:attr(data-n);position:absolute;left:0;top:14px;
+    width:23px;height:23px;border-radius:50%;background:var(--navy);color:var(--gold);
+    font-size:12.5px;font-weight:900;line-height:23px;text-align:center;
+  }
+  .practice li:first-child::before{top:2px}
+  .practice li b{color:var(--navy);font-weight:800}
+  .practice .due{
+    display:inline-block;font-weight:900;color:#6B4600;background:#FBF1D8;
+    border-radius:7px;padding:1px 8px;margin:0 1px;white-space:nowrap;
+  }
+  .practice .sub{display:block;margin-top:4px;font-size:14px;color:#525C70;line-height:1.6}
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">드림</div>
+      <div>
+        <div class="name">드림 종합법률세무사무소</div>
+        <div class="sub">변호사 김치현</div>
+      </div>
+    </div>
+    <div class="head-cta">
+      <a class="head-tel" href="tel:02-6956-8141" aria-label="전화 상담 02-6956-8141">02-6956-8141</a>
+      <a class="head-kakao" href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담 (새 창)">카톡 상담</a>
+      <a class="head-simple" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener" aria-label="간편 상담 신청 (새 창)">간편 상담</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="calc-switch is-4" aria-label="계산기 바로가기">
+    <a href="./?tab=1"><span class="n" aria-hidden="true">1</span>개인·법인 소득세</a>
+    <a href="./?tab=2"><span class="n" aria-hidden="true">2</span>법인설립 공과금</a>
+    <a href="rehab.html"><span class="n" aria-hidden="true">3</span>개인회생 탕감</a>
+    <a href="tax33.html" aria-current="page"><span class="n" aria-hidden="true">4</span>3.3% 원천징수</a>
+  </nav>
+
+  <section class="hero">
+    <h1>사업소득 <span class="accent">3.3% 원천징수</span> 계산기</h1>
+    <p>프리랜서·외주 인력에게 사업소득을 지급할 때 떼는 세금과 실제로 이체할 금액을 바로 확인하세요. 이체할 금액에서 세전 금액을 역산할 수도 있습니다.</p>
+    <p class="meta">2026년 세법 기준 · 입력한 금액은 서버로 전송되지 않고 이 화면 안에서만 계산됩니다.</p>
+  </section>
+
+  <div class="card">
+    <h2><span class="dot" aria-hidden="true"></span>지급 조건 입력</h2>
+    <p class="lead">어느 쪽으로 계산할지 고르고 금액만 넣으면 바로 나옵니다.</p>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="modeFwd">계산 방향</label>
+        <span class="hint">세전 → 실지급 / 실지급 → 세전</span>
+      </div>
+      <div class="segmented" role="radiogroup" aria-label="계산 방향">
+        <label><input type="radio" name="mode" value="fwd" checked><span>지급총액 →<br>실지급액</span></label>
+        <label><input type="radio" name="mode" value="rev"><span>실지급액 →<br>지급총액</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="amountInput" id="amountLabel">세전 지급총액</label>
+        <span class="hint" id="amountHintTop">3.3%를 떼기 전<br>지급하는 금액</span>
+      </div>
+      <div class="input-line">
+        <div class="box">
+          <input type="text" id="amountInput" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="1,000,000" aria-describedby="amountKo">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <p class="amount-hint" id="amountKo"></p>
+      <div class="chip-row" role="group" aria-label="빠른 금액">
+        <button type="button" class="chip" data-add="100000">+10만</button>
+        <button type="button" class="chip" data-add="500000">+50만</button>
+        <button type="button" class="chip" data-add="1000000">+100만</button>
+        <button type="button" class="chip" data-add="5000000">+500만</button>
+        <button type="button" class="chip reset" data-reset="1">초기화</button>
+      </div>
+      <p class="mode-note" id="modeNote"></p>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label>지급 성격</label>
+        <span class="hint">1,000원 미만일 때<br>원천징수 여부가 갈립니다</span>
+      </div>
+      <div class="radio-cards" role="radiogroup" aria-label="지급 성격">
+        <label class="radio-card">
+          <input type="radio" name="person" value="cont" checked>
+          <span class="body">
+            <span class="t">계속·반복 인적용역</span>
+            <span class="d">정기적으로 일을 맡기는 프리랜서(외주 개발·디자인·강사 등) — 세액이 1,000원 미만이어도 원천징수합니다</span>
+          </span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="person" value="temp">
+          <span class="body">
+            <span class="t">일시적 인적용역</span>
+            <span class="d">한두 번 단발성으로 맡긴 용역 — 세액이 1,000원 미만이면 소액부징수로 떼지 않습니다</span>
+          </span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-head"><h2>계산 결과</h2></div>
+  <div class="badge-line" id="badgeLine"></div>
+  <div class="diff-card" id="resultCard"></div>
+  <article class="result-card" id="detailCard"></article>
+
+  <section class="practice" aria-labelledby="practiceTitle">
+    <h2 id="practiceTitle"><span class="dot" aria-hidden="true"></span>대표님이 챙기실 신고 일정</h2>
+    <p class="lead">지급한 달을 기준으로 두 가지를 잊지 않으셔야 합니다.</p>
+    <ol>
+      <li data-n="1">
+        <b>원천세 신고·납부</b> — 지급한 달의 <span class="due">다음 달 10일까지</span>
+        <span class="sub">홈택스 원천세 신고로 뗀 소득세와 지방소득세를 함께 납부합니다(소득세법 제128조). 반기납부 승인 사업자는 1~6월분은 7월 10일, 7~12월분은 다음 해 1월 10일까지입니다.</span>
+      </li>
+      <li data-n="2">
+        <b>사업소득 간이지급명세서 제출</b> — 지급한 달의 <span class="due">다음 달 말일까지</span> 매월
+        <span class="sub">인적용역 사업소득을 지급하면 매월 제출해야 합니다(소득세법 제164조의3). 매월 제출하면 연 1회 사업소득 지급명세서는 따로 내지 않아도 됩니다.</span>
+      </li>
+      <li data-n="3">
+        <b>3.3%는 인적용역 사업소득 기준</b>입니다
+        <span class="sub">근로계약을 맺은 직원은 근로소득 간이세액표와 4대보험이 적용되어 계산이 전혀 다릅니다. 사업자등록이 없는 프리랜서도 3.3% 원천징수 대상입니다.</span>
+      </li>
+    </ol>
+  </section>
+
+  <p class="consult-note"><span class="mark" aria-hidden="true">※</span><span>업종·용역 성격·사업자등록 여부에 따라 3.3% 대상인지, 신고서를 어떻게 써야 하는지가 달라집니다. <b>원천세 신고와 인건비 정리는 상담으로 확인해 주세요.</b></span></p>
+
+  <div class="cta">
+    <p class="cta-lead-red">매달 반복되는 원천세 신고와 간이지급명세서, 놓치면 가산세가 붙습니다.<br>인건비 지급부터 신고까지 한 번에 정리해 드립니다.</p>
+    <a class="cta-apply" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener">
+      <span class="cta-hand" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span>
+      <span class="cta-txt"><span class="cta-brand">드림 종합법률세무사무소</span><span class="cta-act">인건비·원천세 상담 신청하기</span></span>
+    </a>
+    <a class="cta-tel" href="tel:02-6956-8141"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>전화 상담 02-6956-8141</a>
+    <p class="cta-note">계산한 금액이 신청서에 자동으로 채워집니다.</p>
+  </div>
+
+  <details class="notes">
+    <summary>계산에 반영한 기준과 가정</summary>
+    <ul>
+      <li><b>사업소득세 3%</b> — 원천징수대상 사업소득(인적용역)에 대한 원천징수세율입니다(소득세법 제129조 제1항 제3호).</li>
+      <li><b>지방소득세</b> — 원천징수한 소득세의 10%를 같은 때에 특별징수합니다(지방세법 제103조의13 제1항). 소득세 30,000원이면 3,000원, 합계 3.3%가 됩니다.</li>
+      <li><b>10원 미만 절사</b> — 소득세와 지방소득세를 각각 10원 미만 절사했습니다(국고금관리법 제47조 제1항). 실제 납부 때도 원천징수이행상황신고서 합계액에서 10원 미만을 절사합니다.</li>
+      <li><b>소액부징수</b> — 원천징수세액이 1,000원 미만이면 징수하지 않습니다(소득세법 제86조 제1호). 다만 <b>인적용역을 계속·반복적으로 공급하고 받은 소득은 2024년 7월 1일 지급분부터 소액부징수에서 제외</b>되어 1,000원 미만이어도 원천징수합니다(같은 조 단서, 소득세법 시행령 제149조의3). 이 계산기는 ‘지급 성격’ 선택에 따라 둘을 구분해 계산합니다.</li>
+      <li><b>역산 방식</b> — 실지급액을 넣으면 1원 단위까지 대입해, 10원 절사 후 정산액이 입력한 실지급액과 정확히 일치하는 지급총액을 찾습니다. 단순히 0.967로 나누면 10원 절사 때문에 몇 원이 어긋납니다.</li>
+      <li><b>포함하지 않은 것</b> — 부가가치세(세금계산서 발행분), 4대보험, 근로소득세, 가산세는 계산에 넣지 않았습니다.</li>
+      <li>사업자등록 후 세금계산서를 발행하는 과세 용역은 3.3% 원천징수 대상이 아닙니다. 외국인 직업운동가(20%)나 조세조약 적용 대상도 세율이 다릅니다.</li>
+    </ul>
+  </details>
+
+  <p class="disclaimer">
+    <b>안내.</b> 본 계산기는 2026년 기준 모의 계산이며, 업종·용역 성격·사업자등록 여부에 따라 실제 원천징수세액과 신고 방식이 달라질 수 있습니다.
+    계산 결과는 참고용이며 세무·법률 자문을 대신하지 않습니다.
+  </p>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <div class="f-name">드림 종합법률세무사무소</div>
+    <div>변호사 김치현</div>
+    <div class="f-line">서울특별시 성동구 왕십리로 58, 서울숲포휴 5층 518호</div>
+    <div class="f-line">대표전화 <a href="tel:02-6956-8141">02-6956-8141</a></div>
+    <div class="f-copy">본 계산기는 2026년 기준 모의 계산이며, 업종·용역 성격에 따라 실제 세액이 달라질 수 있습니다.</div>
+  </div>
+</footer>
+
+<a class="float-cta" id="floatCta" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener" style="font-size:16.5px">
+  <span class="fc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+  <span class="fc-txt" id="floatCtaLabel">인건비·원천세 기장 상담 신청하기</span>
+</a>
+
+<!-- ================= 계산 로직 ================= -->
+<script id="calc-core">
+/* CALC_CORE_START */
+var CALC33 = (function () {
+  'use strict';
+
+  var RATE = { income: 0.03, local: 0.10, smallLimit: 1000 };
+
+  function cut10(n) { n = Math.floor(Number(n) || 0); return Math.floor(n / 10) * 10; }
+
+  /* 정방향: 지급총액 → 원천징수세액·실지급액
+     exempt = true(일시적 인적용역)일 때만 1,000원 미만 소액부징수 적용 */
+  function calc(gross, exempt) {
+    gross = Math.max(0, Math.floor(Number(gross) || 0));
+    var raw = Math.floor(gross * 3 / 100);       // 사업소득세 3% (원 단위)
+    var income = cut10(raw);                     // 10원 미만 절사
+    var exempted = false;
+    var small = false;
+    if (income > 0 && income < RATE.smallLimit) {
+      small = true;
+      if (exempt) { exempted = true; income = 0; }
+    }
+    var local = exempted ? 0 : cut10(income / 10);   // 지방소득세 = 소득세의 10%
+    var total = income + local;
+    return {
+      gross: gross, rawIncome: raw, income: income, local: local,
+      total: total, net: gross - total, exempted: exempted, small: small
+    };
+  }
+
+  /* 역산: 실지급액 → 10원 절사 후 정산이 정확히 일치하는 지급총액 */
+  function solve(target, exempt) {
+    target = Math.max(0, Math.floor(Number(target) || 0));
+    if (target === 0) return 0;
+    if (calc(target, exempt).net === target) return target;   // 세액이 0인 구간
+    var base = Math.round(target / 0.967);
+    var hits = [];
+    for (var d = 0; d <= 400; d++) {
+      var cand = [base - d, base + d];
+      for (var i = 0; i < cand.length; i++) {
+        var g = cand[i];
+        if (g < 0) continue;
+        if (calc(g, exempt).net === target && hits.indexOf(g) < 0) hits.push(g);
+      }
+      if (hits.length) break;
+    }
+    if (hits.length) return Math.min.apply(null, hits);
+    // 정확히 맞는 금액이 없을 때: 차이가 가장 작은 금액
+    var bestG = base, bestD = Infinity;
+    for (var k = -400; k <= 400; k++) {
+      var gg = base + k;
+      if (gg < 0) continue;
+      var dd = Math.abs(calc(gg, exempt).net - target);
+      if (dd < bestD) { bestD = dd; bestG = gg; }
+    }
+    return bestG;
+  }
+
+  return { calc: calc, solve: solve, cut10: cut10 };
+})();
+/* CALC_CORE_END */
+</script>
+
+<script id="page-wiring">
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var ko = new Intl.NumberFormat('ko-KR');
+  var MAX = 1000000000000;   // 1조 원
+
+  var amountEl = $('amountInput');
+  var amountKo = $('amountKo');
+  var amountLabel = $('amountLabel');
+  var amountHintTop = $('amountHintTop');
+  var modeNote = $('modeNote');
+  var badgeLine = $('badgeLine');
+  var resultCard = $('resultCard');
+  var detailCard = $('detailCard');
+  var ctaForm = $('ctaForm');
+  var floatCta = $('floatCta');
+
+  var state = { amount: 1000000, mode: 'fwd', person: 'cont', last: null };
+
+  /* ---------------- 숫자 ↔ 표시 ---------------- */
+  function won(n) { return ko.format(Math.round(Number(n) || 0)); }
+  function wonU(n) { return won(n) + '원'; }
+  function digitsOf(str) { return String(str == null ? '' : str).replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 15); }
+  function wonKorean(n) {
+    n = Math.round(Number(n) || 0);
+    if (n <= 0) return '0원';
+    if (n % 10000 !== 0) return ko.format(n) + '원';
+    var eok = Math.floor(n / 100000000);
+    var man = Math.floor((n % 100000000) / 10000);
+    var out = '';
+    if (eok > 0) out += ko.format(eok) + '억';
+    if (man > 0) out += (out ? ' ' : '') + ko.format(man) + '만';
+    return out + ' 원';
+  }
+  function formatTyping(el) {
+    var raw = el.value, caret = raw.length;
+    try { if (el.selectionStart != null) caret = el.selectionStart; } catch (e) {}
+    var digitsBefore = raw.slice(0, caret).replace(/[^0-9]/g, '').length;
+    var digits = digitsOf(raw);
+    var next = digits ? ko.format(Number(digits)) : '';
+    if (next !== raw) {
+      el.value = next;
+      var pos = 0, seen = 0;
+      while (pos < next.length && seen < digitsBefore) {
+        var c = next.charCodeAt(pos);
+        if (c >= 48 && c <= 57) seen++;
+        pos++;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) {}
+    }
+    return digits;
+  }
+  function setAmount(v) {
+    state.amount = Math.min(MAX, Math.max(0, Math.round(Number(v) || 0)));
+    var text = state.amount ? ko.format(state.amount) : '';
+    if (amountEl.value !== text) amountEl.value = text;
+    render();
+  }
+
+  /* ---------------- 입력 ---------------- */
+  amountEl.addEventListener('input', function () {
+    var d = formatTyping(amountEl);
+    state.amount = Math.min(MAX, Number(d) || 0);
+    render();
+  });
+  amountEl.addEventListener('blur', function () {
+    if (!digitsOf(amountEl.value)) { amountEl.value = ''; state.amount = 0; render(); }
+    else amountEl.value = ko.format(state.amount);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-add]'), function (btn) {
+    btn.addEventListener('click', function () {
+      setAmount(state.amount + Number(btn.getAttribute('data-add')));
+    });
+  });
+  var resetBtn = document.querySelector('[data-reset]');
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    setAmount(0);
+    try { amountEl.focus(); } catch (e) {}
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (el) {
+    el.addEventListener('change', function () { state.mode = el.value; render(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="person"]'), function (el) {
+    el.addEventListener('change', function () { state.person = el.value; render(); });
+  });
+
+  /* ---------------- 상담 폼 미리 채우기 ---------------- */
+  var FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform';
+  var FORM_ENTRY_FIELD = 'entry.1781242964';     // 상담 희망 분야
+  var FORM_ENTRY_MESSAGE = 'entry.559120291';    // 간단한 문의 내용 및 연락 편한 시간
+  function formUrl(message) {
+    return FORM_BASE + '?usp=pp_url'
+      + '&' + FORM_ENTRY_FIELD + '=' + encodeURIComponent('세무 상담')
+      + '&' + FORM_ENTRY_MESSAGE + '=' + encodeURIComponent(message);
+  }
+
+  /* ---------------- 결과 그리기 ---------------- */
+  function rows(items) {
+    return items.map(function (r) {
+      return '<div class="row' + (r.cls ? ' ' + r.cls : '') + '"><span>' + r.k + '</span><b>' + r.v + '</b></div>';
+    }).join('');
+  }
+
+  function render() {
+    var exempt = state.person === 'temp';
+    var res, target = null;
+
+    if (state.mode === 'fwd') {
+      res = CALC33.calc(state.amount, exempt);
+    } else {
+      target = state.amount;
+      var g = CALC33.solve(target, exempt);
+      res = CALC33.calc(g, exempt);
+    }
+    state.last = { res: res, target: target, exempt: exempt, mode: state.mode };
+
+    /* 입력 라벨 */
+    if (state.mode === 'fwd') {
+      amountLabel.textContent = '세전 지급총액';
+      amountHintTop.innerHTML = '3.3%를 떼기 전<br>지급하는 금액';
+    } else {
+      amountLabel.textContent = '실지급액 (통장에 찍힐 금액)';
+      amountHintTop.innerHTML = '세금을 뺀 뒤<br>실제 이체할 금액';
+    }
+    amountKo.innerHTML = state.amount > 0 && state.amount % 10000 === 0
+      ? '약 <b>' + wonKorean(state.amount) + '</b>'
+      : '<b>' + wonKorean(state.amount) + '</b>';
+    modeNote.innerHTML = state.mode === 'fwd'
+      ? '지급총액에서 <b>사업소득세 3%</b>와 <b>지방소득세(소득세의 10%)</b>를 빼고 실지급액을 계산합니다.'
+      : '실지급액에 맞춰 <b>세전 지급총액</b>을 역산합니다. 10원 미만 절사까지 반영해 정산이 정확히 맞는 금액을 찾습니다.';
+
+    /* 배지 */
+    var pills = [];
+    if (res.exempted) {
+      pills.push('<span class="pill ok">소액부징수 · 원천징수 면제 (소득세법 제86조)</span>');
+    } else if (res.small) {
+      pills.push('<span class="pill warn">1,000원 미만이지만 계속·반복 인적용역이라 원천징수합니다</span>');
+    }
+    if (res.income === 0 && !res.exempted && res.gross > 0) {
+      pills.push('<span class="pill info">10원 미만 절사로 세액이 0원입니다</span>');
+    }
+    badgeLine.innerHTML = pills.join('');
+
+    /* 요약 카드 */
+    var bigLabel, bigValue, explain;
+    if (state.mode === 'fwd') {
+      bigLabel = '실지급액 (이체할 금액)';
+      bigValue = wonU(res.net);
+      explain = '지급총액 <b>' + wonU(res.gross) + '</b>에서 원천징수 <span class="hl">' + wonU(res.total)
+        + '</span>(3.3%)를 뗀 금액입니다.';
+    } else {
+      bigLabel = '세전 지급총액 (신고할 금액)';
+      bigValue = wonU(res.gross);
+      explain = '실지급액 <b>' + wonU(target) + '</b>을 맞추려면 지급총액을 <b>' + wonU(res.gross)
+        + '</b>으로 잡고 원천징수 <span class="hl">' + wonU(res.total) + '</span>을 떼면 됩니다.';
+    }
+    resultCard.innerHTML =
+      '<div class="k">' + bigLabel + '</div>' +
+      '<div class="v">' + bigValue + '</div>' +
+      '<p>' + explain + '</p>' +
+      '<div class="split">' +
+        '<span>지급총액 <b>' + wonU(res.gross) + '</b></span>' +
+        '<span>원천징수 합계 <b>' + wonU(res.total) + '</b></span>' +
+        '<span>실지급액 <b>' + wonU(res.net) + '</b></span>' +
+      '</div>' +
+      '<button type="button" class="copy-btn" id="copyBtn">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>' +
+        '<span id="copyBtnLabel">결과 복사하기</span>' +
+      '</button>';
+
+    /* 상세 명세 */
+    var detail = rows([
+      { k: '지급총액 (세전)', v: wonU(res.gross) },
+      { k: '사업소득세 (3% · 10원 미만 절사)', v: wonU(res.income) },
+      { k: '지방소득세 (소득세의 10%)', v: wonU(res.local) },
+      { k: '원천징수 합계 (3.3%)', v: wonU(res.total), cls: 'total' },
+      { k: '실지급액 (이체금액)', v: wonU(res.net), cls: 'total' }
+    ]);
+
+    var verify = '';
+    if (state.mode === 'rev') {
+      var naive = Math.round(target / 0.967);
+      var naiveNet = CALC33.calc(naive, exempt).net;
+      var gap = naiveNet - target;
+      var ok = res.net === target;
+      verify =
+        '<div class="verify-line' + (ok ? '' : ' bad') + '"><span class="mark" aria-hidden="true">' + (ok ? '✓' : '!') + '</span>' +
+        '<span>정산 검증: ' + won(res.gross) + ' − ' + won(res.income) + ' − ' + won(res.local) + ' = <b>' + won(res.net) + '원</b>' +
+        (ok ? ' · 목표 실지급액과 정확히 일치합니다' : ' · 목표와 ' + won(Math.abs(gap)) + '원 차이가 납니다') + '</span></div>' +
+        '<p class="result-note">참고: 단순히 0.967로 나눈 <b>' + won(naive) + '원</b>을 지급총액으로 잡으면 실제 이체액이 ' +
+        won(naiveNet) + '원이 되어 ' + won(Math.abs(gap)) + '원 어긋납니다(10원 미만 절사 때문).</p>';
+    } else {
+      verify = '<div class="verify-line"><span class="mark" aria-hidden="true">✓</span><span>정산 검증: ' +
+        won(res.gross) + ' − ' + won(res.income) + ' − ' + won(res.local) + ' = <b>' + won(res.net) + '원</b></span></div>';
+    }
+
+    detailCard.innerHTML = detail + verify;
+
+    /* 복사 버튼 */
+    var copyBtn = $('copyBtn');
+    if (copyBtn) copyBtn.addEventListener('click', function () { copyResult(copyBtn); });
+
+    /* 상담 폼 링크 */
+    var sum = '[3.3% 원천징수 계산기] '
+      + (state.mode === 'fwd' ? '지급총액 ' : '실지급액 목표 ')
+      + wonU(state.mode === 'fwd' ? res.gross : target)
+      + ' / 지급총액 ' + wonU(res.gross)
+      + ' / 사업소득세 ' + wonU(res.income)
+      + ' / 지방소득세 ' + wonU(res.local)
+      + ' / 원천징수 ' + wonU(res.total)
+      + ' / 실지급액 ' + wonU(res.net)
+      + ' (' + (exempt ? '일시적 인적용역' : '계속·반복 인적용역') + ')';
+    var url = formUrl(sum);
+    if (ctaForm) ctaForm.href = url;
+    if (floatCta) floatCta.href = url;
+  }
+
+  /* ---------------- 결과 복사 ---------------- */
+  function copyResult(btn) {
+    var s = state.last;
+    if (!s) return;
+    var res = s.res;
+    var lines = [
+      '[3.3% 원천징수 정산]',
+      '지급총액: ' + wonU(res.gross),
+      '사업소득세(3%): ' + wonU(res.income),
+      '지방소득세: ' + wonU(res.local),
+      '원천징수 합계: ' + wonU(res.total) + ' (3.3%)',
+      '실지급액: ' + wonU(res.net)
+    ];
+    if (res.exempted) lines.push('※ 소액부징수로 원천징수 면제');
+    lines.push('(드림 종합법률세무사무소 3.3% 원천징수 계산기)');
+    var text = lines.join('\n');
+
+    function done() {
+      var label = $('copyBtnLabel');
+      if (label) label.textContent = '복사했어요';
+      btn.classList.add('done');
+      setTimeout(function () {
+        if (label) label.textContent = '결과 복사하기';
+        btn.classList.remove('done');
+      }, 1800);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+    if (typeof gtag === 'function') {
+      gtag('event', 'copy_result', { mode: state.mode, person: state.person });
+    }
+  }
+
+  render();
+})();
+</script>
+
+
+</body>
+</html>
