@@ -458,7 +458,6 @@
   .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   :focus-visible{outline:3px solid #C39418;outline-offset:2px}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-</style>
 
   /* ================= 3.3% 원천징수 계산기 전용 ================= */
   .calc-switch.is-4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -531,7 +530,7 @@
     border-radius:7px;padding:1px 8px;margin:0 1px;white-space:nowrap;
   }
   .practice .sub{display:block;margin-top:4px;font-size:14px;color:#525C70;line-height:1.6}
-
+</style>
 </head>
 <body>
 
@@ -910,13 +909,13 @@ var CALC33 = (function () {
     if (state.mode === 'fwd') {
       bigLabel = '실지급액 (이체할 금액)';
       bigValue = wonU(res.net);
-      explain = '지급총액 <b>' + wonU(res.gross) + '</b>에서 원천징수 <span class="hl">' + wonU(res.total)
-        + '</span>(3.3%)를 뗀 금액입니다.';
+      explain = '지급총액 <b>' + wonU(res.gross) + '</b>에서 세금 <span class="hl">' + wonU(res.total)
+        + '</span>을 떼고 <b>' + wonU(res.net) + '</b>을 이체합니다.';
     } else {
       bigLabel = '세전 지급총액 (신고할 금액)';
       bigValue = wonU(res.gross);
-      explain = '실지급액 <b>' + wonU(target) + '</b>을 맞추려면 지급총액을 <b>' + wonU(res.gross)
-        + '</b>으로 잡고 원천징수 <span class="hl">' + wonU(res.total) + '</span>을 떼면 됩니다.';
+      explain = '이체할 금액을 <b>' + wonU(target) + '</b>으로 맞추려면 지급총액을 <b>' + wonU(res.gross)
+        + '</b>으로 잡고 세금 <span class="hl">' + wonU(res.total) + '</span>을 떼면 됩니다.';
     }
     resultCard.innerHTML =
       '<div class="k">' + bigLabel + '</div>' +
