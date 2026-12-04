@@ -345,6 +345,8 @@ button { font-family: inherit; }
   gap: 1mm;
 }
 
+.label-empty[hidden] { display: none !important; }
+
 .label-empty {
   width: 40mm;
   min-height: 22mm;
