@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>케어라벨 발행 데모</title>
+<meta name="description" content="의류 케어라벨 발행 프로그램 상담용 시제품 — 품번·컬러·사이즈 입력, 실시간 라벨 미리보기, 브라우저 인쇄">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brandbox">
+    <span class="brandmark" aria-hidden="true"></span>
+    <div class="brandtext">
+      <h1 id="appName">케어라벨 발행 데모</h1>
+      <p id="appSubtitle">의류 케어라벨 발행 프로그램 · 상담용 시제품</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="tag">상담용 데모</span>
+    <span class="tag tag-quiet" id="appVersion">v0.1</span>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- ── 왼쪽: 입력 ───────────────────────────────────────── -->
+  <section class="panel panel-input" aria-labelledby="h-input">
+    <div class="panel-head">
+      <h2 id="h-input">입력</h2>
+    </div>
+
+    <div class="panel-body">
+      <div class="field">
+        <label for="styleNo">품번 <span class="unit">STYLE</span></label>
+        <input id="styleNo" type="text" inputmode="latin" autocomplete="off" spellcheck="false"
+               placeholder="예: MXRSG201" value="MXRSG201">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="colorCode">컬러 코드 <span class="unit">COLOR</span></label>
+          <input id="colorCode" type="text" autocomplete="off" spellcheck="false" placeholder="예: 16" value="16">
+        </div>
+        <div class="field">
+          <label for="sizeCode">사이즈 <span class="unit">SIZE</span></label>
+          <input id="sizeCode" type="text" autocomplete="off" spellcheck="false" placeholder="예: 095" value="095">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="lotNo">생산차수 <span class="unit">LOT</span></label>
+        <input id="lotNo" type="text" autocomplete="off" spellcheck="false" placeholder="예: 1" value="1">
+      </div>
+
+      <button id="loadBtn" class="btn btn-primary" type="button">불러오기</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+      <hr class="rule">
+
+      <dl class="spec">
+        <div><dt>라벨 규격</dt><dd id="specSize">40 × 60 mm</dd></div>
+        <div><dt>출력 해상도</dt><dd id="specDpi">305 dpi</dd></div>
+        <div><dt>세탁 기호</dt><dd>KS K 0021</dd></div>
+        <div><dt>마스터</dt><dd id="specMaster">—</dd></div>
+      </dl>
+
+      <button id="printBtn" class="btn btn-print" type="button">인쇄</button>
+      <p class="hint">
+        인쇄를 누르면 브라우저 인쇄 대화상자가 열립니다. 용지를 <b>라벨 규격(40×60mm)</b>으로 맞추고
+        라벨 프린터를 선택해 출력합니다. 브라우저는 프린터를 직접 제어하지 않으며, 305 dpi 해상도는
+        프린터 드라이버 설정을 따릅니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── 가운데: 미리보기 ─────────────────────────────────── -->
+  <section class="panel panel-preview" aria-labelledby="h-preview">
+    <div class="panel-head preview-head">
+      <h2 id="h-preview">라벨 미리보기</h2>
+      <div class="lang-toggle" role="group" aria-label="표시 언어">
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en" class="on">ENGLISH</button>
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="ja">日本語</button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="label-scaler">
+        <div class="label" id="label" aria-label="라벨 미리보기">
+          <div class="label-inner" id="labelInner"></div>
+        </div>
+      </div>
+      <div class="label-empty" id="labelEmpty" hidden></div>
+      <p class="cut-note">점선은 화면에서 라벨 경계를 보여 주는 표시입니다. 인쇄되지 않습니다.</p>
+    </div>
+
+    <div class="preview-meta">
+      <div class="meta-items">
+        <span id="metaSize">40 × 60 mm</span>
+        <span id="metaPx">305 dpi → 480 × 721 px</span>
+        <span id="metaScale">인쇄 배율 317.7%</span>
+        <span id="metaFont">본문 4.0 pt</span>
+      </div>
+      <div class="zoom" role="group" aria-label="화면 배율">
+        <button type="button" data-zoom="1" class="on">100%</button>
+        <button type="button" data-zoom="1.5">150%</button>
+        <button type="button" data-zoom="2">200%</button>
+        <button type="button" data-zoom="3">300%</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 오른쪽: 코드 참조 ─────────────────────────────────── -->
+  <aside class="panel panel-codes" aria-labelledby="h-codes">
+    <div class="panel-head">
+      <h2 id="h-codes">코드 참조</h2>
+      <span class="panel-hint">클릭하면 입력됩니다</span>
+    </div>
+
+    <div class="panel-body">
+      <div class="ref-group">
+        <h3>품번 <span class="unit">STYLE</span></h3>
+        <div class="chips" id="refStyles"></div>
+      </div>
+
+      <div class="ref-group">
+        <h3>컬러 코드 <span class="unit">COLOR</span></h3>
+        <div class="chips" id="refColors"></div>
+      </div>
+
+      <div class="ref-group">
+        <h3>사이즈 <span class="unit">SIZE</span></h3>
+        <div class="chips" id="refSizes"></div>
+      </div>
+
+      <div class="ref-group">
+        <h3>소재 코드 <span class="unit">MATERIAL</span></h3>
+        <div class="chips chips-static" id="refMaterials"></div>
+      </div>
+
+      <div class="ref-group">
+        <h3>취급 코드 <span class="unit">CARE</span></h3>
+        <div class="chips chips-toggle" id="refCare"></div>
+      </div>
+
+      <div class="ref-group">
+        <h3>세탁 기호 <span class="unit">KS K 0021</span></h3>
+        <ul class="legend" id="legend"></ul>
+      </div>
+
+      <p class="source-note" id="sourceNote"></p>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="page-note">
+  <span>이 데모는 상담용이며 실제 양식은 거래처 기존 양식에 맞춰 조정합니다.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
