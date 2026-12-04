@@ -472,7 +472,6 @@
       (care ? '<div class="lb-rule thin"></div><ul class="lb-care">' + care + '</ul>' : '') +
       '<div class="lb-foot">' +
         '<span>제조자 ' + esc(m.maker) + ' · 제조국 ' + esc(originText) + '</span>' +
-        '<span>' + esc(state.style) + '</span>' +
       '</div>';
   }
 
