@@ -1,0 +1,18 @@
+{
+  "name": "다나의 실무 노트",
+  "short_name": "다나 노트",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FCE0EA",
+  "theme_color": "#FCE0EA",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
