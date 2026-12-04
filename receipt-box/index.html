@@ -263,9 +263,9 @@
   .layer{
     position:fixed; inset:0; z-index:60; background:rgba(17,27,42,.5); backdrop-filter:blur(3px);
     display:flex; align-items:center; justify-content:center; padding:22px;
-    opacity:0; pointer-events:none; transition:opacity .18s;
+    opacity:0; visibility:hidden; pointer-events:none; transition:opacity .18s, visibility .18s;
   }
-  .layer.on{opacity:1; pointer-events:auto}
+  .layer.on{opacity:1; visibility:visible; pointer-events:auto}
   .sheet{
     width:100%; max-width:340px; background:#fff; border-radius:20px; padding:24px 20px 16px;
     box-shadow:0 24px 60px rgba(10,20,35,.3); transform:translateY(8px) scale(.98); transition:transform .2s;
