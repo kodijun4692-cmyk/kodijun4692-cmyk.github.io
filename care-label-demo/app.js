@@ -96,7 +96,7 @@
     C4: {
       short: '흰색·유색 구분',
       ko: '흰색 제품과 유색 제품은 반드시 구분하여 별도 세탁하십시오.',
-      en: 'Wash white and coloured items separately.',
+      en: 'Wash white and colored items separately.',
       zh: '白色与有色产品请务必分开洗涤。',
       ja: '白物と色物は必ず分けて洗濯してください。'
     },
