@@ -1,0 +1,20 @@
+{
+  "name": "드림 영수증빙기",
+  "short_name": "영수증빙기",
+  "description": "영수증·경조사비·현금지출 증빙을 사진으로 간편하게 제출하는 앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1F5F9",
+  "theme_color": "#16233A",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
