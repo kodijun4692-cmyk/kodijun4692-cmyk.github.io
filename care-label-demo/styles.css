@@ -163,6 +163,7 @@ button { font-family: inherit; }
 .field input.invalid { border-color: #c2410c; background: #fffaf7; }
 
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.field-row .field label { justify-content: flex-start; gap: 5px; }
 
 .btn {
   display: block;
