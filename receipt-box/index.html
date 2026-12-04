@@ -973,9 +973,11 @@
       var li = document.createElement("li");
       var th = document.createElement("div");
       th.className = "it-thumb";
-      if (x.thumbs && x.thumbs.length){
+      if (x.thumbs && x.thumbs[0]){
         var im = document.createElement("img");
         im.src = x.thumbs[0]; im.alt = ""; th.appendChild(im);
+      } else if (x.pdfCount){
+        th.innerHTML = '<span class="pdf-ic">PDF</span>';
       } else {
         th.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>';
       }
@@ -1170,7 +1172,7 @@
         count: state.photos.length,
         imgCount: state.photos.filter(function(p){ return !p.pdf; }).length,
         pdfCount: state.photos.filter(function(p){ return p.pdf; }).length,
-        thumbs: state.photos.slice(0,2).map(function(p){ return p.thumb; }),
+        thumbs: state.photos.map(function(p){ return p.thumb; }).filter(Boolean).slice(0,2),
         status: "접수",
         note: "",
         storage: LIVE ? "sent" : "demo"
