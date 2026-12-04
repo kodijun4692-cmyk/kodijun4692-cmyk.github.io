@@ -498,6 +498,9 @@ button { font-family: inherit; }
 
 @page { size: 40mm 60mm; margin: 0; }
 
+/* 인쇄 전용 사본(#printRoot)은 화면에서 숨긴다 */
+#printRoot { display: none; }
+
 @media print {
   html, body {
     margin: 0 !important;
@@ -508,36 +511,14 @@ button { font-family: inherit; }
     overflow: hidden;
   }
 
-  /* 라벨의 조상이 아닌 화면 요소는 아예 레이아웃에서 뺀다 (여백·다음 장 방지) */
-  .topbar, .panel-input, .panel-codes, .page-note, .preview-head,
-  .cut-note, .preview-meta, .label-empty { display: none !important; }
+  /* 화면 UI는 통째로 빼고, 인쇄용 라벨 사본만 남긴다 */
+  body > * { display: none !important; }
+  body > #printRoot { display: block !important; }
 
-  .app {
-    display: block !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    max-width: none !important;
-    gap: 0 !important;
-  }
-
-  .panel, .panel-preview, .stage, .label-scaler {
-    display: block !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: none !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-
-  #label {
-    position: static !important;
-    margin: 0 !important;
+  #printRoot .label {
     width: 40mm !important;
     height: 60mm !important;
+    margin: 0 !important;
     transform: none !important;
     outline: none !important;
     box-shadow: none !important;
@@ -546,6 +527,4 @@ button { font-family: inherit; }
     break-inside: avoid;
     page-break-inside: avoid;
   }
-
-  .label-inner { position: absolute !important; inset: 0 !important; }
 }

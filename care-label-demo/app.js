@@ -494,6 +494,21 @@
     const overflow = inner.scrollHeight > inner.clientHeight + 0.5;
     $('#metaFont').textContent = '본문 ' + pt.toFixed(1) + ' pt' + (overflow ? ' · 내용 넘침' : '');
     $('#metaFont').style.color = overflow ? '#9a3412' : '';
+
+    syncPrint();
+  }
+
+  /* 인쇄용 사본을 라벨과 같은 상태로 유지한다 */
+  function syncPrint() {
+    const src = $('#label');
+    const root = $('#printRoot');
+    if (!src || !root) return;
+    const clone = src.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.style.setProperty('--zoom', 1);
+    root.innerHTML = '';
+    root.appendChild(clone);
   }
 
   function showEmpty(html) {
@@ -503,6 +518,8 @@
     $('.label-scaler').hidden = true;
     $('#printBtn').disabled = true;
     $('#metaFont').textContent = '본문 —';
+    const root = $('#printRoot');
+    if (root) root.innerHTML = '';
   }
 
   function syncChips() {
