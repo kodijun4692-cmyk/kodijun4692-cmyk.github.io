@@ -108,9 +108,15 @@
   .kind{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}
   .kind label{position:relative;flex:0 0 auto}
   .kind input{position:absolute;opacity:0;width:1px;height:1px}
-  .kind span{display:inline-block;padding:11px 18px;border:1.5px solid #D6DEEA;border-radius:999px;background:#fff;font-size:16px;font-weight:700;color:#41597A;cursor:pointer}
-  .kind input:checked + span{border-color:#2B5CE0;background:#EEF3FF;color:#1E3F8F}
+  .kind span{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 18px;border:1.5px solid #D6DEEA;border-radius:999px;background:#fff;font-size:16px;font-weight:700;color:#41597A;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s ease,border-color .12s ease,color .12s ease,box-shadow .12s ease}
+  .kind input:checked + span{border-color:#2B5CE0;background:#EEF3FF;color:#1E3F8F;box-shadow:inset 0 0 0 1.5px #2B5CE0}
   .kind input:focus-visible + span{box-shadow:0 0 0 3px rgba(30,79,216,.16)}
+  .kind input:checked:focus-visible + span{box-shadow:inset 0 0 0 1.5px #2B5CE0,0 0 0 3px rgba(30,79,216,.16)}
+  .kind label:active span{transform:translateY(1px)}
+  @media (hover:hover){.kind label:hover input:not(:checked) + span{border-color:#B9C8E4;background:#F7F9FE}}
+  /* 상담 가능 시간 네 칸은 390px 한 줄에 들어가게 조금 좀게 */
+  .kind.compact{gap:7px}
+  .kind.compact span{min-height:46px;padding:10px 13px;font-size:15.5px}
   .field{margin:0 0 16px}
   .field:last-of-type{margin-bottom:6px}
   .field label{display:block;font-size:15.5px;font-weight:700;color:var(--navy);margin:0 0 6px}
@@ -166,6 +172,9 @@
   .done .rcp-acts{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}
   .done .act{flex:0 1 auto;padding:10px 16px;border:1px solid #C9D8EE;border-radius:999px;background:#fff;color:#2B4B8F;font-size:14px;font-weight:600;cursor:pointer}
   .done .act:active{background:#EEF4FF}
+  .done .act.primary{background:#2B5CE0;border-color:#2B5CE0;color:#fff}
+  .done .act.primary:active{background:#1E4FD8}
+  .done .save-hint{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.55;word-break:keep-all}
   @media print{
     .site-header h1, .site-header .sub, .notice, .done .ico, .done .tel, .done .urgent, .done .back, .done .rcp-acts, .foot, .brand img{display:none !important}
     .site-header{background:#fff !important;color:#000 !important;padding:0 0 8px !important}
@@ -221,11 +230,11 @@
 
     <div class="field">
       <label>상담 종류</label>
-      <div class="kind" id="kindGroup">
-        <label><input type="radio" name="kind" value="등기"><span>등기</span></label>
-        <label><input type="radio" name="kind" value="세무"><span>세무</span></label>
-        <label><input type="radio" name="kind" value="회생"><span>회생</span></label>
-        <label><input type="radio" name="kind" value="기타"><span>기타</span></label>
+      <div class="kind compact" id="kindGroup" role="radiogroup" aria-label="상담 종류">
+        <label><input type="radio" name="kind" value="송무"><span>① 송무</span></label>
+        <label><input type="radio" name="kind" value="세무"><span>② 세무</span></label>
+        <label><input type="radio" name="kind" value="등기"><span>③ 등기</span></label>
+        <label><input type="radio" name="kind" value="회생"><span>④ 회생</span></label>
       </div>
     </div>
 
@@ -238,6 +247,17 @@
       <label for="tel">연락처</label>
       <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="numeric" enterkeyhint="next" maxlength="20" placeholder="010-1234-5678" required>
       <p class="hint">연락받으실 전화번호를 적어 주세요.</p>
+    </div>
+
+    <div class="field">
+      <label>상담 가능 시간 <span class="opt">(선택)</span></label>
+      <div class="kind compact" id="availGroup" role="radiogroup" aria-label="상담 가능 시간">
+        <label><input type="radio" name="avail" value="오전"><span>오전</span></label>
+        <label><input type="radio" name="avail" value="오후"><span>오후</span></label>
+        <label><input type="radio" name="avail" value="상관없음"><span>상관없음</span></label>
+        <label><input type="radio" name="avail" value="기타"><span>기타</span></label>
+      </div>
+      <input type="text" id="availText" maxlength="40" enterkeyhint="next" placeholder="상담 가능 시간 적어 주세요" hidden style="margin-top:10px">
     </div>
 
     <div class="field">
@@ -276,8 +296,9 @@
     </a>
     <div class="rcp-acts">
       <button type="button" class="act" id="copyBtn">접수번호 복사</button>
-      <button type="button" class="act" id="printBtn">접수번호 인쇄</button>
+      <button type="button" class="act primary" id="saveBtn">접수증 이미지 저장</button>
     </div>
+    <p class="save-hint" id="saveHint" hidden></p>
     <p class="done-help">나중에 확인하실 때는 계산기 사이트 아래 <a href="check.html">접수 조회</a>에서 성함과 연락처로 찾으실 수 있습니다.</p>
     <div><a class="back" href="./">계산기로 돌아가기</a></div>
   </section>
@@ -285,6 +306,7 @@
   <p class="foot">드림 종합법률세무사무소 · 변호사 김치현<br>서울 성동구 왕십리로 58, 서울숲포휴 5층</p>
 </main>
 
+<script src="./receipt.js"></script>
 <script>
 (function(){
   'use strict';
@@ -302,14 +324,16 @@
 
   var $ = function(id){ return document.getElementById(id); };
   var form = $('applyForm');
-  var nameEl = $('name'), telEl = $('tel'), msgEl = $('msg'), hpEl = $('hp');
+  var nameEl = $('name'), telEl = $('tel'), availTextEl = $('availText'), msgEl = $('msg'), hpEl = $('hp');
   var btn = $('sendBtn'), label = $('sendLabel'), msgBox = $('msgBox');
   var doneBox = $('doneBox');
   var consentEl = $('consent');
   var consentWrap = $('consentWrap');
   var copyBtn = $('copyBtn');
-  var printBtn = $('printBtn');
-  if (printBtn) printBtn.addEventListener('click', function(){ window.print(); });
+  var saveBtn = $('saveBtn');
+  var sentInfo = null;          /* 접수된 값(접수증에 쓸 것) */
+  var receiptData = null;       /* 접수증 이미지에 들어갈 값 */
+  var receiptImg = null;        /* 미리 만든 접수증 이미지 */
   if (copyBtn) copyBtn.addEventListener('click', function(){
     var val = ($('rcpNo') && $('rcpNo').textContent) || '';
     function done(){ copyBtn.textContent = '복사됨'; setTimeout(function(){ copyBtn.textContent = '접수번호 복사'; }, 1600); }
@@ -324,7 +348,8 @@
   var from = null;
 
   /* ── 계산기에서 넘어온 값(계산기 이름 + 계산 결과) ──
-     화면에는 계산기 이름만 보여 주고, 계산 결과는 보여 주지 않는다. */
+     계산기 이름은 chip으로, 계산 결과는 상담 내용 칸의 기본값으로 보여 준다.
+     결과는 상담 내용에만 쓰고, 접수증 이미지에는 넣지 않는다. */
   function takeFromCalc(){
     try{
       var raw = sessionStorage.getItem(STORE_KEY);
@@ -344,13 +369,123 @@
     $('fromChip').hidden = false;
   }
 
+  /* ── 계산 결과를 상담 내용 칸에 보이게 채운다 ──
+     미경 님 확정: 값은 다 넣되 한 줄로 붙이지 말고 2~3줄로 끊는다. 첫 줄이 핵심.
+     회생 첫 줄 = 채무액·담보 유무·부양가족 수. 각 줄 40자 안쪽, 빈 줄은 넣지 않는다.
+     이미 적어 둔 값은 덮어쓰지 않는다. */
+  function onlyNum(v){ return Number(String(v || '').replace(/[^0-9.]/g, '')) || 0; }
+  function commaN(n){
+    var s = String(Math.round(Number(n) || 0));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function moneyKR(n){
+    n = Math.round(Number(n) || 0);
+    if (n >= 100000000){
+      var eok = Math.floor(n / 100000000);
+      var man = Math.round((n % 100000000) / 10000);
+      return eok + '억' + (man ? ' ' + commaN(man) + '만' : '') + ' 원';
+    }
+    if (n >= 10000) return commaN(Math.round(n / 10000)) + '만 원';
+    return commaN(n) + '원';
+  }
+  function pick(r, re){
+    var m = String(r || '').match(re);
+    return m ? m[1] : '';
+  }
+  function shortSummary(calc, result){
+    var c = String(calc || ''), r = String(result || '').replace(/\s+/g, ' ').trim();
+    if (!r) return '';
+    var L = [], line = [];
+    function flush(){ if (line.length) L.push(line.join(' / ')); line = []; }
+
+    if (/회생|탕감/.test(c)){
+      var debt = onlyNum(pick(r, /총 채무 ([0-9,]+)원/));
+      var sec = onlyNum(pick(r, /담보대출 ([0-9,]+)원/));
+      var fam = pick(r, /부양가족 ([0-9.]+)명/);
+      var inc = pick(r, /월 소득 ([0-9,]+)원/);
+      var asset = pick(r, /보유 재산 ([0-9,]+)원/);
+      var forg = pick(r, /예상 탕감액 ([0-9,]+)원/);
+      var mon = pick(r, /([0-9.]+)개월/);
+      if (debt || sec) line.push('채무 ' + moneyKR(debt + sec));
+      line.push(sec > 0 ? '담보 있음(' + moneyKR(sec) + ')' : '담보 없음');
+      if (fam) line.push('부양가족 ' + fam + '명');
+      flush();
+      if (inc) line.push('월 소득 ' + moneyKR(onlyNum(inc)));
+      if (asset) line.push('보유 재산 ' + moneyKR(onlyNum(asset)));
+      flush();
+      if (forg) line.push('예상 탕감액 ' + moneyKR(onlyNum(forg)));
+      if (mon) line.push('약 ' + mon + '개월');
+      flush();
+
+    } else if (/법인설립|설립/.test(c)){
+      var cap = pick(r, /자본금 ([0-9,]+)원/);
+      var fee = pick(r, /공과금 합계 ([0-9,]+)원/);
+      var regm = r.match(/\/\s*(과밀억제권역[^\/]*?)\s*\//);
+      if (cap) line.push('자본금 ' + moneyKR(onlyNum(cap)));
+      if (fee) line.push('공과금 ' + moneyKR(onlyNum(fee)));
+      flush();
+      if (regm) line.push(regm[1]);
+      flush();
+
+    } else if (/3\.3|원천/.test(c)){
+      var gross = pick(r, /지급총액 ([0-9,]+)원/);
+      var tax = pick(r, /원천징수 ([0-9,]+)원/);
+      var netp = pick(r, /실지급액 ([0-9,]+)원/);
+      if (gross) line.push('지급총액 ' + commaN(onlyNum(gross)) + '원');
+      if (tax) line.push('원천징수 ' + commaN(onlyNum(tax)) + '원');
+      flush();
+      if (netp) line.push('실지급액 ' + commaN(onlyNum(netp)) + '원');
+      flush();
+
+    } else if (/4대보험|일용/.test(c)){
+      var wage = pick(r, /월급여 ([0-9,]+)원/);
+      var staff = pick(r, /직원 ([0-9,]+)명/);
+      var day = pick(r, /일당 ([0-9,]+)원/);
+      var days = pick(r, /일당 [0-9,]+원 × ([0-9]+)일/);
+      var fam3 = pick(r, /부양가족 ([0-9.]+)명/);
+      if (wage) line.push('월급여 ' + commaN(onlyNum(wage)) + '원');
+      if (staff) line.push('직원 ' + staff + '명');
+      flush();
+      if (day) line.push('일당 ' + commaN(onlyNum(day)) + '원' + (days ? ' × ' + days + '일' : ''));
+      if (fam3) line.push('부양가족 ' + fam3 + '명');
+      flush();
+
+    } else if (/세무/.test(c)){
+      var net = pick(r, /연 순이익 ([0-9,]+)원/);
+      var fam2 = pick(r, /부양가족 ([0-9.]+)명/);
+      var pay = pick(r, /대표 월 급여 ([0-9,]+)원/);
+      var diff = pick(r, /예상 차이 ([^()]+?)\s*(?:\(|$)/);
+      if (net) line.push('연 순이익 ' + moneyKR(onlyNum(net)));
+      if (fam2) line.push('부양가족 ' + fam2 + '명');
+      flush();
+      if (pay) line.push('대표 월 급여 ' + moneyKR(onlyNum(pay)));
+      if (diff) line.push(diff.replace(/[0-9,]+원/g, function(s){ return moneyKR(onlyNum(s)); }).trim());
+      flush();
+    }
+
+    if (!L.length) return c ? c + '에서 넘어옴' : '';
+    return L.join('\n');
+  }
+  (function prefillMsg(){
+    if (!from) return;
+    var text = shortSummary(from.calc, from.result);
+    if (!text) return;
+    if (msgEl.value.trim()) return;
+    msgEl.value = text;
+    try{
+      if (msgEl.scrollHeight > msgEl.clientHeight + 4){
+        msgEl.style.height = Math.min(msgEl.scrollHeight + 4, 360) + 'px';
+      }
+    }catch(e){}
+  })();
+
   /* ── 상담 종류 자동 체크: 들어온 계산기에 따라 미리 골라 둔다 ── */
   function kindFor(calc){
     var c = String(calc || '');
     if (/등기|설립|공과금|법인/.test(c)) return '등기';
     if (/회생|탕감/.test(c)) return '회생';
     if (/세무|소득세|원천|3\.3|4대보험|급여|기장/.test(c)) return '세무';
-    return c ? '기타' : '세무';
+    return '';   /* 계산기가 없거나 매핑이 없으면 고르지 않는다 */
   }
   function pickedKind(){
     var el = document.querySelector('input[name="kind"]:checked');
@@ -358,8 +493,27 @@
   }
   (function(){
     var k = kindFor(from && from.calc);
+    if (!k) return;
     var el = document.querySelector('input[name="kind"][value="' + k + '"]');
     if (el) el.checked = true;
+  })();
+
+  /* ── 상담 가능 시간: 오전 / 오후 / 기타(직접 입력) ── */
+  function pickedAvail(){
+    var el = document.querySelector('input[name="avail"]:checked');
+    return el ? el.value : '';
+  }
+  function syncAvail(){
+    if (pickedAvail() === '기타'){
+      availTextEl.hidden = false;
+    } else {
+      availTextEl.hidden = true;
+      availTextEl.value = '';
+    }
+  }
+  (function(){
+    var rs = document.querySelectorAll('input[name="avail"]');
+    for (var i = 0; i < rs.length; i++) rs[i].addEventListener('change', syncAvail);
   })();
 
   /* ── 연락처에 하이픈 넣기 ── */
@@ -432,6 +586,56 @@
   }
 
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function stampNow(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' '
+      + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  /* ── 접수증 이미지 ── */
+  function saveHint(text){
+    var el = $('saveHint');
+    if (!el) return;
+    el.textContent = text || '';
+    el.hidden = !text;
+  }
+  function onSaveHint(kind){
+    if (kind === 'tab') saveHint("이미지를 길게 눌러 '사진에 저장'을 눌러 주세요.");
+    else if (kind === 'fail') saveHint('이미지를 저장하지 못했습니다. 화면을 캡처해 주세요.');
+    else if (kind === 'shareFail') saveHint("이미지를 저장하지 못했습니다. 다시 눌러 보시거나 화면을 캡처해 주세요.");
+    else saveHint('');
+  }
+  function prepReceipt(){
+    if (!window.DreamReceipt) return;
+    receiptData = {
+      no: ($('rcpNo') && $('rcpNo').textContent) || '',
+      name: sentInfo ? sentInfo.name : '',
+      at: sentInfo ? sentInfo.at : '',
+      kind: sentInfo ? sentInfo.kind : '',
+      status: '접수 완료'
+    };
+    DreamReceipt.prepare(receiptData).then(function(p){ receiptImg = p; }, function(){});
+  }
+  if (saveBtn) saveBtn.addEventListener('click', function(){
+    if (!window.DreamReceipt){ onSaveHint('fail'); return; }
+    var d = receiptData || {
+      no: ($('rcpNo') && $('rcpNo').textContent) || '',
+      name: sentInfo ? sentInfo.name : '',
+      at: sentInfo ? sentInfo.at : '',
+      kind: sentInfo ? sentInfo.kind : '',
+      status: '접수 완료'
+    };
+    if (receiptImg){ DreamReceipt.save(receiptImg, d, onSaveHint); return; }
+    saveBtn.disabled = true;
+    DreamReceipt.prepare(d).then(function(p){
+      receiptImg = p;
+      saveBtn.disabled = false;
+      DreamReceipt.save(p, d, onSaveHint);
+    }, function(){
+      saveBtn.disabled = false;
+      onSaveHint('fail');
+    });
+  });
   function makeReceiptNo(){
     var d = new Date();
     var ymd = String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate());
@@ -445,7 +649,14 @@
 
     var name = nameEl.value.trim();
     var tel = telEl.value.trim();
+    var avWhen = pickedAvail();
+    var avText = (availTextEl.value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
     var msg = msgEl.value.trim();
+    /* 상담 가능 시간은 시트 열을 늘리지 않고 상담 내용 앞 한 줄로 붙인다 */
+    var availLine = '';
+    if (avWhen === '기타') availLine = '기타' + (avText ? ': ' + avText : '');
+    else if (avWhen) availLine = avWhen;
+    var msgOut = (availLine ? '[상담 가능] ' + availLine + '\n' : '') + msg;
 
     if (!name){ showError('성함을 적어 주세요.'); nameEl.focus(); return; }
     if (digits(tel).length < 9){ showError('연락처를 정확히 적어 주세요.'); telEl.focus(); return; }
@@ -458,11 +669,14 @@
     }
     consentWrap.classList.remove('err');
 
+    var kindLabel = pickedKind() || '미선택';
+    sentInfo = { name: name, kind: kindLabel, at: stampNow() };
+
     var payload = {
       no: makeReceiptNo(),
       name: name,
       tel: tel,
-      msg: msg,
+      msg: msgOut,
       calc: (pickedKind() ? pickedKind() + ' · ' : '') + ((from && from.calc) ? from.calc : '직접 신청'),
       result: (from && from.result) ? from.result : '',
       hp: ''
@@ -475,6 +689,7 @@
       form.style.display = 'none';
       try{ $('rcpNo').textContent = payload.no; }catch(err){}
       doneBox.classList.add('show');
+      try{ prepReceipt(); }catch(err){}
       try{ gtag('event', 'apply_submit', { calc: payload.calc }); }catch(err){}
       try{ doneBox.scrollIntoView({ block: 'start' }); }catch(err){ window.scrollTo(0, 0); }
     }, function(){

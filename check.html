@@ -224,6 +224,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="./receipt.js"></script>
 <script>
 (function () {
   'use strict';
@@ -294,8 +295,8 @@
       '<div class="acts no-print">' +
         '<button type="button" data-act="copy" data-no="' + esc(it.no) + '">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>번호 복사</button>' +
-        '<button type="button" class="primary" data-act="print">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg>인쇄</button>' +
+        '<button type="button" class="primary" data-act="save" data-no="' + esc(it.no) + '" data-at="' + esc(it.at) + '" data-calc="' + esc(it.calc) + '" data-status="' + esc(st) + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 20h16"/></svg>접수증 저장</button>' +
       '</div>' +
       '</article>';
   }
@@ -309,6 +310,7 @@
     notice.hidden = true;
     printMeta.textContent = '성함 ' + (qName.value || '').trim() + ' · 연락처 ' + maskTel(qTel.value) + ' · 출력 ' + nowStamp();
     printHead.style.display = '';
+    try { prebuildReceipts(items); } catch (e) {}
   }
 
   function showEmpty() {
@@ -375,8 +377,8 @@
     var btn = e.target.closest('button');
     if (!btn) return;
     var act = btn.getAttribute('data-act');
-    if (act === 'print') {
-      window.print();
+    if (act === 'save') {
+      saveReceipt(btn);
       return;
     }
     if (act === 'copy') {
@@ -384,6 +386,56 @@
       copyText(no, btn);
     }
   });
+
+  /* ── 접수증 이미지 저장 ── */
+  var receiptCache = {};
+
+  function kindOf(calc) {
+    var c = String(calc || '');
+    var m = c.match(/^(송무|등기|세무|회생|기타)\s*·/);
+    if (m) return m[1] === '기타' ? '송무' : m[1];   /* 옛 '기타'는 송무로 본다 */
+    if (/회생|탕감/.test(c)) return '회생';
+    if (/법인설립|설립|등기/.test(c)) return '등기';
+    if (/세무|소득세|원천|3\.3|4대보험|급여|기장/.test(c)) return '세무';
+    return '송무';
+  }
+  function receiptOf(it) {
+    return {
+      no: it.no || '',
+      name: (qName.value || '').trim(),
+      at: it.at || '',
+      kind: kindOf(it.calc),
+      status: it.status || '접수'
+    };
+  }
+  function saveHintToast(kind) {
+    if (kind === 'tab') showToast("이미지를 길게 눌러 '사진에 저장'을 눌러 주세요");
+    else if (kind === 'fail' || kind === 'shareFail') showToast('이미지를 저장하지 못했습니다');
+    else if (kind === 'download') showToast('접수증 이미지를 저장했습니다');
+  }
+  function saveReceipt(btn) {
+    if (!window.DreamReceipt) { showToast('이미지를 저장하지 못했습니다'); return; }
+    var no = btn.getAttribute('data-no') || '';
+    var hit = receiptCache[no];
+    if (hit) { if (!DreamReceipt.save(hit.p, hit.d, saveHintToast)) showToast('이미지를 저장하지 못했습니다'); return; }
+    var d = receiptOf({
+      no: no,
+      at: btn.getAttribute('data-at'),
+      calc: btn.getAttribute('data-calc'),
+      status: btn.getAttribute('data-status')
+    });
+    DreamReceipt.prepare(d).then(function (p) {
+      receiptCache[no] = { p: p, d: d };
+      if (!DreamReceipt.save(p, d, saveHintToast)) showToast('이미지를 저장하지 못했습니다');
+    }, function () { showToast('이미지를 저장하지 못했습니다'); });
+  }
+  function prebuildReceipts(items) {
+    if (!window.DreamReceipt) return;
+    items.forEach(function (it) {
+      var d = receiptOf(it);
+      DreamReceipt.prepare(d).then(function (p) { receiptCache[d.no] = { p: p, d: d }; }, function () {});
+    });
+  }
 
   function copyText(text, btn) {
     function done() {
