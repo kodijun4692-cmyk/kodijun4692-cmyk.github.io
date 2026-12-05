@@ -555,6 +555,7 @@
     padding:8px 12px;cursor:pointer;line-height:1.3;
   }
   details.regional .rg-sync:hover{background:#E4EAFC}
+  details.regional input::placeholder{color:#B9C0C9;font-weight:600}
   .rg-two{display:grid;grid-template-columns:1fr;gap:10px}
   .rg-two .input-line .box{flex:1 1 auto;width:100%}
   @media (min-width:520px){ .rg-two{grid-template-columns:1fr 1fr} }
@@ -643,12 +644,13 @@
   /* 상담 안내(절세·변제 판단은 상담에서 확인) */
   .consult-note{
     display:flex;gap:9px;align-items:flex-start;
-    background:#F6F8FA;border:1px solid #E3E8EE;border-left:4px solid #CDD4DE;border-radius:13px;
-    padding:15px 16px;margin:0 0 16px;
+    background:#FFF2F1;border:1px solid #FBD5D0;border-left:5px solid #E03131;border-radius:13px;
+    padding:16px 16px 16px 14px;margin:0 0 16px;
     font-size:17px;font-weight:700;color:#2E3238;line-height:1.75;letter-spacing:-.005em;word-break:keep-all;
+    box-shadow:0 2px 10px rgba(224,49,49,.10);
   }
-  .consult-note .mark{flex:0 0 auto;font-size:17.5px;line-height:1.75;color:#5C6672}
-  .consult-note b{color:#2E3238}
+  .consult-note .mark{flex:0 0 auto;font-size:17.5px;line-height:1.75;color:#E03131}
+  .consult-note b{color:#C92A2A;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:#F3B4AC}
   .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -911,7 +913,7 @@
     <details class="regional" id="regionalBox">
       <summary>
         <span class="rg-sum">
-          <span class="rg-title">지역가입자 건강보험료 <span class="rg-tag">참고</span></span>
+          <span class="rg-title"><span>지역가입자 건강보험료</span><span class="rg-tag">참고</span></span>
           <span class="rg-sub">재산(주택·전월세)까지 넣어 월 보험료를 계산합니다</span>
         </span>
       </summary>
@@ -925,12 +927,12 @@
           </div>
           <div class="input-line">
             <div class="box">
-              <input type="text" id="rgIncome" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" aria-describedby="rgIncomeHint">
+              <input type="text" id="rgIncome" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" placeholder="0" aria-describedby="rgIncomeHint">
               <span class="unit">원</span>
             </div>
           </div>
           <p class="rg-sync-row" id="rgSyncRow" hidden><button type="button" class="rg-sync" id="rgIncomeSync">위 ‘연간 순이익’과 같게 맞추기</button></p>
-          <p class="desc" id="rgIncomeHint">위 ‘연간 순이익’이 자동으로 들어갑니다. 배우자·자녀 소득이 있으면 합산해 주세요. 근로·연금소득은 50%만 반영되므로 절반으로 넣습니다.</p>
+          <p class="desc" id="rgIncomeHint">위 ‘연간 순이익’이 자동으로 들어갑니다. 보험료는 세대 단위로 부과되니 배우자·자녀 소득이 있으면 합산해 주세요(근로·연금소득은 50%만 반영).</p>
         </div>
 
         <div class="field">
@@ -940,7 +942,7 @@
           </div>
           <div class="input-line">
             <div class="box">
-              <input type="text" id="rgProperty" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" aria-describedby="rgPropertyHint">
+              <input type="text" id="rgProperty" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" placeholder="0" aria-describedby="rgPropertyHint">
               <span class="unit">원</span>
             </div>
           </div>
@@ -955,13 +957,13 @@
           <div class="rg-two" role="group" aria-labelledby="rgJeonseLabel">
             <div class="input-line">
               <div class="box">
-                <input type="text" id="rgDeposit" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" aria-label="전세·월세 보증금">
+                <input type="text" id="rgDeposit" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" placeholder="0" aria-label="전세·월세 보증금">
                 <span class="unit">원</span>
               </div>
             </div>
             <div class="input-line">
               <div class="box">
-                <input type="text" id="rgRent" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" aria-label="월세">
+                <input type="text" id="rgRent" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" placeholder="0" aria-label="월세">
                 <span class="unit">/월</span>
               </div>
             </div>
@@ -971,7 +973,7 @@
 
         <p class="rg-static"><b>자동차</b>는 2024년부터 지역가입자 보험료 부과 대상이 아니어서 계산에 넣지 않았습니다.</p>
 
-        <div id="rgResult" aria-live="polite"></div>
+        <div id="rgResult"></div>
       </div>
     </details>
 
@@ -992,7 +994,7 @@
         <li>종합소득세는 2026년 기준 기본세율(과세표준 1,400만 원 이하 6% ~ 10억 원 초과 45%, 8단계)을 적용하고, 지방소득세 10%를 더했습니다.</li>
         <li>법인세는 2026년 1월 1일 이후 개시 사업연도 기준(과세표준 2억 원 이하 10%, 2억 원 초과 20%)에 지방소득세 10%를 더했습니다.</li>
         <li>건강보험료율 7.19%, 장기요양보험료율 0.9448%(건강보험료의 13.14%)를 적용했습니다. 직장가입자는 본인과 회사가 각 50%씩 부담합니다.</li>
-        <li>개인사업자는 지역가입자 소득분 보험료(소득월액 × 7.19%)만 반영했습니다. 재산 보험료는 넣지 않았으므로 실제 보험료는 이보다 높을 수 있습니다.</li>
+        <li>개인사업자 카드의 건강보험료는 지역가입자 소득분(소득월액 × 7.19%)만 반영했습니다. 재산·전월세분은 넣지 않았으므로 실제 보험료는 이보다 높을 수 있습니다. 아래 <b>지역가입자 건강보험료(참고)</b>에서 재산분까지 계산해 볼 수 있습니다.</li>
         <li>개인사업자의 소득공제는 기본공제(1인 150만 원)만 반영했습니다. 노란우산공제·연금계좌·신용카드 등 다른 공제는 반영되지 않았습니다.</li>
         <li>법인 대표 급여는 근로소득으로 보아 근로소득공제, 기본공제, 건강보험료 소득공제, 근로소득세액공제를 반영했습니다.</li>
         <li>국민연금은 세액·보험료 비교에서 제외했습니다.</li>
@@ -1790,6 +1792,133 @@ var CALC = (function () {
     return api;
   }
 
+  /* ---------------- 지역가입자 건강보험료(참고) ---------------- */
+  var rgIncome = $('#rgIncome');
+  var rgProperty = $('#rgProperty');
+  var rgDeposit = $('#rgDeposit');
+  var rgRent = $('#rgRent');
+  var rgSyncRow = $('#rgSyncRow');
+  var rgIncomeSync = $('#rgIncomeSync');
+  var rgResult = $('#rgResult');
+  var rgIncomeDirty = false;   // 소득칸을 직접 고쳤는지 (고치면 순이익 자동 반영 중단)
+  var lastInd = null;          // 개인사업자 카드 결과(재산분 더하기 안내에 사용)
+
+  function rgNum(el) { return el ? (Number(digitsOf(el.value)) || 0) : 0; }
+
+  function bindRgNumber(el) {
+    if (!el) return;
+    el.addEventListener('input', function () { formatTyping(el); renderRegional(); });
+    el.addEventListener('blur', function () {
+      el.value = digitsOf(el.value) ? formatAmount(digitsOf(el.value)) : '';
+      renderRegional();
+    });
+  }
+  [rgProperty, rgDeposit, rgRent].forEach(bindRgNumber);
+
+  function syncRgIncome(net) {
+    if (!rgIncome || rgIncomeDirty) return;
+    var text = net > 0 ? formatAmount(net) : '';
+    if (rgIncome.value !== text) rgIncome.value = text;
+  }
+
+  if (rgIncome) {
+    rgIncome.addEventListener('input', function () {
+      rgIncomeDirty = true;
+      formatTyping(rgIncome);
+      renderRegional();
+    });
+    rgIncome.addEventListener('blur', function () {
+      rgIncome.value = digitsOf(rgIncome.value) ? formatAmount(digitsOf(rgIncome.value)) : '';
+      renderRegional();
+    });
+  }
+  if (rgIncomeSync) {
+    rgIncomeSync.addEventListener('click', function () {
+      rgIncomeDirty = false;
+      syncRgIncome(profitField.value);
+      renderRegional();
+    });
+  }
+
+  function renderRegional() {
+    if (!rgResult || !rgIncome) return;
+    if (rgSyncRow) rgSyncRow.hidden = !rgIncomeDirty;
+
+    var r = CALC.regionalPremium({
+      income: rgNum(rgIncome),
+      property: rgNum(rgProperty),
+      deposit: rgNum(rgDeposit),
+      rent: rgNum(rgRent)
+    });
+
+    var tag = '';
+    if (r.minIncomeApplied) tag = ' · 소득월액 28만 원 이하라 소득분은 하한액';
+    if (r.capApplied) tag += ' · 월 상한액 적용';
+
+    var basis = ['건강보험료율 <b>7.19%</b>', '재산 점수당 <b>211.5원</b>', '재산 <b>1억 원 공제</b>'];
+    basis.push(r.points ? '재산 <b>' + r.grade + '등급 ' + r.points + '점</b>' : '재산분 <b>없음</b>(공제 후 0원)');
+
+    var propertyLine = '';
+    if (r.propertyTotal > 0) {
+      propertyLine = '재산 평가액 ' + won(r.propertyTotal);
+      if (r.rentValue > 0 && r.property > 0) {
+        propertyLine += ' (과표 ' + won(r.property) + ' + 전월세 평가 ' + won(r.rentValue) + ')';
+      } else if (r.rentValue > 0) {
+        propertyLine += ' (전월세 평가 ' + won(r.rentValue) + ')';
+      }
+      propertyLine += ' − 1억 원 = ' + won(r.propertyBase) + '<br>';
+    }
+
+    var bridge = '';
+    if (lastInd) {
+      var head = '<p class="rg-bridge">위 개인사업자 ‘연간 부담 합계’(<b>' + won(lastInd.total) +
+        '</b>)는 소득분 보험료만 반영한 금액입니다. ';
+      if (r.capApplied) {
+        bridge = head + '소득이 월 상한액을 넘어 실제 부과액은 상한액에서 멈추는데, 위 카드의 보험료에는 상한이 걸려 있지 않아 실제보다 크게 보입니다.</p>';
+      } else if (r.propertyPart > 0) {
+        bridge = head + '여기에 재산분 연간 <b>' + won(r.annualPropertyPart) +
+          '</b>을 더하면 약 <b>' + won(lastInd.total + r.annualPropertyPart) +
+          '</b>이 됩니다. 위 ‘연간 부담 차이’에도 재산분은 빠져 있습니다.</p>';
+      } else {
+        bridge = head + '재산 과표가 1억 원 이하면 재산분이 없어 이 금액이 그대로 참고가 됩니다.</p>';
+      }
+    }
+
+    var detailRows = r.capApplied
+      ? [
+          { k: '건강보험료 (월 상한액 적용)', v: won(r.health), cls: 'total' },
+          { k: '장기요양보험료', v: won(r.ltc) }
+        ]
+      : [
+          { k: '소득분 건강보험료', v: won(r.incomePart) },
+          { k: '재산분 건강보험료', v: won(r.propertyPart) },
+          { k: '건강보험료 합계', v: won(r.health), cls: 'total' },
+          { k: '장기요양보험료', v: won(r.ltc) }
+        ];
+
+    rgResult.innerHTML =
+      '<div class="rg-total">' +
+        '<div class="rg-total-k">월 보험료 합계 <span>· 건강보험 + 장기요양</span></div>' +
+        '<div class="rg-total-v">' + won(r.monthly) + '</div>' +
+        '<div class="rg-total-s">연간 환산 <b>' + won(r.annual) + '</b> (×12)</div>' +
+      '</div>' +
+      '<div class="rg-rows">' + rows(detailRows) + '</div>' +
+      '<p class="rg-basis">2026년 기준 · ' + basis.join(' · ') + tag + '<br>' + propertyLine + '10원 미만 절사</p>' +
+      bridge +
+      '<p class="rg-notice"><b>참고용 추정입니다.</b> 공단이 실제로 부과하는 금액과 다를 수 있습니다. 정확한 금액은 ' +
+        '<a href="https://www.nhis.or.kr/nhis/minwon/retrieveLocalCalcView.do" target="_blank" rel="noopener">국민건강보험공단 지역보험료 모의계산</a>' +
+        '이나 가까운 지사(1577-1000)에서 확인해 주세요.</p>' +
+      '<details class="rg-more"><summary>이 계산에 반영하지 않은 것</summary><ul>' +
+        '<li>노인·장애인·한부모 등 보험료 경감과 농어촌 경감(22%) — 실제 금액은 더 낮을 수 있습니다.</li>' +
+        '<li>주택담보대출·전세보증금대출 공제(공단에 신청한 경우) — 반영하지 않았습니다.</li>' +
+        '<li>전세·월세 계약 갱신으로 기준액이 10% 넘게 오른 경우의 초과분 제외 — 반영하지 않았습니다.</li>' +
+        '<li>이자·배당소득이 합계 1,000만 원 이하면 소득에서 빠지는데, 이 계산기는 입력한 금액을 그대로 반영합니다.</li>' +
+        '<li>소득 반영 시점 — 1~10월분은 전전년도, 11~12월분은 전년도 국세청 확정 소득이 쓰이므로 지금 입력한 금액과 차이가 날 수 있습니다.</li>' +
+        '<li>세대원이 직장가입자의 피부양자로 등록돼 있으면 그 소득·재산은 이 보험료에 포함되지 않습니다(자격은 별도 판정).</li>' +
+        '<li>재산 과세표준상한, 공시가격 변동, 연말 소득 정산에 따른 추가·환급 — 반영하지 않았습니다.</li>' +
+      '</ul></details>';
+  }
+
   function renderTab1() {
     var net = profitField.value;   // 원 단위
     var pay = payField.value;      // 원 단위
@@ -1897,6 +2026,11 @@ var CALC = (function () {
       '[세무계산기] 연 순이익 ' + won(net) + ' / 대표 월 급여 ' + won(pay) +
       ' / 부양가족 ' + family + '명 / 예상 차이 ' + diffLabel +
       ' (' + (withdrawal === 'dividend' ? '배당 인출' : '법인 유보') + ' 기준)');
+
+    /* 지역가입자 건강보험료(참고): 순이익을 소득칸에 자동 반영하고 다시 그린다 */
+    lastInd = ind;
+    syncRgIncome(net);
+    renderRegional();
   }
 
   /* 사업 형태에 따라 입력 칸 이름을 바꾼다 */
