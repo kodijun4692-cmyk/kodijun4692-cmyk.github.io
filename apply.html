@@ -261,7 +261,7 @@
     </div>
 
     <div class="field">
-      <label for="msg">상담 내용 <span class="opt">(선택)</span></label>
+      <label for="msg">상담 내용</label>
       <textarea id="msg" name="msg" maxlength="800" placeholder="상황을 편하게 적어 주세요.&#10;예) 직원 3명 급여 신고, 원고료 3.3% 정산, 법인 전환 검토 중"></textarea>
     </div>
 
@@ -663,6 +663,7 @@
 
     if (!name){ showError('성함을 적어 주세요.'); nameEl.focus(); return; }
     if (digits(tel).length < 9){ showError('연락처를 정확히 적어 주세요.'); telEl.focus(); return; }
+    if (!msg){ showError('상담 내용을 적어 주세요.'); msgEl.focus(); return; }
     if (hpEl.value){ /* 허니팟에 걸리면 조용히 끝낸다 */ return; }
     if (consentEl && !consentEl.checked){
       consentWrap.classList.add('err');
