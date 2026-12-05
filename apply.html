@@ -147,6 +147,8 @@
 
   /* ---------- done ---------- */
   .done{display:none;text-align:center;padding:26px 18px 18px}
+  .done .rcp{display:inline-block;margin:2px 0 10px;padding:8px 14px;border-radius:999px;background:#EEF4FF;color:#2B4B8F;font-size:14px;letter-spacing:.02em}
+  .done .rcp b{font-weight:800;letter-spacing:.06em}
   .done.show{display:block}
   .done .ico{width:56px;height:56px;border-radius:50%;background:#E8F5EC;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
   .done .ico svg{width:30px;height:30px;stroke:#1E7C3F}
@@ -220,6 +222,7 @@
   <section class="card done" id="doneBox" aria-live="polite">
     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5l5 5 10-10.5"/></svg></div>
     <h2>접수되었습니다</h2>
+    <p class="rcp">접수번호 <b id="rcpNo">-</b></p>
     <p>남겨주신 번호로 확인 후 연락드리겠습니다.</p>
     <p>급하시면 아래 번호로 바로 전화 주셔도 됩니다.</p>
     <a class="tel" href="tel:0269568141">
@@ -340,6 +343,14 @@
     });
   }
 
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function makeReceiptNo(){
+    var d = new Date();
+    var ymd = String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    var rnd = String(Math.floor(Math.random() * 9000) + 1000);
+    return '드림-' + ymd + '-' + rnd;
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     hideError();
@@ -353,6 +364,7 @@
     if (hpEl.value){ /* 허니팟에 걸리면 조용히 끝낸다 */ return; }
 
     var payload = {
+      no: makeReceiptNo(),
       name: name,
       tel: tel,
       msg: msg,
@@ -366,6 +378,7 @@
       setLoading(false);
       clearStored();
       form.style.display = 'none';
+      try{ $('rcpNo').textContent = payload.no; }catch(err){}
       doneBox.classList.add('show');
       try{ gtag('event', 'apply_submit', { calc: payload.calc }); }catch(err){}
       window.scrollTo(0, 0);
