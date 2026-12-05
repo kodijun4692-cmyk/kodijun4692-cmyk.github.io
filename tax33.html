@@ -892,11 +892,11 @@
       <span class="cta-hand" aria-hidden="true"><svg class="kakao-bubble" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="0" y="0" width="24" height="24" rx="5.4" fill="#FEE500"/><path d="M12 4.25C16.92 4.25 20.9 7.32 20.9 11.1C20.9 14.88 16.92 17.95 12 17.95C10.92 17.95 9.88 17.8 8.92 17.53L6.17 20.45Q6.1 20.78 5.98 20.45L6.21 16.3C4.31 15.04 3.1 13.18 3.1 11.1C3.1 7.32 7.08 4.25 12 4.25Z" fill="#3B1C1C"/></svg></span>
         <span class="cta-txt"><span class="cta-act">카카오톡 상담 신청</span></span>
     </a>
-    <a class="cta-apply" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener">
+    <a class="cta-apply" id="ctaForm" href="apply.html" aria-label="상담 신청서 작성">
       <span class="cta-txt"><span class="cta-brand">드림 종합법률세무사무소</span><span class="cta-act">인건비·원천세 상담 신청하기</span></span>
     </a>
     <a class="cta-tel" href="tel:02-6956-8141"><svg class="ico-ph ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.9" y="3.2" width="11" height="17.4" rx="2.9"/><path d="M18.2 9.3a3.5 3.5 0 0 1 0 5.4"/><path d="M20.7 6.3a7.7 7.7 0 0 1 0 11.4"/></svg>전화 상담 02-6956-8141</a>
-    <p class="cta-note">계산한 금액이 신청서에 자동으로 채워집니다.</p>
+    <p class="cta-note">계산하신 금액은 상담 신청서에 함께 전달됩니다.</p>
   </div>
 
   <details class="notes">
@@ -925,7 +925,7 @@
         <a class="cc-kakao" href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담 (새 창)">
           <svg class="kakao-bubble" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="0" y="0" width="24" height="24" rx="5.4" fill="#FEE500"/><path d="M12 4.25C16.92 4.25 20.9 7.32 20.9 11.1C20.9 14.88 16.92 17.95 12 17.95C10.92 17.95 9.88 17.8 8.92 17.53L6.17 20.45Q6.1 20.78 5.98 20.45L6.21 16.3C4.31 15.04 3.1 13.18 3.1 11.1C3.1 7.32 7.08 4.25 12 4.25Z" fill="#3B1C1C"/></svg><span>카카오톡 상담</span>
         </a>
-        <a class="cc-form" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener" aria-label="상담 신청서 작성 (새 창)">
+        <a class="cc-form" href="apply.html" aria-label="상담 신청서 작성">
           <svg class="ico-line ico-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M13.7 2.9H6.9A2.1 2.1 0 0 0 4.8 5v14a2.1 2.1 0 0 0 2.1 2.1h10.2a2.1 2.1 0 0 0 2.1-2.1V8.3z"/><path d="M13.7 2.9v5.4h5.5"/></svg><span>상담 신청서 작성</span>
         </a>
       </div>
@@ -1085,15 +1085,25 @@ var CALC33 = (function () {
     el.addEventListener('change', function () { state.person = el.value; render(); });
   });
 
-  /* ---------------- 상담 폼 미리 채우기 ---------------- */
-  var FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform';
-  var FORM_ENTRY_FIELD = 'entry.1781242964';     // 상담 희망 분야
-  var FORM_ENTRY_MESSAGE = 'entry.559120291';    // 간단한 문의 내용 및 연락 편한 시간
-  function formUrl(message) {
-    return FORM_BASE + '?usp=pp_url'
-      + '&' + FORM_ENTRY_FIELD + '=' + encodeURIComponent('세무 상담')
-      + '&' + FORM_ENTRY_MESSAGE + '=' + encodeURIComponent(message);
+  /* ---------------- 상담 신청서로 넘기기 ----------------
+     계산 결과는 화면에 찍지 않는다. '상담 신청서 작성'을 누른 순간에만
+     apply.html 로 넘기고, 신청서에서 보내기 전에는 어디로도 전송되지 않는다. */
+  function setCta(el, calc, message) {
+    if (!el) return;
+    el.href = 'apply.html';
+    el.setAttribute('data-apply', 'on');
+    el.__apply = { calc: calc, result: message || '' };
   }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = (t && t.closest) ? t.closest('a[data-apply="on"]') : null;
+    if (!a || !a.__apply) return;
+    try {
+      sessionStorage.setItem('dream_apply_v1', JSON.stringify({
+        calc: a.__apply.calc, result: a.__apply.result, ts: Date.now()
+      }));
+    } catch (err) {}
+  });
 
   /* ---------------- 결과 그리기 ---------------- */
   function rows(items) {
@@ -1221,8 +1231,7 @@ var CALC33 = (function () {
       + ' / 원천징수 ' + wonU(res.total)
       + ' / 실지급액 ' + wonU(res.net)
       + ' (' + (exempt ? '일시적 인적용역' : '계속·반복 인적용역') + ')';
-    var url = formUrl(sum);
-    if (ctaForm) ctaForm.href = url;
+    setCta(ctaForm, '3.3% 원천징수 계산기', sum);
   }
 
   /* ---------------- 결과 복사 ---------------- */

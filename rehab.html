@@ -988,7 +988,7 @@
       <span class="sl">채무 대비 변제율</span>
       <span class="sv" id="sbRate">0.0%</span>
     </div>
-    <a class="sticky-cta" id="sbForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener">
+    <a class="sticky-cta" id="sbForm" href="apply.html" aria-label="상담 신청서 작성">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.7 2.9H6.9A2.1 2.1 0 0 0 4.8 5v14a2.1 2.1 0 0 0 2.1 2.1h10.2a2.1 2.1 0 0 0 2.1-2.1V8.3z"/><path d="M13.7 2.9v5.4h5.5"/></svg>
       상담 신청서 작성
     </a>
@@ -1007,7 +1007,7 @@
         <a class="cc-kakao" href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담 (새 창)">
           <svg class="kakao-bubble" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="0" y="0" width="24" height="24" rx="5.4" fill="#FEE500"/><path d="M12 4.25C16.92 4.25 20.9 7.32 20.9 11.1C20.9 14.88 16.92 17.95 12 17.95C10.92 17.95 9.88 17.8 8.92 17.53L6.17 20.45Q6.1 20.78 5.98 20.45L6.21 16.3C4.31 15.04 3.1 13.18 3.1 11.1C3.1 7.32 7.08 4.25 12 4.25Z" fill="#3B1C1C"/></svg><span>카카오톡 상담</span>
         </a>
-        <a class="cc-form" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener" aria-label="상담 신청서 작성 (새 창)">
+        <a class="cc-form" id="ctaForm" href="apply.html" aria-label="상담 신청서 작성">
           <svg class="ico-line ico-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M13.7 2.9H6.9A2.1 2.1 0 0 0 4.8 5v14a2.1 2.1 0 0 0 2.1 2.1h10.2a2.1 2.1 0 0 0 2.1-2.1V8.3z"/><path d="M13.7 2.9v5.4h5.5"/></svg><span>상담 신청서 작성</span>
         </a>
       </div>
@@ -1037,23 +1037,29 @@
   var debtEl = $('debt'), incomeEl = $('income'), livingEl = $('living'), assetEl = $('asset'), securedEl = $('secured');
   var ctaForm = $('ctaForm');
 
-  /* ── 상담 신청 폼 미리 채우기 ──
-     구글 폼 '드림 종합법률세무사무소 상담 신청'의 미리 채우기(entry) 값.
-     1781242964 = 상담 희망 분야(체크박스, 선택지 값은 한글 텍스트 그대로)
-     559120291  = 간단한 문의 내용 및 연락 편한 시간(장문 텍스트)  */
-  var FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform';
-  var FORM_ENTRY_FIELD = 'entry.1781242964';
-  var FORM_ENTRY_MESSAGE = 'entry.559120291';
-
-  function setCta(field, message){
-    if (!ctaForm) return;
-    var url = FORM_BASE + '?usp=pp_url'
-      + '&' + FORM_ENTRY_FIELD + '=' + encodeURIComponent(field)
-      + '&' + FORM_ENTRY_MESSAGE + '=' + encodeURIComponent(message);
-    ctaForm.href = url;
-    var sb = $('sbForm');
-    if (sb) sb.href = url;
+  /* ── 상담 신청서로 넘기기 ──
+     계산 결과는 화면에 찍지 않는다. '상담 신청서 작성'을 누른 순간에만
+     apply.html 로 넘기고, 신청서에서 보내기 전에는 어디로도 전송되지 않는다. */
+  function setCta(calc, message){
+    var list = [ctaForm, $('sbForm')];
+    for (var i = 0; i < list.length; i++){
+      var el = list[i];
+      if (!el) continue;
+      el.href = 'apply.html';
+      el.setAttribute('data-apply', 'on');
+      el.__apply = { calc: calc, result: message || '' };
+    }
   }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = (t && t.closest) ? t.closest('a[data-apply="on"]') : null;
+    if (!a || !a.__apply) return;
+    try {
+      sessionStorage.setItem('dream_apply_v1', JSON.stringify({
+        calc: a.__apply.calc, result: a.__apply.result, ts: Date.now()
+      }));
+    } catch (err) {}
+  });
 
   // 2026년 기준 중위소득 60% = 개인회생 생계비(최저생계비) 산정 기준
   // 근거: 보건복지부 고시 제2025-135호(2026.1.1. 시행) 2026년 기준 중위소득 × 60%, 원 단위 반올림
@@ -1315,7 +1321,7 @@
         sumEl.hidden = true; sumEl.textContent = '';
       }
     }
-    setCta('개인회생·파산 상담', summary);
+    setCta('개인회생 탕감계산기', summary);
 
     msg.textContent = text;
     msg.className = 'msg' + (text ? ' show' : '') + (isErr ? ' error' : (warn ? ' warn' : ''));
