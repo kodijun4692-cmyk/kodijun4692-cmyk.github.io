@@ -24,7 +24,7 @@
 <meta property="og:url" content="https://kodijun4692-cmyk.github.io/apply.html">
 <meta property="og:image" content="https://kodijun4692-cmyk.github.io/icon-1024.png">
 <meta name="twitter:card" content="summary">
-<meta name="description" content="드림 종합법률세무사무소 상담 신청서. 이름(별명)과 연락처만 남겨 주시면 확인 후 연락드립니다.">
+<meta name="description" content="드림 종합법률세무사무소 상담 신청서. 성함과 연락처만 남겨 주시면 확인 후 연락드립니다.">
 <meta name="robots" content="noindex">
 <style>
   :root{
@@ -348,7 +348,7 @@
     var tel = telEl.value.trim();
     var msg = msgEl.value.trim();
 
-    if (!name){ showError('이름(또는 별명)을 적어 주세요.'); nameEl.focus(); return; }
+    if (!name){ showError('성함을 적어 주세요.'); nameEl.focus(); return; }
     if (digits(tel).length < 9){ showError('연락처를 정확히 적어 주세요.'); telEl.focus(); return; }
     if (hpEl.value){ /* 허니팟에 걸리면 조용히 끝낸다 */ return; }
 
