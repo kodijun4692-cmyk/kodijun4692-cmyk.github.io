@@ -216,8 +216,8 @@ h1 .em{color:var(--green)}
 .vfacts a{text-decoration:none;border-bottom:1px solid #C9CED4;padding-bottom:2px}
 .vfacts a:hover{border-color:var(--green);color:var(--green)}
 .visit-note{margin-top:16px;font-size:13px;color:var(--muted)}
-.visit-fig{overflow:hidden;background:var(--soft)}
-.visit-fig img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 45%}
+.visit-fig{overflow:hidden;background:var(--soft);max-width:320px;justify-self:end;width:100%}
+.visit-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
 
 /* ---------- contact band ---------- */
 .cband{background:var(--green);color:#fff;padding:82px 0 78px}
