@@ -151,11 +151,11 @@ h1 .em{color:var(--green)}
 
 /* ---------- 첫 화면 브랜드 자리 (옅은 그린 + 계단) ---------- */
 .brand-fig{
-  background:#EEF4F0;display:flex;flex-direction:column;align-items:center;
-  aspect-ratio:1/1;height:auto;overflow:hidden;
+  background:#EEF4F0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-bottom:11%;aspect-ratio:1/1;height:auto;overflow:hidden;
 }
 .bf-stair{position:absolute;left:0;bottom:0;width:100%;height:100%;z-index:0}
-.brand-fig .bf-mark{position:relative;inset:auto;z-index:1;width:46%;max-width:252px;height:auto;margin-top:17%;object-fit:contain}
+.brand-fig .bf-mark{position:relative;inset:auto;z-index:1;width:38%;max-width:208px;height:auto;margin-top:0;object-fit:contain}
 .bf-fields{
   position:relative;z-index:1;display:flex;gap:22px;margin-top:5.5%;
   font-size:13.5px;letter-spacing:0.2em;color:#275A45;
