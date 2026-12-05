@@ -309,6 +309,7 @@
     table.wtable tfoot tr{border:0;background:transparent;padding:0;margin-top:4px}
     table.wtable tfoot td{display:flex;justify-content:space-between;border:0;padding:4px 0;font-size:15px}
     table.wtable tfoot td::before{content:attr(data-label);font-size:13px;font-weight:800;color:#5A6478}
+    table.wtable tfoot td.no-lbl::before{content:none}
     table.wtable tfoot td.big{font-size:20px}
   }
 
@@ -1523,7 +1524,7 @@
     tbody.innerHTML = html;
 
     tfoot.innerHTML = '<tr>'
-      + '<td colspan="3" data-label="합계">합계 · ' + ws.length + '명</td>'
+      + '<td colspan="3" class="no-lbl" data-label="합계">합계 · ' + ws.length + '명</td>'
       + '<td class="c" data-label="근무일수 합">' + sumDays + '일</td>'
       + '<td class="c" data-label="검증">' + okCount + '/' + ws.length + ' 확인</td>'
       + '<td class="r big" data-label="지급액 합계">' + fmt(sumPay) + '원</td>'
