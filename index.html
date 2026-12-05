@@ -386,40 +386,43 @@
   }
   @media print{.float-cta{display:none}body{padding-bottom:0}}
 
-  /* ---------- 계산기 5종 이동 ---------- */
+  /* ---------- 계산기 메뉴 (1줄 큰 버튼 3개 + 2줄 작은 버튼 1개) ---------- */
   .calc-switch{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    display:flex;flex-direction:column;gap:6px;
     background:#fff;border:1px solid var(--line);border-radius:15px;padding:7px;
     box-shadow:var(--shadow);margin:14px 0 0;
   }
+  .calc-switch .cs-row{display:grid;gap:6px;min-width:0}
+  .calc-switch .cs-row.cs-main{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .calc-switch .cs-row.cs-sub{grid-template-columns:minmax(0,1fr)}
   .calc-switch a{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-    min-height:60px;padding:8px 6px;border-radius:11px;text-decoration:none;
-    font-size:14px;font-weight:800;color:#4A5568;line-height:1.28;text-align:center;
-    letter-spacing:-.015em;word-break:keep-all;border:1.5px solid transparent;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    min-width:0;min-height:56px;padding:9px 8px;border-radius:11px;text-decoration:none;
+    font-weight:800;line-height:1.25;text-align:center;letter-spacing:-.015em;
+    word-break:keep-all;border:1.5px solid transparent;
   }
   .calc-switch a .n{
     display:flex;align-items:center;justify-content:center;
     width:21px;height:21px;border-radius:50%;background:#E8ECF4;color:#3E4859;
     font-size:12px;font-weight:900;line-height:1;flex:0 0 auto;
   }
-  .calc-switch a:hover{background:#F7F9FC;color:var(--navy)}
-  .calc-switch a[aria-current="page"]{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(14,29,52,.24)}
-  .calc-switch a[aria-current="page"] .n{background:var(--gold);color:var(--navy)}
-  /* 계산기 메뉴 5종(일용직·4대보험 포함) */
-  .calc-switch.is-5{grid-template-columns:repeat(5,minmax(0,1fr))}
-  @media (max-width:430px){
-    .calc-switch.is-5 a{
-      font-size:10.5px;min-height:74px;padding:8px 2px;letter-spacing:-.05em;line-height:1.3;
-      white-space:normal;word-break:keep-all;
-    }
-    .calc-switch.is-5 a .n{width:18px;height:18px;font-size:10.5px}
-  }
   .calc-switch a .lbl{display:block;min-width:0}
-  .br-sm{display:none}
-  @media (max-width:430px){.br-sm{display:inline}}
-  @media (max-width:400px){
-    .calc-switch a{font-size:12.5px;min-height:58px;padding:7px 4px;letter-spacing:-.04em;white-space:nowrap}
+  /* 1줄: 큰 버튼 */
+  .calc-switch .cs-main a{background:#EDF2FA;border-color:#D5DFEE;color:#1F2F49;font-size:15.5px;min-height:62px}
+  .calc-switch .cs-main a:hover{background:#E2EAF6;border-color:#BCCBE2;color:var(--navy)}
+  /* 2줄: 한 단계 작은 버튼, 배경 한 톤 옅게 */
+  .calc-switch .cs-sub a{background:#F8FAFD;border-color:#E6EBF4;color:#5A6478;font-size:13.5px;min-height:39px;padding:6px 10px}
+  .calc-switch .cs-sub a:hover{background:#EDF2FA;border-color:#D5DFEE;color:var(--navy)}
+  .calc-switch a[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(14,29,52,.24)}
+  .calc-switch a[aria-current="page"] .n{background:var(--gold);color:var(--navy)}
+  @media (max-width:430px){
+    .calc-switch .cs-main a{flex-direction:column;gap:4px;font-size:12.5px;min-height:58px;padding:8px 3px;letter-spacing:-.04em}
+    .calc-switch a .n{width:18px;height:18px;font-size:10.5px}
+    .calc-switch .cs-sub a{font-size:12px;min-height:36px;padding:5px 8px}
+  }
+  @media (max-width:360px){
+    .calc-switch .cs-main a{font-size:11.5px;letter-spacing:-.05em;padding:8px 2px}
+    .calc-switch .cs-sub a{font-size:11px}
   }
   @media (max-width:420px){
     #panel-2 .segmented span{font-size:15px;letter-spacing:-.02em;padding:10px 4px}
@@ -438,6 +441,10 @@
   details.notes ul{margin:0;padding:0 20px 20px 38px;font-size:15px;color:#414B60;line-height:1.85}
   details.notes li{margin-bottom:7px}
 
+  /* 법인설립 공과금 탭으로 가는 작은 링크 (상단 메뉴에서 뺐으므로 여기서 이어진다) */
+  .sub-tab-link{margin:16px 0 0;text-align:center;font-size:14.5px;font-weight:700;line-height:1.6}
+  .sub-tab-link a{color:#3B5580;text-decoration:underline;text-underline-offset:3px}
+  .sub-tab-link a:hover{color:var(--navy)}
   .disclaimer{
     background:#fff;border:1.5px dashed #C6CFDD;border-radius:14px;padding:18px 18px;margin-top:8px;
     font-size:14.5px;color:#414B60;line-height:1.85;
@@ -498,12 +505,15 @@
 
 <main class="wrap">
 
-  <nav class="calc-switch is-5" aria-label="계산기 바로가기">
-    <a href="./?tab=1" data-jump="1"><span class="n" aria-hidden="true">1</span>개인·법인 소득세</a>
-    <a href="./?tab=2" data-jump="2" aria-current="page"><span class="n" aria-hidden="true">2</span>법인설립 공과금</a>
-    <a href="rehab.html"><span class="n" aria-hidden="true">3</span>개인회생 탕감</a>
-    <a href="tax33.html"><span class="n" aria-hidden="true">4</span>3.3% 원천징수</a>
-    <a href="labor.html" aria-label="일용직·4대보험"><span class="n" aria-hidden="true">5</span><span class="lbl">일용직·<br class="br-sm">4대보험</span></a>
+  <nav class="calc-switch" aria-label="계산기 바로가기">
+    <div class="cs-row cs-main">
+      <a href="./?tab=1" data-jump="1" aria-current="page"><span class="n" aria-hidden="true">1</span><span class="lbl">개인·법인 소득세</span></a>
+      <a href="rehab.html"><span class="n" aria-hidden="true">2</span><span class="lbl">개인회생 탕감</span></a>
+      <a href="tax33.html"><span class="n" aria-hidden="true">3</span><span class="lbl">3.3% 원천징수</span></a>
+    </div>
+    <div class="cs-row cs-sub">
+      <a href="labor.html"><span class="n" aria-hidden="true">4</span><span class="lbl">일용직·4대보험</span></a>
+    </div>
   </nav>
 
   <section class="hero">
@@ -734,6 +744,8 @@
       </ul>
     </details>
   </section>
+
+  <p class="sub-tab-link"><a href="./?tab=2" data-jump="2">법인설립 공과금 간단 계산 →</a></p>
 
   <p class="disclaimer">
     <b>안내.</b> 본 계산기는 2026년 기준 모의 계산이며, 공제·감면 항목에 따라 실제 세액이 달라질 수 있습니다.
@@ -1073,15 +1085,17 @@ var CALC = (function () {
     syncSwitch(id);
     syncFloatCta();
   }
-  /* 계산기 5종 이동 탭 (1·2번은 같은 화면에서 탭 전환, 3번 rehab.html · 4번 tax33.html) */
+  /* 계산기 메뉴 이동 (1번은 이 화면의 탭 전환, 나머지는 각 계산기 페이지) */
   var switchLinks = Array.prototype.slice.call(document.querySelectorAll('.calc-switch a'));
   function syncSwitch(id) {
+    /* 법인설립 공과금 탭(2)도 이 화면(개인·법인 소득세) 메뉴가 활성으로 남는다 */
+    var key = (id === '2') ? '1' : id;
     switchLinks.forEach(function (a) {
-      if (a.getAttribute('data-jump') === id) a.setAttribute('aria-current', 'page');
+      if (a.getAttribute('data-jump') === key) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
   }
-  switchLinks.forEach(function (a) {
+  Array.prototype.slice.call(document.querySelectorAll('.calc-switch a[data-jump], .sub-tab-link a[data-jump]')).forEach(function (a) {
     var j = a.getAttribute('data-jump');
     if (!j) return;
     a.addEventListener('click', function (ev) {
