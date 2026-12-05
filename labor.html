@@ -17,53 +17,75 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="manifest" href="./manifest.json">
 <meta name="apple-mobile-web-app-title" content="드림 계산기">
-<title>일용직 인건비·4대보험 계산기 | 드림 종합법률세무사무소</title>
+<title>4대보험 계산기 | 드림 종합법률세무사무소</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="드림 종합법률세무사무소">
+<meta property="og:title" content="4대보험 계산기 | 드림 종합법률세무사무소">
+<meta property="og:description" content="직원 실수령액과 사업주 4대보험 부담을 한 번에 계산합니다. 2026년 기준.">
+<meta property="og:url" content="https://kodijun4692-cmyk.github.io/labor.html">
+<meta property="og:image" content="https://kodijun4692-cmyk.github.io/icon-1024.png">
+<meta name="twitter:card" content="summary">
 <meta name="description" content="일당과 근무일수로 일용직 원천징수(실효 2.7%)와 실수령액을, 월급으로 2026년 4대보험·근로소득세를 뗀 실수령액과 사업주 부담·총 인건비를 바로 계산합니다. 3.3% 방식과 나란히 비교. 드림 종합법률세무사무소 (변호사 김치현).">
 <style>
 
   :root{
-    --navy:#0E1D34;
-    --navy-soft:#1B3054;
-    --gold:#E5B542;
-    --gold-soft:#FBF1D8;
-    --ink:#16202F;
-    --muted:#4F586C;
-    --line:#DDE3EE;
-    --bg:#F4F6FA;
+    /* 프로세스 블루 팔레트: 흰 78 · 회색 12 · 파랑 8 · 앰버 2 */
+    --navy:#0B2C4D;          /* 딥네이비: 제목·본문·헤더 띠 */
+    --navy-soft:#163E66;
+    --gold:#FFB400;          /* 앰버: 간편 상담 등 포인트 한 곳 */
+    --gold-soft:#FFF4D9;
+    --blue:#1E4FD8;          /* 로열 블루 */
+    --blue-deep:#1840B4;     /* 작은 흰 글씨용 진한 파랑 */
+    --blue-soft:#EEF2FE;
+    --blue-line:#DCE3FB;
+    --blue-glow:rgba(30,79,216,.18);
+    --ink:#33383D;
+    --muted:#5C6672;
+    --line:#E3E8EE;
+    --bg:#FFFFFF;
     --white:#fff;
     --radius:16px;
-    --shadow:0 1px 2px rgba(14,29,52,.05), 0 8px 24px rgba(14,29,52,.06);
+    --shadow:none;
   }
   *{box-sizing:border-box}
+  svg{shape-rendering:geometricPrecision}
   html,body{margin:0;padding:0}
   body{
     background:var(--bg);
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
-    font-size:17px;
+    font-size:18.5px;
     line-height:1.7;
     -webkit-text-size-adjust:100%;
     -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+    font-synthesis-weight:none;
   }
   b,strong{font-weight:700}
+  /* 글이 끊기거나 마지막 줄에 한 단어만 남지 않게 */
+  p,li,dd,dt,.hint,.lead,.desc,.bar-note,.mode-note,.result-note,.cb-note,.copy-hint,.cta-lead{text-wrap:balance}
+  /* 한글은 단어 중간에서 끊지 않는다(비상시에만 글자 단위로 떨어짐) */
+  body{word-break:keep-all;overflow-wrap:break-word}
   .num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
   /* ---------- header ---------- */
-  .site-header{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+  .site-header{background:var(--blue);color:#fff;border-bottom:0}
   .site-header .inner{
-    max-width:760px;margin:0 auto;padding:16px 18px;
+    max-width:760px;margin:0 auto;padding:18px 18px 8px;
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
   }
   .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
   .brand .mark{
-    width:44px;height:44px;border-radius:11px;background:var(--gold);
-    color:var(--navy);font-weight:800;font-size:17px;letter-spacing:-.05em;
+    width:48px;height:48px;border-radius:12px;background:#fff;
     display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+    padding:4px;box-sizing:border-box;
   }
+  .brand .mark img{display:block;width:100%;height:100%;object-fit:contain}
   .brand .name{
-    font-size:clamp(22px,5.6vw,25px);font-weight:800;letter-spacing:-.02em;line-height:1.28;color:#fff;
+    font-size:15px;font-weight:700;letter-spacing:0;line-height:1.35;color:rgba(255,255,255,.88);
   }
-  .brand .sub{font-size:15px;font-weight:600;color:#C2CEDF;line-height:1.3;margin-top:3px}
+  .brand .sub{font-size:14.5px;font-weight:700;color:rgba(255,255,255,.85);line-height:1.3;margin-top:2px}
   /* 상단 3버튼 한 줄: 전화 · 카톡 · 간편 상담 (네이비 & 골드 2색) */
   .site-header .head-cta{
     flex:1 1 100%;display:flex;align-items:stretch;gap:8px;min-width:0;
@@ -71,104 +93,174 @@
   .head-cta a{
     position:relative;display:inline-flex;align-items:center;justify-content:center;
     height:42px;padding:0 10px;border-radius:10px;text-decoration:none;
-    font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1;
+    font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1;
     white-space:nowrap;overflow:hidden;
     transition:background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
   }
-  .head-tel,.head-kakao{
+  .head-tel,.head-simple{
     flex:1 1 0;min-width:0;
-    background:rgba(255,255,255,.06);border:1px solid rgba(226,185,76,.45);
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.45);color:#fff;
   }
-  .head-tel{flex:1.4 1 0;padding:0 8px;color:#fff;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums}
-  .head-kakao{color:#EADFBF}
-  .head-simple{
-    flex:1 1 0;min-width:0;
-    background:#E2B94C;border:1px solid #E2B94C;color:var(--navy);font-weight:800;
-    box-shadow:0 0 0 1px rgba(226,185,76,.40),0 0 12px 1px rgba(240,166,0,.45);
+  .head-tel{padding:0 8px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+  /* 카톡 상담이 주 버튼: 프로세스 블루 채움 + 흰 굵은 글씨 */
+  .head-kakao{
+    flex:1.35 1 0;min-width:0;gap:6px;
+    background:#FEE500;border:1px solid #FEE500;color:#2E3238;font-weight:700;
+    box-shadow:0 1px 2px rgba(0,0,0,.10);
   }
-  .head-simple::after{
-    content:"";position:absolute;top:-40%;bottom:-40%;left:-65%;width:60%;
-    background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.72) 50%,transparent 80%);
-    transform:skewX(-16deg);pointer-events:none;
-    animation:headSheen 2.4s ease-in-out infinite;
-  }
-  .head-tel:hover,.head-kakao:hover{background:rgba(255,255,255,.12);border-color:rgba(226,185,76,.72)}
-  .head-simple:hover{background:#EDC65F;border-color:#EDC65F;box-shadow:0 0 0 1px rgba(255,255,255,.38),0 0 16px 2px rgba(255,214,110,.62)}
+  .head-simple{font-weight:700;color:#F6F8FA}
+  .head-kakao .hk-ico{display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .head-kakao .hk-ico svg{width:18px;height:18px;display:block}
+  .head-kakao .hk-lbl{display:block;min-width:0;white-space:nowrap}
+  .head-tel:hover,.head-simple:hover{background:rgba(255,255,255,.20);border-color:rgba(255,255,255,.80)}
+  .head-kakao:hover{background:#FFEE58;border-color:#FFEE58;box-shadow:0 1px 3px rgba(0,0,0,.14)}
   .head-cta a:active{transform:translateY(1px)}
-  .head-cta a:focus-visible{outline:2px solid #FBF1D8;outline-offset:2px}
-  @keyframes headSheen{
-    0%,42%{left:-65%}
-    78%,100%{left:132%}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .head-simple::after{animation:none}
-  }
+  .head-cta a:focus-visible{outline:2px solid #CFE8F7;outline-offset:2px}
   @media (max-width:360px){
-    .head-cta a{font-size:12px;padding:0 8px;height:40px}
+    .head-cta a{font-size:14.5px;padding:0 6px;height:40px;letter-spacing:-.02em}
+  }
+  /* 앱 상단바처럼 높이·여백을 균일하게 (모바일) */
+  @media (max-width:620px){
+    .site-header .inner{padding:12px 16px 13px;gap:10px}
+    .brand .mark{width:44px;height:44px;border-radius:11px}
+    .brand .name{font-size:15px}
+    .brand .sub{font-size:14.5px;margin-top:2px}
   }
   @media (min-width:620px){
     .site-header .inner{flex-wrap:nowrap;gap:16px;padding:12px 18px}
-    .brand .name{font-size:22px}
+    .brand .name{font-size:15px}
     .site-header .head-cta{flex:0 0 auto}
-    .head-cta a{height:40px;border-radius:999px;padding:0 15px;font-size:13.5px}
+    .head-cta a{height:40px;border-radius:999px;padding:0 15px;font-size:15px}
     .head-tel,.head-kakao,.head-simple{flex:0 0 auto}
   }
 
   /* ---------- layout ---------- */
-  .wrap{max-width:760px;margin:0 auto;padding:0 18px 40px}
-  .hero{padding:28px 0 16px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 34px}
+  .hero-band{max-width:760px;margin:0 auto;padding:2px 18px 26px}
+  .hero{padding:6px 0 0}
+  .hero .hello{margin:0 0 1px;font-size:clamp(32px,8.4vw,34px);font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.25}
+  .hero .hello-sub{margin:0 0 14px;font-size:16.5px;font-weight:700;color:rgba(255,255,255,.92);line-height:1.6;word-break:keep-all}
   .hero h1{
-    margin:0 0 10px;font-size:clamp(24px,6vw,27px);line-height:1.3;
-    letter-spacing:-.02em;font-weight:800;color:var(--navy);
+    margin:0 0 12px;font-size:clamp(32px,8.4vw,34px);line-height:1.25;
+    letter-spacing:-.02em;font-weight:700;color:#fff;word-break:keep-all;
   }
-  .hero h1 .accent{color:#98670C}
-  .hero p{margin:0;color:#334056;font-size:16.5px;line-height:1.72}
-  .hero .meta{margin-top:12px;font-size:14.5px;color:var(--muted);line-height:1.6}
+  .hero h1 .calc-ico{
+    width:24px;height:24px;display:inline-block;vertical-align:middle;
+    position:relative;top:-2px;margin:0 0 0 9px;
+    fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .hero h1 .accent{color:#CFEBFA}
+  .hero p{margin:0;color:rgba(255,255,255,.9);font-size:18.5px;line-height:1.7;word-break:keep-all}
+  .hero .meta{margin:12px 0 0;font-size:13px;font-weight:700;color:rgba(255,255,255,.92);line-height:1.7;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:normal}.hero .meta .meta-date{font-weight:700;color:#fff}.hero .meta .meta-note{font-weight:700;color:rgba(255,255,255,.86)}.hero .meta .meta-keep{white-space:nowrap}
 
-  /* ---------- tabs ---------- */
-  .tabs{
-    display:grid;grid-template-columns:1fr 1fr;gap:7px;
-    background:#E6EAF2;padding:6px;border-radius:16px;margin:18px 0 20px;
+  /* 상담 바로가기: 위 메뉴 칸과 같은 그리드 결 (번호 한 줄 + 칸 3개) */
+  .contact-card{
+    background:#fff;border:1.5px solid #E3E8EE;border-radius:15px;
+    padding:24px 5px 5px;box-shadow:var(--shadow);margin:0;
   }
-  .tab{
-    appearance:none;border:0;background:transparent;cursor:pointer;
-    font:inherit;font-weight:800;font-size:16.5px;color:#414B60;
-    min-height:54px;padding:11px 8px;border-radius:12px;line-height:1.32;letter-spacing:-.015em;
+  /* 계산기 아래 마무리 상담 띠 (상단 히어로와 같은 파랑 · bookend) */
+  .contact-band{
+    background:var(--blue);color:#fff;padding:30px 18px 28px;margin:0;
   }
-  .tab[aria-selected="true"]{background:var(--white);color:var(--navy);box-shadow:0 1px 4px rgba(14,29,52,.16)}
-  .tab .t-num{display:block;font-size:13px;font-weight:800;color:#586275;letter-spacing:.04em;margin-bottom:2px}
-  .tab[aria-selected="true"] .t-num{color:#8A5F0A}
+  .contact-band .contact-card{
+    background:transparent;border:0;border-radius:0;box-shadow:none;
+    padding:0;margin:0 auto;max-width:724px;
+  }
+  .contact-band .contact-card .cc-tel-no{flex-direction:column;align-items:center;gap:2px;margin:0 0 10px}
+  .contact-band .contact-card .cc-tel-no .cc-tel-lb{font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.85)}
+  .contact-band .contact-card .cc-tel-no .cc-tel-num{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:#fff}
+  .contact-band .contact-card .cc-tel-ars{font-size:13.5px;color:rgba(255,255,255,.88)}
+  .contact-band .contact-card .cc-tel-ars span + span::before{color:rgba(255,255,255,.55)}
+  .contact-band .contact-card .cc-row{margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .contact-band .contact-card .cc-row a{min-height:0;padding:11px 10px;font-size:15px;gap:7px;border-radius:12px;flex-direction:row}
+  .contact-band .contact-card .cc-row a svg{width:20px;height:20px}
+  .contact-band .contact-card .cc-row a svg.kakao-bubble{width:22px;height:22px}
+  .contact-band .contact-card .cc-row a.cc-form{
+    grid-column:1/-1;min-height:0;padding:12px 14px;flex-direction:row;gap:8px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);
+    font-size:15px;font-weight:700;color:#fff;
+  }
+  .contact-band .contact-card .cc-row a.cc-form svg{width:18px;height:18px}
+  .contact-band .contact-card .cc-row a.cc-form:hover,.contact-band .contact-card .cc-row a.cc-form:active{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.78)}
+  .contact-band .contact-card .cc-row a,
+  .contact-band .contact-card .cc-row a.cc-kakao{
+    background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;
+  }
+  .contact-band .contact-card .cc-row a:hover,
+  .contact-band .contact-card .cc-row a.cc-kakao:hover,
+  .contact-band .contact-card .cc-row a:active{
+    background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.72);
+  }
+  .contact-band .contact-card .cc-row a svg.ico-line{stroke:#fff}
+  .contact-band .cb-note{
+    margin:18px 0 0;padding-top:15px;border-top:1px solid rgba(255,255,255,.22);
+    font-size:13px;line-height:1.66;color:rgba(255,255,255,.86);
+    text-align:center;word-break:keep-all;font-weight:600;
+  }
+  .contact-band .cb-note b{color:#fff;font-weight:700}.contact-band .cb-note br+p{margin:0}
+  .contact-card .cc-tel-no{
+    display:flex;align-items:baseline;justify-content:center;gap:6px;
+    margin:0 0 3px;line-height:1.5;letter-spacing:-.005em;
+  }
+  .contact-card .cc-tel-no .cc-tel-lb{font-size:16.5px;font-weight:600;color:#5C6672;white-space:nowrap}
+  .contact-card .cc-tel-no .cc-tel-num{font-size:17.5px;font-weight:700;color:#2E3238;letter-spacing:-.01em;white-space:nowrap}
+  .contact-card .cc-tel-ars{
+    display:flex;justify-content:center;flex-wrap:wrap;column-gap:6px;row-gap:2px;
+    margin:0 0 12px;font-size:14px;font-weight:500;color:#8A939C;line-height:1.45;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+  }
+  .contact-card .cc-tel-ars span{white-space:nowrap}
+  .contact-card .cc-tel-ars span + span::before{content:"\00B7";margin-right:6px;color:#B6BDC5}
+  .contact-card .cc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .contact-card .cc-row a{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    padding:10px 4px;border-radius:11px;text-decoration:none;
+    background:#FFFFFF;border:1.5px solid #E3E8EE;color:#2E3238;
+    font-size:17px;font-weight:700;line-height:1.25;letter-spacing:-.015em;
+    text-align:center;word-break:keep-all;
+  }
+  .contact-card .cc-row a svg{width:20px;height:20px;display:block;flex:0 0 auto}
+  .contact-card .cc-row a svg.kakao-bubble{width:24px;height:24px;margin:0}
+  .contact-card .cc-row a svg.ico-line{fill:none;stroke:#2E3238;stroke-width:2.16;stroke-linecap:round;stroke-linejoin:round}
+  .contact-card .cc-row a svg.ico-doc{stroke-width:2}
+  .contact-card .cc-tel:hover,.contact-card .cc-form:hover{background:#F4F6F8;border-color:#CDD4DE}
+  .contact-card .cc-kakao{background:#FFFFFF;border-color:#E3E8EE}
+  .contact-card .cc-kakao:hover{background:#F4F6F8;border-color:#CDD4DE}
+  @media (max-width:560px){
+    .contact-card .cc-row a{font-size:14.3px;letter-spacing:-0.2px;padding:9px 3px;gap:6px}
+    .contact-card .cc-row a svg{width:20px;height:20px}
+  }
+
 
   /* ---------- cards ---------- */
   .card{
-    background:var(--white);border:1px solid var(--line);
-    border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px;
+    background:#fff;border:1.5px solid #E3E8EE;
+    border-radius:18px;padding:24px;box-shadow:0 8px 22px rgba(11,44,77,.06);margin-bottom:18px;
   }
   .card h2{
-    margin:0 0 6px;font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35;
+    margin:0 0 6px;font-size:20px;font-weight:700;color:#2E3238;letter-spacing:-.02em;line-height:1.35;
     display:flex;align-items:center;gap:9px;
   }
-  .card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 auto}
-  .card .lead{margin:0 0 20px;font-size:15px;color:#525C70;line-height:1.65}
+  .card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:0 0 auto}
+  .card .lead{margin:0 0 20px;font-size:16.5px;color:#5C6672;line-height:1.65}
 
   .field{margin-bottom:24px}
   .field:last-child{margin-bottom:2px}
   .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px}
-  .field-head label{font-size:16.5px;font-weight:800;color:#1E2839;line-height:1.4}
-  .field-head .hint{font-size:13.5px;color:#5A6478;text-align:right;line-height:1.45;font-weight:600}
-  .field .desc{margin:2px 0 0;font-size:14.5px;color:#525C70;line-height:1.65}
+  .field-head label{font-size:18px;font-weight:700;color:#2E3238;line-height:1.4}
+  .field-head .hint{font-size:15px;color:#5C6672;text-align:right;line-height:1.45;font-weight:700}
+  .field .desc{margin:2px 0 0;font-size:16px;color:#5C6672;line-height:1.65}
 
   .input-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .input-line .box{
     display:flex;align-items:center;gap:8px;flex:1 1 190px;min-width:0;
-    border:1.5px solid #C9D1E0;border-radius:12px;background:#FBFCFE;padding:0 14px;
+    border:1.5px solid #E3E8EE;border-radius:12px;background:#fff;padding:0 14px;
     transition:border-color .15s ease, box-shadow .15s ease;
   }
-  .input-line .box:focus-within{border-color:#C39418;box-shadow:0 0 0 3px rgba(229,181,66,.28);background:#fff}
+  .input-line .box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-glow);background:#fff}
   .input-line input[type="text"],
   .input-line input[type="number"]{
     appearance:none;-moz-appearance:textfield;border:0;background:transparent;outline:0;
-    font:inherit;font-weight:800;font-size:21px;color:var(--navy);letter-spacing:-.01em;
+    font:inherit;font-weight:700;font-size:23px;color:#2E3238;letter-spacing:-.01em;
     padding:13px 0;flex:1 1 auto;width:100%;min-width:0;max-width:100%;
     text-align:right;font-variant-numeric:tabular-nums;
   }
@@ -177,21 +269,21 @@
   }
   .input-line input[type="number"]::-webkit-outer-spin-button,
   .input-line input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-  .input-line .unit{font-size:15.5px;font-weight:800;color:#4F586C;flex:0 0 auto}
-  .input-line .chips{display:flex;gap:6px;flex:0 0 auto}
+  .input-line .unit{font-size:17px;font-weight:700;color:#5C6672;flex:0 0 auto}
+  .input-line .chips{display:flex;flex-wrap:wrap;gap:6px;flex:0 1 auto;min-width:0}
   .chip{
-    appearance:none;border:1.5px solid #CBD3E1;background:#fff;border-radius:9px;
-    font:inherit;font-size:15px;font-weight:800;color:#3E4859;
-    padding:11px 12px;min-height:48px;cursor:pointer;line-height:1.2;
+    appearance:none;border:1.5px solid #E3E8EE;background:#fff;border-radius:9px;
+    font:inherit;font-size:16.5px;font-weight:700;color:#33383D;
+    padding:12px 12px;min-height:50px;cursor:pointer;line-height:1.2;
   }
-  .chip:hover{border-color:#C39418;color:var(--navy);background:#FFFCF4}
+  .chip:hover{border-color:var(--blue);color:#2E3238;background:#F6F8FA}
   /* 금액 입력칸 바로 아래 실시간 한글 금액 힌트 (예: 약 1억 7,000만 원) */
   .amount-hint{
-    margin:10px 0 0;font-size:17px;font-weight:800;line-height:1.45;color:#4F586C;
+    margin:10px 0 0;font-size:17px;font-weight:700;line-height:1.45;color:#5C6672;
     letter-spacing:-.005em;min-height:1.45em;
   }
   .amount-hint b{
-    color:#8A5F0A;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+    color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
   }
 
   input[type="range"]{
@@ -200,409 +292,730 @@
     /* 가로 드래그는 슬라이더가, 세로는 페이지 스크롤이 맡도록 (iOS 터치 대응) */
     touch-action:pan-y;-webkit-user-select:none;user-select:none;
   }
-  input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#DCE2EC}
+  input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#E3E8EE}
   input[type="range"]::-webkit-slider-thumb{
     -webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;
-    background:var(--white);border:4px solid #C39418;box-shadow:0 2px 6px rgba(14,29,52,.28);margin-top:-10px;
+    background:var(--white);border:4px solid var(--blue);box-shadow:0 2px 6px rgba(14,29,52,.28);margin-top:-10px;
   }
-  input[type="range"]::-moz-range-track{height:8px;border-radius:999px;background:#DCE2EC}
-  input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #C39418}
-  .range-scale{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:#4F586C;margin-top:2px}
-  .range-note{display:block;margin:8px 0 0;font-size:13.5px;font-weight:700;color:#8A5F0A;line-height:1.55}
+  input[type="range"]::-moz-range-track{height:8px;border-radius:999px;background:#E3E8EE}
+  input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
+  .range-scale{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#5C6672;margin-top:2px}
+  .range-note{display:block;margin:8px 0 0;font-size:15px;font-weight:700;color:var(--blue);line-height:1.55}
   .range-note[hidden]{display:none}
 
   select{
-    appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-weight:800;font-size:17px;color:var(--navy);
-    background:#FBFCFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%234F586C' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 15px center/13px 9px;
-    border:1.5px solid #C9D1E0;border-radius:12px;padding:15px 42px 15px 14px;min-height:56px;
+    appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-weight:700;font-size:18.5px;color:#2E3238;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%234E6579' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 15px center/13px 9px;
+    border:1.5px solid #E3E8EE;border-radius:12px;padding:15px 42px 15px 14px;min-height:56px;
   }
 
-  .segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#E9EDF4;padding:5px;border-radius:13px}
+  .segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F4F6F8;padding:5px;border-radius:13px}
   .segmented label{position:relative;display:flex}
   .segmented input{position:absolute;opacity:0;width:1px;height:1px}
   .segmented span{
     display:flex;align-items:center;justify-content:center;text-align:center;flex:1 1 auto;
-    font-size:16px;font-weight:800;color:#414B60;line-height:1.35;
+    font-size:17.5px;font-weight:700;color:#5C6672;line-height:1.35;
     min-height:52px;padding:10px 6px;border-radius:10px;cursor:pointer;
     word-break:keep-all;
   }
-  .segmented input:checked + span{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(14,29,52,.16)}
-  .segmented input:focus-visible + span{outline:2px solid #C39418;outline-offset:2px}
+  .segmented input:checked + span{background:#fff;color:#2E3238;box-shadow:0 1px 3px rgba(14,29,52,.16)}
+  .segmented input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
 
   .radio-cards{display:grid;gap:10px}
   .radio-card{position:relative;display:block}
   .radio-card input{position:absolute;opacity:0;width:1px;height:1px}
   .radio-card .body{
-    display:block;border:1.5px solid #CDD5E3;border-radius:13px;padding:15px 16px 15px 46px;
-    cursor:pointer;background:#FBFCFE;position:relative;
+    display:block;border:1.5px solid #E3E8EE;border-radius:13px;padding:15px 16px 15px 46px;
+    cursor:pointer;background:#fff;position:relative;
   }
   .radio-card .body::before{
     content:"";position:absolute;left:15px;top:18px;width:19px;height:19px;border-radius:50%;
     border:2px solid #A7B1C4;background:#fff;
   }
-  .radio-card input:checked + .body{border-color:#C39418;background:var(--gold-soft)}
-  .radio-card input:checked + .body::before{border-color:#A8760F;box-shadow:inset 0 0 0 4px #A8760F}
-  .radio-card input:focus-visible + .body{outline:2px solid #C39418;outline-offset:2px}
-  .radio-card .t{display:block;font-size:17px;font-weight:800;color:var(--navy);line-height:1.4}
-  .radio-card .d{display:block;font-size:14.5px;color:#525C70;margin-top:4px;line-height:1.6;word-break:keep-all}
+  .radio-card input:checked + .body{border-color:var(--blue);background:var(--blue-soft)}
+  .radio-card input:checked + .body::before{border-color:var(--blue-deep);box-shadow:inset 0 0 0 4px var(--blue-deep)}
+  .radio-card input:focus-visible + .body{outline:2px solid var(--blue);outline-offset:2px}
+  .radio-card .t{display:block;font-size:18.5px;font-weight:700;color:#2E3238;line-height:1.4}
+  .radio-card .d{display:block;font-size:16px;color:#5C6672;margin-top:4px;line-height:1.6;word-break:keep-all}
 
   .check{display:flex;align-items:flex-start;gap:11px;margin-top:14px}
-  .check input{width:22px;height:22px;margin:2px 0 0;accent-color:#A8760F;flex:0 0 auto}
-  .check label{font-size:15px;color:#39445A;line-height:1.65;word-break:keep-all}
-  .check label b{color:var(--navy)}
+  .check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue-deep);flex:0 0 auto}
+  .check label{font-size:16.5px;color:#39445A;line-height:1.65;word-break:keep-all}
+  .check label b{color:#2E3238}
 
   /* ---------- results ---------- */
   .results-head{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
     margin:26px 0 12px;padding:0 2px;
   }
-  .results-head h2{margin:0;font-size:15px;font-weight:800;color:#4F586C;letter-spacing:.08em}
+  .results-head h2{margin:0;font-size:16.5px;font-weight:700;color:#5C6672;letter-spacing:.08em}
 
   .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
   @media (max-width:620px){.result-grid{grid-template-columns:1fr}}
 
-  .result-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin:0}
-  .result-card.is-corp{border-color:#E4D6B2;background:linear-gradient(180deg,#FFFDF7 0%,#fff 55%)}
-  .result-card .r-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:19px;font-weight:800;color:var(--navy);margin-bottom:3px;line-height:1.4}
+  .result-card{background:#fff;border:1.5px solid #E3E8EE;border-radius:18px;padding:20px;box-shadow:0 8px 22px rgba(11,44,77,.06);margin:0}
+  .result-card.is-corp{border-color:#E3E8EE;background:#fff}
+  .result-card.is-company{grid-column:1 / -1;background:#F7FBFE;border-color:#E3E8EE}
+  .result-card .r-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:19px;font-weight:700;color:#2E3238;margin-bottom:3px;line-height:1.4}
   .result-card .r-title .badge{
-    font-size:13px;font-weight:800;color:#5E4713;background:#F7E7BF;
-    border-radius:7px;padding:3px 8px;letter-spacing:.01em;line-height:1.4;
+    display:inline-flex;align-items:center;height:22px;
+    font-size:13px;font-weight:700;color:#2E3238;background:#FFFFFF;border:1px solid #E3E8EE;
+    border-radius:7px;padding:0 8px;letter-spacing:0;line-height:1;vertical-align:middle;
   }
-  .result-card .r-sub{font-size:14.5px;color:#525C70;margin-bottom:14px;line-height:1.55}
-  .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;font-size:16.5px;color:#3E4859}
+  .result-card .r-sub{font-size:16.5px;color:#5C6672;margin-bottom:14px;line-height:1.55}
+  .row{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:baseline;padding:7px 0;font-size:18px;color:#33383D}
   .row > span{min-width:0;line-height:1.5}
-  .row > b{font-weight:800;color:#1A2333;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:17px}
-  .row.total{border-top:2px solid #E2E7F0;margin-top:9px;padding-top:12px;font-size:17px;color:var(--navy);font-weight:800}
-  .row.total > b{color:var(--navy);font-weight:800;font-size:22px;letter-spacing:-.01em}
-  .row.muted > span,.row.muted > b{color:#525C70;font-weight:700}
-  .row.warn > b{color:#A8431B}
+  .row > b{font-weight:700;color:#2E3238;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:18.5px;text-align:right}
+  .row.total{border-top:2px solid #E3E8EE;margin-top:9px;padding-top:12px;font-size:18.5px;color:#2E3238;font-weight:700}
+  .row.total > b{color:#2E3238;font-weight:700;font-size:22px;letter-spacing:-.01em}
+  .row.muted > span,.row.muted > b{color:#5C6672;font-weight:700}
+  .row.warn > b{color:#B85C39}
 
   .diff-card{
-    background:var(--navy);color:#fff;border:0;border-radius:var(--radius);
-    padding:22px;box-shadow:0 10px 26px rgba(14,29,52,.22);margin-bottom:16px;
+    background:#fff;color:#33383D;border:1.5px solid #E3E8EE;border-radius:20px;
+    padding:26px 22px 24px;box-shadow:0 10px 26px rgba(11,44,77,.07);margin-bottom:18px;text-align:center;
   }
-  .diff-card .k{font-size:14px;font-weight:800;color:var(--gold);letter-spacing:.09em}
+  .diff-card .k{font-size:15.5px;font-weight:700;color:#5C6672;letter-spacing:.06em}
   .diff-card .v{
-    font-size:clamp(28px,7.4vw,34px);font-weight:800;letter-spacing:-.025em;margin:8px 0 4px;
-    line-height:1.24;font-variant-numeric:tabular-nums;
+    display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;
+    width:232px;height:232px;margin:14px auto 10px;padding:0 16px;border-radius:50%;
+    border:9px solid #E3E8EE;background:#FFFFFF;box-sizing:border-box;
+    font-size:clamp(25px,6vw,33px);font-weight:700;letter-spacing:-.03em;
+    line-height:1.15;font-variant-numeric:tabular-nums;color:var(--blue);
   }
-  .diff-card .v small{font-size:.54em;font-weight:700;color:#CFD9E8;margin-left:5px}
-  .diff-card p{margin:8px 0 0;font-size:16.5px;color:#E1E8F3;line-height:1.7}
-  .diff-card p .hl{color:#F2CD72;font-weight:800}
+  .diff-card .v small{font-size:.5em;font-weight:700;color:#5C6672;margin-left:3px}
+  .diff-card p{margin:8px auto 0;font-size:17.5px;color:#5C6672;line-height:1.7;max-width:520px}
+  .diff-card p .hl{color:var(--blue);font-weight:700}
   .diff-card .split{
     display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:14px;
-    border-top:1px solid rgba(255,255,255,.18);font-size:14.5px;color:#BDCAE0;line-height:1.6;
+    border-top:1px solid #E3E8EE;font-size:16.5px;color:#5C6672;line-height:1.6;justify-content:center;
   }
-  .diff-card .split b{color:#fff;font-weight:800}
+  .diff-card .split b{color:#2E3238;font-weight:700}
+  /* 결과 요약: 도넛 게이지 + 항목 */
+  .diff-card .wage-summary{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;
+    margin:8px 0 2px;text-align:left}
+  .diff-card .ws-gauge{position:relative;width:136px;height:136px;flex:0 0 auto}
+  .diff-card .ws-gauge > svg{width:100%;height:100%;display:block}
+  /* 부담률 구간 표정: 도넛 오른쪽 아래 작게 (장식, 애니메이션 없음) */
+  .diff-card .ws-face{position:absolute;right:-3px;bottom:-3px;width:52px;height:52px;display:block}
+  .diff-card .ws-face svg{width:100%;height:100%;display:block}
+  /* 4.6초에 한 번, 0.14초 눈 깜빡임 (좌우 동시 · 그 외 움직임 없음) */
+  @keyframes wsBlink{0%,94%,100%{transform:scaleY(1)}95.4%,96.2%{transform:scaleY(.06)}97%{transform:scaleY(1)}}
+  .diff-card .ws-face .eye{transform-box:fill-box;transform-origin:center;animation:wsBlink 4.6s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.diff-card .ws-face .eye{animation:none}}
+  .diff-card .ws-main{font-size:clamp(28px,6.6vw,38px);font-weight:700;color:var(--blue);
+    letter-spacing:-.03em;line-height:1.14;font-variant-numeric:tabular-nums}
+  .diff-card .ws-main small{font-size:.5em;font-weight:700;color:#5C6672;margin-left:3px}
+  .diff-card .ws-row{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline;font-size:16.5px;color:#5C6672;padding:3px 0;text-align:left}
+  .diff-card .ws-row b{color:#2E3238;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+  .diff-card .bar{height:8px;border-radius:999px;background:#E8EDF2;overflow:hidden;margin:16px 0 0}
+  .diff-card .bar > span{display:block;height:100%;border-radius:999px;
+    background:var(--blue)}
+  .diff-card .bar-note{font-size:16px;color:#5C6672;margin:7px 0 0}
+  .pill-soft{display:inline-block;font-size:14.5px;font-weight:700;color:#2E3238;background:#FFFFFF;border:1px solid #E3E8EE;
+    border-radius:999px;padding:4px 10px;margin-left:6px;vertical-align:middle}
+  @media (max-width:560px){
+    .diff-card .wage-summary{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+    .diff-card .ws-figures{width:100%}
+    .diff-card .ws-row{width:100%;margin:0 auto}
+  }
 
   .alert{
-    display:flex;gap:10px;background:#FFF6EC;border:1.5px solid #EFD3B6;color:#6E4413;
-    border-radius:12px;padding:14px 15px;font-size:15px;line-height:1.65;margin-bottom:14px;
+    display:flex;gap:10px;background:#F6F8FA;border:1px solid #E3E8EE;color:#2E3238;
+    border-radius:12px;padding:14px 15px;font-size:16.5px;line-height:1.65;margin-bottom:14px;
   }
-  .alert b{color:#5E3810}
+  .alert b{color:#7A4322}
 
   /* ---------- 상담 신청 CTA (계산기 4종 공통) ---------- */
   .cta{margin:6px 0 0}
-  .cta .cta-lead{font-size:15px;color:#525C70;text-align:center;margin:0 0 14px;line-height:1.6;font-weight:600}
-  .cta-apply{
-    display:flex;align-items:center;justify-content:center;gap:13px;
-    width:100%;min-height:76px;padding:15px 16px;border-radius:16px;
-    background:linear-gradient(180deg,#FFC61A 0%,#F0A400 100%);
-    color:#0F1E36;text-decoration:none;text-align:left;
-    border:3px solid #0F1E36;
-    box-shadow:0 5px 0 #0F1E36, 0 14px 26px rgba(14,29,52,.26);
-    transition:transform .12s ease, box-shadow .12s ease;
+  .cta .cta-lead{font-size:16.5px;color:#5C6672;text-align:center;margin:0 0 14px;line-height:1.6;font-weight:700}
+  /* 카톡 상담이 주 버튼, 간편 상담은 두 번째 */
+  /* 카톡 주 버튼: 둥근 알약 + 아주 작은 통통 튀기 (3초에 한 번, 2~3px) */
+  .cta-kakao{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:64px;padding:15px 24px;border-radius:999px;
+    background:#fff;
+    color:#2E3238;text-decoration:none;text-align:center;border:1.5px solid #E3E8EE;
+    box-shadow:0 1px 2px rgba(0,0,0,.06);
+    transition:box-shadow .16s ease, background .16s ease;
+    animation:ctaBob 3s ease-in-out infinite;
   }
-  .cta-apply:hover{background:linear-gradient(180deg,#FFD34D 0%,#F7AF0C 100%)}
-  .cta-apply:active{transform:translateY(4px);box-shadow:0 1px 0 #0F1E36, 0 6px 14px rgba(14,29,52,.28)}
-  .cta-apply .cta-hand{
+  .cta-kakao:hover{
+    background:#F4F6F8;border-color:#CDD4DE;
+    box-shadow:0 1px 2px rgba(0,0,0,.10);
+  }
+  .cta-kakao:active{animation:none;transform:translateY(1px)}
+  .cta-kakao .cta-hand{
     flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    width:44px;height:44px;border-radius:50%;background:#fff;border:2.5px solid #0F1E36;
+    width:22px;height:22px;
   }
-  .cta-apply .cta-hand svg{width:26px;height:26px;display:block;fill:#0F1E36}
-  .cta-apply .cta-txt{display:block;min-width:0;text-align:left}
-  .cta-apply .cta-brand{display:block;font-size:13.5px;font-weight:800;color:#6B4600;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
-  .cta-apply .cta-act{display:block;margin-top:2px;font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.2;word-break:keep-all}
-  .cta-note{margin:10px 0 0;text-align:center;font-size:13px;font-weight:600;color:#5A6478;line-height:1.5;word-break:keep-all}
+  .cta-kakao .cta-hand svg{width:22px;height:22px;display:block}
+  .cta-kakao .cta-hand svg text{font-family:inherit}
+  .cta-kakao .cta-txt{display:block;min-width:0}
+  .cta-kakao .cta-act{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:#2E3238;word-break:keep-all}
+  @keyframes ctaBob{0%,86%,100%{transform:translateY(0)}92%{transform:translateY(-3px)}}
+  @media (prefers-reduced-motion:reduce){.cta-kakao{animation:none}}
+  .cta-apply{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:64px;padding:9px 18px;border-radius:999px;margin-top:10px;
+    background:#fff;color:#2E3238;text-decoration:none;text-align:center;
+    border:1px solid #E3E8EE;
+    transition:background .12s ease, border-color .12s ease;
+  }
+  .cta-apply:hover{background:#F6F8FA;border-color:#CDD4DE}
+  .cta-apply:active{transform:translateY(1px)}
+  .cta-apply .cta-txt{display:block;min-width:0;text-align:center}
+  .cta-apply .cta-brand{display:block;font-size:14.5px;font-weight:700;color:#4E6579;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
+  .cta-apply .cta-act{display:block;margin-top:1px;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25;word-break:keep-all}
+  .cta-note{margin:10px 0 0;text-align:center;font-size:14px;font-weight:400;color:#5C6672;line-height:1.5;word-break:keep-all}
   .cta-tel{
     display:flex;align-items:center;justify-content:center;gap:9px;
-    min-height:58px;margin-top:12px;border-radius:14px;text-decoration:none;
-    background:#fff;color:var(--navy);border:2px solid var(--navy);
-    font-size:17px;font-weight:800;letter-spacing:-.01em;
+    min-height:64px;margin-top:10px;border-radius:999px;text-decoration:none;
+    background:#fff;color:#2E3238;border:1px solid #E3E8EE;
+    font-size:18.5px;font-weight:700;letter-spacing:-.01em;
   }
-  .cta-tel svg{width:20px;height:20px;fill:var(--navy);flex:0 0 auto}
-  .cta-tel:hover{background:#F4F7FC}
+  .cta-tel svg{width:18px;height:18px;fill:none;stroke:#2E3238;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+  .cta-tel:hover{background:#F6F8FA}
   .apply-cta{margin:18px 0 18px}
-  @keyframes ctaTwinkle{
-    0%,100%{color:#C93B3B;text-shadow:0 0 0 rgba(201,59,59,0);box-shadow:0 0 0 0 rgba(201,59,59,.28)}
-    50%{color:#F01414;text-shadow:0 0 10px rgba(240,20,20,.38);box-shadow:0 0 0 6px rgba(201,59,59,0)}
+  /* 상담 위 일정 안내: 경고가 아니라 날짜만 담담하게 (한 항목 한 줄) */
+  .cta-sched{
+    margin:0 0 14px;padding:11px 14px;border-radius:12px;
+    background:#F6F8FA;border:1px solid #E3E8EE;
+    font-size:15px;font-weight:400;color:#5C6672;line-height:1.6;
+    letter-spacing:-.005em;word-break:keep-all;
   }
-  .cta-lead-red{
-    font-size:15.5px;color:#C93B3B;text-align:center;margin:0 0 14px;line-height:1.6;
-    font-weight:800;padding:11px 13px;border-radius:12px;background:#FFF3F3;
-    border:2px solid #E58A8A;animation:ctaTwinkle 1.6s ease-in-out infinite;word-break:keep-all;
-  }
+  .cta-sched .cs-row{display:flex;align-items:center;gap:6px;margin:0}
+  .cta-sched .cs-row + .cs-row{margin-top:2px}
+  .cta-sched .cs-dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-right:4px}
+  .cta-sched .cs-k{flex:0 1 auto;min-width:0}
+  .cta-sched .cs-v{flex:0 0 auto;white-space:nowrap;color:#2E3238}
   .addr-box{margin-bottom:10px}
   .addr-box input{
     width:100%;height:48px;padding:0 14px;border-radius:12px;
-    border:1.5px solid #CFD8E6;background:#F9FBFF;font:inherit;font-size:15.5px;font-weight:700;color:var(--ink);
+    border:1.5px solid #E3E8EE;background:#FFFFFF;font:inherit;font-size:17px;font-weight:700;color:var(--ink);
   }
-  .addr-box input:focus{outline:none;border-color:#0F2A52;background:#fff;box-shadow:0 0 0 3px rgba(15,42,82,.1)}
-  .addr-hint{font-size:13px;font-weight:700;margin:6px 2px 10px;line-height:1.45;color:#475569}
+  .addr-box input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(30,79,216,.14)}
+  .addr-hint{font-size:14.5px;font-weight:700;margin:6px 2px 10px;line-height:1.45;color:#475569}
   .addr-hint.over{color:#B91C1C}
   .addr-hint.normal{color:#047857}
   @media (max-width:400px){
-    .cta-apply{padding:14px 12px;gap:10px}
-    .cta-apply .cta-act{font-size:20px}
-    .cta-apply .cta-hand{width:40px;height:40px}
-    .cta-apply .cta-hand svg{width:24px;height:24px}
+    .cta-apply{padding:9px 14px}
+    .cta-apply .cta-act{font-size:18.5px}
   }
 
-  /* ---------- 하단 고정 상담 버튼 (스크롤해도 따라다니는 플로팅 바) ---------- */
-  body{padding-bottom:96px}
-  .float-cta{
-    position:fixed;left:50%;bottom:max(16px, env(safe-area-inset-bottom));
-    transform:translateX(-50%);z-index:60;
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    width:min(420px,calc(100% - 28px));min-height:58px;padding:11px 20px 11px 14px;
-    border-radius:999px;text-decoration:none;
-    background:linear-gradient(180deg,#FFC61A 0%,#F0A400 100%);
-    color:#0F1E36;border:3px solid #10243E;
-    box-shadow:0 4px 0 #10243E, 0 12px 22px rgba(14,29,52,.26);
-    font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1.25;word-break:keep-all;
-    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
-  }
-  .float-cta:hover{background:linear-gradient(180deg,#FFD34D 0%,#F7AF0C 100%)}
-  .float-cta:active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 #10243E, 0 6px 14px rgba(14,29,52,.24)}
-  .float-cta .fc-ico{
-    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid #10243E;
-  }
-  .float-cta .fc-ico svg{width:18px;height:18px;display:block;fill:#10243E}
-  .float-cta .fc-txt{display:block;min-width:0}
-  @media (max-width:400px){
-    .float-cta{min-height:54px;padding:9px 16px 9px 11px;gap:9px;font-size:17px}
-    .float-cta .fc-ico{width:30px;height:30px}
-    .float-cta .fc-ico svg{width:17px;height:17px}
-  }
-  @media print{.float-cta{display:none}body{padding-bottom:0}}
 
-  /* ---------- 계산기 메뉴 (1줄 큰 버튼 3개 + 2줄 작은 버튼 1개) ---------- */
+  /* ---------- 계산기 메뉴 (3열 · 2행은 4번이 2칸·5번이 1칸) ---------- */
   .calc-switch{
-    display:flex;flex-direction:column;gap:6px;
-    background:#fff;border:1px solid var(--line);border-radius:15px;padding:7px;
-    box-shadow:var(--shadow);margin:14px 0 0;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+    background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:5px;
+    box-shadow:var(--shadow);margin:14px 0 20px;
   }
-  .calc-switch .cs-row{display:grid;gap:6px;min-width:0}
-  .calc-switch .cs-row.cs-main{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .calc-switch .cs-row.cs-sub{grid-template-columns:minmax(0,1fr)}
+  .calc-switch a.cs-wide{grid-column:span 2}
   .calc-switch a{
     display:flex;align-items:center;justify-content:center;gap:6px;
-    min-width:0;min-height:56px;padding:9px 8px;border-radius:11px;text-decoration:none;
-    font-weight:800;line-height:1.25;text-align:center;letter-spacing:-.015em;
-    word-break:keep-all;border:1.5px solid transparent;
+    min-width:0;min-height:62px;padding:9px 8px;border-radius:11px;text-decoration:none;
+    background:#FFFFFF;border:1.5px solid #E3E8EE;color:#2E3238;
+    font-size:17px;font-weight:700;line-height:1.25;text-align:center;letter-spacing:-.015em;
+    word-break:keep-all;
   }
+  .calc-switch a:hover{background:#F4F6F8;border-color:#CDD4DE;color:#2E3238}
   .calc-switch a .n{
     display:flex;align-items:center;justify-content:center;
-    width:21px;height:21px;border-radius:50%;background:#E8ECF4;color:#3E4859;
-    font-size:12px;font-weight:900;line-height:1;flex:0 0 auto;
+    width:21px;height:21px;border-radius:50%;background:var(--blue-soft);color:#2E3238;
+    font-size:14.5px;font-weight:700;line-height:1;flex:0 0 auto;
   }
   .calc-switch a .lbl{display:block;min-width:0}
-  /* 1줄: 큰 버튼 */
-  .calc-switch .cs-main a{background:#EDF2FA;border-color:#D5DFEE;color:#1F2F49;font-size:15.5px;min-height:62px}
-  .calc-switch .cs-main a:hover{background:#E2EAF6;border-color:#BCCBE2;color:var(--navy)}
-  /* 2줄: 한 단계 작은 버튼, 배경 한 톤 옅게 */
-  .calc-switch .cs-sub a{background:#F8FAFD;border-color:#E6EBF4;color:#5A6478;font-size:13.5px;min-height:39px;padding:6px 10px}
-  .calc-switch .cs-sub a:hover{background:#EDF2FA;border-color:#D5DFEE;color:var(--navy)}
-  .calc-switch a[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(14,29,52,.24)}
-  .calc-switch a[aria-current="page"] .n{background:var(--gold);color:var(--navy)}
-  @media (max-width:430px){
-    .calc-switch .cs-main a{flex-direction:column;gap:4px;font-size:12.5px;min-height:58px;padding:8px 3px;letter-spacing:-.04em}
-    .calc-switch a .n{width:18px;height:18px;font-size:10.5px}
-    .calc-switch .cs-sub a{font-size:12px;min-height:36px;padding:5px 8px}
+  .calc-switch a .lbl-sub{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:#8A939C;letter-spacing:-.02em;line-height:1.2}
+  .calc-switch a[aria-current="page"] .lbl-sub{color:#5CA3CC}
+  .calc-switch a[aria-current="page"]{background:#fff;border:2px solid var(--blue);color:var(--blue);box-shadow:0 2px 8px rgba(11,44,77,.10)}
+  .calc-switch a[aria-current="page"] .n{background:var(--blue);color:#fff}
+  @media (max-width:560px){
+    .calc-switch a{flex-direction:column;gap:5px;font-size:14.3px;padding:9px 2px;letter-spacing:-.2px}
+    .calc-switch a .n{width:20px;height:20px;font-size:14.5px}
   }
   @media (max-width:360px){
-    .calc-switch .cs-main a{font-size:11.5px;letter-spacing:-.05em;padding:8px 2px}
-    .calc-switch .cs-sub a{font-size:11px}
+    .calc-switch a{font-size:13.5px;letter-spacing:-.22px;padding:9px 1px}
   }
   @media (max-width:420px){
-    #panel-2 .segmented span{font-size:15px;letter-spacing:-.02em;padding:10px 4px}
+    #panel-2 .segmented span{font-size:16.5px;letter-spacing:-.02em;padding:10px 4px}
   }
   .diff-card p{word-break:keep-all}
 
   /* ---------- notes ---------- */
-  details.notes{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;margin-bottom:16px}
+  details.notes{background:#fff;border:1px solid #E3E8EE;border-radius:var(--radius);padding:0;overflow:hidden;margin-bottom:16px}
   details.notes summary{
-    cursor:pointer;list-style:none;padding:18px 20px;font-size:16.5px;font-weight:800;color:#2A3446;
+    cursor:pointer;list-style:none;padding:18px 20px;font-size:18px;font-weight:700;color:#33383D;
     display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.45;min-height:60px;
   }
   details.notes summary::-webkit-details-marker{display:none}
-  details.notes summary::after{content:"＋";color:#A8760F;font-weight:800;font-size:20px;line-height:1}
+  details.notes summary::after{content:"＋";color:var(--blue-deep);font-weight:700;font-size:22px;line-height:1}
   details.notes[open] summary::after{content:"−"}
-  details.notes ul{margin:0;padding:0 20px 20px 38px;font-size:15px;color:#414B60;line-height:1.85}
+  details.notes ul{margin:0;padding:0 20px 20px 38px;font-size:16.5px;color:#5C6672;line-height:1.85}
   details.notes li{margin-bottom:7px}
 
   .disclaimer{
-    background:#fff;border:1.5px dashed #C6CFDD;border-radius:14px;padding:18px 18px;margin-top:8px;
-    font-size:14.5px;color:#414B60;line-height:1.85;
+    background:#fff;border:1.5px dashed #E3E8EE;border-radius:14px;padding:18px 18px;margin-top:8px;
+    font-size:16px;color:#5C6672;line-height:1.85;
   }
-  .disclaimer b{color:#1E2839}
+  .disclaimer b{color:#2E3238}
 
   .site-footer{
-    background:var(--navy);color:#C9D4E4;margin-top:24px;padding:26px 18px 34px;font-size:15px;line-height:1.9;
+    background:#2E3238;color:rgba(255,255,255,.82);margin-top:0;padding:26px 18px 34px;font-size:16.5px;line-height:1.9;
   }
   .site-footer .inner{max-width:760px;margin:0 auto}
-  .site-footer .f-name{color:#fff;font-weight:800;font-size:19px;margin-bottom:4px;line-height:1.4}
-  .site-footer a{color:#F2CD72;text-decoration:none;font-weight:800}
-  .site-footer .f-line{color:#B4C1D6}
-  .site-footer .f-copy{margin-top:14px;font-size:14px;color:#A5B4CB;line-height:1.8}
+  .site-footer .f-name{color:#fff;font-weight:700;font-size:21px;margin-bottom:4px;line-height:1.4}
+  .site-footer a{color:#fff;text-decoration:none;font-weight:700}
+  .site-footer .f-line{color:rgba(255,255,255,.74)}
+  .site-footer .f-copy{margin-top:14px;font-size:15.5px;color:rgba(255,255,255,.72);line-height:1.8}
 
   .nowrap,.t-keep{white-space:nowrap}
-  .result-note{margin:0 2px 14px;font-size:13px;color:#5A6478;line-height:1.6}
+  .result-note{margin:0 2px 14px;font-size:14.5px;color:#5C6672;line-height:1.6}
   /* 공과금 합계에 대한 보수 별도 안내 */
   .fee-notice{
     display:flex;gap:9px;align-items:flex-start;
-    background:#FFF8E8;border:2px solid #DFB347;border-left-width:6px;border-radius:13px;
+    background:#F6F8FA;border:1px solid #E3E8EE;border-left:4px solid #CDD4DE;border-radius:13px;
     padding:15px 16px;margin:0 0 14px;
-    font-size:16px;font-weight:800;color:#54340A;line-height:1.7;letter-spacing:-.005em;word-break:keep-all;
+    font-size:17.5px;font-weight:700;color:#2E3238;line-height:1.7;letter-spacing:-.005em;word-break:keep-all;
   }
-  .fee-notice .mark{flex:0 0 auto;font-size:16px;line-height:1.7;color:#9A6710}
+  .fee-notice .mark{flex:0 0 auto;font-size:17.5px;line-height:1.7;color:#5C6672}
   /* 상담 안내(절세·변제 판단은 상담에서 확인) */
   .consult-note{
     display:flex;gap:9px;align-items:flex-start;
-    background:#EDF2FA;border:2px solid #AEC1DE;border-left-width:6px;border-radius:13px;
+    background:#F6F8FA;border:1px solid #E3E8EE;border-left:4px solid #CDD4DE;border-radius:13px;
     padding:15px 16px;margin:0 0 16px;
-    font-size:15.5px;font-weight:700;color:#1F2F49;line-height:1.75;letter-spacing:-.005em;word-break:keep-all;
+    font-size:17px;font-weight:700;color:#2E3238;line-height:1.75;letter-spacing:-.005em;word-break:keep-all;
   }
-  .consult-note .mark{flex:0 0 auto;font-size:16px;line-height:1.75;color:#3B5580}
-  .consult-note b{color:#0F2A52}
+  .consult-note .mark{flex:0 0 auto;font-size:17.5px;line-height:1.75;color:#5C6672}
+  .consult-note b{color:#2E3238}
   .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  :focus-visible{outline:3px solid #C39418;outline-offset:2px}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
   /* ================= 일용직·4대보험 계산기 전용 ================= */
   .badge-line[hidden]{display:none}
-  .row > span small{display:inline-block;font-size:13px;font-weight:700;color:#5A6478;margin-left:3px;letter-spacing:-.01em}
-  .row.total.grand{border-top:1px dashed #E2E7F0}
-  .row.total.grand > b{color:#8A5F0A;font-size:25px}
+  .row > span small{display:inline-block;font-size:14.5px;font-weight:700;color:#5C6672;margin-left:3px;letter-spacing:-.01em}
+  .row.total.grand{border-top:1px dashed #E3E8EE}
+  .row.total.grand > b{color:var(--blue);font-size:25px}
   .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .chip-row .chip{flex:0 0 auto;padding:11px 11px}
-  .chip-row .chip.reset{border-color:#C6CFDD;color:#4F586C;background:#F6F8FC}
-  .chip-row .chip.reset:hover{background:#EEF2F9;color:var(--navy)}
-  .mode-note{margin:12px 0 0;font-size:14.5px;color:#525C70;line-height:1.68;font-weight:600}
-  .mode-note b{color:var(--navy)}
+  .chip-row .chip.reset{border-color:#E3E8EE;color:#5C6672;background:#F6F8FC}
+  .chip-row .chip.reset:hover{background:#EEF2F9;color:#2E3238}
+  .mode-note{margin:12px 0 0;font-size:16px;color:#5C6672;line-height:1.68;font-weight:700}
+  .mode-note b{color:#2E3238}
 
   .badge-line{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
   .pill{
     display:inline-flex;align-items:center;gap:7px;border-radius:999px;
-    padding:8px 14px;font-size:13.5px;font-weight:800;line-height:1.4;border:1.5px solid;
+    padding:8px 14px;font-size:15px;font-weight:700;line-height:1.4;border:1.5px solid;
     letter-spacing:-.01em;word-break:keep-all;
   }
-  .pill.ok{background:#EEF7F0;border-color:#8FC3A0;color:#1B5B31}
-  .pill.warn{background:#FFF6EC;border-color:#EFD3B6;color:#6E4413}
-  .pill.info{background:#EDF2FA;border-color:#AEC1DE;color:#1F2F49}
+  .pill.ok{background:#FFFFFF;border-color:#E3E8EE;color:#2E3238}
+  .pill.warn{background:#FFFFFF;border-color:#E3E8EE;color:#2E3238}
+  .pill.info{background:#FFFFFF;border-color:#E3E8EE;color:#2E3238}
 
-  .diff-card .v.is-refund{color:#F2CD72}
+  .diff-card .v.is-refund{color:var(--blue)}
   .copy-btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;
     margin-top:18px;min-height:58px;border-radius:13px;cursor:pointer;font:inherit;
-    border:2px solid var(--gold);background:rgba(255,255,255,.10);color:#fff;
-    font-size:16.5px;font-weight:800;letter-spacing:-.01em;
+    border:2px solid var(--blue-line);background:#fff;color:#2E3238;
+    font-size:18px;font-weight:700;letter-spacing:-.01em;
     transition:background .15s ease,border-color .15s ease,color .15s ease;
   }
-  .copy-btn:hover{background:rgba(255,255,255,.18)}
+  .copy-btn:hover{background:var(--blue-soft)}
   .copy-btn:active{transform:translateY(1px)}
   .copy-btn svg{width:19px;height:19px;fill:currentColor;flex:0 0 auto}
-  .copy-btn.done{border-color:#8FC3A0;background:rgba(143,195,160,.22);color:#E4F6E9}
+  .copy-btn.done{border-color:#2E3238;background:#F6F8FA;color:#2E3238}
+  .copy-hint{
+    margin:9px 0 0;text-align:center;font-size:12px;font-weight:600;
+    color:var(--muted);line-height:1.5;word-break:keep-all;
+  }
+  .copy-hint.on{color:var(--blue)}
+
+  /* 결과 복사 후: 카카오 채널 추가 안내 (사용자가 화면을 벗어날 때까지 남김) */
+  .copy-kakao{margin-top:12px;text-align:center}
+  .copy-kakao[hidden]{display:none}
+  .copy-kakao .ck-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:40px;padding:0 18px;border-radius:999px;background:#fff;border:1.5px solid #E3E8EE;color:#2E3238;
+    text-decoration:none;font-size:15.5px;font-weight:700;letter-spacing:-.01em;
+    box-shadow:0 1px 2px rgba(0,0,0,.06);
+  }
+  .copy-kakao .ck-btn svg{width:18px;height:18px;display:block;flex:0 0 auto}
+  .copy-kakao .ck-note{margin:8px 0 0;font-size:13px;font-weight:400;color:#5C6672;line-height:1.55}
 
   .verify-line{
     display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;
-    font-size:14.5px;font-weight:800;color:#1B5B31;line-height:1.65;word-break:keep-all;
+    font-size:16px;font-weight:700;color:#1B5B31;line-height:1.65;word-break:keep-all;
   }
   .verify-line .mark{flex:0 0 auto}
-  .verify-line.bad{color:#A8431B}
-  .result-card .result-note{margin:12px 2px 0;padding-top:11px;border-top:1px dashed #DDE3EE}
+  .verify-line.bad{color:#B85C39}
+  .result-card .result-note{margin:12px 2px 0;padding-top:11px;border-top:1px dashed #E3E8EE}
 
   .practice{
-    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    background:#fff;border:1px solid #E3E8EE;border-radius:var(--radius);
     padding:20px;box-shadow:var(--shadow);margin:16px 0;
   }
   .practice h2{
-    margin:0 0 4px;font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.35;
+    margin:0 0 4px;font-size:20px;font-weight:700;color:#2E3238;letter-spacing:-.02em;line-height:1.35;
     display:flex;align-items:center;gap:9px;
   }
-  .practice h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 auto}
-  .practice .lead{margin:0 0 16px;font-size:15px;color:#525C70;line-height:1.65}
+  .practice h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:0 0 auto}
+  .practice .lead{margin:0 0 16px;font-size:16.5px;color:#5C6672;line-height:1.65}
   .practice ol{margin:0;padding:0;list-style:none}
   .practice li{
     position:relative;padding:14px 0 14px 34px;border-top:1px solid #E7ECF4;
-    font-size:15.5px;color:#2A3446;line-height:1.72;word-break:keep-all;
+    font-size:17px;color:#33383D;line-height:1.72;word-break:keep-all;
   }
   .practice li:first-child{border-top:0;padding-top:2px}
   .practice li::before{
     content:attr(data-n);position:absolute;left:0;top:14px;
-    width:23px;height:23px;border-radius:50%;background:var(--navy);color:var(--gold);
-    font-size:12.5px;font-weight:900;line-height:23px;text-align:center;
+    width:23px;height:23px;border-radius:50%;background:var(--blue);color:#fff;
+    font-size:14.5px;font-weight:700;line-height:23px;text-align:center;
   }
   .practice li:first-child::before{top:2px}
-  .practice li b{color:var(--navy);font-weight:800}
+  .practice li b{color:#2E3238;font-weight:700}
   .practice .due{
-    display:inline-block;font-weight:900;color:#6B4600;background:#FBF1D8;
+    display:inline-block;font-weight:700;color:#2E3238;background:#F6F8FA;
     border-radius:7px;padding:1px 8px;margin:0 1px;white-space:nowrap;
   }
-  .practice .sub{display:block;margin-top:4px;font-size:14px;color:#525C70;line-height:1.6}
+  .practice .sub{display:block;margin-top:4px;font-size:16.5px;color:#5C6672;line-height:1.6}
+
+  @media (max-width:389px){
+    .contact-card .cc-row a{font-size:13.5px}
+    .calc-switch a{font-size:13.5px}
+  }
+  @media (max-width:340px){
+    .contact-card .cc-row a{font-size:13px}
+    .calc-switch a{font-size:13px}
+  }
+
+  /* 카톡 상담 하단 고정 */
+  .kw-sticky{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:60;
+    width:100%;max-width:760px;display:none;
+    padding:10px 18px calc(10px + env(safe-area-inset-bottom));
+    background:#fff;border-top:1.5px solid #E3E8EE;box-shadow:0 -6px 18px rgba(16,32,64,.07);
+  }
+  .kw-sticky.on{display:block}
+  .kw-sticky a{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    height:52px;border-radius:13px;background:var(--blue);color:#fff;text-decoration:none;
+    font-size:16.5px;font-weight:700;letter-spacing:-.01em;
+  }
+  .kw-sticky a:active{background:#1740B4}
+  .kw-sticky a svg{width:22px;height:22px;flex:0 0 auto}
+  body.kwbar .wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  body.kwbar .site-footer{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  @media (min-width:900px){ .kw-sticky{display:none!important} body.kwbar .wrap{padding-bottom:0} }
+
+  .contact-band .cb-org{
+    margin:14px 0 0;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.72);
+    text-align:center;word-break:keep-all;letter-spacing:-.01em;
+  }
+  /* ---------- 톤(색) 선택 ---------- */
+  html[data-tone="pink"]{
+    --blue:#E0668F;--blue-deep:#C2426E;--blue-soft:#FFF7FA;--blue-line:#F8BBD0;--blue-glow:rgba(224,102,143,.18);
+  }
+  html[data-tone="mint"]{
+    --blue:#12B886;--blue-deep:#0EA271;--blue-soft:#E4F8F0;--blue-line:#BFEEDD;--blue-glow:rgba(18,184,134,.18);
+  }
+  html[data-tone="pink"] .site-header{background:linear-gradient(180deg,#FFF7FA 0%,#FCE0EA 100%);border-bottom-color:#F8BBD0}
+  html[data-tone="pink"] .site-header .brand .name,
+  html[data-tone="pink"] .site-header .hero .hello,
+  html[data-tone="pink"] .site-header .hero h1{color:#9B3A62}
+  html[data-tone="pink"] .site-header .hero p,
+  html[data-tone="pink"] .site-header .hero .meta,
+  html[data-tone="pink"] .site-header .hero .meta .meta-date,
+  html[data-tone="pink"] .site-header .hero .meta .meta-note{color:#8A4A64}
+  html[data-tone="pink"] .site-header .hero h1 .accent{color:#C2426E}
+  html[data-tone="pink"] .contact-band{background:#FFF7FA}
+  html[data-tone="pink"] .contact-band .cc-tel-no .cc-tel-lb,
+  html[data-tone="pink"] .contact-band .cc-tel-ars,
+  html[data-tone="pink"] .contact-band .cb-note,
+  html[data-tone="pink"] .contact-band .cb-org{color:#8A4A64}
+  html[data-tone="pink"] .contact-band .cc-tel-no .cc-tel-num{color:#9B3A62}
+  html[data-tone="pink"] .contact-band .cc-row a:not(.cc-kakao){color:#9B3A62;border-color:rgba(155,58,98,.35);background:rgba(255,255,255,.75)}
+  html[data-tone="pink"] .contact-band .cc-row a:not(.cc-kakao) svg{stroke:#9B3A62}
+  html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-form{color:#fff;background:#C2426E;border-color:#C2426E}
+  html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-form:hover,html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-form:active{background:#C2426E;border-color:#C2426E;opacity:.92}
+  html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-kakao{color:#9B3A62;border-color:rgba(155,58,98,.35);background:rgba(255,255,255,.75)}
+  html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-kakao:hover,html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-kakao:active{background:rgba(255,255,255,.92);border-color:rgba(155,58,98,.35)}
+
+  html[data-tone="mint"] .site-header{background:linear-gradient(180deg,#F4FCF9 0%,#E4F8F0 100%);border-bottom-color:#BFEEDD}
+  html[data-tone="mint"] .site-header .brand .name,
+  html[data-tone="mint"] .site-header .hero .hello,
+  html[data-tone="mint"] .site-header .hero h1{color:#0B6449}
+  html[data-tone="mint"] .site-header .hero p,
+  html[data-tone="mint"] .site-header .hero .meta,
+  html[data-tone="mint"] .site-header .hero .meta .meta-date,
+  html[data-tone="mint"] .site-header .hero .meta .meta-note{color:#3D6E60}
+  html[data-tone="mint"] .site-header .hero h1 .accent{color:#0EA271}
+  html[data-tone="mint"] .contact-band{background:#F4FCF9}
+  html[data-tone="mint"] .contact-band .cc-tel-no .cc-tel-lb,
+  html[data-tone="mint"] .contact-band .cc-tel-ars,
+  html[data-tone="mint"] .contact-band .cb-note,
+  html[data-tone="mint"] .contact-band .cb-org{color:#3D6E60}
+  html[data-tone="mint"] .contact-band .cc-tel-no .cc-tel-num{color:#0B6449}
+  html[data-tone="mint"] .contact-band .cc-row a:not(.cc-kakao){color:#0B6449;border-color:rgba(11,100,73,.35);background:rgba(255,255,255,.75)}
+  html[data-tone="mint"] .contact-band .cc-row a:not(.cc-kakao) svg{stroke:#0B6449}
+  html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-form{color:#fff;background:#0EA271;border-color:#0EA271}
+  html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-form:hover,html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-form:active{background:#0EA271;border-color:#0EA271;opacity:.92}
+  html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-kakao{color:#0B6449;border-color:rgba(11,100,73,.35);background:rgba(255,255,255,.75)}
+  html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-kakao:hover,html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-kakao:active{background:rgba(255,255,255,.92);border-color:rgba(11,100,73,.35)}
+
+  .tone-pick{display:flex;gap:9px;align-items:center;margin-left:auto}
+  .tone-pick button{
+    width:22px;height:22px;border-radius:50%;padding:0;cursor:pointer;
+    border:2px solid rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(12,32,56,.22);
+  }
+  html[data-tone="pink"] .tone-pick button,html[data-tone="mint"] .tone-pick button{border-color:rgba(255,255,255,.98)}
+  .tone-pick button[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 3px rgba(12,32,56,.45)}
+  .tone-pick button[data-tone="blue"]{background:#1E4FD8}
+  .tone-pick button[data-tone="pink"]{background:#E0668F}
+  .tone-pick button[data-tone="mint"]{background:#12B886}
+  /* 처음 두 번만 살짝 부풀어 눈에 띄게 하고 멈춘다 */
+  .tone-pick button[data-tone="pink"],
+  .tone-pick button[data-tone="mint"]{animation:tone-nudge .85s ease-in-out .5s 2 both}
+  @keyframes tone-nudge{
+    0%,100%{transform:scale(1)}
+    45%{transform:scale(1.25)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tone-pick button[data-tone="pink"],
+    .tone-pick button[data-tone="mint"]{animation:none}
+  }
+  /* ── 후기·개선 의견 요청 한 줄 (상담 띠) ── */
+  /* 하단 탭 '일용직 포함' 라벨도 톤에 맞춘다 */
+  html[data-tone="pink"] .calc-switch a[aria-current="page"] .lbl-sub{color:#C2426E}
+  html[data-tone="mint"] .calc-switch a[aria-current="page"] .lbl-sub{color:#0EA271}
+
+  .contact-band .cb-ask{
+    margin:9px 0 0;font-size:13px;line-height:1.66;color:rgba(255,255,255,.86);
+    text-align:center;word-break:keep-all;font-weight:600;
+  }
+  .contact-band .cb-ask a{
+    color:inherit;font-weight:700;text-decoration:underline;
+    text-underline-offset:2px;text-decoration-thickness:1.5px;white-space:nowrap;
+  }
+  html[data-tone="pink"] .contact-band .cb-ask{color:#8A4A64}
+  html[data-tone="mint"] .contact-band .cb-ask{color:#3D6E60}
 
 </style>
 </head>
 <body>
 
 <header class="site-header">
+  <script>try{document.documentElement.setAttribute("data-tone",localStorage.getItem("dreamTone")||"blue")}catch(e){}</script>
   <div class="inner">
     <div class="brand">
-      <div class="mark" aria-hidden="true">드림</div>
-      <div>
-        <div class="name">드림 종합법률세무사무소</div>
-        <div class="sub">변호사 김치현</div>
-      </div>
+      <div class="name">드림 종합법률세무사무소</div>
     </div>
-    <div class="head-cta">
-      <a class="head-tel" href="tel:02-6956-8141" aria-label="전화 상담 02-6956-8141">02-6956-8141</a>
-      <a class="head-kakao" href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담 (새 창)">카톡 상담</a>
-      <a class="head-simple" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener" aria-label="간편 상담 신청 (새 창)">간편 상담</a>
+    <div class="tone-pick" role="group" aria-label="계산기 색상 선택">
+      <button type="button" data-tone="blue" aria-label="블루" aria-pressed="true"></button>
+      <button type="button" data-tone="pink" aria-label="핑크" aria-pressed="false"></button>
+      <button type="button" data-tone="mint" aria-label="민트" aria-pressed="false"></button>
     </div>
+  </div>
+  <div class="hero-band">
+    <section class="hero">
+    <p class="hello">안녕하세요.</p>
+    <h1>4대보험 계산기<svg class="calc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="2" width="17" height="20" rx="3"/><rect x="6.5" y="5" width="11" height="3.5" rx="1"/><path d="M7.5 12.5h.01M12 12.5h.01M16.5 12.5h.01M7.5 15.75h.01M12 15.75h.01M16.5 15.75h.01M7.5 19h.01M12 19h.01M16.5 19h.01"/></svg></h1>
+    <p class="hello-sub">직원·일용직 4대보험, 실수령액부터 사업주 부담까지 한 번에 계산해 드릴게요.</p>
+    <p class="meta"><span class="meta-date">2026년 세법 기준</span><br><span class="meta-note">입력한 금액은 서버로 전송되지 않고 <span class="meta-keep">이 화면 안에서만 계산됩니다.</span></span></p>
+  </section>
   </div>
 </header>
 
 <main class="wrap">
 
   <nav class="calc-switch" aria-label="계산기 바로가기">
-    <div class="cs-row cs-main">
-      <a href="./?tab=1"><span class="n" aria-hidden="true">1</span><span class="lbl">개인·법인 소득세</span></a>
-      <a href="rehab.html"><span class="n" aria-hidden="true">2</span><span class="lbl">개인회생 탕감</span></a>
-      <a href="tax33.html"><span class="n" aria-hidden="true">3</span><span class="lbl">3.3% 원천징수</span></a>
-    </div>
-    <div class="cs-row cs-sub">
-      <a href="labor.html" aria-current="page"><span class="n" aria-hidden="true">4</span><span class="lbl">일용직·4대보험</span></a>
-    </div>
+    <a href="./?tab=1"><span class="n" aria-hidden="true">1</span><span class="lbl">개인·법인 소득세</span></a>
+    <a href="./?tab=2"><span class="n" aria-hidden="true">2</span><span class="lbl">법인설립 공과금</span></a>
+    <a href="tax33.html"><span class="n" aria-hidden="true">3</span><span class="lbl">프리랜서 3.3%</span></a>
+    <a href="labor.html?tab=payroll" class="cs-wide" aria-current="page"><span class="n" aria-hidden="true">4</span><span class="lbl">4대보험<small class="lbl-sub">일용직 포함</small></span></a>
+    <a href="rehab.html"><span class="n" aria-hidden="true">5</span><span class="lbl">개인회생</span></a>
   </nav>
 
-  <section class="hero">
-    <h1>일용직 <span class="accent">인건비·4대보험</span> 계산기</h1>
-    <p>일당과 근무일수만 넣으면 일용직 원천징수와 실수령액이, 월급을 넣으면 4대보험·근로소득세를 뗀 실수령액과 사업주 부담까지 바로 나옵니다.</p>
-    <p class="meta">2026년 요율 기준 · 입력한 금액은 서버로 전송되지 않고 이 화면 안에서만 계산됩니다.</p>
+
+
+  <!-- ================= 월급 근로자 4대보험 ================= -->
+  <section id="panel-2" aria-label="월급 근로자 4대보험 계산기">
+
+    <div class="card">
+      <h2><span class="dot" aria-hidden="true"></span>직원 급여 조건</h2>
+      <p class="lead">월급과 인원수만 넣으면 근로자 공제와 사업주 부담, 회사 전체 인건비가 함께 나옵니다.</p>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="wage">월급 (세전)</label>
+          <span class="hint">비과세(식대 등)는<br>빼고 입력</span>
+        </div>
+        <div class="input-line">
+          <div class="box">
+            <input type="text" id="wage" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="3,000,000" aria-describedby="wageKo">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-wage="2500000">250만</button>
+            <button type="button" class="chip" data-wage="3000000">300만</button>
+            <button type="button" class="chip" data-wage="4000000">400만</button>
+            <button type="button" class="chip" data-wage="5000000">500만</button>
+          </div>
+        </div>
+        <p class="amount-hint" id="wageKo"></p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="staff">근로자 수</label>
+          <span class="hint">같은 급여를 받는 직원 수</span>
+        </div>
+        <div class="input-line">
+          <div class="box">
+            <input type="text" id="staff" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="1" aria-describedby="staffDesc">
+            <span class="unit">명</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-staff="1">1명</button>
+            <button type="button" class="chip" data-staff="3">3명</button>
+            <button type="button" class="chip" data-staff="5">5명</button>
+          </div>
+        </div>
+        <p class="desc" id="staffDesc">직원 한 분 기준으로 계산하고, 여러 명이면 인원수를 곱해 회사 전체 부담을 함께 보여 드립니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="familySelect">부양가족 수 (본인 포함)</label>
+          <span class="hint">배우자도 1명으로 셉니다</span>
+        </div>
+        <select id="familySelect">
+          <option value="1" selected>1명 (본인만)</option>
+          <option value="2">2명 (배우자 포함)</option>
+          <option value="3">3명</option>
+          <option value="4">4명</option>
+          <option value="5">5명</option>
+          <option value="6">6명</option>
+          <option value="7">7명</option>
+          <option value="8">8명</option>
+          <option value="9">9명</option>
+          <option value="10">10명</option>
+          <option value="11">11명</option>
+        </select>
+        <p class="desc">기본공제 대상 가족 수입니다. 8세~20세 자녀는 아래에 따로 넣어 주세요.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="childSelect">8세~20세 자녀 수</label>
+          <span class="hint">자녀세액공제 반영</span>
+        </div>
+        <select id="childSelect">
+          <option value="0" selected>0명</option>
+          <option value="1">1명</option>
+          <option value="2">2명</option>
+          <option value="3">3명</option>
+          <option value="4">4명</option>
+          <option value="5">5명</option>
+          <option value="6">6명</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="sizeSelect">사업장 규모</label>
+          <span class="hint">고용안정·직능개발<br>요율에 반영</span>
+        </div>
+        <select id="sizeSelect">
+          <option value="small" selected>150인 미만 · 0.25%</option>
+          <option value="priority">150인 이상 우선지원대상기업 · 0.45%</option>
+          <option value="mid">150인 이상 ~ 1,000인 미만 · 0.65%</option>
+          <option value="large">1,000인 이상 · 0.85%</option>
+        </select>
+        <p class="desc">사업주가 내는 고용안정·직업능력개발 요율만 달라집니다. 우선지원대상기업은 업종별 상시근로자 수 기준(제조업 500인 이하 등)에 해당하는 회사입니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="industrySelect">산재보험 업종</label>
+          <span class="hint">사업주만 부담<br>출퇴근재해 포함</span>
+        </div>
+        <select id="industrySelect">
+          <option value="0.56">금융 및 보험업 · 0.56%</option>
+          <option value="0.66">전문·보건·교육·여가 서비스업 · 0.66%</option>
+          <option value="0.66">전기·전자·정밀기구 제조업 · 0.66%</option>
+          <option value="0.76">부동산 및 임대업 · 0.76%</option>
+          <option value="0.76">전기·가스·수도사업 · 0.76%</option>
+          <option value="0.86" selected>도소매·음식·숙박업 · 0.86%</option>
+          <option value="0.86">시설관리·사업지원 서비스업 · 0.86%</option>
+          <option value="0.86">철도·항공·창고·운수관련 서비스업 · 0.86%</option>
+          <option value="1.36">기계기구·금속 제조업 · 1.36%</option>
+          <option value="1.66">식료품 제조업 · 1.66%</option>
+          <option value="1.86">육상·수상운수업 · 1.86%</option>
+          <option value="2.06">농업 · 2.06%</option>
+          <option value="3.56">건설업 · 3.56%</option>
+          <option value="custom">직접 입력</option>
+        </select>
+        <div id="rateManualField" hidden style="margin-top:10px">
+          <div class="input-line">
+            <div class="box">
+              <input type="text" id="rateManual" inputmode="decimal" autocomplete="off" value="0.86" aria-label="산재보험료율 직접 입력">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <p class="desc">근로복지공단 고지서의 사업종류 요율에 0.06%(출퇴근재해)를 더해 넣으시면 됩니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-head"><h2>계산 결과</h2></div>
+    <div class="badge-line" id="wageBadges"></div>
+    <div class="diff-card" id="wageSummary"></div>
+    <div class="result-grid">
+      <article class="result-card" id="workerCard"></article>
+      <article class="result-card is-corp" id="ownerCard"></article>
+      <article class="result-card is-company" id="companyCard"></article>
+    </div>
+
+    <p class="consult-note" style="margin-top:16px"><span class="mark" aria-hidden="true">※</span><span>건강보험 7.19%는 <b>직장가입자 단순 기준</b>입니다. 피부양자 등록, 보수 외 소득(연 2,000만 원 초과), 비사업용 차량, 4월 보수 정산에 따라 실제 고지액이 달라질 수 있습니다. 직원 1명을 새로 채용하셨다면 <b>취득신고와 4대보험료 정산</b>을 상담으로 확인해 주세요.</span></p>
   </section>
 
-  <div class="tabs" role="tablist" aria-label="계산기 선택">
-    <button class="tab" id="tab-1" role="tab" aria-selected="true" aria-controls="panel-1" data-tab="1">
-      <span class="t-num">TAB 1</span><span class="t-keep">일용직 인건비</span>
-    </button>
-    <button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" data-tab="2">
-      <span class="t-num">TAB 2</span><span class="t-keep">정규직 4대보험</span>
-    </button>
+  <div class="cta">
+    <div class="cta-sched">
+      <p class="cs-row"><span class="cs-dot" aria-hidden="true"></span><span class="cs-k">일용근로소득 지급명세서</span><span class="cs-v">다음 달 말일</span></p>
+      <p class="cs-row"><span class="cs-dot" aria-hidden="true"></span><span class="cs-k">근로소득 지급명세서</span><span class="cs-v">3월 10일</span></p>
+      <p class="cs-row"><span class="cs-dot" aria-hidden="true"></span><span class="cs-k">사업장현황신고</span><span class="cs-v">2월 10일</span></p>
+    </div>
+        <a class="cta-kakao" href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener">
+      <span class="cta-hand" aria-hidden="true"><svg class="kakao-bubble" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="0" y="0" width="24" height="24" rx="5.4" fill="#FEE500"/><path d="M12 4.25C16.92 4.25 20.9 7.32 20.9 11.1C20.9 14.88 16.92 17.95 12 17.95C10.92 17.95 9.88 17.8 8.92 17.53L6.17 20.45Q6.1 20.78 5.98 20.45L6.21 16.3C4.31 15.04 3.1 13.18 3.1 11.1C3.1 7.32 7.08 4.25 12 4.25Z" fill="#3B1C1C"/></svg></span>
+        <span class="cta-txt"><span class="cta-act">카카오톡 상담 신청</span></span>
+    </a>
+    <a class="cta-apply" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener">
+      <span class="cta-txt"><span class="cta-brand">드림 종합법률세무사무소</span><span class="cta-act">인건비·4대보험 상담 신청하기</span></span>
+    </a>
+    <a class="cta-tel" href="tel:02-6956-8141"><svg class="ico-ph ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.9" y="3.2" width="11" height="17.4" rx="2.9"/><path d="M18.2 9.3a3.5 3.5 0 0 1 0 5.4"/><path d="M20.7 6.3a7.7 7.7 0 0 1 0 11.4"/></svg>전화 상담 02-6956-8141</a>
+    <p class="cta-note">계산 결과와 상관없이 상담 신청서로 연결됩니다.</p>
   </div>
 
-  <!-- ================= TAB 1 : 일용직 ================= -->
-  <section id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+  <details class="notes">
+    <summary>계산에 반영한 기준과 가정</summary>
+    <ul>
+      <li><b>근로소득 간이세액표</b> — 「소득세법 시행령」 별표 2(2026. 2. 27. 개정, 2026년 3월 지급분부터 적용)를 그대로 넣었습니다. 월급여액(비과세·학자금 제외)과 공제대상가족 수(본인·배우자 각 1명)로 찾고, 8세~20세 자녀는 1명 20,830원·2명 45,830원·3명 이상은 45,830원에 2명 초과 1명당 33,330원을 더해 뺍니다. 월 1,000만 원 초과분은 같은 별표의 계산식을 씁니다. (<a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164357181" target="_blank" rel="noopener">별표 2 원문</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862" target="_blank" rel="noopener">국세청 안내</a>)</li>
+      <li><b>2027년 이후</b> — 간이세액표는 개정될 때 2월에 개정·고시되어 3월 지급분부터 적용됩니다(2024.2.29.·2026.2.27. 개정). 2027년 귀속분은 2026년 세제개편안이 국회에서 확정된 뒤 이 계산기에 반영합니다.</li>
+      <li><b>국민연금 9.5%</b>(근로자·사업주 각 4.75%) — 2025년 4월 국민연금법 개정으로 2026년부터 매년 0.25%p씩 올라 2033년에 각 6.5%(합계 13%)가 됩니다. 기준소득월액은 천 원 미만을 버리고 <b>41만~659만 원</b> 범위로 잡았습니다(2026.7.1.~2027.6.30.).</li>
+      <li><b>건강보험 7.19%</b>(근로자·사업주 각 3.595%), <b>장기요양 0.9448%</b>(건강보험료의 13.14%) — 2026년 기준입니다(4대사회보험 정보연계센터 2026년 요율).</li>
+      <li><b>고용보험</b> — 실업급여 1.8%(근로자·사업주 각 0.9%)에 사업주 고용안정·직업능력개발을 더했습니다. 사업장 규모별로 <b>150인 미만 0.25%, 150인 이상 우선지원대상기업 0.45%, 150인 이상~1,000인 미만 0.65%, 1,000인 이상 0.85%</b>입니다(4대사회보험 정보연계센터 2026년 요율).</li>
+      <li><b>산재보험</b> — 고용노동부고시 제2025-91호(2026년도 사업종류별 산재보험료율)에 전 업종 공통 출퇴근재해 0.6‰(0.06%)를 더한 값입니다. 사업주가 전액 부담하고, 개별실적요율·임금채권보장부담금은 넣지 않았습니다(<a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20251201757" target="_blank" rel="noopener">고용노동부 고시 원문</a>).</li>
+      <li><b>일용근로소득</b> — 일급에서 1일 15만 원을 빼고 6%를 곱한 산출세액에서 55%를 공제합니다(실효 2.7%, 소득세법 제47조 제2항·제59조 제3항·제129조 제1항 제4호). 일용근로소득은 근로소득 간이세액표를 쓰지 않습니다. 원천징수세액이 1,000원 미만이면 징수하지 않으며(제86조 제1호), 이 계산기는 한 달치를 모아 지급할 때를 기준으로 판단합니다. 하루씩 지급하면 지급일마다 따로 판단합니다.</li>
+      <li><b>3.3% 비교</b> — 같은 금액을 인적용역 사업소득으로 지급했을 때(사업소득세 3% + 지방소득세 0.3%)와 나란히 놓은 것입니다. 세무적으로 어느 쪽인지는 실제 근로 형태로 정해지므로, 계산 결과로 유리한 쪽을 고르는 것이 아닙니다.</li>
+      <li><b>절사</b> — 보험료와 세액은 10원 미만을 버렸습니다(4대사회보험 정보연계센터 모의계산과 같은 방식).</li>
+      <li><b>인원수</b> — 같은 급여를 받는 직원 수로 곱한 값입니다. 직원마다 급여가 다르면 한 명씩 계산해 더해야 합니다.</li>
+      <li><b>넣지 않은 것</b> — 비과세(식대 등) 자동 판정, 건강보험 4월 정산분, 보수 외 소득 보험료, 우선지원대상기업 자동 판별(업종·상시근로자 수 기준은 직접 고르셔야 합니다), 국민연금 납부예외, 외국인 사회보장협정.</li>
+    </ul>
+  </details>
+
+  <!-- ================= 일용직 인건비 ================= -->
+  <section id="panel-1" aria-label="일용직 인건비 계산기">
 
     <div class="card">
       <h2><span class="dot" aria-hidden="true"></span>일용직 지급 조건</h2>
@@ -671,166 +1084,35 @@
         </li>
         <li data-n="3">
           <b>3개월 넘게 계속 쓰면 상용근로자</b>입니다
-          <span class="sub">같은 사업주에게 3개월 이상 계속 고용되면(건설공사는 1년) 일용이 아니라 일반 근로자로 보아 근로소득 간이세액표와 4대보험이 적용됩니다. TAB 2에서 계산해 보세요.</span>
+          <span class="sub">같은 사업주에게 3개월 이상 계속 고용되면(건설공사는 1년) 일용이 아니라 일반 근로자로 보아 근로소득 간이세액표와 4대보험이 적용됩니다. 위의 월급 근로자 4대보험 계산기에서 확인해 보세요.</span>
         </li>
       </ol>
     </section>
   </section>
 
-  <!-- ================= TAB 2 : 정규직 ================= -->
-  <section id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-
-    <div class="card">
-      <h2><span class="dot" aria-hidden="true"></span>직원 급여 조건</h2>
-      <p class="lead">월급과 부양가족 수만 넣으면 근로자 공제와 사업주 부담이 함께 나옵니다.</p>
-
-      <div class="field">
-        <div class="field-head">
-          <label for="wage">월급 (세전)</label>
-          <span class="hint">비과세(식대 등)는<br>빼고 입력</span>
-        </div>
-        <div class="input-line">
-          <div class="box">
-            <input type="text" id="wage" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="3,000,000" aria-describedby="wageKo">
-            <span class="unit">원</span>
-          </div>
-          <div class="chips">
-            <button type="button" class="chip" data-wage="2500000">250만</button>
-            <button type="button" class="chip" data-wage="3000000">300만</button>
-            <button type="button" class="chip" data-wage="4000000">400만</button>
-            <button type="button" class="chip" data-wage="5000000">500만</button>
-          </div>
-        </div>
-        <p class="amount-hint" id="wageKo"></p>
-      </div>
-
-      <div class="field">
-        <div class="field-head">
-          <label for="familySelect">부양가족 수 (본인 포함)</label>
-          <span class="hint">배우자도 1명으로<br>셉니다</span>
-        </div>
-        <select id="familySelect">
-          <option value="1" selected>1명 (본인만)</option>
-          <option value="2">2명 (배우자 포함)</option>
-          <option value="3">3명</option>
-          <option value="4">4명</option>
-          <option value="5">5명</option>
-          <option value="6">6명</option>
-          <option value="7">7명</option>
-          <option value="8">8명</option>
-          <option value="9">9명</option>
-          <option value="10">10명</option>
-          <option value="11">11명</option>
-        </select>
-        <p class="desc">기본공제 대상 가족 수입니다. 8세~20세 자녀는 아래에 따로 넣어 주세요.</p>
-      </div>
-
-      <div class="field">
-        <div class="field-head">
-          <label for="childSelect">8세~20세 자녀 수</label>
-          <span class="hint">자녀세액공제<br>반영</span>
-        </div>
-        <select id="childSelect">
-          <option value="0" selected>0명</option>
-          <option value="1">1명</option>
-          <option value="2">2명</option>
-          <option value="3">3명</option>
-          <option value="4">4명</option>
-          <option value="5">5명</option>
-          <option value="6">6명</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <div class="field-head">
-          <label for="industrySelect">산재보험 업종</label>
-          <span class="hint">사업주만 부담<br>출퇴근재해 포함</span>
-        </div>
-        <select id="industrySelect">
-          <option value="0.66">금융 및 보험업 · 0.56%</option>
-          <option value="0.66">전문·보건·교육·여가 서비스업 · 0.66%</option>
-          <option value="0.66">전기·전자·정밀기구 제조업 · 0.66%</option>
-          <option value="0.76">부동산 및 임대업 · 0.76%</option>
-          <option value="0.76">전기·가스·수도사업 · 0.76%</option>
-          <option value="0.86" selected>도소매·음식·숙박업 · 0.86%</option>
-          <option value="0.86">시설관리·사업지원 서비스업 · 0.86%</option>
-          <option value="0.86">철도·항공·창고·운수관련 서비스업 · 0.86%</option>
-          <option value="1.36">기계기구·금속 제조업 · 1.36%</option>
-          <option value="1.66">식료품 제조업 · 1.66%</option>
-          <option value="1.86">육상·수상운수업 · 1.86%</option>
-          <option value="2.06">농업 · 2.06%</option>
-          <option value="3.56">건설업 · 3.56%</option>
-          <option value="custom">직접 입력</option>
-        </select>
-        <div id="rateManualField" hidden style="margin-top:10px">
-          <div class="input-line">
-            <div class="box">
-              <input type="text" id="rateManual" inputmode="decimal" autocomplete="off" value="0.86" aria-label="산재보험료율 직접 입력">
-              <span class="unit">%</span>
-            </div>
-          </div>
-          <p class="desc">근로복지공단 고지서의 사업종류 요율에 0.06%(출퇴근재해)를 더해 넣으시면 됩니다.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="results-head"><h2>계산 결과</h2></div>
-    <div class="badge-line" id="wageBadges"></div>
-    <div class="diff-card" id="wageSummary"></div>
-    <div class="result-grid">
-      <article class="result-card" id="workerCard"></article>
-      <article class="result-card is-corp" id="ownerCard"></article>
-    </div>
-
-    <p class="consult-note" style="margin-top:16px"><span class="mark" aria-hidden="true">※</span><span>건강보험 7.19%는 <b>직장가입자 단순 기준</b>입니다. 피부양자 등록, 보수 외 소득(연 2,000만 원 초과), 비사업용 차량, 4월 보수 정산에 따라 실제 고지액이 달라질 수 있습니다. 직원 1명을 새로 채용하셨다면 <b>취득신고와 4대보험료 정산</b>을 상담으로 확인해 주세요.</span></p>
-  </section>
-
-  <div class="cta">
-    <p class="cta-lead-red">일용직 지급명세서와 원천세 신고, 4대보험 취득·상실 신고까지<br>놓치면 가산세가 붙습니다.</p>
-    <a class="cta-apply" id="ctaForm" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener">
-      <span class="cta-hand" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span>
-      <span class="cta-txt"><span class="cta-brand">드림 종합법률세무사무소</span><span class="cta-act">인건비·4대보험 상담 신청하기</span></span>
-    </a>
-    <a class="cta-tel" href="tel:02-6956-8141"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>전화 상담 02-6956-8141</a>
-    <p class="cta-note">계산 결과와 상관없이 상담 신청서로 연결됩니다.</p>
-  </div>
-
-  <details class="notes">
-    <summary>계산에 반영한 기준과 가정</summary>
-    <ul>
-      <li><b>근로소득 간이세액표</b> — 「소득세법 시행령」 별표 2(2026. 2. 27. 개정, 2026년 3월 지급분부터 적용)를 그대로 넣었습니다. 월급여액(비과세·학자금 제외)과 공제대상가족 수(본인·배우자 각 1명)로 찾고, 8세~20세 자녀는 1명 20,830원·2명 45,830원·3명 이상은 45,830원에 2명 초과 1명당 33,330원을 더해 뺍니다. 월 1,000만 원 초과분은 같은 별표의 계산식을 씁니다. (<a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164357181" target="_blank" rel="noopener">별표 2 원문</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862" target="_blank" rel="noopener">국세청 안내</a>)</li>
-      <li><b>2027년 이후</b> — 간이세액표는 개정될 때 2월에 고시되어 3월 지급분부터 적용됩니다(2024.2.29.·2026.2.27. 개정). 2027년 귀속분은 2026년 세제개편안이 국회에서 확정된 뒤 이 계산기에 반영합니다.</li>
-      <li><b>국민연금 9.5%</b>(근로자·사업주 각 4.75%) — 2025년 4월 국민연금법 개정으로 2026년부터 매년 0.25%p씩 올라 2033년에 각 6.5%(합계 13%)가 됩니다. 기준소득월액은 천 원 미만을 버리고 <b>41만~659만 원</b> 범위로 잡았습니다(2026.7.1.~2027.6.30.).</li>
-      <li><b>건강보험 7.19%</b>(근로자·사업주 각 3.595%), <b>장기요양 0.9448%</b>(건강보험료의 13.14%) — 2026년 기준입니다(4대사회보험 정보연계센터 2026년 요율).</li>
-      <li><b>고용보험</b> — 실업급여 1.8%(근로자·사업주 각 0.9%)에 사업주 고용안정·직업능력개발 0.25%(150인 미만 사업장)를 더했습니다. 150인 이상 사업장은 0.45~0.85%입니다.</li>
-      <li><b>산재보험</b> — 고용노동부고시 제2025-91호(2026년도 사업종류별 산재보험료율)에 전 업종 공통 출퇴근재해 0.6‰(0.06%)를 더한 값입니다. 사업주가 전액 부담하고, 개별실적요율·임금채권보장부담금은 넣지 않았습니다(<a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20251201757" target="_blank" rel="noopener">고용노동부 고시 원문</a>).</li>
-      <li><b>일용근로소득</b> — 일급에서 1일 15만 원을 빼고 6%를 곱한 산출세액에서 55%를 공제합니다(실효 2.7%, 소득세법 제47조 제2항·제59조 제3항·제129조 제1항 제4호). 일용근로소득은 근로소득 간이세액표를 쓰지 않습니다. 원천징수세액이 1,000원 미만이면 징수하지 않으며(제86조 제1호), 이 계산기는 한 달치를 모아 지급할 때를 기준으로 판단합니다. 하루씩 지급하면 지급일마다 따로 판단합니다.</li>
-      <li><b>3.3% 비교</b> — 같은 금액을 인적용역 사업소득으로 지급했을 때(사업소득세 3% + 지방소득세 0.3%)와 나란히 놓은 것입니다. 세무적으로 어느 쪽인지는 실제 근로 형태로 정해지므로, 계산 결과로 유리한 쪽을 고르는 것이 아닙니다.</li>
-      <li><b>절사</b> — 보험료와 세액은 10원 미만을 버렸습니다(4대사회보험 정보연계센터 모의계산과 같은 방식).</li>
-      <li><b>넣지 않은 것</b> — 비과세(식대 등) 자동 판정, 건강보험 4월 정산분, 보수 외 소득 보험료, 사업장 규모별 고용안정 요율 자동 판별, 국민연금 납부예외, 외국인 사회보장협정.</li>
-    </ul>
-  </details>
-
-  <p class="disclaimer">
-    <b>안내.</b> 본 계산기는 2026년 기준 모의 계산이며, 근무 형태·업종·가입 자격에 따라 실제 원천징수세액과 보험료가 달라질 수 있습니다.
-    계산 결과는 참고용이며 세무·법률 자문을 대신하지 않습니다.
-  </p>
 </main>
 
-<footer class="site-footer">
-  <div class="inner">
-    <div class="f-name">드림 종합법률세무사무소</div>
-    <div>변호사 김치현</div>
-    <div class="f-line">서울특별시 성동구 왕십리로 58, 서울숲포휴 5층 518호</div>
-    <div class="f-line">대표전화 <a href="tel:02-6956-8141">02-6956-8141</a></div>
-    <div class="f-copy">본 계산기는 2026년 기준 모의 계산이며, 업종·근무 형태에 따라 실제 세액과 보험료가 달라질 수 있습니다.</div>
-  </div>
-</footer>
+  <section class="contact-band" aria-label="상담 안내">
+    <div class="contact-card" aria-label="상담 바로가기">
+      <p class="cc-tel-no"><span class="cc-tel-lb">대표전화</span><span class="cc-tel-num">02-6956-8141</span></p>
+      <p class="cc-tel-ars"><span>#1 송무</span><span>#2 세무</span><span>#3 등기</span><span>#4 회생</span><span>#5 안내</span></p>
+      <div class="cc-row">
+        <a class="cc-tel" href="tel:0269568141" aria-label="전화 상담 02-6956-8141">
+          <svg class="ico-ph ico-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.9" y="3.2" width="11" height="17.4" rx="2.9"/><path d="M18.2 9.3a3.5 3.5 0 0 1 0 5.4"/><path d="M20.7 6.3a7.7 7.7 0 0 1 0 11.4"/></svg><span>전화 상담</span>
+        </a>
+        <a class="cc-kakao" href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담 (새 창)">
+          <svg class="kakao-bubble" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><rect x="0" y="0" width="24" height="24" rx="5.4" fill="#FEE500"/><path d="M12 4.25C16.92 4.25 20.9 7.32 20.9 11.1C20.9 14.88 16.92 17.95 12 17.95C10.92 17.95 9.88 17.8 8.92 17.53L6.17 20.45Q6.1 20.78 5.98 20.45L6.21 16.3C4.31 15.04 3.1 13.18 3.1 11.1C3.1 7.32 7.08 4.25 12 4.25Z" fill="#3B1C1C"/></svg><span>카카오톡 상담</span>
+        </a>
+        <a class="cc-form" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener" aria-label="상담 신청서 작성 (새 창)">
+          <svg class="ico-line ico-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M13.7 2.9H6.9A2.1 2.1 0 0 0 4.8 5v14a2.1 2.1 0 0 0 2.1 2.1h10.2a2.1 2.1 0 0 0 2.1-2.1V8.3z"/><path d="M13.7 2.9v5.4h5.5"/></svg><span>상담 신청서 작성</span>
+        </a>
+      </div>
+    </div>
+    <p class="cb-note">본 계산기는 2026년 기준 참고용입니다.<br>근무 형태·업종·가입 자격에 따라 실제 세액과 보험료가 달라질 수 있습니다.<br>계산 결과는 참고용이며, 개별 사안의 세무·법률 자문을 대신하지 않습니다.</p>
+    <p class="cb-ask">써 보시고 불편했던 점이나 바라는 점이 있으면 <a href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener">카카오톡으로 한 줄</a> 남겨 주세요. 다음 버전에 반영하겠습니다.</p>
+    <p class="cb-org">드림 종합법률세무사무소 · 변호사 김치현<br>서울 성동구 왕십리로 58, 서울숲포휴 5층</p>
+  </section>
 
-<a class="float-cta" id="floatCta" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener" style="font-size:16.5px">
-  <span class="fc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
-  <span class="fc-txt" id="floatCtaLabel">일용직·4대보험 정리 상담 신청하기</span>
-</a>
 
 <!-- ================= 계산 로직 ================= -->
 <script id="calc-core">
@@ -927,17 +1209,20 @@ var LABOR = (function () {
     };
   }
 
-  /* 정규직 4대보험·근로소득세. rate = 산재 요율(%) */
-  function employee(wage, fam, kids, rate) {
+  /* 월급 근로자 4대보험·근로소득세. rate = 산재 요율(%), stable = 사업주 고용안정·직능개발 요율(소수) */
+  function employee(wage, fam, kids, rate, stable) {
     wage = Math.max(0, Math.floor(Number(wage) || 0));
+    stable = Number(stable);
+    if (!(stable >= 0)) stable = 0.0025;
     if (wage === 0) {
       return { wage: 0, pensionBase: 0, pension: 0, health: 0, ltci: 0, employ: 0,
         incomeTax: 0, localTax: 0, workerTotal: 0, net: 0,
         oPension: 0, oHealth: 0, oLtci: 0, oEmploy: 0, sanjae: 0, ownerTotal: 0, totalCost: 0 };
     }
+    /* 기준소득월액: 천 원 미만 절사, 2026.7.1.~2027.6.30. 하한 41만·상한 659만 원 */
     var pensionBase = Math.floor(wage / 1000) * 1000;
+    if (pensionBase < 410000) pensionBase = 410000;
     if (pensionBase > 6590000) pensionBase = 6590000;
-    if (pensionBase < 410000 && wage >= 410000) pensionBase = 410000;
     var pension = cut10(pensionBase * 0.0475);
     var health = cut10(wage * 0.0719 * 0.5);
     var ltci = cut10(health * 0.1314);
@@ -946,7 +1231,7 @@ var LABOR = (function () {
     var localTax = cut10(incomeTax / 10);
     var workerTotal = pension + health + ltci + employ + incomeTax + localTax;
 
-    var oEmploy = cut10(wage * 0.009) + cut10(wage * 0.0025);
+    var oEmploy = cut10(wage * 0.009) + cut10(wage * stable);
     var sanjae = cut10(wage * (Number(rate) || 0) / 100);
     var ownerTotal = pension + health + ltci + oEmploy + sanjae;
 
@@ -1012,19 +1297,15 @@ var LABOR = (function () {
     }).join('');
   }
 
-  /* ---------------- 탭 ---------------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var panels = {};
-  tabs.forEach(function (t) { panels[t.getAttribute('data-tab')] = $(t.getAttribute('aria-controls')); });
-  function selectTab(id) {
-    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-tab') === id ? 'true' : 'false'); });
-    Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== id); });
-    if (typeof gtag === 'function') gtag('event', 'labor_tab', { tab: id });
+  /* ---------------- 두 계산기는 탭 없이 위아래로 이어져 있다 ----------------
+     ?tab=daily · #daily 로 들어오면 일용직 블록으로 스크롤해 준다. */
+  function scrollToPanel(id) {
+    var el = $(id === '1' ? 'panel-1' : 'panel-2');
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' });
   }
-  tabs.forEach(function (t) { t.addEventListener('click', function () { selectTab(t.getAttribute('data-tab')); }); });
 
   /* ---------------- TAB 1 : 일용직 ---------------- */
-  var state = { dayPay: 180000, days: 10, wage: 3000000, fam: 1, kids: 0, rate: 0.86 };
+  var state = { dayPay: 180000, days: 10, wage: 3000000, fam: 1, kids: 0, rate: 0.86, staff: 1, sizeKey: 'small', lastWage: null };
 
   var dayPayEl = $('dayPay'), daysEl = $('days'), dayPayKo = $('dayPayKo');
   var dailyBadges = $('dailyBadges'), dailySummary = $('dailySummary');
@@ -1104,14 +1385,20 @@ var LABOR = (function () {
       (r.diff > 0
         ? '<p class="verify-line"><span class="mark" aria-hidden="true">✓</span><span>일용직으로 처리하면 원천징수가 ' + wonU(r.diff) + ' 적습니다.</span></p>'
         : '<p class="result-note">지급액이 작아 두 방식의 차이가 없습니다.</p>');
+
+    writeStore(STORE_DAILY, { dayPay: state.dayPay, days: state.days });
   }
 
-  /* ---------------- TAB 2 : 정규직 ---------------- */
+  /* ---------------- TAB 2 : 월급 근로자 ---------------- */
+  /* 사업주 고용안정·직업능력개발 요율 (4대사회보험 정보연계센터 2026년 요율) */
+  var SIZE_RATE = { small: 0.0025, priority: 0.0045, mid: 0.0065, large: 0.0085 };
+
   var wageEl = $('wage'), wageKo = $('wageKo'), familySelect = $('familySelect');
   var childSelect = $('childSelect'), industrySelect = $('industrySelect');
+  var sizeSelect = $('sizeSelect'), staffEl = $('staff');
   var rateManualField = $('rateManualField'), rateManual = $('rateManual');
   var wageBadges = $('wageBadges'), wageSummary = $('wageSummary');
-  var workerCard = $('workerCard'), ownerCard = $('ownerCard');
+  var workerCard = $('workerCard'), ownerCard = $('ownerCard'), companyCard = $('companyCard');
 
   wageEl.addEventListener('input', function () {
     state.wage = Math.min(MAX, Number(formatTyping(wageEl)) || 0); renderWage();
@@ -1127,8 +1414,28 @@ var LABOR = (function () {
       renderWage();
     });
   });
+  staffEl.addEventListener('input', function () {
+    var d = digitsOf(staffEl.value);
+    staffEl.value = d;
+    state.staff = Math.min(9999, Number(d) || 0);
+    renderWage();
+  });
+  staffEl.addEventListener('blur', function () {
+    if (!state.staff) { state.staff = 1; staffEl.value = '1'; renderWage(); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-staff]'), function (btn) {
+    btn.addEventListener('click', function () {
+      state.staff = Number(btn.getAttribute('data-staff'));
+      staffEl.value = String(state.staff);
+      renderWage();
+    });
+  });
   familySelect.addEventListener('change', function () { state.fam = Number(familySelect.value); renderWage(); });
   childSelect.addEventListener('change', function () { state.kids = Number(childSelect.value); renderWage(); });
+  sizeSelect.addEventListener('change', function () {
+    state.sizeKey = SIZE_RATE[sizeSelect.value] ? sizeSelect.value : 'small';
+    renderWage();
+  });
   industrySelect.addEventListener('change', function () {
     var v = industrySelect.value;
     if (v === 'custom') { rateManualField.hidden = false; state.rate = parseFloat((rateManual.value || '').replace(/[^0-9.]/g, '')) || 0; }
@@ -1142,28 +1449,106 @@ var LABOR = (function () {
     renderWage();
   });
 
+  /* 사업주 부담률 도넛 게이지 */
+  function donutSVG(pct) {
+    var v = Math.max(0, Math.min(100, Number(pct) || 0));
+    var circ = 2 * Math.PI * 46;
+    var on = circ * v / 100;
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="월급 대비 사업주 부담 ' + v.toFixed(1) + '%">' +
+      '<circle cx="60" cy="60" r="46" fill="none" stroke="#E8EDF2" stroke-width="13"/>' +
+      '<circle cx="60" cy="60" r="46" fill="none" stroke="var(--blue)" stroke-width="13" stroke-linecap="round" ' +
+        'stroke-dasharray="' + on.toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90 60 60)"/>' +
+      '<text x="60" y="58" text-anchor="middle" font-size="27" font-weight="700" fill="var(--blue)">' + v.toFixed(1) + '%</text>' +
+      '<text x="60" y="78" text-anchor="middle" font-size="12" fill="#5C6672">부담률</text>' +
+      '</svg>';
+  }
+
+  /* 부담률 표정:
+     8% 미만 미소 / 8~12% 눈 동그랗게 + 땀 / 12% 이상 다크서클 + '어떡하지' 입 */
+  function faceSVG(pct) {
+    var v = Number(pct) || 0;
+    var mood = v < 8 ? 1 : (v < 12 ? 2 : 3);
+    var face;
+    if (mood === 1) {
+      face = '<g class="eye"><circle cx="19.4" cy="23.2" r="2.6" fill="#2E3238"/></g>' +
+             '<g class="eye"><circle cx="32.6" cy="23.2" r="2.6" fill="#2E3238"/></g>' +
+             '<path d="M19.8 31.2c1.7 2.4 3.9 3.6 6.2 3.6s4.5-1.2 6.2-3.6" fill="none" stroke="#2E3238" stroke-width="2" stroke-linecap="round"/>';
+    } else if (mood === 2) {
+      face = '<g class="eye"><circle cx="19.4" cy="23" r="3.5" fill="none" stroke="#2E3238" stroke-width="2"/></g>' +
+             '<g class="eye"><circle cx="32.6" cy="23" r="3.5" fill="none" stroke="#2E3238" stroke-width="2"/></g>' +
+             '<path d="M21.9 32.8h8.2" stroke="#2E3238" stroke-width="2" stroke-linecap="round"/>' +
+             '<path d="M38.6 10.9c1.5 2.1 2.4 3.5 2.4 4.5a2.4 2.4 0 0 1-4.8 0c0-1 .9-2.4 2.4-4.5z" fill="var(--blue)"/>';
+    } else {
+      face = '<path d="M15.4 18.5l5.2-2" stroke="#2E3238" stroke-width="2" stroke-linecap="round"/>' +
+             '<path d="M36.6 18.5l-5.2-2" stroke="#2E3238" stroke-width="2" stroke-linecap="round"/>' +
+             '<g class="eye"><circle cx="19.4" cy="22" r="2.4" fill="#2E3238"/></g>' +
+             '<g class="eye"><circle cx="32.6" cy="22" r="2.4" fill="#2E3238"/></g>' +
+             '<ellipse cx="19.4" cy="27.4" rx="4.5" ry="2.8" fill="#C6CFD9"/>' +
+             '<ellipse cx="32.6" cy="27.4" rx="4.5" ry="2.8" fill="#C6CFD9"/>' +
+             '<ellipse cx="26" cy="35.1" rx="3.3" ry="4" fill="none" stroke="#2E3238" stroke-width="2"/>';
+    }
+    return '<span class="ws-face" aria-hidden="true">' +
+      '<svg viewBox="0 0 52 52" focusable="false" aria-hidden="true">' +
+      '<circle cx="26" cy="26" r="18.6" fill="#fff" stroke="#2E3238" stroke-width="2"/>' +
+      face + '</svg></span>';
+  }
+
   function renderWage() {
-    var r = LABOR.employee(state.wage, state.fam, state.kids, state.rate);
+    var stable = SIZE_RATE[state.sizeKey] != null ? SIZE_RATE[state.sizeKey] : 0.0025;
+    var staff = Math.max(1, Math.floor(Number(state.staff) || 1));
+    var r = LABOR.employee(state.wage, state.fam, state.kids, state.rate, stable);
 
     wageKo.innerHTML = state.wage > 0 ? '약 <b>' + wonKorean(state.wage) + '</b>' : '';
 
     var pl = [];
     if (state.wage >= 10000000) pl.push({ cls: 'info', t: '월 1,000만 원 초과 · 간이세액표 계산식 적용' });
-    if (state.wage > 0 && state.wage < 410000) pl.push({ cls: 'warn', t: '월 41만 원 미만 · 국민연금 가입 대상 확인 필요' });
+    if (state.wage > 0 && state.wage < 410000) pl.push({ cls: 'warn', t: '월 41만 원 미만 · 국민연금 하한(41만 원) 적용' });
     if (r.incomeTax === 0 && state.wage > 0) pl.push({ cls: 'ok', t: '소득세 0원 · 공제 한도 안' });
+    if (staff > 1) pl.push({ cls: 'info', t: '직원 ' + staff + '명 · 회사 전체 부담 포함' });
     wageBadges.innerHTML = pl.length ? pills(pl) : '';
     wageBadges.hidden = pl.length === 0;
 
+    var pct = r.wage > 0 ? (r.ownerTotal / r.wage * 100) : 0;
+
+    var ownerAll = r.ownerTotal * staff;
+    state.lastWage = r;
+
     wageSummary.innerHTML =
-      '<div class="k">월 실수령액</div>' +
-      '<div class="v">' + won(r.net) + '<small>원</small></div>' +
-      '<p>월급 <b>' + wonU(r.wage) + '</b>에서 근로자 부담 <b class="hl">' + wonU(r.workerTotal) + '</b>을 빼고 지급합니다.</p>' +
-      '<div class="split"><span>4대보험 <b>' + wonU(r.pension + r.health + r.ltci + r.employ) + '</b></span><span>소득세·지방소득세 <b>' + wonU(r.incomeTax + r.localTax) + '</b></span><span>사업주 부담 <b>' + wonU(r.ownerTotal) + '</b></span></div>';
+      '<div class="k">사업주가 한 달에 더 내는 돈' + (staff > 1 ? ' · 직원 ' + staff + '명' : '') + '<span class="pill-soft">2026년 요율</span></div>' +
+      '<div class="wage-summary">' +
+        '<div class="ws-gauge">' + donutSVG(pct) + faceSVG(pct) + '</div>' +
+        '<div class="ws-figures">' +
+          '<div class="ws-main">' + won(ownerAll) + '<small>원</small></div>' +
+          '<div class="ws-row"><span>근로자 공제</span><b>' + wonU(r.workerTotal) + '</b></div>' +
+          '<div class="ws-row"><span>실수령액</span><b>' + wonU(r.net) + '</b></div>' +
+          '<div class="ws-row"><span>직원 1명 총 인건비</span><b>' + wonU(r.totalCost) + '</b></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bar"><span style="width:' + Math.max(2, Math.min(100, pct)).toFixed(1) + '%"></span></div>' +
+      '<p class="bar-note">월급 대비 사업주 부담 ' + pct.toFixed(1) + '% · 월급 ' + wonU(r.wage) + '에 사업주 부담 ' + wonU(r.ownerTotal) + '이 더해집니다' + (staff > 1 ? ' (직원 1명 기준)' : '') + '.</p>' +
+      '<button type="button" class="copy-btn" id="copyBtn">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>' +
+        '<span id="copyBtnLabel">계산 결과 복사하기</span>' +
+      '</button>' +
+      '<p class="copy-hint" id="copyHint">복사한 뒤 카톡에 붙여넣으시면 됩니다</p>' +
+      '<div class="copy-kakao" id="copyKakao" hidden>' +
+        '<a class="ck-btn" id="ckBtn" href="https://pf.kakao.com/_QVxnxmn" target="_blank" rel="noopener">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="0" y="0" width="24" height="24" rx="5.4" fill="#FEE500"/><path d="M12 4.25C16.92 4.25 20.9 7.32 20.9 11.1C20.9 14.88 16.92 17.95 12 17.95C10.92 17.95 9.88 17.8 8.92 17.53L6.17 20.45Q6.1 20.78 5.98 20.45L6.21 16.3C4.31 15.04 3.1 13.18 3.1 11.1C3.1 7.32 7.08 4.25 12 4.25Z" fill="#3B1C1C"/></svg>' +
+          '<span>카카오톡 채널 추가하고 상담받기</span>' +
+        '</a>' +
+        '<p class="ck-note">이 버튼을 누르면 결과도 함께 복사됩니다.</p>' +
+      '</div>';
+
+    var copyBtn = $('copyBtn');
+    if (copyBtn) copyBtn.addEventListener('click', function () { copyPayroll(copyBtn); });
+    var ckBtn = $('ckBtn');
+    if (ckBtn) ckBtn.addEventListener('click', function () { copyTextQuietly(payrollResultText()); });
 
     workerCard.innerHTML =
-      '<div class="r-title">근로자 부담 <span class="badge">급여에서 공제</span></div>' +
+      '<div class="r-title">근로자 공제 <span class="badge">급여에서 공제</span></div>' +
       '<p class="r-sub">2026년 요율 · 10원 미만 절사</p>' +
       rows([
+        { k: '월급 (세전)', v: wonU(r.wage) },
         { k: '국민연금 <small>4.75%</small>', v: wonU(r.pension) },
         { k: '건강보험 <small>3.595%</small>', v: wonU(r.health) },
         { k: '장기요양 <small>건강보험료의 13.14%</small>', v: wonU(r.ltci) },
@@ -1173,30 +1558,222 @@ var LABOR = (function () {
         { k: '공제 합계', v: wonU(r.workerTotal), cls: 'total' }
       ]) +
       (r.wage > 0
-        ? '<p class="result-note">국민연금은 기준소득월액 ' + wonU(r.pensionBase) + ' 기준입니다(41만~659만 원 범위).</p>'
+        ? '<p class="result-note">실수령액 ' + wonU(r.net) + '. 국민연금은 기준소득월액 ' + wonU(r.pensionBase) + ' 기준입니다(41만~659만 원 범위).</p>'
         : '<p class="result-note">월급을 입력하면 계산됩니다.</p>');
 
     ownerCard.innerHTML =
       '<div class="r-title">사업주 부담 <span class="badge">급여에 더 드는 돈</span></div>' +
-      '<p class="r-sub">직원 1명을 두면 회사가 추가로 내는 금액입니다.</p>' +
+      '<p class="r-sub">직원 1명을 두면 회사가 급여와 별도로 내는 금액입니다.</p>' +
       rows([
         { k: '국민연금 <small>4.75%</small>', v: wonU(r.oPension) },
         { k: '건강보험 <small>3.595%</small>', v: wonU(r.oHealth) },
         { k: '장기요양 <small>13.14%</small>', v: wonU(r.oLtci) },
-        { k: '고용보험 <small>실업 0.9% + 고용안정 0.25%</small>', v: wonU(r.oEmploy) },
+        { k: '고용보험 <small>실업 0.9% + 고용안정 ' + (stable * 100).toFixed(2) + '%</small>', v: wonU(r.oEmploy) },
         { k: '산재보험 <small>' + (+state.rate).toFixed(2) + '%</small>', v: wonU(r.sanjae) },
         { k: '사업주 부담 합계', v: wonU(r.ownerTotal), cls: 'total' },
         { k: '직원 1명 총 인건비', v: wonU(r.totalCost), cls: 'total' }
       ]) +
-      '<p class="result-note">총 인건비 = 월급 ' + wonU(r.wage) + ' + 사업주 부담 ' + wonU(r.ownerTotal) + '</p>';
+      '<p class="result-note">총 인건비 = 월급 ' + wonU(r.wage) + ' + 사업주 부담 ' + wonU(r.ownerTotal) + ' (월급의 ' + pct.toFixed(1) + '%)</p>';
+
+    companyCard.innerHTML =
+      '<div class="r-title">회사 전체 <span class="badge">직원 ' + staff + '명</span></div>' +
+      '<p class="r-sub">' + (staff > 1
+        ? '같은 급여를 받는 직원 ' + staff + '명 기준으로 한 달에 나가는 돈입니다.'
+        : '직원 1명 기준이라 위 사업주 부담과 같은 금액입니다.') + '</p>' +
+      rows([
+        { k: '직원 급여 합계', v: wonU(r.wage * staff) },
+        { k: '사업주 부담 합계', v: wonU(r.ownerTotal * staff) },
+        { k: '한 달 전체 인건비', v: wonU(r.totalCost * staff), cls: 'total' }
+      ]) +
+      '<p class="result-note">' + (staff > 1
+        ? '급여가 다른 직원은 넣지 않았습니다. 직원별로 계산해 더해 주세요.'
+        : '인원수를 바꾸면 회사 전체 부담이 함께 계산됩니다.') + '</p>';
+
+    writeStore(STORE_WAGE, {
+      wage: state.wage, fam: state.fam, kids: state.kids, staff: staff,
+      sizeKey: state.sizeKey, industry: industrySelect.value, rate: state.rate, rateManual: rateManual.value
+    });
+  }
+
+  /* ---------------- 결과 복사 (월급 근로자 모드) ---------------- */
+  function payrollResultText() {
+    var r = state.lastWage;
+    if (!r) return '';
+    var staff = Math.max(1, Math.floor(Number(state.staff) || 1));
+    var lines = [
+      '[월급 근로자 4대보험 · 사업주 부담]',
+      '월급(세전): ' + wonU(r.wage),
+      '근로자 공제 합계: ' + wonU(r.workerTotal) + ' (국민연금 ' + wonU(r.pension) + ' · 건강보험 ' + wonU(r.health) + ' · 장기요양 ' + wonU(r.ltci) + ' · 고용보험 ' + wonU(r.employ) + ' · 소득세 ' + wonU(r.incomeTax) + ' · 지방소득세 ' + wonU(r.localTax) + ')',
+      '실수령액: ' + wonU(r.net),
+      '사업주 부담 합계: ' + wonU(r.ownerTotal) + (staff > 1 ? ' (직원 1명 기준)' : '')
+    ];
+    if (staff > 1) {
+      lines.push('직원 ' + staff + '명 사업주 부담 합계: ' + wonU(r.ownerTotal * staff));
+      lines.push('직원 ' + staff + '명 전체 인건비: ' + wonU(r.totalCost * staff));
+    }
+    lines.push('');
+    lines.push('출처 · 드림 종합법률세무사무소 간편계산기');
+    return lines.join('\n');
+  }
+
+  /* 결과 텍스트 복사: 복사 버튼과 카톡 채널 버튼이 같은 문구를 씁니다 */
+  function copyTextQuietly(text) {
+    if (!text) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)['catch'](function () {});
+      }
+    } catch (e) {}
+  }
+
+  function copyPayroll(btn) {
+    var text = payrollResultText();
+    if (!text) return;
+
+    function done() {
+      var label = $('copyBtnLabel');
+      if (label) label.textContent = '복사했어요';
+      btn.classList.add('done');
+      var hint = $('copyHint');
+      if (hint) {
+        hint.textContent = '복사했어요 · 카톡에 붙여넣으시면 됩니다';
+        hint.classList.add('on');
+      }
+      var kk = $('copyKakao');
+      if (kk) kk.hidden = false;
+      setTimeout(function () {
+        if (label) label.textContent = '계산 결과 복사하기';
+        btn.classList.remove('done');
+        if (hint) {
+          hint.textContent = '복사한 뒤 카톡에 붙여넣으시면 됩니다';
+          hint.classList.remove('on');
+        }
+      }, 2400);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+    if (typeof gtag === 'function') {
+      gtag('event', 'copy_result', { mode: 'payroll' });
+    }
+  }
+
+  /* ---------------- 입력값 기억 (일용직·월급 근로자 따로 저장) ---------------- */
+  var STORE_DAILY = 'dream.labor.daily.v1';
+  var STORE_WAGE = 'dream.labor.wage.v1';
+  function readStore(key) {
+    try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function writeStore(key, obj) {
+    try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {}
+  }
+  function restoreDaily() {
+    var s = readStore(STORE_DAILY);
+    if (!s || typeof s !== 'object') return;
+    var pay = Math.floor(Number(s.dayPay));
+    if (pay >= 0) { state.dayPay = Math.min(MAX, pay); dayPayEl.value = state.dayPay ? ko.format(state.dayPay) : ''; }
+    var days = Math.floor(Number(s.days));
+    if (days >= 0 && days <= 31) { state.days = days; daysEl.value = String(days); }
+  }
+  function restoreWage() {
+    var s = readStore(STORE_WAGE);
+    if (!s || typeof s !== 'object') return;
+    var wage = Math.floor(Number(s.wage));
+    if (wage >= 0) { state.wage = Math.min(MAX, wage); wageEl.value = state.wage ? ko.format(state.wage) : ''; }
+    var fam = Math.floor(Number(s.fam));
+    if (fam >= 1 && fam <= 11) { state.fam = fam; familySelect.value = String(fam); }
+    var kids = Math.floor(Number(s.kids));
+    if (kids >= 0 && kids <= 6) { state.kids = kids; childSelect.value = String(kids); }
+    var staff = Math.floor(Number(s.staff));
+    if (staff >= 1 && staff <= 9999) { state.staff = staff; staffEl.value = String(staff); }
+    if (s.sizeKey && SIZE_RATE[s.sizeKey]) { state.sizeKey = s.sizeKey; sizeSelect.value = s.sizeKey; }
+    var ind = String(s.industry == null ? '' : s.industry);
+    if (ind && Array.prototype.some.call(industrySelect.options, function (o) { return o.value === ind; })) {
+      industrySelect.value = ind;
+      if (ind === 'custom') {
+        rateManualField.hidden = false;
+        rateManual.value = String(s.rateManual == null ? '' : s.rateManual).replace(/[^0-9.]/g, '');
+        state.rate = parseFloat(rateManual.value) || 0;
+      } else {
+        rateManualField.hidden = true;
+        state.rate = Number(ind);
+      }
+    }
   }
 
   /* ---------------- 초기 표시 ---------------- */
-  selectTab('1');
+  restoreDaily();
+  restoreWage();
+  /* 기본 진입은 4대보험(월급 근로자·사업주 부담). 일용직은 ?tab=daily·#daily로 들어오면 그 위치로 스크롤. */
+  var startTab = '2';
+  try {
+    var tabParam = String(new URLSearchParams(location.search).get('tab') || '').toLowerCase();
+    if (tabParam === 'daily' || tabParam === '1') startTab = '1';
+    else if (tabParam === 'payroll' || tabParam === 'wage' || tabParam === '2') startTab = '2';
+  } catch (e) {}
+  var startHash = String(location.hash || '').replace(/^#/, '').toLowerCase();
+  if (startHash === '1' || startHash === 'daily') startTab = '1';
+  else if (startHash === '2' || startHash === 'wage' || startHash === 'payroll' || startHash === 'tab2' || startHash === 'tab-2') startTab = '2';
   renderDaily();
   renderWage();
+  if (startTab === '1') setTimeout(function () { scrollToPanel('1'); }, 80);
 })();
 </script>
 
+  <div class="kw-sticky" id="kwSticky">
+    <a href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담 (새 창)">
+      <svg class="kakao-bubble" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><defs><clipPath id="kwc"><rect x="0" y="0" width="24" height="24" rx="5.4"/></clipPath></defs><g clip-path="url(#kwc)"><rect x="0" y="0" width="24" height="24" fill="#FEE500"/><path d="M12 4.25C16.92 4.25 20.9 7.32 20.9 11.1C20.9 14.88 16.92 17.95 12 17.95C10.92 17.95 9.88 17.8 8.92 17.53L6.17 20.45Q6.1 20.78 5.98 20.45L6.21 16.3C4.31 15.04 3.1 13.18 3.1 11.1C3.1 7.32 7.08 4.25 12 4.25Z" fill="#3B1C1C"/></g></svg>
+      <span>카카오톡 상담</span>
+    </a>
+  </div>
+<script>
+(function(){
+  var bar=document.getElementById('kwSticky');
+  if(!bar) return;
+  var band=document.querySelector('.contact-band');
+  function upd(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    var show=y>420;
+    if(band){var r=band.getBoundingClientRect(); if(r.top<window.innerHeight-40) show=false;}
+    var on=bar.classList.toggle('on',show);
+    document.body.classList.toggle('kwbar',on);
+  }
+  window.addEventListener('scroll',upd,{passive:true});
+  window.addEventListener('resize',upd);
+  upd();
+})();
+</script>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btns = [].slice.call(document.querySelectorAll('.tone-pick button'));
+  function paint(t){
+    root.setAttribute('data-tone', t);
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-tone') === t)); });
+  }
+  paint(root.getAttribute('data-tone') || 'blue');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-tone');
+      paint(t);
+      try{ localStorage.setItem('dreamTone', t); }catch(e){}
+      try{ if(window.gtag && 'blue' !== t){ gtag('event','tone_select',{tone:t, page:location.pathname}); } }catch(e){}
+    });
+  });
+})();
+</script>
 </body>
 </html>
