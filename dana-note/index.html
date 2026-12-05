@@ -61,6 +61,11 @@
   .key:active{background:#fff; transform:scale(.97)}
   .key.blank{background:transparent; box-shadow:none; pointer-events:none}
   .key.del{background:transparent; box-shadow:none; font-size:17px; color:#8A6B78}
+  /* iOS 사파리에서 숫자를 연달아 누를 때 화면이 확대되는 것 방지 */
+  .key, .keypad, .remember, .remember input, .lock-msg{
+       touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+       -webkit-tap-highlight-color:transparent}
+  .lock, .app{touch-action:manipulation}
   .remember{display:flex; flex-wrap:wrap; align-items:center; gap:8px; width:100%;
             background:rgba(255,255,255,.58); border-radius:12px; padding:10px 14px; font-size:13px; color:#5C4A53}
   .remember input{width:18px; height:18px; margin:0; accent-color:#C2426E}
