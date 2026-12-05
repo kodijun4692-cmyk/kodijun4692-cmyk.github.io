@@ -617,6 +617,7 @@
 
   function assign(it, team, btn) {
     if (saving) return;
+    if (!it.no) { toastShow('접수번호가 없어 팀을 지정할 수 없습니다.'); return; }
     var prev = ownerOf(it);
     if (prev === team) return;   // 이미 그 팀
     saving = true;
