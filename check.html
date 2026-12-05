@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="접수 조회">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>접수 조회 | 드림 종합법률세무사무소</title>
+<style>
+  :root{
+    --navy:#0B2C4D;
+    --blue:#1E4FD8;
+    --blue-deep:#1840B4;
+    --blue-soft:#EEF2FE;
+    --blue-line:#DCE3FB;
+    --ink:#33383D;
+    --muted:#5C6672;
+    --line:#E3E8EE;
+    --bg:#F6F8FA;
+    --white:#fff;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-wrap:break-word;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  b,strong{font-weight:700}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+
+  .site-header{background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px}
+  .site-header .inner{max-width:560px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .brand .mark{width:34px;height:34px;border-radius:9px;background:#fff;padding:3px;flex:0 0 auto}
+  .brand .mark img{display:block;width:100%;height:100%;object-fit:contain}
+  .brand .name{font-size:14.5px;font-weight:700;color:rgba(255,255,255,.9);line-height:1.3}
+  .site-header h1{margin:0;font-size:22px;line-height:1.35;letter-spacing:-.02em;font-weight:700}
+  .site-header .sub{margin:4px 0 0;font-size:15px;color:rgba(255,255,255,.86);line-height:1.45}
+
+  /* ---------- form ---------- */
+  .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:14px 0 0}
+  .field{margin:0 0 14px}
+  .field:last-of-type{margin-bottom:8px}
+  .field label{display:block;font-size:15.5px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .field input{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    font:inherit;font-size:17px;color:var(--ink);padding:13px 14px;
+  }
+  .field input::placeholder{color:#9AA5B1;font-size:16px}
+  .field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.14)}
+  .send{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:58px;margin:6px 0 0;padding:13px 20px;border:0;border-radius:999px;
+    background:var(--blue);color:#fff;font:inherit;font-size:18px;font-weight:700;letter-spacing:-.02em;cursor:pointer;
+    box-shadow:0 2px 8px rgba(30,79,216,.22);
+  }
+  .send:active{transform:translateY(1px)}
+  .send[disabled]{background:#93A6D8;box-shadow:none;cursor:default}
+  .send .spin{
+    width:18px;height:18px;border:2.4px solid rgba(255,255,255,.45);border-top-color:#fff;
+    border-radius:50%;animation:spin .8s linear infinite;display:none;margin-left:8px;
+  }
+  .send.loading .spin{display:block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .msg{margin:12px 0 0;font-size:14.5px;font-weight:700;line-height:1.5;text-align:center;display:none}
+  .msg.show{display:block}
+  .msg.error{color:#B42318;background:#FEF3F2;border:1px solid #FBD5D0;border-radius:12px;padding:11px 12px}
+
+  /* ---------- result ---------- */
+  .result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 2px 0}
+  .result-head h2{margin:0;font-size:16px;color:var(--navy);letter-spacing:-.02em}
+  .result-head .cnt{font-size:13.5px;font-weight:700;color:var(--muted)}
+  .rcp{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0 0}
+  .rcp .no-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .rcp .lbl{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .rcp .no{
+    font-size:22px;font-weight:800;color:var(--navy);letter-spacing:.02em;line-height:1.25;
+    font-variant-numeric:tabular-nums;
+  }
+  .rcp dl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+  .rcp dt{font-size:12.5px;font-weight:700;color:var(--muted);margin:0}
+  .rcp dd{margin:0 0 0 6px;font-size:14.5px;font-weight:700;color:#3D4753}
+  .rcp .pair{display:flex;align-items:baseline}
+  .rcp .acts{display:flex;gap:8px;margin:12px 0 0}
+  .rcp .acts button{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    flex:1 1 0;min-height:46px;padding:10px 12px;border-radius:999px;
+    border:1.5px solid var(--blue-line);background:var(--blue-soft);color:var(--blue-deep);
+    font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+  }
+  .rcp .acts button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .rcp .acts button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  .badge{
+    display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:-.01em;
+    background:#EEF2FE;border:1px solid #D3DDFB;color:#23407C;white-space:nowrap;
+  }
+  .badge.done{background:#E9F7EE;border-color:#C6E7D2;color:#166B3A}
+  .badge.hold{background:#FFF6E6;border-color:#F5DFAF;color:#8A5B00}
+  .badge.cancel{background:#F4F5F7;border-color:#E1E4E9;color:#6B7280}
+
+  .state{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px 18px;margin:14px 0 0;text-align:center}
+  .state .ico{width:50px;height:50px;border-radius:50%;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .state .ico svg{width:26px;height:26px;stroke:var(--blue-deep);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .state h3{margin:0 0 6px;font-size:17.5px;color:var(--navy);letter-spacing:-.02em}
+  .state p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6}
+  .state.error .ico{background:#FEF3F2}
+  .state.error .ico svg{stroke:#B42318}
+  .state .tel{display:inline-flex;align-items:center;gap:7px;margin:14px 0 0;min-height:48px;padding:10px 20px;
+    border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:16px;font-weight:700;text-decoration:none}
+
+  .notice{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--blue-soft);border:1px solid var(--blue-line);
+    font-size:14px;color:#23407C;line-height:1.55}
+  .foot{margin:22px 2px 0;text-align:center;font-size:13px;color:#8794A1;line-height:1.6}
+
+  /* 인쇄용 */
+  .print-head{display:none}
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);
+    background:rgba(17,24,39,.92);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;
+    opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media print{
+    body{background:#fff;font-size:12pt}
+    .site-header,.card,.result-head,.foot,.notice,.toast,.acts,.no-print{display:none!important}
+    .wrap{padding:0;max-width:none}
+    .print-head{display:block;margin:0 0 14px;padding:0 0 10px;border-bottom:2px solid #0B2C4D}
+    .print-head .nm{font-size:14pt;font-weight:800;color:#0B2C4D}
+    .print-head .tt{font-size:11pt;font-weight:700;color:#33383D;margin-top:2px}
+    .print-head .dt{font-size:9.5pt;color:#5C6672;margin-top:4px}
+    .rcp{border:1px solid #C9D3E1;border-radius:8px;padding:12px 14px;margin:10px 0 0;break-inside:avoid;page-break-inside:avoid}
+    .rcp .no{font-size:16pt}
+    .rcp dl{border-top:1px solid #E3E8EE;margin-top:8px;padding-top:8px}
+    .badge{border:1px solid #9AA5B1;background:#fff!important;color:#111!important}
+    .state{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <div class="brand">
+      <span class="mark"><img src="./favicon-192.png" alt=""></span>
+      <span class="name">드림 종합법률세무사무소</span>
+    </div>
+    <h1>접수 조회</h1>
+    <p class="sub">성함과 연락처로 접수번호와 처리 상태를 확인합니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="formCard">
+    <div class="field">
+      <label for="qName">성함</label>
+      <input type="text" id="qName" autocomplete="name" enterkeyhint="next" maxlength="30" placeholder="신청하실 때 적은 성함">
+    </div>
+    <div class="field">
+      <label for="qTel">연락처</label>
+      <input type="tel" id="qTel" autocomplete="tel" inputmode="numeric" enterkeyhint="search" maxlength="20" placeholder="010-1234-5678">
+    </div>
+    <button class="send" id="qBtn" type="button">조회하기<span class="spin"></span></button>
+    <p class="msg" id="qMsg"></p>
+  </section>
+
+  <p class="notice" id="notice">
+    신청하실 때 적은 성함과 연락처를 그대로 넣어 주세요. 두 가지가 모두 맞아야 조회됩니다.
+  </p>
+
+  <div class="print-head" id="printHead">
+    <div class="nm">드림 종합법률세무사무소</div>
+    <div class="tt">상담 신청 접수 확인서</div>
+    <div class="dt" id="printMeta"></div>
+  </div>
+
+  <div id="resultWrap" hidden>
+    <div class="result-head">
+      <h2>조회 결과</h2>
+      <span class="cnt" id="resultCnt"></span>
+    </div>
+    <div id="resultList"></div>
+  </div>
+
+  <div id="empty" class="state" hidden>
+    <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></div>
+    <h3>조회되는 신청이 없습니다</h3>
+    <p>성함과 연락처를 다시 확인해 주세요.<br>접수번호가 기억나지 않으시면 사무실로 전화 주세요.</p>
+    <a class="tel" href="tel:0269568141">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
+      02-6956-8141
+    </a>
+  </div>
+
+  <div id="error" class="state error" hidden>
+    <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></div>
+    <h3>조회하지 못했습니다</h3>
+    <p>전화 신호가 약하거나 잠시 서버가 느릴 수 있습니다.<br>잠시 후 다시 조회해 주세요.</p>
+  </div>
+
+  <p class="foot">
+    드림 종합법률세무사무소 · 대표전화 02-6956-8141<br>
+    서울 성동구 왕십리로 58, 서울숲포휴 5층 518호
+  </p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'https://script.google.com/macros/s/AKfycbzIHHKEeQ4ggiGjLHcnDuzCrMxxxvX7e996xOqalvKPX7LkTvR6AuMO_wKf9dO3MhzARA/exec';
+  var MIN_GAP = 2000; // 같은 브라우저에서 연속 조회는 2초 간격
+
+  var qName = document.getElementById('qName');
+  var qTel = document.getElementById('qTel');
+  var qBtn = document.getElementById('qBtn');
+  var qMsg = document.getElementById('qMsg');
+  var notice = document.getElementById('notice');
+  var resultWrap = document.getElementById('resultWrap');
+  var resultList = document.getElementById('resultList');
+  var resultCnt = document.getElementById('resultCnt');
+  var emptyEl = document.getElementById('empty');
+  var errorEl = document.getElementById('error');
+  var toast = document.getElementById('toast');
+  var printHead = document.getElementById('printHead');
+  var printMeta = document.getElementById('printMeta');
+
+  var lastAt = 0;
+  var lastItems = [];
+  var busy = false;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function statusClass(s) {
+    s = String(s || '');
+    if (s.indexOf('완료') >= 0 || s.indexOf('종결') >= 0) return 'done';
+    if (s.indexOf('취소') >= 0 || s.indexOf('철회') >= 0) return 'cancel';
+    if (s.indexOf('보류') >= 0 || s.indexOf('대기') >= 0) return 'hold';
+    return '';
+  }
+  function maskTel(tel) {
+    var d = String(tel || '').replace(/[^0-9]/g, '');
+    if (d.length < 7) return '';
+    if (d.length === 11) return d.slice(0, 3) + '-****-' + d.slice(7);
+    return d.slice(0, 3) + '-***-' + d.slice(-4);
+  }
+  function nowStamp() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(showToast.t);
+    showToast.t = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+  }
+
+  function cardHtml(it, idx) {
+    var st = it.status || '접수';
+    return '<article class="rcp" data-no="' + esc(it.no) + '">' +
+      '<div class="no-line">' +
+        '<div><span class="lbl">접수번호</span><div class="no">' + esc(it.no || '-') + '</div></div>' +
+        '<span class="badge ' + statusClass(st) + '">' + esc(st) + '</span>' +
+      '</div>' +
+      '<dl>' +
+        '<div class="pair"><dt>접수시각</dt><dd>' + esc(it.at) + '</dd></div>' +
+        '<div class="pair"><dt>계산기</dt><dd>' + esc(it.calc || '직접 신청') + '</dd></div>' +
+      '</dl>' +
+      '<div class="acts no-print">' +
+        '<button type="button" data-act="copy" data-no="' + esc(it.no) + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>번호 복사</button>' +
+        '<button type="button" class="primary" data-act="print">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg>인쇄</button>' +
+      '</div>' +
+      '</article>';
+  }
+
+  function render(items) {
+    resultList.innerHTML = items.map(cardHtml).join('');
+    resultCnt.textContent = items.length + '건';
+    resultWrap.hidden = false;
+    emptyEl.hidden = true;
+    errorEl.hidden = true;
+    notice.hidden = true;
+    printMeta.textContent = '성함 ' + (qName.value || '').trim() + ' · 연락처 ' + maskTel(qTel.value) + ' · 출력 ' + nowStamp();
+    printHead.style.display = '';
+  }
+
+  function showEmpty() {
+    resultWrap.hidden = true;
+    resultList.innerHTML = '';
+    errorEl.hidden = true;
+    emptyEl.hidden = false;
+    notice.hidden = true;
+    printHead.style.display = 'none';
+  }
+
+  function showErrorBox() {
+    resultWrap.hidden = true;
+    emptyEl.hidden = true;
+    errorEl.hidden = false;
+  }
+
+  function setBusy(state) {
+    busy = state;
+    qBtn.disabled = state;
+    if (state) qBtn.classList.add('loading');
+    else qBtn.classList.remove('loading');
+  }
+
+  function lookup() {
+    var nm = (qName.value || '').trim();
+    var tl = (qTel.value || '').trim();
+    if (!nm) { qMsg.textContent = '성함을 넣어 주세요.'; qMsg.classList.add('show'); qName.focus(); return; }
+    if (String(tl).replace(/[^0-9]/g, '').length < 7) {
+      qMsg.textContent = '연락처를 정확히 넣어 주세요.'; qMsg.classList.add('show'); qTel.focus(); return;
+    }
+    var now = Date.now();
+    if (now - lastAt < MIN_GAP) {
+      qMsg.textContent = '잠시 후 다시 조회해 주세요.'; qMsg.classList.add('show');
+      setTimeout(function () { qMsg.classList.remove('show'); }, 1400);
+      return;
+    }
+    lastAt = now;
+    qMsg.classList.remove('show');
+    setBusy(true);
+
+    var url = API + '?action=lookup&name=' + encodeURIComponent(nm) + '&tel=' + encodeURIComponent(tl) + '&t=' + now;
+
+    fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var data;
+        try { data = JSON.parse(txt); } catch (e) { throw new Error('parse'); }
+        if (!data || data.ok !== true) throw new Error('server');
+        lastItems = data.items || [];
+        if (!lastItems.length) showEmpty();
+        else render(lastItems);
+      })
+      .catch(function () { showErrorBox(); })
+      .then(function () { setBusy(false); });
+  }
+
+  qBtn.addEventListener('click', lookup);
+  qName.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); qTel.focus(); } });
+  qTel.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lookup(); } });
+  errorEl.addEventListener('click', function () { lookup(); });
+
+  resultList.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'print') {
+      window.print();
+      return;
+    }
+    if (act === 'copy') {
+      var no = btn.getAttribute('data-no') || '';
+      copyText(no, btn);
+    }
+  });
+
+  function copyText(text, btn) {
+    function done() {
+      showToast('접수번호 ' + text + ' 를 복사했습니다');
+      if (btn) { var t = btn.innerHTML; btn.innerHTML = '복사됨'; setTimeout(function () { btn.innerHTML = t; }, 1200); }
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done(); else showToast('복사하지 못했습니다. 길게 눌러 복사해 주세요.');
+      } catch (err) {
+        showToast('복사하지 못했습니다. 길게 눌러 복사해 주세요.');
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+})();
+</script>
+</body>
+</html>

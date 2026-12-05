@@ -124,6 +124,13 @@
     padding:4px 10px;border-radius:999px;background:#F1F4FA;border:1px solid #E1E7F2;
     font-size:12.5px;font-weight:700;color:#41597A;
   }
+  .badge{
+    display:inline-block;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:800;
+    letter-spacing:-.01em;background:#EEF2FE;border:1px solid #D3DDFB;color:#23407C;white-space:nowrap;
+  }
+  .badge.done{background:#E9F7EE;border-color:#C6E7D2;color:#166B3A}
+  .badge.hold{background:#FFF6E6;border-color:#F5DFAF;color:#8A5B00}
+  .badge.cancel{background:#F4F5F7;border-color:#E1E4E9;color:#6B7280}
   .card .who{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .card .who .name{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
   .card .who .tel{
@@ -320,6 +327,13 @@
     var t = String(tel || '').replace(/[^0-9+]/g, '');
     return t ? 'tel:' + t : '';
   }
+  function statusClass(s) {
+    s = String(s || '');
+    if (s.indexOf('완료') >= 0 || s.indexOf('종결') >= 0) return 'done';
+    if (s.indexOf('취소') >= 0 || s.indexOf('철회') >= 0) return 'cancel';
+    if (s.indexOf('보류') >= 0 || s.indexOf('대기') >= 0) return 'hold';
+    return '';
+  }
 
   function cardHtml(it) {
     var tel = esc(it.tel);
@@ -340,9 +354,12 @@
       ? '<details><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>계산 결과 보기</summary><div class="res">' + esc(it.result) + '</div></details>'
       : '';
 
+    var st = it.status || '접수';
+
     return '<article class="card">' +
       '<div class="top"><span class="ids">' +
       (it.no ? '<span class="no" title="접수번호">' + esc(it.no) + '</span>' : '') +
+      '<span class="badge ' + statusClass(st) + '">' + esc(st) + '</span>' +
       '<span class="tag">' + esc(it.calc || '직접 신청') + '</span></span>' +
       '<span class="when">' + esc(it.at) + '</span></div>' +
       who + msg + res +
