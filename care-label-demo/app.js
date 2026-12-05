@@ -15,7 +15,7 @@
     labelWidthMm: 40,
     labelHeightMm: 60,
     dpi: 305,
-    defaultLang: 'en',
+    defaultLang: 'ko',
     defaultStyle: 'MXRSG201',
     defaultColor: '16',
     defaultSize: '095',
