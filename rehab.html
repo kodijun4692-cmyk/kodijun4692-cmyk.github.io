@@ -301,7 +301,7 @@
   }
   .alert b{color:#5E3810}
 
-  /* ---------- 상담 신청 CTA (계산기 4종 공통) ---------- */
+  /* ---------- 상담 신청 CTA (계산기 5종 공통) ---------- */
   .cta{margin:6px 0 0}
   @keyframes ctaTwinkle{
     0%,100%{color:#C93B3B;text-shadow:0 0 0 rgba(201,59,59,0);box-shadow:0 0 0 0 rgba(201,59,59,.28)}
@@ -373,7 +373,7 @@
   }
   @media print{.float-cta{display:none}body{padding-bottom:0}}
 
-  /* ---------- 계산기 4종 이동 ---------- */
+  /* ---------- 계산기 5종 이동 ---------- */
   .calc-switch{
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
     background:#fff;border:1px solid var(--line);border-radius:15px;padding:7px;
@@ -393,14 +393,14 @@
   .calc-switch a:hover{background:#F7F9FC;color:var(--navy)}
   .calc-switch a[aria-current="page"]{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(14,29,52,.24)}
   .calc-switch a[aria-current="page"] .n{background:var(--gold);color:var(--navy)}
-  /* 계산기 메뉴 4종(3.3% 원천징수 포함) */
-  .calc-switch.is-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  /* 계산기 메뉴 5종(일용직·4대보험 포함) */
+  .calc-switch.is-5{grid-template-columns:repeat(5,minmax(0,1fr))}
   @media (max-width:430px){
-    .calc-switch.is-4 a{
-      font-size:11px;min-height:72px;padding:8px 3px;letter-spacing:-.05em;line-height:1.3;
+    .calc-switch.is-5 a{
+      font-size:10.5px;min-height:74px;padding:8px 2px;letter-spacing:-.05em;line-height:1.3;
       white-space:normal;word-break:keep-all;
     }
-    .calc-switch.is-4 a .n{width:19px;height:19px;font-size:11px}
+    .calc-switch.is-5 a .n{width:18px;height:18px;font-size:10.5px}
   }
   @media (max-width:400px){
     .calc-switch a{font-size:12.5px;min-height:58px;padding:7px 4px;letter-spacing:-.04em;white-space:nowrap}
@@ -622,11 +622,12 @@
 
 <main class="wrap">
 
-  <nav class="calc-switch is-4" aria-label="계산기 바로가기">
+  <nav class="calc-switch is-5" aria-label="계산기 바로가기">
     <a href="./?tab=1"><span class="n" aria-hidden="true">1</span>개인·법인 소득세</a>
     <a href="./?tab=2"><span class="n" aria-hidden="true">2</span>법인설립 공과금</a>
     <a href="rehab.html" aria-current="page"><span class="n" aria-hidden="true">3</span>개인회생 탕감</a>
     <a href="tax33.html"><span class="n" aria-hidden="true">4</span>3.3% 원천징수</a>
+    <a href="labor.html"><span class="n" aria-hidden="true">5</span>일용직·4대보험</a>
   </nav>
 
   <section class="hero">
