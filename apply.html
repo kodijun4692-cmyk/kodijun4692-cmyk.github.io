@@ -262,7 +262,7 @@
 
     <div class="field">
       <label for="msg">상담 내용</label>
-      <textarea id="msg" name="msg" maxlength="800" placeholder="예) 등기 상담, 세무 상담, 법인 설립"></textarea>
+      <textarea id="msg" name="msg" maxlength="800" placeholder="예) 기장"></textarea>
     </div>
 
     <div class="hp-wrap" aria-hidden="true">
@@ -501,7 +501,18 @@
     if (el) el.checked = true;
   })();
 
-  /* 상담 내용 예시는 짧게 고정 */
+  /* ── 상담 종류에 따라 상담 내용 예시를 한 단어로 보여 준다 ── */
+  var MSG_PH = { '송무': '예) 소송', '세무': '예) 기장', '등기': '예) 법인 설립', '회생': '예) 개인회생' };
+  function syncMsgPlaceholder(){
+    var k = pickedKind();
+    msgEl.setAttribute('placeholder', MSG_PH[k] || '예) 기장');
+  }
+  (function(){
+    Array.prototype.slice.call(document.querySelectorAll('input[name="kind"]')).forEach(function(r){
+      r.addEventListener('change', syncMsgPlaceholder);
+    });
+    syncMsgPlaceholder();
+  })();
 
   /* ── 상담 가능 시간: 오전 / 오후 / 기타(직접 입력) ── */
   function pickedAvail(){
