@@ -122,7 +122,11 @@
   .hp-wrap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
   /* ---------- submit ---------- */
-  .pre-line{margin:16px 0 0;text-align:center;font-size:14px;font-weight:700;color:#41597A}
+  .consent{display:flex;gap:9px;align-items:flex-start;margin:4px 0 10px;padding:12px 14px;border:1px solid #E3EAF3;border-radius:12px;background:#F7FAFF;font-size:13px;line-height:1.5;color:#33465C;cursor:pointer}
+  .consent input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:#2B5CE0}
+  .consent small{display:block;margin-top:3px;color:#5D6E80;font-size:12px;line-height:1.45}
+  .consent.err{border-color:#E05B5B;background:#FFF6F6}
+    .pre-line{margin:16px 0 0;text-align:center;font-size:14px;font-weight:700;color:#41597A}
   .send{
     display:flex;align-items:center;justify-content:center;gap:8px;
     width:100%;min-height:62px;margin:8px 0 0;padding:14px 20px;border:0;border-radius:999px;
@@ -210,6 +214,11 @@
       <input type="text" id="hp" name="hp" tabindex="-1" autocomplete="off">
     </div>
 
+    <label class="consent" id="consentWrap">
+      <input type="checkbox" id="consent" required>
+      <span>개인정보 수집·이용에 동의합니다 (필수)<br><small>성함·연락처·상담 내용을 상담 목적으로만 사용하고, 상담 종료 후 3년간 보관한 뒤 파기합니다.</small></span>
+    </label>
+
     <p class="pre-line">계산 결과는 신청하실 때만 전달됩니다</p>
     <button type="submit" class="send" id="sendBtn">
       <span class="spin" aria-hidden="true"></span>
@@ -255,6 +264,8 @@
   var nameEl = $('name'), telEl = $('tel'), msgEl = $('msg'), hpEl = $('hp');
   var btn = $('sendBtn'), label = $('sendLabel'), msgBox = $('msgBox');
   var doneBox = $('doneBox');
+  var consentEl = $('consent');
+  var consentWrap = $('consentWrap');
   var from = null;
 
   /* ── 계산기에서 넘어온 값(계산기 이름 + 계산 결과) ──
@@ -362,6 +373,13 @@
     if (!name){ showError('성함을 적어 주세요.'); nameEl.focus(); return; }
     if (digits(tel).length < 9){ showError('연락처를 정확히 적어 주세요.'); telEl.focus(); return; }
     if (hpEl.value){ /* 허니팟에 걸리면 조용히 끝낸다 */ return; }
+    if (consentEl && !consentEl.checked){
+      consentWrap.classList.add('err');
+      showError('개인정보 수집·이용 동의에 체크해 주세요.');
+      consentEl.focus();
+      return;
+    }
+    consentWrap.classList.remove('err');
 
     var payload = {
       no: makeReceiptNo(),
