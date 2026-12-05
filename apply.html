@@ -146,13 +146,16 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .msg{margin:12px 0 0;font-size:15px;font-weight:700;line-height:1.5;text-align:center;display:none}
   .msg.show{display:block}
+  .msg.info{color:#2B4B8F;background:#EEF4FF;border:1px solid #D6E2F8;border-radius:12px;padding:11px 12px;font-weight:600}
   .msg.error{color:#B42318;background:#FEF3F2;border:1px solid #FBD5D0;border-radius:12px;padding:11px 12px}
   .privacy{margin:14px 2px 0;font-size:13.5px;color:var(--muted);line-height:1.55;text-align:center}
 
   /* ---------- done ---------- */
-  .done{display:none;text-align:center;padding:26px 18px 18px}
-  .done .rcp{display:inline-block;margin:2px 0 10px;padding:8px 14px;border-radius:999px;background:#EEF4FF;color:#2B4B8F;font-size:14px;letter-spacing:.02em}
-  .done .rcp b{font-weight:800;letter-spacing:.06em}
+  .done{display:none;text-align:center;padding:30px 18px 20px}
+  .done .hint-ok{display:inline-block;margin:0 0 10px;padding:5px 12px;border-radius:999px;background:#E8F5EC;color:#1E7C3F;font-size:13px;font-weight:800;letter-spacing:.01em}
+  .done .rcp{display:block;margin:0 auto 14px;padding:12px 16px;border-radius:14px;background:#EEF4FF;border:1px solid #D6E2F8;color:#2B4B8F;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.4}
+  .done .rcp .rcp-lb{display:block;margin:0 0 3px;font-size:12.5px;font-weight:700;color:#5B77A8;letter-spacing:.01em}
+  .done .rcp b{display:block;font-size:22px;font-weight:800;letter-spacing:.04em;line-height:1.3;color:#1E3F7F;word-break:break-all}
   .done .rcp-acts{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}
   .done .act{flex:0 1 auto;padding:10px 16px;border:1px solid #C9D8EE;border-radius:999px;background:#fff;color:#2B4B8F;font-size:14px;font-weight:600;cursor:pointer}
   .done .act:active{background:#EEF4FF}
@@ -164,12 +167,16 @@
     .brand .name{display:inline !important;color:#000 !important}
     .brand{margin-bottom:6px}
     .done .rcp{background:none;border:1px solid #999;color:#000;font-size:18px;padding:10px 16px}
+    .done .rcp .rcp-lb{color:#000;font-size:12.5px}
+    .done .rcp b{color:#000;font-size:20px}
   }
   .done.show{display:block}
-  .done .ico{width:56px;height:56px;border-radius:50%;background:#E8F5EC;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
-  .done .ico svg{width:30px;height:30px;stroke:#1E7C3F}
-  .done h2{margin:0 0 8px;font-size:22px;color:var(--navy);letter-spacing:-.02em}
+  .done .ico{width:64px;height:64px;border-radius:50%;background:#E8F5EC;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .done .ico svg{width:34px;height:34px;stroke:#1E7C3F;stroke-width:2.8}
+  .done h2{margin:0 0 10px;font-size:27px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.3}
   .done p{margin:0 0 6px;font-size:16px;color:var(--muted);line-height:1.6}
+  .done .done-help{margin:16px 0 0;font-size:13.5px;color:var(--muted);line-height:1.65;word-break:keep-all}
+  .done .done-help a{color:#2B4B8F;font-weight:700;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap}
   .done .tel{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;min-height:56px;padding:12px 22px;
     border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--ink);
     font-size:18px;font-weight:700;text-decoration:none}
@@ -242,9 +249,10 @@
 
   <section class="card done" id="doneBox" aria-live="polite">
     <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5l5 5 10-10.5"/></svg></div>
+    <span class="hint-ok">접수 완료</span>
     <h2>접수되었습니다</h2>
-    <p class="rcp">접수번호 <b id="rcpNo">-</b></p>
-    <p>남겨주신 번호로 확인 후 연락드리겠습니다.</p>
+    <p class="rcp"><span class="rcp-lb">접수번호</span><b id="rcpNo">-</b></p>
+    <p>이 화면을 닫으셔도 접수는 그대로 남습니다.<br>남겨주신 번호로 확인 후 연락드리겠습니다.</p>
     <a class="tel" href="tel:0269568141">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.9" y="3.2" width="11" height="17.4" rx="2.9"/><path d="M18.2 9.3a3.5 3.5 0 0 1 0 5.4"/><path d="M20.7 6.3a7.7 7.7 0 0 1 0 11.4"/></svg>
       02-6956-8141
@@ -253,6 +261,7 @@
       <button type="button" class="act" id="copyBtn">접수번호 복사</button>
       <button type="button" class="act" id="printBtn">접수번호 인쇄</button>
     </div>
+    <p class="done-help">나중에 확인하실 때는 계산기 사이트 아래 <a href="check.html">접수 조회</a>에서 성함과 연락처로 찾으실 수 있습니다.</p>
     <div><a class="back" href="./">계산기로 돌아가기</a></div>
   </section>
 
@@ -353,10 +362,14 @@
       btn.classList.add('loading');
       btn.disabled = true;
       label.textContent = '보내는 중…';
+      msgBox.textContent = '접수 처리 중입니다. 잠시만 기다려 주세요.';
+      msgBox.className = 'msg show info';
     } else {
       btn.classList.remove('loading');
       btn.disabled = false;
       label.textContent = '상담 신청 보내기';
+      msgBox.textContent = '';
+      msgBox.className = 'msg';
     }
   }
 
@@ -428,7 +441,7 @@
       try{ $('rcpNo').textContent = payload.no; }catch(err){}
       doneBox.classList.add('show');
       try{ gtag('event', 'apply_submit', { calc: payload.calc }); }catch(err){}
-      window.scrollTo(0, 0);
+      try{ doneBox.scrollIntoView({ block: 'start' }); }catch(err){ window.scrollTo(0, 0); }
     }, function(){
       setLoading(false);
       showError('전송에 실패했습니다. 잠시 후 다시 시도해 주시거나 02-6956-8141로 연락 주세요.');
