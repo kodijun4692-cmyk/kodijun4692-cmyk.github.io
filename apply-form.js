@@ -37,6 +37,12 @@
   function showError(text) {
     msgBox.textContent = text;
     msgBox.className = 'af-msg show';
+    /* 안내는 버튼 바로 위에 있다. 화면 밖이면 보이는 자리로 당겨 온다. */
+    try { msgBox.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+  function fail(text, el) {
+    showError(text);
+    if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
   }
   function clearError() {
     msgBox.textContent = '';
@@ -68,21 +74,19 @@
     var kind = pickedKind();
     var msg = msgEl.value.trim();
 
-    if (!name) { showError('성함이나 상호를 적어 주세요.'); nameEl.focus(); return; }
-    if (!contact) { showError('연락처를 적어 주세요.'); contactEl.focus(); return; }
+    if (!name) { fail('성함이나 상호를 적어 주세요.', nameEl); return; }
+    if (!contact) { fail('연락처를 적어 주세요.', contactEl); return; }
     if (!okContact(contact)) {
-      showError('연락처를 정확히 적어 주세요. 전화번호나 이메일 주소를 적어 주시면 됩니다.');
-      contactEl.focus();
+      fail('연락처를 정확히 적어 주세요. 전화번호나 이메일 주소를 적어 주시면 됩니다.', contactEl);
       return;
     }
-    if (!kind) { showError('문의 종류를 골라 주세요.'); return; }
-    if (!msg) { showError('문의 내용을 적어 주세요.'); msgEl.focus(); return; }
+    if (!kind) { fail('문의 종류를 골라 주세요.', null); return; }
+    if (!msg) { fail('문의 내용을 적어 주세요.', msgEl); return; }
     /* 허니팟: 사람에게는 보이지 않는 칸. 채워졌으면 조용히 끝낸다. */
     if (hpEl.value) return;
     if (!consentEl.checked) {
       consentWrap.classList.add('err');
-      showError('개인정보 수집·이용에 동의해 주세요.');
-      consentEl.focus();
+      fail('개인정보 수집·이용에 동의해 주세요.', consentEl);
       return;
     }
 
