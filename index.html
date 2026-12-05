@@ -341,6 +341,13 @@
   .radio-card input:focus-visible + .body{outline:2px solid var(--blue);outline-offset:2px}
   .radio-card .t{display:block;font-size:18.5px;font-weight:700;color:#2E3238;line-height:1.4}
   .radio-card .d{display:block;font-size:16px;color:#5C6672;margin-top:4px;line-height:1.6;word-break:keep-all}
+  .filing-note{margin:0 0 10px;font-size:16.5px;font-weight:600;color:#39445A;line-height:1.6;word-break:keep-all}
+  .filing-card{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    border:1.5px solid #E3E8EE;border-radius:13px;padding:15px 16px;background:#fff;
+  }
+  .filing-card .fc-t{font-size:17px;font-weight:700;color:#2E3238;line-height:1.45;word-break:keep-all}
+  .filing-card .fc-v{flex:0 0 auto;font-size:18.5px;font-weight:700;color:var(--blue);letter-spacing:-.02em;white-space:nowrap}
 
   .check{display:flex;align-items:flex-start;gap:11px;margin-top:14px}
   .check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue-deep);flex:0 0 auto}
@@ -1059,12 +1066,12 @@
       </div>
 
       <div class="field">
-        <div class="field-head"><label>등기 신청 방식 <span class="badge" style="background:#FFFFFF;color:#2E3238;margin-left:4px">최초 설립 · 방문 서면 기본</span></label></div>
-        <div class="segmented" role="radiogroup" aria-label="등기 신청 방식">
-          <label><input type="radio" name="filing" value="visit" checked><span>방문 서면<br>3만 5천 원</span></label>
-          <label><input type="radio" name="filing" value="electronic"><span>전자신청<br>2만 원</span></label>
+        <div class="field-head"><label>최초 설립 등기 신청 방식</label></div>
+        <p class="filing-note">최초 설립은 방문 접수만 가능합니다.</p>
+        <div class="filing-card">
+          <span class="fc-t">전자표준양식(e-Form) 작성 → 방문 제출</span>
+          <span class="fc-v">2만 8천 원</span>
         </div>
-        <p class="addr-hint" style="margin-top:8px">설립등기 신청수수료는 <b>전자표준양식(e-Form) 28,000원</b>, 방문 서면 35,000원, 전자신청 20,000원입니다. 실무에서는 전자표준양식과 방문 서면이 많이 쓰입니다.</p>
       </div>
     </div>
 
@@ -1088,7 +1095,7 @@
       <ul>
         <li>등록면허세는 자본금의 0.4%에 최소 세액 112,500원을 적용합니다(지방세법 제28조). 과밀억제권역 설립은 3배인 1.2%, 최소 세액 337,500원입니다.</li>
         <li>지방교육세는 등록면허세의 20%를 더합니다(지방세법 제151조).</li>
-        <li>등기신청수수료는 전자신청 20,000원, 방문 서면신청 35,000원입니다(등기사항증명서 등 수수료규칙).</li>
+        <li>등기신청수수료는 최초 설립 기준 방문 접수입니다. 전자표준양식(e-Form)으로 작성해 가면 28,000원, 서면 신청서로 접수하면 35,000원입니다(등기사항증명서 등 수수료규칙 제5조의3 제1항, 제5조의5 제5항). 최초 설립은 전자신청이 되지 않습니다.</li>
         <li>설립등기 자체에는 인지세가 없습니다. 실물 주권을 발행할 때만 1통당 400원(인지세법 제3조 제1항 제9호)이 부과되며, 전자등록주식이나 주권 불소지 신고 시에는 과세되지 않습니다.</li>
         <li>법무사 보수, 정관 공증료, 잔액증명 수수료, 인감·도장 비용은 공과금에 포함되지 않아 제외했습니다.</li>
         <li>자본금이 2,812만 5,000원 이하이면 최소 세액이 적용되어 자본금을 낮춰도 세액이 줄지 않습니다.</li>
@@ -1159,6 +1166,7 @@ var CALC = (function () {
     minTax: 112500,
     minTaxOverpop: 337500,
     eduRate: 0.20,
+    feeEForm: 28000,
     feeElectronic: 20000,
     feeVisit: 35000
     // 설립등기 자체에는 인지세가 없습니다(인지세법 제3조①9호는 실물 주권 1통당 400원만 규정,
@@ -1457,7 +1465,7 @@ var CALC = (function () {
     var taxRate = Math.floor(capital * rate);
     var regTax = Math.max(minTax, taxRate);
     var eduTax = Math.floor(regTax * REG.eduRate);
-    var fee = opts.eFiling === false ? REG.feeVisit : REG.feeElectronic;
+    var fee = opts.eForm ? REG.feeEForm : (opts.eFiling === false ? REG.feeVisit : REG.feeElectronic);
 
     return {
       capital: capital,
@@ -2071,17 +2079,12 @@ var CALC = (function () {
     var el = document.querySelector('input[name="region"]:checked');
     return el ? el.value : 'over';
   }
-  function filingValue() {
-    var el = document.querySelector('input[name="filing"]:checked');
-    return el ? el.value : 'electronic';
-  }
 
   function renderTab2() {
     var capital = capitalField.value;   // 원 단위
     var region = regionValue();
     var overpop = region === 'over';
     var excluded = excludeCheck.checked;
-    var eFiling = filingValue() === 'electronic';
 
     excludeWrap.style.display = overpop ? '' : 'none';
     if (!overpop) excludeCheck.checked = false;
@@ -2089,7 +2092,7 @@ var CALC = (function () {
     var r = CALC.calcRegistration(capital, {
       overpop: overpop,
       excludedIndustry: excluded,
-      eFiling: eFiling
+      eForm: true
     });
 
     var regionLabel = r.overpop ? '과밀억제권역 · 3배 중과' : (overpop ? '과밀억제권역 · 중과 제외 업종' : '과밀억제권역 외');
@@ -2112,7 +2115,7 @@ var CALC = (function () {
       note = '등록면허세는 자본금 ' + compact(capital) + '의 ' + (r.multiplier === 3 ? '1.2%' : '0.4%') + '로 계산되었습니다.';
     }
 
-    var alt = CALC.calcRegistration(capital, { overpop: !overpop, excludedIndustry: false, eFiling: eFiling });
+    var alt = CALC.calcRegistration(capital, { overpop: !overpop, excludedIndustry: false, eForm: true });
     var diffText = '';
     if (overpop && !excluded) {
       diffText = '<span>과밀억제권역 외 설립 시 <b>' + won(alt.total) + '</b></span><span>차액 <b>' + won(r.total - alt.total) + '</b></span>';
@@ -2134,7 +2137,7 @@ var CALC = (function () {
       : '과밀억제권역 외';
     setCta(ctaForm2, '법인설립 계산기',
       '[법인설립 공과금] 자본금 ' + won(capital) + ' / ' + regionText +
-      ' / ' + (eFiling ? '전자등기' : '방문등기') +
+      ' / 방문 접수(e-Form)' +
       ' / 공과금 합계 ' + won(r.total));
 
     warnBox2.innerHTML = '';
@@ -2251,9 +2254,6 @@ var CALC = (function () {
     });
   });
   excludeCheck.addEventListener('change', renderAll);
-  Array.prototype.forEach.call(document.querySelectorAll('input[name="filing"]'), function (el) {
-    el.addEventListener('change', renderAll);
-  });
   Array.prototype.forEach.call(document.querySelectorAll('[data-capital]'), function (btn) {
     btn.addEventListener('click', function () {
       capitalField.set(Number(btn.getAttribute('data-capital')));
