@@ -65,7 +65,7 @@
         <p class="hero-lead">민·형사 송무, 세무 신고·기장, 법인 설립 등기, 개인회생·파산 신청 안내, 부동산 중개사고·임대차 분쟁까지. 상담할 곳을 나누지 않아도 되도록 한 사무실에서 봅니다.</p>
         <div class="cta">
           <a class="btn btn-solid" href="tel:02-6956-8141">전화 상담 02-6956-8141</a>
-          <a class="btn btn-line" href="/calc/apply.html">상담 신청</a>
+          <a class="btn btn-line" href="#apply">상담 신청서 쓰기</a>
         </div>
         <ul class="hero-facts">
           <li><span>변호사</span>김치현</li>
@@ -76,6 +76,45 @@
       <figure class="hero-fig">
         <img src="./assets/consult-room.jpg" alt="드림종합법률세무사무소 상담실" width="720" height="960" fetchpriority="high">
       </figure>
+    </div>
+  </section>
+
+  <!-- 1-2. 진행 절차 — 계단식 4단 -->
+  <section class="flow" id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-label">진행 절차</p>
+        <h2>네 단계로 진행합니다</h2>
+        <p class="sec-desc">어디까지 진행됐는지 한눈에 보이도록 단계를 나눠 두었습니다. 사안에 따라 기간과 순서는 달라질 수 있습니다.</p>
+      </div>
+
+      <ol class="flow-steps">
+        <li class="flow-step">
+          <span class="fs-no">01</span>
+          <h3>상담 신청</h3>
+          <p>온라인 신청서나 전화로 내용을 남겨 주세요.</p>
+        </li>
+        <li class="flow-step">
+          <span class="fs-no">02</span>
+          <h3>사건·자료 검토</h3>
+          <p>담당 변호사·세무 실장이 자료를 확인합니다.</p>
+        </li>
+        <li class="flow-step">
+          <span class="fs-no">03</span>
+          <h3>진행</h3>
+          <p>신고·등기·소송 등 필요한 절차를 진행합니다.</p>
+        </li>
+        <li class="flow-step">
+          <span class="fs-no">04</span>
+          <h3>마무리</h3>
+          <p>처리 결과와 남은 일을 안내해 드립니다.</p>
+        </li>
+      </ol>
+
+      <div class="flow-cta">
+        <a class="btn btn-solid" href="#apply">상담 신청서 쓰기</a>
+        <p class="flow-note">온라인 신청서로 접수합니다 · 상담은 유료이며 비용은 상담 전에 안내드립니다.</p>
+      </div>
     </div>
   </section>
 
@@ -184,11 +223,88 @@
         <p class="ars"><span>#1 송무</span><span>#2 세무</span><span>#3 등기</span><span>#4 회생</span><span>#5 안내</span></p>
         <div class="cta cta-band">
           <a class="btn btn-white" href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
-          <a class="btn btn-outline" href="/calc/apply.html">상담 신청서 작성</a>
+          <a class="btn btn-outline" href="#apply">상담 신청서 작성</a>
         </div>
         <p class="cband-note">상담 시간 평일 09:30~18:00 · 상담 내용은 상담 목적에만 사용합니다.</p>
       </div>
     </div>
+  </section>
+
+  <!-- 상담 신청서 — 접수는 기존 드림 상담 접수 시트(Apps Script)로 보냅니다 -->
+  <section class="apply" id="apply">
+    <div class="wrap apply-in">
+      <div class="apply-head">
+        <p class="sec-label">상담 신청서</p>
+        <h2>적어 주시면<br>확인해서 연락드립니다</h2>
+        <p class="apply-lead">사건이나 거래의 내용, 궁금한 점을 적어 주시면 확인한 뒤 필요한 절차와 준비할 서류를 안내해 드립니다. 급하시면 전화가 가장 빠릅니다.</p>
+        <dl class="apply-facts">
+          <div><dt>전화</dt><dd><a href="tel:02-6956-8141">02-6956-8141</a> · ARS #1 송무 #2 세무 #3 등기 #4 회생</dd></div>
+          <div><dt>카카오톡</dt><dd><a href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener">1:1 상담</a> · 평일 09:30~18:00</dd></div>
+          <div><dt>답변</dt><dd>신청서를 확인한 뒤 남겨 주신 연락처로 연락드립니다.</dd></div>
+        </dl>
+        <p class="apply-note">상담은 유료이며, 상담료와 진행 비용은 상담 전에 먼저 안내드립니다.</p>
+      </div>
+
+      <div class="af-slot">
+        <form class="af-card" id="applyForm" novalidate>
+          <p class="af-title">상담 신청서</p>
+          <p class="af-sub">필수 항목만 적으시면 됩니다. 확인한 뒤 연락드립니다.</p>
+
+          <div class="af-field">
+            <label for="afName">성함 또는 상호 <em>필수</em></label>
+            <input type="text" id="afName" name="name" maxlength="40" autocomplete="name" enterkeyhint="next" placeholder="예) 홍길동 / ○○상회">
+          </div>
+
+          <div class="af-field">
+            <label for="afContact">연락처 <em>필수</em></label>
+            <input type="text" id="afContact" name="contact" maxlength="40" autocomplete="tel" enterkeyhint="next" placeholder="전화번호 또는 이메일 주소">
+            <p class="af-hint">회신받으실 전화번호나 이메일 주소를 적어 주세요.</p>
+          </div>
+
+          <div class="af-field">
+            <span class="af-label" id="afKindLabel">문의 종류 <em>필수</em></span>
+            <div class="af-chips" role="radiogroup" aria-labelledby="afKindLabel">
+              <label><input type="radio" name="kind" value="세무 상담"><span>세무 상담</span></label>
+              <label><input type="radio" name="kind" value="법률 상담"><span>법률 상담</span></label>
+              <label><input type="radio" name="kind" value="법인 설립·전환"><span>법인 설립·전환</span></label>
+              <label><input type="radio" name="kind" value="개인회생·파산"><span>개인회생·파산</span></label>
+              <label><input type="radio" name="kind" value="기타"><span>기타</span></label>
+            </div>
+          </div>
+
+          <div class="af-field">
+            <label for="afMsg">문의 내용 <em>필수</em></label>
+            <textarea id="afMsg" name="msg" rows="5" maxlength="800" placeholder="예) 개인사업자 기장을 맡기고 싶습니다. 지금은 직접 신고하고 있습니다."></textarea>
+          </div>
+
+          <div class="af-hp" aria-hidden="true">
+            <label for="afHp">홈페이지 주소</label>
+            <input type="text" id="afHp" name="hp" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="af-consent" id="afConsentWrap">
+            <input type="checkbox" id="afConsent">
+            <span>개인정보 수집·이용에 동의합니다 <em>필수</em>
+              <small>수집·이용자: 드림종합법률세무사무소(변호사 김치현)<br>수집 항목: 성함 또는 상호, 연락처, 문의 종류·내용<br>이용 목적: 상담 접수 및 상담 진행<br>보유 기간: 상담 종료 후 3년<br>접수 내용은 Google 스프레드시트에 저장되고(국외 이전), 사이트·접수 관리는 어센트플랜 주식회사에 위탁합니다.<br>동의를 거부하실 수 있으며, 거부하시면 상담 신청이 제한됩니다.</small>
+            </span>
+          </label>
+          <p class="af-privacy">자세한 내용은 <a href="/calc/privacy" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하실 수 있습니다.</p>
+
+          <p class="af-msg" id="afMsgBox" role="alert"></p>
+
+          <button type="submit" class="af-send" id="afSend">상담 신청 보내기</button>
+          <p class="af-fine">보내주신 내용은 상담 목적으로만 사용합니다.</p>
+        </form>
+
+        <div class="af-done" id="afDone" hidden aria-live="polite">
+          <p class="af-done-mark" aria-hidden="true">✓</p>
+          <p class="af-done-title">상담 신청이 접수되었습니다</p>
+          <p class="af-done-no"><span>접수번호</span><b id="afNo">-</b></p>
+          <p class="af-done-body">남겨 주신 연락처로 확인한 뒤 연락드리겠습니다.<br>급하시면 대표전화 <a href="tel:02-6956-8141">02-6956-8141</a>로 연락 주세요.</p>
+        </div>
+      </div>
+    </div>
+    <script src="/apply-form.js" defer></script>
   </section>
 
 </main>
