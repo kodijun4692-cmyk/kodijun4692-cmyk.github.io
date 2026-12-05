@@ -855,7 +855,7 @@
 
       <div class="field" id="payField">
         <div class="field-head">
-          <label for="payInput">대표자 월 급여</label>
+          <label for="payInput">법인 대표자 월 급여</label>
           <span class="hint">법인 전환 시 대표에게<br>지급하는 월 보수</span>
         </div>
         <div class="input-line">
@@ -1254,6 +1254,130 @@ var CALC = (function () {
     };
   }
 
+  /* ====================================================================
+     지역가입자 건강보험료 — 소득분 + 재산분(전월세 포함) 참고 계산
+     적용 기준: 2026년 1월 1일 시행분. 화면에는 '참고용 추정'으로만 표시한다.
+
+     근거(2026-12-05 확인)
+     [1] 건강보험료율 7.19%
+         「국민건강보험법 시행령」 제44조①(1만분의 719, 2025.12.23 개정·2026.1.1 시행)
+         https://www.nhis.or.kr/lm/lmxsrv/law/joHistoryContent.do?DATE_START=20260219&DATE_END=20250916&SEQ=28&SEQ_CONTENTS=22362987
+         국민건강보험공단 「2026년도 보험료율 인상 안내」
+         https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do
+         보건복지부 보도자료 「2026년 건강보험료율 7.19%로 결정」(2025-08-28)
+         https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1487279&mid=a10503000000
+     [2] 재산보험료부과점수당 금액 211.5원 — 같은 영 제44조②
+     [3] 장기요양보험료 = 건강보험료 × (0.9448% ÷ 7.19%)
+         노인장기요양보험법 제9조·같은 법 시행령 제4조, 2026년 장기요양보험료율 0.9448%
+         https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do
+     [4] 재산 기본공제 1억원, 재산등급별 점수 60등급
+         「국민건강보험법 시행령」 별표 4(2024.2.13 개정)
+         https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=139783837
+         https://www.nhis.or.kr/nhis/policy/wbhada07910p01.do
+     [5] 전월세 평가 = (보증금 + 월세×40) × 30%
+         「국민건강보험법 시행규칙」 제45조·별표 8
+         https://www.law.go.kr/LSW/flDownload.do?flSeq=169566269
+     [6] 월별 보험료 상한 4,591,740원 · 하한 20,160원
+         보건복지부고시 제2025-222호(2026.1.1 시행)
+         https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000270472
+     [7] 소득월액 28만원(연 336만원) 이하 세대는 소득분 대신 하한액
+         국민건강보험공단 「지역가입자 부과체계」
+         https://www.nhis.or.kr/nhis/policy/wbhada07900m01.do
+     [8] 자동차: 시행령 2024.2.13 개정으로 지역가입자 자동차 보험료 폐지 → 계산에 넣지 않음.
+
+     ※ 재산은 '재산세 과세표준'(공시가격 아님) 기준이다.
+     ※ 경감(노인·장애인·한부모 등)·대출공제·전월세 갱신 특례는 반영하지 않는다.
+     ==================================================================== */
+  var RH = {
+    healthRate: 0.0719,        // 2026년 건강보험료율
+    pointValue: 211.5,         // 2026년 재산보험료부과점수당 금액(원)
+    propertyDeduction: 100000000,  // 재산 기본공제 1억원
+    minMonthly: 20160,         // 지역가입자 월별 보험료 하한
+    maxMonthly: 4591740,       // 지역가입자 월별 보험료 상한
+    ltcRate: 0.9448,           // 장기요양보험료율
+    ltcBase: 7.19,             // 장기요양보험료 = 건강보험료 × ltcRate / ltcBase
+    rentFactor: 40,            // 월세 × 40
+    rentRatio: 0.30,           // 평가비율 30%
+    minIncomeBase: 3360000     // 소득월액 28만원 이하 = 연 336만원 이하
+  };
+
+  /* 시행령 별표 4 재산등급별 점수 — 구간 상한(원)과 점수 */
+  var PROP_GRADES = [
+    4500000, 9000000, 13500000, 18000000, 22500000, 27000000, 31500000, 36000000,
+    40500000, 45000000, 50200000, 55900000, 62200000, 69300000, 77100000, 85900000,
+    95700000, 107000000, 119000000, 133000000, 148000000, 164000000, 183000000, 204000000,
+    227000000, 253000000, 281000000, 313000000, 349000000, 388000000, 432000000, 481000000,
+    536000000, 597000000, 665000000, 740000000, 824000000, 918000000, 1030000000, 1140000000,
+    1270000000, 1420000000, 1580000000, 1760000000, 1960000000, 2180000000, 2420000000, 2700000000,
+    3000000000, 3300000000, 3630000000, 3993000000, 4392300000, 4831530000, 5314680000, 5846150000,
+    6430770000, 7073850000, 7781240000
+  ];
+  var PROP_POINTS = [
+    22, 44, 66, 97, 122, 146, 171, 195, 219, 244, 268, 294, 320, 344, 365, 386,
+    412, 439, 465, 490, 516, 535, 559, 586, 611, 637, 659, 681, 706, 731, 757, 785,
+    812, 841, 881, 921, 961, 1001, 1041, 1091, 1141, 1191, 1241, 1291, 1341, 1391, 1451, 1511,
+    1571, 1641, 1711, 1781, 1851, 1921, 1991, 2061, 2131, 2201, 2271, 2341
+  ];
+
+  function propertyGrade(base) {
+    base = safe(base);
+    if (base <= 0) return { grade: 0, points: 0 };
+    for (var i = 0; i < PROP_GRADES.length; i++) {
+      if (base <= PROP_GRADES[i]) return { grade: i + 1, points: PROP_POINTS[i] };
+    }
+    return { grade: PROP_GRADES.length, points: PROP_POINTS[PROP_POINTS.length - 1] };
+  }
+
+  /* opts: { income, property, deposit, rent } — 모두 원 단위 */
+  function regionalPremium(opts) {
+    opts = opts || {};
+    var income = safe(opts.income);
+    var property = safe(opts.property);
+    var deposit = safe(opts.deposit);
+    var rent = safe(opts.rent);
+
+    var rentValue = Math.floor((deposit + rent * RH.rentFactor) * RH.rentRatio);
+    var propertyTotal = property + rentValue;
+    var propertyBase = Math.max(0, propertyTotal - RH.propertyDeduction);
+    var g = propertyGrade(propertyBase);
+
+    var incomeMonthly = income / 12;
+    var minIncomeApplied = income <= RH.minIncomeBase;
+    var incomePart = minIncomeApplied
+      ? RH.minMonthly
+      : floor10(incomeMonthly * RH.healthRate);
+    var propertyPart = floor10(g.points * RH.pointValue);
+
+    var raw = incomePart + propertyPart;
+    var capApplied = raw > RH.maxMonthly;
+    var health = Math.min(RH.maxMonthly, Math.max(RH.minMonthly, raw));
+    var ltc = floor10(health * RH.ltcRate / RH.ltcBase);
+    var monthly = health + ltc;
+
+    return {
+      income: income,
+      incomeMonthly: incomeMonthly,
+      incomePart: incomePart,
+      minIncomeApplied: minIncomeApplied,
+      property: property,
+      deposit: deposit,
+      rent: rent,
+      rentValue: rentValue,
+      propertyTotal: propertyTotal,
+      propertyBase: propertyBase,
+      grade: g.grade,
+      points: g.points,
+      propertyPart: propertyPart,
+      healthRaw: raw,
+      capApplied: capApplied,
+      health: health,
+      ltc: ltc,
+      monthly: monthly,
+      annual: monthly * 12,
+      annualPropertyPart: propertyPart * 12
+    };
+  }
+
   function calcIndividual(netProfit, dependents) {
     netProfit = safe(netProfit);
     dependents = Math.max(1, Math.round(safe(dependents) || 1));
@@ -1367,6 +1491,11 @@ var CALC = (function () {
     laborTaxCredit: laborTaxCredit,
     healthEmployee: healthEmployee,
     healthRegional: healthRegional,
+    RH: RH,
+    PROP_GRADES: PROP_GRADES,
+    PROP_POINTS: PROP_POINTS,
+    propertyGrade: propertyGrade,
+    regionalPremium: regionalPremium,
     calcIndividual: calcIndividual,
     calcCorporation: calcCorporation,
     calcRegistration: calcRegistration
