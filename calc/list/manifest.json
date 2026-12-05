@@ -1,27 +1,27 @@
 {
   "name": "상담 접수 목록 | 드림종합법률세무사무소",
   "short_name": "접수 목록",
-  "start_url": "/list",
-  "scope": "/list",
+  "start_url": "/calc/list.html",
+  "scope": "/calc/",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#8FBEF2",
   "lang": "ko",
   "icons": [
     {
-      "src": "/list/favicon-192.png",
+      "src": "./favicon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/list/favicon-512.png",
+      "src": "./favicon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/list/apple-touch-icon.png",
+      "src": "./apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"

@@ -1,7 +1,11 @@
 <!DOCTYPE html>
+<!--
+  드림종합법률세무사무소 소개 페이지 · 2026-12-06 배포
+  · 계산기 페이지는 /calc/ 아래에 있습니다. (2026-12-06 주소 개편)
+-->
 <html lang="ko">
 <head>
-<script>if (location.hostname.endsWith('github.io')) location.replace('https://ascentplan.co.kr' + location.pathname + location.search + location.hash);</script>
+<meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJWRXJFWK0"></script>
 <script>
@@ -10,1431 +14,225 @@
   gtag('js', new Date());
   gtag('config', 'G-NJWRXJFWK0');
 </script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B2C4D">
-<meta name="description" content="채무액과 월 소득, 보유 재산(청산가치)을 넣으면 36개월 기준 예상 탕감액과 월 변제금을 계산해 보여 드립니다. 드림종합법률세무사무소 (변호사 김치현).">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="./favicon-512.png">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="manifest" href="./manifest.json">
-<meta name="apple-mobile-web-app-title" content="드림 계산기">
-<title>개인회생 계산기 | 드림종합법률세무사무소</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인회생·파산 신청 안내 | 드림종합법률세무사무소</title>
+<meta name="description" content="개인회생·파산 신청 절차를 안내합니다. 소득·재산·채무 자료 정리와 법원 제출 서류 준비를 상담합니다. 서울 성동구 드림종합법률세무사무소. 대표전화 02-6956-8141.">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="드림종합법률세무사무소">
-<meta property="og:title" content="개인회생 계산기 | 드림종합법률세무사무소">
-<meta property="og:description" content="개인회생으로 줄어드는 부담과 월 변제금을 입력 즉시 계산합니다. 참고용 추정.">
-<meta property="og:url" content="https://ascentplan.co.kr/rehab">
-<meta property="og:image" content="https://ascentplan.co.kr/icon-1024.png">
-<meta name="twitter:card" content="summary">
-<style>
-  :root{
-    /* 프로세스 블루 팔레트: 흰 78 · 회색 12 · 파랑 8 · 앰버 2 */
-    --navy:#0B2C4D;          /* 딥네이비: 제목·본문·헤더 띠 */
-    --navy-soft:#163E66;
-    --gold:#FFB400;          /* 앰버: 간편 상담 등 포인트 한 곳 */
-    --gold-soft:#FFF4D9;
-    --blue:#1E4FD8;          /* 로열 블루 */
-    --blue-deep:#1840B4;     /* 작은 흰 글씨용 진한 파랑 */
-    --blue-soft:#EEF2FE;
-    --blue-line:#DCE3FB;
-    --blue-glow:rgba(30,79,216,.18);
-    --ink:#33383D;
-    --muted:#5C6672;
-    --line:#E3E8EE;
-    --bg:#FFFFFF;
-    --white:#fff;
-    --radius:16px;
-    --shadow:none;
-  }
-  *{box-sizing:border-box}
-  svg{shape-rendering:geometricPrecision}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
-    font-size:18.5px;
-    line-height:1.7;
-    -webkit-text-size-adjust:100%;
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-    text-rendering:optimizeLegibility;
-    font-synthesis-weight:none;
-  }
-  b,strong{font-weight:700}
-  /* 글이 끊기거나 마지막 줄에 한 단어만 남지 않게 */
-  p,li,dd,dt,.hint,.lead,.desc,.bar-note,.mode-note,.result-note,.cb-note,.copy-hint,.cta-lead{text-wrap:balance}
-  /* 한글은 단어 중간에서 끊지 않는다(비상시에만 글자 단위로 떨어짐) */
-  body{word-break:keep-all;overflow-wrap:break-word}
-  .num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-
-  /* ---------- header ---------- */
-  .site-header{background:var(--blue);color:#fff;border-bottom:0}
-  .site-header .inner{
-    max-width:760px;margin:0 auto;padding:18px 18px 8px;
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-  }
-  .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}
-  .brand .mark{
-    width:48px;height:48px;border-radius:12px;background:#fff;
-    display:flex;align-items:center;justify-content:center;flex:0 0 auto;
-    padding:4px;box-sizing:border-box;
-  }
-  .brand .mark img{display:block;width:100%;height:100%;object-fit:contain}
-  .brand .name{
-    font-size:15px;font-weight:700;letter-spacing:0;line-height:1.35;color:rgba(255,255,255,.88);
-  }
-  .brand .sub{font-size:14.5px;font-weight:700;color:rgba(255,255,255,.85);line-height:1.3;margin-top:2px}
-  /* 상단 3버튼 한 줄: 전화 · 카톡 · 간편 상담 (네이비 & 골드 2색) */
-  .site-header .head-cta{
-    flex:1 1 100%;display:flex;align-items:stretch;gap:8px;min-width:0;
-  }
-  .head-cta a{
-    position:relative;display:inline-flex;align-items:center;justify-content:center;
-    height:42px;padding:0 10px;border-radius:10px;text-decoration:none;
-    font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1;
-    white-space:nowrap;overflow:hidden;
-    transition:background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
-  }
-  .head-tel,.head-simple{
-    flex:1 1 0;min-width:0;
-    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.45);color:#fff;
-  }
-  .head-tel{padding:0 8px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
-  /* 카톡 상담이 주 버튼: 프로세스 블루 채움 + 흰 굵은 글씨 */
-  .head-kakao{
-    flex:1.35 1 0;min-width:0;gap:6px;
-    background:#FEE500;border:1px solid #FEE500;color:#2E3238;font-weight:700;
-    box-shadow:0 1px 2px rgba(0,0,0,.10);
-  }
-  .head-simple{font-weight:700;color:#F6F8FA}
-  .head-kakao .hk-ico{display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-  .head-kakao .hk-ico svg{width:18px;height:18px;display:block}
-  .head-kakao .hk-lbl{display:block;min-width:0;white-space:nowrap}
-  .head-tel:hover,.head-simple:hover{background:rgba(255,255,255,.20);border-color:rgba(255,255,255,.80)}
-  .head-kakao:hover{background:#FFEE58;border-color:#FFEE58;box-shadow:0 1px 3px rgba(0,0,0,.14)}
-  .head-cta a:active{transform:translateY(1px)}
-  .head-cta a:focus-visible{outline:2px solid #CFE8F7;outline-offset:2px}
-  @media (max-width:360px){
-    .head-cta a{font-size:14.5px;padding:0 6px;height:40px;letter-spacing:-.02em}
-  }
-  /* 앱 상단바처럼 높이·여백을 균일하게 (모바일) */
-  @media (max-width:620px){
-    .site-header .inner{padding:12px 16px 13px;gap:10px}
-    .brand .mark{width:44px;height:44px;border-radius:11px}
-    .brand .name{font-size:15px}
-    .brand .sub{font-size:14.5px;margin-top:2px}
-  }
-  @media (min-width:620px){
-    .site-header .inner{flex-wrap:nowrap;gap:16px;padding:12px 18px}
-    .brand .name{font-size:15px}
-    .site-header .head-cta{flex:0 0 auto}
-    .head-cta a{height:40px;border-radius:999px;padding:0 15px;font-size:15px}
-    .head-tel,.head-kakao,.head-simple{flex:0 0 auto}
-  }
-
-  /* ---------- layout ---------- */
-  .wrap{max-width:760px;margin:0 auto;padding:0 18px 34px}
-  .hero-band{max-width:760px;margin:0 auto;padding:2px 18px 26px}
-  .hero{padding:6px 0 0}
-  .hero .hello{margin:0 0 1px;font-size:clamp(32px,8.4vw,34px);font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.25}
-  .hero .hello-sub{margin:0 0 14px;font-size:16.5px;font-weight:700;color:rgba(255,255,255,.92);line-height:1.6;word-break:keep-all}
-  .hero h1{
-    margin:0 0 12px;font-size:clamp(32px,8.4vw,34px);line-height:1.25;
-    letter-spacing:-.02em;font-weight:700;color:#fff;word-break:keep-all;
-  }
-  .hero h1 .calc-ico{
-    width:24px;height:24px;display:inline-block;vertical-align:middle;
-    position:relative;top:-2px;margin:0 0 0 9px;
-    fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
-  }
-  .hero h1 .accent{color:#CFEBFA}
-  .hero p{margin:0;color:rgba(255,255,255,.9);font-size:18.5px;line-height:1.7;word-break:keep-all}
-  .hero .meta{margin:12px 0 0;font-size:13px;font-weight:700;color:rgba(255,255,255,.92);line-height:1.7;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:normal}.hero .meta .meta-date{font-weight:700;color:#fff}.hero .meta .meta-note{font-weight:700;color:rgba(255,255,255,.86)}.hero .meta .meta-keep{white-space:nowrap}
-
-  /* 상담 바로가기: 위 메뉴 칸과 같은 그리드 결 (번호 한 줄 + 칸 3개) */
-  .contact-card{
-    background:#fff;border:1.5px solid #E3E8EE;border-radius:15px;
-    padding:24px 5px 5px;box-shadow:var(--shadow);margin:0;
-  }
-  /* 계산기 아래 마무리 상담 띠 (상단 히어로와 같은 파랑 · bookend) */
-  .contact-band{
-    background:var(--blue);color:#fff;padding:30px 18px 28px;margin:0;
-  }
-  .contact-band .contact-card{
-    background:transparent;border:0;border-radius:0;box-shadow:none;
-    padding:0;margin:0 auto;max-width:724px;
-  }
-  .contact-band .contact-card .cc-tel-no{flex-direction:column;align-items:center;gap:2px;margin:0 0 10px}
-  .contact-band .contact-card .cc-tel-no .cc-tel-lb{font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.85)}
-  .contact-band .contact-card .cc-tel-no .cc-tel-num{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:#fff}
-  .contact-band .contact-card .cc-tel-ars{font-size:13.5px;color:rgba(255,255,255,.88)}
-  .contact-band .contact-card .cc-tel-ars span + span::before{color:rgba(255,255,255,.55)}
-  .contact-band .contact-card .cc-row{margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .contact-band .contact-card .cc-row a{min-height:0;padding:11px 10px;font-size:15px;gap:7px;border-radius:12px;flex-direction:row}
-  .contact-band .contact-card .cc-row a svg{width:20px;height:20px}
-  .contact-band .contact-card .cc-row a svg.kakao-bubble{width:22px;height:22px}
-  .contact-band .contact-card .cc-row a.cc-form{
-    grid-column:1/-1;min-height:0;padding:12px 14px;flex-direction:row;gap:8px;
-    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);
-    font-size:15px;font-weight:700;color:#fff;
-  }
-  .contact-band .contact-card .cc-row a.cc-form svg{width:20px;height:20px;stroke:#fff;stroke-width:2.6}
-  .contact-band .contact-card .cc-row a.cc-form:hover,.contact-band .contact-card .cc-row a.cc-form:active{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.78)}
-  .contact-band .contact-card .cc-row a,
-  .contact-band .contact-card .cc-row a.cc-kakao{
-    background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;
-  }
-  .contact-band .contact-card .cc-row a:hover,
-  .contact-band .contact-card .cc-row a.cc-kakao:hover,
-  .contact-band .contact-card .cc-row a:active{
-    background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.72);
-  }
-  .contact-band .contact-card .cc-row a svg.ico-line{stroke:#fff}
-  .contact-band .cb-note{
-    margin:18px 0 0;padding-top:15px;border-top:1px solid rgba(255,255,255,.22);
-    font-size:13px;line-height:1.66;color:rgba(255,255,255,.86);
-    text-align:center;word-break:keep-all;font-weight:600;
-  }
-  .contact-band .cb-note b{color:#fff;font-weight:700}.contact-band .cb-note br+p{margin:0}
-  .contact-card .cc-tel-no{
-    display:flex;align-items:baseline;justify-content:center;gap:6px;
-    margin:0 0 3px;line-height:1.5;letter-spacing:-.005em;
-  }
-  .contact-card .cc-tel-no .cc-tel-lb{font-size:16.5px;font-weight:600;color:#5C6672;white-space:nowrap}
-  .contact-card .cc-tel-no .cc-tel-num{font-size:17.5px;font-weight:700;color:#2E3238;letter-spacing:-.01em;white-space:nowrap}
-  .contact-card .cc-tel-ars{
-    display:flex;justify-content:center;flex-wrap:wrap;column-gap:6px;row-gap:2px;
-    margin:0 0 12px;font-size:14px;font-weight:500;color:#8A939C;line-height:1.45;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
-  }
-  .contact-card .cc-tel-ars span{white-space:nowrap}
-  .contact-card .cc-tel-ars span + span::before{content:"\00B7";margin-right:6px;color:#B6BDC5}
-  .contact-card .cc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-  .contact-card .cc-row a{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-    padding:10px 4px;border-radius:11px;text-decoration:none;
-    background:#FFFFFF;border:1.5px solid #E3E8EE;color:#2E3238;
-    font-size:17px;font-weight:700;line-height:1.25;letter-spacing:-.015em;
-    text-align:center;word-break:keep-all;
-  }
-  .contact-card .cc-row a svg{width:20px;height:20px;display:block;flex:0 0 auto}
-  .contact-card .cc-row a svg.kakao-bubble{width:24px;height:24px;margin:0}
-  .contact-card .cc-row a svg.ico-line{fill:none;stroke:#2E3238;stroke-width:2.16;stroke-linecap:round;stroke-linejoin:round}
-  .contact-card .cc-row a svg.ico-doc{stroke-width:2}
-  .contact-card .cc-form:hover{background:#F4F6F8;border-color:#CDD4DE}
-  .contact-card .cc-kakao{background:#FFFFFF;border-color:#E3E8EE}
-  .contact-card .cc-kakao:hover{background:#F4F6F8;border-color:#CDD4DE}
-  @media (max-width:560px){
-    .contact-card .cc-row a{font-size:14.3px;letter-spacing:-0.2px;padding:9px 3px;gap:6px}
-    .contact-card .cc-row a svg{width:20px;height:20px}
-  }
-
-
-  /* ---------- cards ---------- */
-  .card{
-    background:#fff;border:1.5px solid #E3E8EE;
-    border-radius:18px;padding:24px;box-shadow:0 8px 22px rgba(11,44,77,.06);margin-bottom:18px;
-  }
-  .card h2{
-    margin:0 0 6px;font-size:20px;font-weight:700;color:#2E3238;letter-spacing:-.02em;line-height:1.35;
-    display:flex;align-items:center;gap:9px;
-  }
-  .card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:0 0 auto}
-  .card .lead{margin:0 0 20px;font-size:16.5px;color:#5C6672;line-height:1.65}
-
-  .field{margin-bottom:24px}
-  .field:last-child{margin-bottom:2px}
-  .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px}
-  .field-head label{font-size:18px;font-weight:700;color:#2E3238;line-height:1.4}
-  .field-head .hint{font-size:15px;color:#5C6672;text-align:right;line-height:1.45;font-weight:700}
-  .field .desc{margin:2px 0 0;font-size:16px;color:#5C6672;line-height:1.65}
-
-  .input-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .input-line .box{
-    display:flex;align-items:center;gap:8px;flex:1 1 190px;min-width:0;
-    border:1.5px solid #E3E8EE;border-radius:12px;background:#fff;padding:0 14px;
-    transition:border-color .15s ease, box-shadow .15s ease;
-  }
-  .input-line .box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-glow);background:#fff}
-  .input-line input[type="text"],
-  .input-line input[type="number"]{
-    appearance:none;-moz-appearance:textfield;border:0;background:transparent;outline:0;
-    font:inherit;font-weight:700;font-size:23px;color:#2E3238;letter-spacing:-.01em;
-    padding:13px 0;flex:1 1 auto;width:100%;min-width:0;max-width:100%;
-    text-align:right;font-variant-numeric:tabular-nums;
-  }
-  @media (min-width:620px){
-    .input-line .box{flex:0 1 340px}
-  }
-  .input-line input[type="number"]::-webkit-outer-spin-button,
-  .input-line input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-  .input-line .unit{font-size:17px;font-weight:700;color:#5C6672;flex:0 0 auto}
-  .input-line .chips{display:flex;flex-wrap:wrap;gap:6px;flex:0 1 auto;min-width:0}
-  .chip{
-    appearance:none;border:1.5px solid #E3E8EE;background:#fff;border-radius:9px;
-    font:inherit;font-size:16.5px;font-weight:700;color:#33383D;
-    padding:12px 12px;min-height:50px;cursor:pointer;line-height:1.2;
-  }
-  .chip:hover{border-color:var(--blue);color:#2E3238;background:#F6F8FA}
-  /* 금액 입력칸 바로 아래 실시간 한글 금액 힌트 (예: 약 1억 7,000만 원) */
-  .amount-hint{
-    margin:10px 0 0;font-size:17px;font-weight:700;line-height:1.45;color:#5C6672;
-    letter-spacing:-.005em;min-height:1.45em;
-  }
-  .amount-hint b{
-    color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
-  }
-
-  input[type="range"]{
-    -webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;
-    margin:6px 0 0;display:block;cursor:pointer;
-    /* 가로 드래그는 슬라이더가, 세로는 페이지 스크롤이 맡도록 (iOS 터치 대응) */
-    touch-action:pan-y;-webkit-user-select:none;user-select:none;
-  }
-  input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#E3E8EE}
-  input[type="range"]::-webkit-slider-thumb{
-    -webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;
-    background:var(--white);border:4px solid var(--blue);box-shadow:0 2px 6px rgba(14,29,52,.28);margin-top:-10px;
-  }
-  input[type="range"]::-moz-range-track{height:8px;border-radius:999px;background:#E3E8EE}
-  input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
-  .range-scale{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:#5C6672;margin-top:2px}
-  .range-note{display:block;margin:8px 0 0;font-size:15px;font-weight:700;color:var(--blue);line-height:1.55}
-  .range-note[hidden]{display:none}
-
-  select{
-    appearance:none;-webkit-appearance:none;width:100%;font:inherit;font-weight:700;font-size:18.5px;color:#2E3238;
-    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%234E6579' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 15px center/13px 9px;
-    border:1.5px solid #E3E8EE;border-radius:12px;padding:15px 42px 15px 14px;min-height:56px;
-  }
-
-  .segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F4F6F8;padding:5px;border-radius:13px}
-  .segmented label{position:relative;display:flex}
-  .segmented input{position:absolute;opacity:0;width:1px;height:1px}
-  .segmented span{
-    display:flex;align-items:center;justify-content:center;text-align:center;flex:1 1 auto;
-    font-size:17.5px;font-weight:700;color:#5C6672;line-height:1.35;
-    min-height:52px;padding:10px 6px;border-radius:10px;cursor:pointer;
-    word-break:keep-all;
-  }
-  .segmented input:checked + span{background:#fff;color:#2E3238;box-shadow:0 1px 3px rgba(14,29,52,.16)}
-  .segmented input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
-
-  .radio-cards{display:grid;gap:10px}
-  .radio-card{position:relative;display:block}
-  .radio-card input{position:absolute;opacity:0;width:1px;height:1px}
-  .radio-card .body{
-    display:block;border:1.5px solid #E3E8EE;border-radius:13px;padding:15px 16px 15px 46px;
-    cursor:pointer;background:#fff;position:relative;
-  }
-  .radio-card .body::before{
-    content:"";position:absolute;left:15px;top:18px;width:19px;height:19px;border-radius:50%;
-    border:2px solid #A7B1C4;background:#fff;
-  }
-  .radio-card input:checked + .body{border-color:var(--blue);background:var(--blue-soft)}
-  .radio-card input:checked + .body::before{border-color:var(--blue-deep);box-shadow:inset 0 0 0 4px var(--blue-deep)}
-  .radio-card input:focus-visible + .body{outline:2px solid var(--blue);outline-offset:2px}
-  .radio-card .t{display:block;font-size:18.5px;font-weight:700;color:#2E3238;line-height:1.4}
-  .radio-card .d{display:block;font-size:16px;color:#5C6672;margin-top:4px;line-height:1.6;word-break:keep-all}
-
-  .check{display:flex;align-items:flex-start;gap:11px;margin-top:14px}
-  .check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue-deep);flex:0 0 auto}
-  .check label{font-size:16.5px;color:#39445A;line-height:1.65;word-break:keep-all}
-  .check label b{color:#2E3238}
-
-  /* ---------- results ---------- */
-  .results-head{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    margin:26px 0 12px;padding:0 2px;
-  }
-  .results-head h2{margin:0;font-size:16.5px;font-weight:700;color:#5C6672;letter-spacing:.08em}
-
-  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-  @media (max-width:620px){.result-grid{grid-template-columns:1fr}}
-
-  .result-card{background:#fff;border:1.5px solid #E3E8EE;border-radius:18px;padding:20px;box-shadow:0 8px 22px rgba(11,44,77,.06);margin:0}
-  .result-card.is-corp{border-color:#E3E8EE;background:#fff}
-  .result-card .r-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:19px;font-weight:700;color:#2E3238;margin-bottom:3px;line-height:1.4}
-  .result-card .r-title .badge{
-    display:inline-flex;align-items:center;height:22px;
-    font-size:13px;font-weight:700;color:#2E3238;background:#FFFFFF;border:1px solid #E3E8EE;
-    border-radius:7px;padding:0 8px;letter-spacing:0;line-height:1;vertical-align:middle;
-  }
-  .result-card .r-sub{font-size:16.5px;color:#5C6672;margin-bottom:14px;line-height:1.55}
-  .row{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:baseline;padding:7px 0;font-size:18px;color:#33383D}
-  .row > span{min-width:0;line-height:1.5}
-  .row > b{font-weight:700;color:#2E3238;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:18.5px;text-align:right}
-  .row.total{border-top:2px solid #E3E8EE;margin-top:9px;padding-top:12px;font-size:18.5px;color:#2E3238;font-weight:700}
-  .row.total > b{color:#2E3238;font-weight:700;font-size:22px;letter-spacing:-.01em}
-  .row.muted > span,.row.muted > b{color:#5C6672;font-weight:700}
-  .row.warn > b{color:#B85C39}
-
-  .diff-card{
-    background:#fff;color:#33383D;border:1.5px solid #E3E8EE;border-radius:20px;
-    padding:26px 22px 24px;box-shadow:0 10px 26px rgba(11,44,77,.07);margin-bottom:18px;text-align:center;
-  }
-  .diff-card .k{font-size:15.5px;font-weight:700;color:#5C6672;letter-spacing:.06em}
-  .diff-card .v{
-    display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;
-    width:232px;height:232px;margin:14px auto 10px;padding:0 16px;border-radius:50%;
-    border:9px solid #E3E8EE;background:#FFFFFF;box-sizing:border-box;
-    font-size:clamp(25px,6vw,33px);font-weight:700;letter-spacing:-.03em;
-    line-height:1.15;font-variant-numeric:tabular-nums;color:var(--blue);
-  }
-  .diff-card .v small{font-size:.5em;font-weight:700;color:#5C6672;margin-left:3px}
-  .diff-card p{margin:8px auto 0;font-size:17.5px;color:#5C6672;line-height:1.7;max-width:520px}
-  .diff-card p .hl{color:var(--blue);font-weight:700}
-  .diff-card .split{
-    display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:14px;
-    border-top:1px solid #E3E8EE;font-size:16.5px;color:#5C6672;line-height:1.6;justify-content:center;
-  }
-  .diff-card .split b{color:#2E3238;font-weight:700}
-
-  .alert{
-    display:flex;gap:10px;background:#F6F8FA;border:1px solid #E3E8EE;color:#2E3238;
-    border-radius:12px;padding:14px 15px;font-size:16.5px;line-height:1.65;margin-bottom:14px;
-  }
-  .alert b{color:#7A4322}
-
-  /* ---------- 상담 신청 CTA (계산기 5종 공통) ---------- */
-  .cta{margin:6px 0 0}
-  @keyframes ctaTwinkle{
-    0%,100%{color:#D2554C;box-shadow:0 0 0 0 rgba(210,85,76,.26)}
-    50%{color:#DB4F45;box-shadow:0 0 0 6px rgba(210,85,76,0)}
-  }
-  .cta .cta-lead{font-size:15.5px;color:#5C6672;text-align:center;margin:0 0 14px;line-height:1.65;font-weight:400;padding:11px 13px;border-radius:12px;background:#F6F8FA;border:1px solid #E3E8EE}
-  /* 카톡 상담이 주 버튼, 간편 상담은 두 번째 */
-  /* 카톡 주 버튼: 둥근 알약 + 아주 작은 통통 튀기 (3초에 한 번, 2~3px) */
-  .cta-kakao{
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    width:100%;min-height:64px;padding:15px 24px;border-radius:999px;
-    background:#fff;
-    color:#2E3238;text-decoration:none;text-align:center;border:1.5px solid #E3E8EE;
-    box-shadow:0 1px 2px rgba(0,0,0,.06);
-    transition:box-shadow .16s ease, background .16s ease;
-    animation:ctaBob 3s ease-in-out infinite;
-  }
-  .cta-kakao:hover{
-    background:#F4F6F8;border-color:#CDD4DE;
-    box-shadow:0 1px 2px rgba(0,0,0,.10);
-  }
-  .cta-kakao:active{animation:none;transform:translateY(1px)}
-  .cta-kakao .cta-hand{
-    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-    width:22px;height:22px;
-  }
-  .cta-kakao .cta-hand svg{width:22px;height:22px;display:block}
-  .cta-kakao .cta-hand svg text{font-family:inherit}
-  .cta-kakao .cta-txt{display:block;min-width:0}
-  .cta-kakao .cta-act{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:#2E3238;word-break:keep-all}
-  @keyframes ctaBob{0%,86%,100%{transform:translateY(0)}92%{transform:translateY(-3px)}}
-  @media (prefers-reduced-motion:reduce){.cta-kakao{animation:none}}
-  .cta-apply{
-    display:flex;align-items:center;justify-content:center;
-    width:100%;min-height:64px;padding:9px 18px;border-radius:999px;margin-top:10px;
-    background:#fff;color:#2E3238;text-decoration:none;text-align:center;
-    border:1px solid #E3E8EE;
-    transition:background .12s ease, border-color .12s ease;
-  }
-  .cta-apply:hover{background:#F6F8FA;border-color:#CDD4DE}
-  .cta-apply:active{transform:translateY(1px)}
-  .cta-apply .cta-txt{display:block;min-width:0;text-align:center}
-  .cta-apply .cta-brand{display:block;font-size:14.5px;font-weight:700;color:#4E6579;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
-  .cta-apply .cta-act{display:block;margin-top:1px;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25;word-break:keep-all}
-  .cta-note{margin:10px 0 0;text-align:center;font-size:14px;font-weight:400;color:#5C6672;line-height:1.5;word-break:keep-all}
-  .apply-cta{margin:18px 0 18px}
-  @media (max-width:400px){
-    .cta-apply{padding:9px 14px}
-    .cta-apply .cta-act{font-size:18.5px}
-  }
-
-
-  /* ---------- 계산기 메뉴 (3열 · 2행은 4번이 2칸·5번이 1칸) ---------- */
-  .calc-switch{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
-    background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:5px;
-    box-shadow:var(--shadow);margin:14px 0 20px;
-  }
-  .calc-switch a.cs-wide{grid-column:span 2}
-  .calc-switch a{
-    display:flex;align-items:center;justify-content:center;gap:6px;
-    min-width:0;min-height:62px;padding:9px 8px;border-radius:11px;text-decoration:none;
-    background:#FFFFFF;border:1.5px solid #E3E8EE;color:#2E3238;
-    font-size:17px;font-weight:700;line-height:1.25;text-align:center;letter-spacing:-.015em;
-    word-break:keep-all;
-  }
-  .calc-switch a:hover{background:#F4F6F8;border-color:#CDD4DE;color:#2E3238}
-  .calc-switch a .n{
-    display:flex;align-items:center;justify-content:center;
-    width:21px;height:21px;border-radius:50%;background:var(--blue-soft);color:#2E3238;
-    font-size:14.5px;font-weight:700;line-height:1;flex:0 0 auto;
-  }
-  .calc-switch a .lbl{display:block;min-width:0}
-  .calc-switch a .lbl-sub{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:#8A939C;letter-spacing:-.02em;line-height:1.2}
-  .calc-switch a[aria-current="page"] .lbl-sub{color:#5CA3CC}
-  .calc-switch a[aria-current="page"]{background:#fff;border:2px solid var(--blue);color:var(--blue);box-shadow:0 2px 8px rgba(11,44,77,.10)}
-  .calc-switch a[aria-current="page"] .n{background:var(--blue);color:#fff}
-  @media (max-width:560px){
-    .calc-switch a{flex-direction:column;gap:5px;font-size:14.3px;padding:9px 2px;letter-spacing:-.2px}
-    .calc-switch a .n{width:20px;height:20px;font-size:14.5px}
-  }
-  @media (max-width:360px){
-    .calc-switch a{font-size:13.5px;letter-spacing:-.22px;padding:9px 1px}
-  }
-  @media (max-width:420px){
-    #panel-2 .segmented span{font-size:16.5px;letter-spacing:-.02em;padding:10px 4px}
-  }
-  .diff-card p{word-break:keep-all}
-
-  /* ---------- notes ---------- */
-  details.notes{background:#fff;border:1px solid #E3E8EE;border-radius:var(--radius);padding:0;overflow:hidden;margin-bottom:16px}
-  details.notes summary{
-    cursor:pointer;list-style:none;padding:18px 20px;font-size:18px;font-weight:700;color:#33383D;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.45;min-height:60px;
-  }
-  details.notes summary::-webkit-details-marker{display:none}
-  details.notes summary::after{content:"＋";color:var(--blue-deep);font-weight:700;font-size:22px;line-height:1}
-  details.notes[open] summary::after{content:"−"}
-  details.notes ul{margin:0;padding:0 20px 20px 38px;font-size:16.5px;color:#5C6672;line-height:1.85}
-  details.notes li{margin-bottom:7px}
-
-  .disclaimer{
-    background:#fff;border:1.5px dashed #E3E8EE;border-radius:14px;padding:18px 18px;margin-top:8px;
-    font-size:16px;color:#5C6672;line-height:1.85;
-  }
-  .disclaimer b{color:#2E3238}
-
-  .site-footer{
-    background:#2E3238;color:rgba(255,255,255,.82);margin-top:0;padding:26px 18px 34px;font-size:16.5px;line-height:1.9;
-  }
-  .site-footer .inner{max-width:760px;margin:0 auto}
-  .site-footer .f-name{color:#fff;font-weight:700;font-size:21px;margin-bottom:4px;line-height:1.4}
-  .site-footer a{color:#fff;text-decoration:none;font-weight:700}
-  .site-footer .f-line{color:rgba(255,255,255,.74)}
-  .site-footer .f-copy{margin-top:14px;font-size:15.5px;color:rgba(255,255,255,.72);line-height:1.8}
-
-  .nowrap,.t-keep{white-space:nowrap}
-  .result-note{margin:0 2px 14px;font-size:14.5px;color:#5C6672;line-height:1.6}
-  /* 공과금 합계에 대한 보수 별도 안내 */
-  .fee-notice{
-    display:flex;gap:9px;align-items:flex-start;
-    background:#F6F8FA;border:1px solid #E3E8EE;border-left:4px solid #CDD4DE;border-radius:13px;
-    padding:15px 16px;margin:0 0 14px;
-    font-size:17.5px;font-weight:700;color:#2E3238;line-height:1.7;letter-spacing:-.005em;word-break:keep-all;
-  }
-  .fee-notice .mark{flex:0 0 auto;font-size:17.5px;line-height:1.7;color:#5C6672}
-  /* 상담 안내(절세·변제 판단은 상담에서 확인) */
-  .consult-note{
-    display:flex;gap:9px;align-items:flex-start;
-    background:#FFF2F1;border:1px solid #FBD5D0;border-left:5px solid #E03131;border-radius:13px;
-    padding:16px 16px 16px 14px;margin:0 0 16px;
-    font-size:17px;font-weight:700;color:#2E3238;line-height:1.75;letter-spacing:-.005em;word-break:keep-all;
-    box-shadow:0 2px 10px rgba(224,49,49,.10);
-  }
-  .consult-note .mark{flex:0 0 auto;font-size:17.5px;line-height:1.75;color:#E03131}
-  .consult-note b{color:#C92A2A;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:#F3B4AC}
-  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-  /* ================= 개인회생 탕감 계산기 전용 ================= */
-  .hero-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
-  .hero .meta-line{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0;font-size:16px;font-weight:700;color:rgba(255,255,255,.92);line-height:1.6}
-  .pill{display:inline-block;padding:4px 10px;border-radius:7px;font-size:14.5px;font-weight:700;color:#2E3238;background:#FFFFFF;border:1px solid #E3E8EE;white-space:nowrap;letter-spacing:0}
-  .badge{display:inline-block;padding:4px 10px;border-radius:8px;font-size:15px;font-weight:700;color:#2E3238;background:#FFFFFF;border:1px solid #E3E8EE;white-space:nowrap;letter-spacing:0}
-  .reset{appearance:none;background:#fff;border:1.5px solid #E3E8EE;color:#33383D;font:inherit;font-size:16px;font-weight:700;min-height:46px;padding:8px 18px;border-radius:999px;cursor:pointer;line-height:1.2}
-  .reset:hover{border-color:var(--blue);color:#2E3238;background:#F6F8FA}
-
-  .layout{display:flex;flex-direction:column;gap:16px}
-  .stack{display:flex;flex-direction:column;gap:16px}
-  .card.result{border-color:#E3E8EE;background:#fff}
-  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-  .card-head h2{margin:0}
-
-  .label{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:18px;font-weight:700;color:#2E3238;margin-bottom:10px;line-height:1.4}
-  .label .opt{font-size:15.5px;font-weight:700;color:#5C6672}
-  .label .tag{font-size:14.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:3px 10px;letter-spacing:0}
-  .label .tag.edit{color:var(--blue);background:var(--blue-soft);border:1.5px solid var(--blue)}
-
-  .money{position:relative}
-  .money input{
-    width:100%;height:58px;padding:0 42px 0 16px;
-    font:inherit;font-size:23px;font-weight:700;letter-spacing:-.01em;
-    color:#2E3238;text-align:right;
-    background:#FBFCFE;border:1.5px solid #E3E8EE;border-radius:12px;outline:none;
-    font-variant-numeric:tabular-nums;
-    transition:border-color .15s,box-shadow .15s,background .15s;
-  }
-  .money input::placeholder{color:#8B95A8;font-weight:700;font-size:18.5px}
-  .money input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-glow);background:#fff}
-  .money input.is-error{border-color:#D2554C;background:#FFF7F7;color:#9B1C1C}
-  .money input.is-error:focus{border-color:#D2554C;box-shadow:0 0 0 3px rgba(201,59,59,.2)}
-  .money .won{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:17.5px;font-weight:700;color:#5C6672;pointer-events:none}
-  .hint{margin-top:9px;font-size:16px;line-height:1.65;color:#5C6672;min-height:1.65em}
-  .hint:empty{display:none}
-  .hint b{color:var(--blue);font-weight:700}
-  .hint.is-error{color:#D2554C;font-weight:700}
-
-  /* 부양가족 수 스테퍼 */
-  .stepper{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 7px;background:#FBFCFE;border:1.5px solid #E3E8EE;border-radius:12px}
-  .step{
-    appearance:none;width:44px;height:44px;border-radius:10px;border:1.5px solid #E3E8EE;
-    background:#fff;color:#2E3238;font-size:26.5px;line-height:1;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;font-family:inherit;font-weight:700;
-    transition:background .15s,border-color .15s,opacity .15s;
-  }
-  .step:hover:not(:disabled){background:var(--blue-soft);border-color:var(--blue)}
-  .step:disabled{opacity:.34;cursor:default}
-  .step-val{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;color:#2E3238}
-  .step-val small{font-size:17.5px;font-weight:700;color:#5C6672;margin-left:3px}
-
-  /* 변제 기간 탭 */
-
-  /* 결과 */
-  .hero-amount{margin:0 0 18px;padding:20px 18px;border-radius:14px;background:var(--blue-soft);border:2px solid var(--blue)}
-  .res-label{display:block;font-size:16.5px;font-weight:700;color:var(--blue);letter-spacing:.02em}
-  .amount{font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .amount .u{font-size:.5em;font-weight:700;color:#5C6672;margin-left:3px;letter-spacing:0}
-  .hero-amount .amount{display:block;margin-top:6px;color:#2E3238;font-size:clamp(33px,8.4vw,37.5px);line-height:1.16}
-  .hero-amount .amount.is-empty{color:#9AA4B6;letter-spacing:2px}
-  .hero-amount .exact{margin-top:8px;font-size:16px;font-weight:700;color:#2E3238;font-variant-numeric:tabular-nums;line-height:1.5}
-
-  .kv{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #E6EAF2}
-  .kv:last-of-type{border-bottom:0}
-  .kv .k{font-size:18px;line-height:1.45;color:#33383D;font-weight:700}
-  .kv .k small{display:block;font-size:15.5px;font-weight:700;color:#5C6672;margin-top:2px}
-  .kv .v{font-size:21px;font-weight:700;color:#2E3238;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
-  .kv .v .u{font-size:16px;color:#5C6672;font-weight:700;margin-left:2px;letter-spacing:0}
-
-  .rate{margin-top:18px}
-  .rate-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
-  .rate-top .k{font-size:18px;color:#33383D;font-weight:700;line-height:1.4}
-  .rate-top .p{font-size:26.5px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.2}
-  .rate-top .p.is-empty{color:#9AA4B6;font-weight:700}
-  .track{height:16px;border-radius:99px;background:#E3E8F1;overflow:hidden;position:relative}
-  .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#C79427 0%,#F5C451 55%,#FFE29A 100%);transition:width .45s cubic-bezier(.22,.75,.3,1)}
-  .scale{display:flex;justify-content:space-between;margin-top:8px;font-size:15px;font-weight:700;color:#5C6672;font-variant-numeric:tabular-nums}
-  .calc{margin-top:18px;padding:15px;border-radius:12px;background:#F4F6FA;border:1px solid var(--line);font-size:16px;line-height:1.85;color:#5C6672;font-variant-numeric:tabular-nums;word-break:keep-all}
-  .calc .cl{display:flex;gap:8px;align-items:baseline}
-  .calc .cl+.cl{margin-top:4px}
-  .calc .cn{color:var(--blue);font-weight:700;font-size:15.5px;flex:0 0 auto;width:14px;text-align:center;line-height:1.7}
-  .calc b{color:#2E3238;font-weight:700}
-  .msg{margin-top:14px;padding:13px 15px;border-radius:12px;font-size:16.5px;line-height:1.7;background:#F4F6FA;border:1px solid var(--line);color:#5C6672;display:none}
-  .msg.show{display:block}
-  .msg.warn{background:#FFF6F1;border-color:#F6D9C8;color:#8A4B27}
-  .msg.error{background:#FFF3F3;border-color:#E5A1A1;border-left:5px solid #D2554C;color:#8B1A1A;font-weight:700}
-  .hero-amount .amount.is-error{color:#D2554C;letter-spacing:-.02em}
-  /* 청산가치 상환 방식 선택 — 굵은 테두리 + 반짝이는 후광 */
-  @keyframes liqPop{0%{transform:scale(.95);opacity:.6}65%{transform:scale(1.015)}100%{transform:scale(1);opacity:1}}
-  @keyframes liqGlow{
-    0%,100%{box-shadow:0 0 0 0 rgba(229,181,66,.55),0 8px 22px rgba(15,42,82,.16)}
-    50%{box-shadow:0 0 0 7px rgba(229,181,66,0),0 10px 26px rgba(195,148,24,.34)}
-  }
-  .liq-opts{display:none;margin:18px 0 10px;padding:17px 14px;border-radius:16px;background:linear-gradient(180deg,#FFF7D6 0%,#FFFDF4 100%);border:3px solid var(--blue);animation:liqPop .35s ease-out,liqGlow 2s ease-in-out infinite}
-  .liq-opts.show{display:block}
-  .liq-opts .liq-title{font-size:18px;font-weight:700;color:#2E3238;margin-bottom:12px;display:flex;align-items:center;gap:6px;letter-spacing:-.02em}
-  .liq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .liq-btn{appearance:none;text-align:left;padding:13px 12px;border-radius:13px;border:2px solid #A8B5CC;background:#fff;cursor:pointer;font:inherit;box-shadow:0 2px 6px rgba(15,42,82,.06);transition:border-color .15s,background .15s,box-shadow .15s,transform .12s}
-  .liq-btn .lt{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:17px;font-weight:700;color:#2E3238;line-height:1.3}
-  .liq-btn .rec{display:inline-block;padding:3px 7px;border-radius:6px;font-size:14.5px;font-weight:700;background:#fff;border:1px solid #E3E8EE;color:#2E3238;white-space:nowrap}
-  .liq-btn .ls{display:block;font-size:16px;font-weight:700;color:#2E3238;margin-top:6px;line-height:1.4;font-variant-numeric:tabular-nums}
-  .liq-btn .ln{display:block;font-size:14.5px;font-weight:700;color:#5C6672;margin-top:5px;line-height:1.35}
-  .liq-btn[aria-pressed="true"]{border:2px solid var(--blue);background:#fff;box-shadow:0 2px 8px rgba(11,44,77,.12);transform:translateY(-1px)}
-  .liq-btn[aria-pressed="true"] .lt{color:#2E3238}
-  .liq-btn[aria-pressed="true"] .ls{color:#2E3238}
-
-  /* 안내 카드 */
-  .notes-card ul{margin:12px 0 0;padding:0;list-style:none}
-  .notes-card li{position:relative;padding-left:16px;font-size:16.5px;line-height:1.8;color:#5C6672;word-break:keep-all}
-  .notes-card li+li{margin-top:9px}
-  .notes-card li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
-
-  /* 하단 고정 요약 */
-  .sticky{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:40;
-    width:100%;max-width:760px;display:none;flex-wrap:wrap;
-    padding:11px 18px calc(11px + env(safe-area-inset-bottom));
-    background:#fff;
-    border-top:1.5px solid #E3E8EE;
-  }
-  .sticky.on{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .sticky .sl{display:block;font-size:14.5px;font-weight:700;color:#5C6672;margin-bottom:2px;letter-spacing:.02em}
-  .sticky .sv{font-size:22px;font-weight:700;color:#2E3238;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .sticky .sv .u{font-size:15.5px;color:#5C6672;font-weight:700;margin-left:2px}
-  .sticky .right{text-align:right;flex:0 0 auto}
-  .sticky .right .sv{color:var(--blue);font-size:20px}
-  .sticky .sticky-cta{
-    flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;
-    margin-top:0;height:46px;padding:0 15px;border-radius:11px;background:var(--blue);color:#fff;
-    text-decoration:none;font-size:14.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
-  }
-  .sticky .sticky-cta:active{background:#1740B4}
-  .sticky .sticky-cta svg{width:18px;height:18px;flex:0 0 auto}
-  body.hasbar .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-  body.hasbar .site-footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-
-  @media (min-width:900px){
-    .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-    .sticky{display:none!important}
-    body.hasbar .wrap{padding-bottom:40px}
-    body.hasbar .site-footer{padding-bottom:34px}
-  }
-  @media (max-width:389px){
-    .sticky.on{gap:8px}
-    .sticky .sl{font-size:12px;letter-spacing:0;margin-bottom:1px}
-    .sticky .sv{font-size:19px}
-    .sticky .sv .u{font-size:13px}
-    .sticky .right .sv{font-size:17px}
-    .sticky .sticky-cta{height:42px;padding:0 11px;font-size:13px;gap:5px}
-    .sticky .sticky-cta svg{width:15px;height:15px}
-  }
-  @media (max-width:389px){
-    .contact-card .cc-row a{font-size:13.5px}
-    .calc-switch a{font-size:13.5px}
-  }
-  @media (max-width:340px){
-    .contact-card .cc-row a{font-size:13px}
-    .calc-switch a{font-size:13px}
-  }
-
-  .contact-band .cb-org{
-    margin:14px 0 0;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.72);
-    text-align:center;word-break:keep-all;letter-spacing:-.01em;
-  }
-  .contact-band .cb-org a{
-    color:inherit;font-weight:700;text-decoration:underline;
-    text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap;
-  }
-
-  .debt-sum{margin:10px 0 0;padding:10px 12px;background:#F2F5FA;border-radius:10px;font-size:13px;font-weight:700;color:var(--blue);line-height:1.5}
-  .debt-note{margin:6px 0 0;font-size:12.5px;line-height:1.5;font-weight:700;color:#C2453C;word-break:keep-all;letter-spacing:-.03em;white-space:nowrap}
-  .debt-note .dsub{font-size:11px;font-weight:600;color:#C2453C}
-  @media (max-width:389px){ .debt-note{white-space:normal} }
-  #securedHint{font-size:12px;letter-spacing:-.04em}
-  .warn-box{
-    display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;
-    padding:12px 13px;border-radius:12px;background:#FFF4F3;border:1.5px solid #F3C9C4;
-    font-size:15px;line-height:1.6;font-weight:700;color:#C2453C;word-break:keep-all;
-  }
-  .warn-box .wb-mark{
-    flex:0 0 auto;width:18px;height:18px;margin-top:2px;border-radius:50%;
-    background:#D2554C;color:#fff;font-size:12px;font-weight:800;line-height:18px;text-align:center;
-  }
-
-  /* ---------- 톤(색) 선택 ---------- */
-  html[data-tone="pink"]{
-    --blue:#E0668F;--blue-deep:#C2426E;--blue-soft:#FFF7FA;--blue-line:#F8BBD0;--blue-glow:rgba(224,102,143,.18);
-  }
-  html[data-tone="mint"]{
-    --blue:#0B7A5A;--blue-deep:#075C43;--blue-soft:#E4F8F0;--blue-line:#BFEEDD;--blue-glow:rgba(11,122,90,.20);
-  }
-  html[data-tone="pink"] .site-header{background:linear-gradient(180deg,#FFF7FA 0%,#FCE0EA 100%);border-bottom-color:#F8BBD0}
-  html[data-tone="pink"] .site-header .brand .name,
-  html[data-tone="pink"] .site-header .hero .hello,
-  html[data-tone="pink"] .site-header .hero h1{color:#9B3A62}
-  html[data-tone="pink"] .site-header .hero p,
-  html[data-tone="pink"] .site-header .hero .meta,
-  html[data-tone="pink"] .site-header .hero .meta .meta-date,
-  html[data-tone="pink"] .site-header .hero .meta .meta-note{color:#8A4A64}
-  html[data-tone="pink"] .site-header .hero h1 .accent{color:#C2426E}
-  html[data-tone="pink"] .contact-band{background:#FFF7FA}
-  html[data-tone="pink"] .contact-band .cc-tel-no .cc-tel-lb,
-  html[data-tone="pink"] .contact-band .cc-tel-ars,
-  html[data-tone="pink"] .contact-band .cb-note,
-  html[data-tone="pink"] .contact-band .cb-org{color:#8A4A64}
-  html[data-tone="pink"] .contact-band .cc-tel-no .cc-tel-num{color:#9B3A62}
-  html[data-tone="pink"] .contact-band .cc-row a:not(.cc-kakao){color:#9B3A62;border-color:rgba(155,58,98,.35);background:rgba(255,255,255,.75)}
-  html[data-tone="pink"] .contact-band .cc-row a:not(.cc-kakao):not(.cc-form) svg{stroke:#9B3A62}
-  html[data-tone="pink"] .contact-band .cc-row a.cc-form svg{stroke:#fff}
-  html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-form{color:#fff;background:#C2426E;border-color:#C2426E}
-  html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-form:hover,html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-form:active{background:#C2426E;border-color:#C2426E;opacity:.92}
-  html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-kakao{color:#9B3A62;border-color:rgba(155,58,98,.35);background:rgba(255,255,255,.75)}
-  html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-kakao:hover,html[data-tone="pink"] .contact-band .contact-card .cc-row a.cc-kakao:active{background:rgba(255,255,255,.92);border-color:rgba(155,58,98,.35)}
-
-  html[data-tone="mint"] .site-header{background:linear-gradient(180deg,#F4FCF9 0%,#E4F8F0 100%);border-bottom-color:#BFEEDD}
-  html[data-tone="mint"] .site-header .brand .name,
-  html[data-tone="mint"] .site-header .hero .hello,
-  html[data-tone="mint"] .site-header .hero h1{color:#0B6449}
-  html[data-tone="mint"] .site-header .hero p,
-  html[data-tone="mint"] .site-header .hero .meta,
-  html[data-tone="mint"] .site-header .hero .meta .meta-date,
-  html[data-tone="mint"] .site-header .hero .meta .meta-note{color:#3D6E60}
-  html[data-tone="mint"] .site-header .hero h1 .accent{color:#0B7A5A}
-  html[data-tone="mint"] .contact-band{background:#F4FCF9}
-  html[data-tone="mint"] .contact-band .cc-tel-no .cc-tel-lb,
-  html[data-tone="mint"] .contact-band .cc-tel-ars,
-  html[data-tone="mint"] .contact-band .cb-note,
-  html[data-tone="mint"] .contact-band .cb-org{color:#3D6E60}
-  html[data-tone="mint"] .contact-band .cc-tel-no .cc-tel-num{color:#0B6449}
-  html[data-tone="mint"] .contact-band .cc-row a:not(.cc-kakao){color:#0B6449;border-color:rgba(11,100,73,.35);background:rgba(255,255,255,.75)}
-  html[data-tone="mint"] .contact-band .cc-row a:not(.cc-kakao):not(.cc-form) svg{stroke:#0B6449}
-  html[data-tone="mint"] .contact-band .cc-row a.cc-form svg{stroke:#fff}
-  html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-form{color:#fff;background:#0B7A5A;border-color:#0B7A5A}
-  html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-form:hover,html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-form:active{background:#0B7A5A;border-color:#0B7A5A;opacity:.92}
-  html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-kakao{color:#0B6449;border-color:rgba(11,100,73,.35);background:rgba(255,255,255,.75)}
-  html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-kakao:hover,html[data-tone="mint"] .contact-band .contact-card .cc-row a.cc-kakao:active{background:rgba(255,255,255,.92);border-color:rgba(11,100,73,.35)}
-
-  .tone-pick{display:flex;gap:9px;align-items:center;margin-left:auto}
-  .tone-pick button{
-    width:22px;height:22px;border-radius:50%;padding:0;cursor:pointer;
-    border:2px solid rgba(255,255,255,.85);box-shadow:0 1px 3px rgba(12,32,56,.22);
-  }
-  html[data-tone="pink"] .tone-pick button,html[data-tone="mint"] .tone-pick button{border-color:rgba(255,255,255,.98)}
-  .tone-pick button[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(255,255,255,.95),0 0 0 3px rgba(12,32,56,.45)}
-  .tone-pick button[data-tone="blue"]{background:#1E4FD8}
-  .tone-pick button[data-tone="pink"]{background:#E0668F}
-  .tone-pick button[data-tone="mint"]{background:#12B886}
-  /* 처음 두 번만 살짝 부풀어 눈에 띄게 하고 멈춘다 */
-  .tone-pick button[data-tone="pink"],
-  .tone-pick button[data-tone="mint"]{animation:tone-nudge .85s ease-in-out .5s 2 both}
-  @keyframes tone-nudge{
-    0%,100%{transform:scale(1)}
-    45%{transform:scale(1.25)}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .tone-pick button[data-tone="pink"],
-    .tone-pick button[data-tone="mint"]{animation:none}
-  }
-  /* ── 후기·개선 의견 요청 한 줄 (상담 띠) ── */
-  .contact-band .cb-ask{
-    margin:9px 0 0;font-size:13px;line-height:1.66;color:rgba(255,255,255,.86);
-    text-align:center;word-break:keep-all;font-weight:600;
-  }
-  .contact-band .cb-ask a{
-    color:inherit;font-weight:700;text-decoration:underline;
-    text-underline-offset:2px;text-decoration-thickness:1.5px;white-space:nowrap;
-  }
-  html[data-tone="pink"] .contact-band .cb-ask{color:#8A4A64}
-  html[data-tone="mint"] .contact-band .cb-ask{color:#3D6E60}
-
-</style>
+<meta property="og:title" content="개인회생·파산 신청 안내 | 드림종합법률세무사무소">
+<meta property="og:description" content="개인회생·파산 신청 절차를 안내합니다. 소득·재산·채무 자료 정리와 법원 제출 서류 준비를 상담합니다. 서울 성동구 드림종합법률세무사무소. 대표전화 02-6956-8141.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
-<header class="site-header">
-  <script>try{document.documentElement.setAttribute("data-tone",localStorage.getItem("dreamTone")||"blue")}catch(e){}</script>
-  <div class="inner">
-    <div class="brand">
-      <div class="name">드림종합법률세무사무소</div>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="/" aria-label="드림종합법률세무사무소 첫 화면">
+      <img class="brand-mark" src="./assets/dream-logo-green.png" alt="" width="1152" height="888">
+      <span class="brand-sub">드림종합법률세무사무소</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="about.html">사무소 소개</a>
+      <a href="civil.html">민·형사</a>
+      <a href="tax.html">세무</a>
+      <a href="register.html">등기</a>
+      <a href="/rehab" aria-current="page">회생</a>
+      <a href="realestate.html">부동산</a>
+      <a href="visit.html">오시는 길</a>
+    </nav>
+    <div class="hd-act">
+      <a class="hd-tel" href="tel:02-6956-8141" aria-label="대표전화 02-6956-8141로 전화">02-6956-8141</a>
+      <a class="btn btn-line btn-sm" href="contact.html">상담 안내</a>
     </div>
-    <div class="tone-pick" role="group" aria-label="계산기 색상 선택">
-      <button type="button" data-tone="blue" aria-label="블루" aria-pressed="true"></button>
-      <button type="button" data-tone="pink" aria-label="핑크" aria-pressed="false"></button>
-      <button type="button" data-tone="mint" aria-label="민트" aria-pressed="false"></button>
-    </div>
-  </div>
-  <div class="hero-band">
-    <section class="hero">
-    <p class="hello">안녕하세요.</p>
-    <h1>개인회생 계산기<svg class="calc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="2" width="17" height="20" rx="3"/><rect x="6.5" y="5" width="11" height="3.5" rx="1"/><path d="M7.5 12.5h.01M12 12.5h.01M16.5 12.5h.01M7.5 15.75h.01M12 15.75h.01M16.5 15.75h.01M7.5 19h.01M12 19h.01M16.5 19h.01"/></svg></h1>
-    <p class="hello-sub">채무액과 월 소득, 보유 재산을 넣으면 36개월 기준 예상 탕감액과 월 변제금을 바로 계산해 드릴게요.</p>
-    <p class="meta"><span class="meta-date">2026년 기준</span><br><span class="meta-note">입력한 정보는 서버로 전송되지 않고 <span class="meta-keep">이 화면 안에서만 계산됩니다.</span></span></p>
-  </section>
   </div>
 </header>
 
-<main class="wrap">
+<main id="main">
 
-  <nav class="calc-switch" aria-label="계산기 바로가기">
-    <a href="./?tab=1"><span class="n" aria-hidden="true">1</span><span class="lbl">개인·법인 소득세</span></a>
-    <a href="./?tab=2"><span class="n" aria-hidden="true">2</span><span class="lbl">법인설립 공과금</span></a>
-    <a href="tax33.html"><span class="n" aria-hidden="true">3</span><span class="lbl">프리랜서 3.3%</span></a>
-    <a href="labor.html?tab=payroll" class="cs-wide"><span class="n" aria-hidden="true">4</span><span class="lbl">4대보험<small class="lbl-sub">일용직 포함</small></span></a>
-    <a href="rehab.html" aria-current="page"><span class="n" aria-hidden="true">5</span><span class="lbl">개인회생</span></a>
-  </nav>
-
-  <div class="layout">
-    <section class="card" aria-labelledby="inTitle">
-      <div class="card-head"><h2 id="inTitle"><span class="dot" aria-hidden="true"></span>1 · 정보 입력</h2></div>
-
-      <div class="field">
-        <label class="label" for="debt">담보 없는 빚 <span class="opt">신용대출·카드론·현금서비스 등</span></label>
-        <div class="money">
-          <input id="debt" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="예: 50,000,000" aria-describedby="debtNote debtHint">
-          <span class="won">원</span>
-        </div>
-        <p class="debt-note" id="debtNote">주택·차량 담보대출은 아래 칸에 따로 적어 주세요.</p>
-        <div class="hint" id="debtHint"></div>
-      </div>
-
-      <div class="field">
-        <label class="label" for="secured">담보 잡힌 대출 <span class="opt">주택·차량 등 · 안 적어도 됨</span></label>
-        <div class="money">
-          <input id="secured" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="없으면 비워 두세요" aria-describedby="securedHint">
-          <span class="won">원</span>
-        </div>
-        <p class="debt-note" id="securedHint">담보대출이 있으면 꼭 상담이 필요합니다</p>
-        <p class="debt-sum" id="debtSum" hidden></p>
-      </div>
-
-      <div class="field">
-        <label class="label" for="income">월 실수령 소득</label>
-        <div class="money">
-          <input id="income" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="예: 2,500,000" aria-describedby="incomeHint">
-          <span class="won">원</span>
-        </div>
-        <div class="hint" id="incomeHint">세금·4대보험을 뺀 실제 통장에 들어오는 금액</div>
-      </div>
-
-      <div class="field">
-        <div class="label" id="famLabel">부양가족 수 <span class="opt">본인 포함 · 0.5명 단위</span></div>
-        <div class="stepper" role="group" aria-labelledby="famLabel">
-          <button class="step" type="button" id="famMinus" aria-label="부양가족 수 줄이기">−</button>
-          <span class="step-val" id="famVal" aria-live="polite">2<small>명</small></span>
-          <button class="step" type="button" id="famPlus" aria-label="부양가족 수 늘리기">+</button>
-        </div>
-        <div class="hint" id="famHint">공동부양·맞벌이 등은 실무상 1.5명·2.5명처럼 0.5명 단위로 조정할 수 있습니다</div>
-      </div>
-
-      <div class="field">
-        <label class="label" for="living">월 생계비 <span class="tag" id="livingTag">자동 제안</span></label>
-        <div class="money">
-          <input id="living" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="예: 2,519,575" aria-describedby="livingHint">
-          <span class="won">원</span>
-        </div>
-        <div class="hint" id="livingHint"></div>
-      </div>
-
-      <div class="field">
-        <label class="label" for="asset">보유 재산 <span class="opt">선택 · 청산가치</span></label>
-        <div class="money">
-          <input id="asset" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="선택 입력" aria-describedby="assetHint">
-          <span class="won">원</span>
-        </div>
-        <div class="hint" id="assetHint">예금·차량 등 재산에서 담보·최우선변제를 뺀 가액</div>
-      </div>
-    </section>
-
-    <div class="stack">
-      <section class="card result" aria-labelledby="outTitle">
-        <div class="card-head">
-          <h2 id="outTitle"><span class="dot" aria-hidden="true"></span>2 · 예상 결과</h2>
-          <span class="badge" id="outPeriod">36개월 기준</span>
-        </div>
-
-        <div class="hero-amount" aria-live="polite">
-          <span class="res-label">예상 탕감액</span>
-          <span class="amount" id="forgiveNum">0<span class="u">만 원</span></span>
-          <div class="exact" id="forgiveExact"></div>
-        </div>
-
-        <div class="kv">
-          <span class="k">월 변제 예정액<small id="availSub">월 가용소득 기준</small></span>
-          <span class="v"><span id="availNum">0</span><span class="u">원</span></span>
-        </div>
-        <div class="liq-opts" id="liqOpts" role="group" aria-label="청산가치 상환 방식 선택">
-          <div class="liq-title">상환 방식 선택 (청산가치 반영)</div>
-          <div class="liq-grid">
-            <button class="liq-btn" type="button" id="liqExtend" aria-pressed="true">
-              <span class="lt"><span>기간 연장</span><span class="rec" id="liqExtendRec">추천</span></span>
-              <span class="ls" id="liqExtendSub">월 가용소득 · 약 —개월</span>
-              <span class="ln" id="liqExtendNote">월 부담 유지 · 최대 탕감</span>
-            </button>
-            <button class="liq-btn" type="button" id="liqFixed36" aria-pressed="false">
-              <span class="lt"><span>36개월 단축</span><span class="rec" id="liqFixedRec" style="display:none">추천</span></span>
-              <span class="ls" id="liqFixedSub">월 —원 · 36개월</span>
-              <span class="ln" id="liqFixedNote">월 부담↑ · 탕감액 줄어 조정 필요</span>
-            </button>
-          </div>
-        </div>
-        <div class="kv">
-          <span class="k">총 변제 예정액</span>
-          <span class="v" id="totalNum">0<span class="u">만 원</span></span>
-        </div>
-        <div class="kv" id="assetRow" style="display:none">
-          <span class="k">재산 청산가치</span>
-          <span class="v" id="assetNum">0<span class="u">만 원</span></span>
-        </div>
-
-        <div class="rate">
-          <div class="rate-top">
-            <span class="k">채무 대비 변제율</span>
-            <span class="p" id="rateNum">—</span>
-          </div>
-          <div class="track" role="img" aria-label="변제율 막대" id="track"><div class="fill" id="fill"></div></div>
-          <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
-        </div>
-
-        <div class="calc" id="calcLine"></div>
-        <div class="msg" id="msg" role="status"></div>
-      </section>
-
-      <p class="warn-box"><span class="wb-mark" aria-hidden="true">!</span><span>담보대출은 담보물에서 먼저 갚고, 담보가액을 넘는 부족액만 회생 대상이 됩니다. 담보가액이 채무보다 크면 탕감받을 빚이 거의 없습니다.</span></p>
-      <p class="consult-note"><span class="mark" aria-hidden="true">※</span><span>본 결과는 참고용 모의계산이며 법원이 정할 변제금액을 예측한 것이 아닙니다. 이자·청산가치·특별한 사정에 따라 달라지므로 <b>정확한 가능 여부는 상담을 통해 확인해 주세요.</b></span></p>
+  <section class="phead">
+    <div class="wrap">
+      <nav class="crumb" aria-label="현재 위치"><a href="/">드림</a><span class="sep" aria-hidden="true">›</span><span>업무분야</span><span class="sep" aria-hidden="true">›</span><span>개인회생·파산 신청 안내</span></nav>
+      <p class="sec-label">업무분야 04</p>
+      <h1>개인회생·파산 신청 안내</h1>
+      <p class="phead-lead">채무 문제로 법원 절차를 알아보실 때, 개인회생과 파산 신청 절차를 안내합니다.</p>
     </div>
-  </div>
-
-  <section class="card notes-card" aria-label="안내">
-    <h2><span class="dot" aria-hidden="true"></span>안내</h2>
-    <ul>
-      <li>담보대출은 담보물에서 먼저 갚고, 담보가액을 넘는 부족액만 회생 대상이 됩니다. 담보가액이 채무보다 크면 경매·매각이나 개인파산 등 다른 방법을 상담으로 함께 확인해 드립니다.</li>
-      <li>본 계산은 참고용 추정이며, 실제 인가 여부와 변제금액은 법원의 결정에 따릅니다.</li>
-      <li>입력하신 정보는 서버로 전송되지 않고 이 화면(브라우저) 안에서만 계산됩니다.</li>
-      <li>주민등록번호 등 민감한 정보는 입력받지 않습니다.</li>
-      <li>월 생계비 제안값은 2026년 기준중위소득 60%로, 개인회생 생계비(최저생계비) 산정 기준입니다. 주거비·교육비·의료비 등 추가 생계비와 법원 결정에 따라 달라질 수 있습니다.</li>
-      <li>2026년 기준중위소득 60%(월): 1인 1,538,543원 · 2인 2,519,575원 · 3인 3,215,422원 · 4인 3,896,843원 · 5인 4,534,031원 · 6인 5,133,571원</li>
-    </ul>
   </section>
 
-  <div class="sticky" id="sticky">
-    <div>
-      <span class="sl">예상 탕감액</span>
-      <span class="sv" id="sbForgive">0<span class="u">만 원</span></span>
+  <section class="sec sec-tight">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="side"></div>
+        <div>
+          <p class="notice"><strong>먼저 확인해 주세요.</strong> 개인회생과 파산은 법원이 심사해 결정하는 절차입니다. 인가 여부와 변제금은 사안에 따라 달라지며, 상담에서 확인한 내용이 결과를 보장하지 않습니다.</p>
+        </div>
+      </div>
     </div>
-    <div class="right">
-      <span class="sl">채무 대비 변제율</span>
-      <span class="sv" id="sbRate">0.0%</span>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="side"><p class="sec-label">업무 범위</p></div>
+        <div>
+<h2>이런 일을 안내합니다</h2>
+<ul class="chk">
+          <li>개인회생 신청 절차 안내</li>
+          <li>파산과 면책 신청 절차 안내</li>
+          <li>소득·재산·채무 자료 정리</li>
+          <li>법원 제출 서류 준비</li>
+          <li>신청 후 기일과 보정 안내</li>
+        </ul>
+        </div>
+      </div>
     </div>
-    <a class="sticky-cta" id="sbForm" href="apply.html" aria-label="상담 신청서 작성">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.7 2.9H6.9A2.1 2.1 0 0 0 4.8 5v14a2.1 2.1 0 0 0 2.1 2.1h10.2a2.1 2.1 0 0 0 2.1-2.1V8.3z"/><path d="M13.7 2.9v5.4h5.5"/></svg>
-      상담 신청서 작성
-    </a>
-  </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="side"><p class="sec-label">개인회생</p></div>
+        <div>
+<h2>개인회생 진행 순서</h2>
+<p class="sec-lead">신청부터 변제까지 보통 아래 순서로 진행됩니다.</p>
+<ol class="steps">
+          <li><span class="step-t">상담과 자료 확인</span><span class="step-d">소득, 재산, 채무 내역을 확인합니다.</span></li>
+          <li><span class="step-t">신청서 작성</span><span class="step-d">개인회생 신청서와 변제계획안을 작성합니다.</span></li>
+          <li><span class="step-t">법원 제출</span><span class="step-d">관할 법원에 신청하고 보정 요구에 답합니다.</span></li>
+          <li><span class="step-t">심사</span><span class="step-d">법원이 변제계획 인가 여부를 결정합니다.</span></li>
+          <li><span class="step-t">변제</span><span class="step-d">인가된 계획에 따라 변제를 진행합니다. 변제 기간은 원칙적으로 3년이며 법원이 정합니다.</span></li>
+        </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="side"><p class="sec-label">파산</p></div>
+        <div>
+<h2>파산·면책 진행 순서</h2>
+<ol class="steps">
+          <li><span class="step-t">상담과 자료 확인</span><span class="step-d">소득, 재산, 채무 내역을 확인합니다.</span></li>
+          <li><span class="step-t">신청서 제출</span><span class="step-d">파산과 면책 신청서를 법원에 제출합니다.</span></li>
+          <li><span class="step-t">법원 심사와 파산선고</span><span class="step-d">법원이 재산과 채무를 조사하고 파산선고 여부를 결정합니다.</span></li>
+          <li><span class="step-t">면책 심사</span><span class="step-d">법원이 면책 허가 여부를 심사합니다.</span></li>
+        </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-tint">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="side"><p class="sec-label">준비</p></div>
+        <div>
+<h2>상담 전에 정리해 두시면 좋은 것</h2>
+<ul class="chk">
+          <li>채무 잔액(금융기관·대부업체별)</li>
+          <li>최근 소득 자료(급여명세서, 사업소득 내역)</li>
+          <li>재산 목록(예금, 차량, 보험 해지환급금)</li>
+          <li>받은 독촉장·지급명령 등 문서</li>
+        </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="side"><p class="sec-label">질문</p></div>
+        <div>
+<h2>자주 묻는 질문</h2>
+<dl class="qa">
+        <div><dt>개인회생과 파산 중 어느 쪽이 맞나요?</dt><dd>소득과 재산, 채무의 종류에 따라 다릅니다. 상담에서 두 절차의 요건을 비교해 안내합니다.</dd></div>
+        <div><dt>신청하면 주변에 알려지나요?</dt><dd>법원 절차에서는 채권자에게 송달이 이루어집니다. 직장 등 알림 범위는 사안에 따라 달라 상담에서 확인해 드립니다.</dd></div>
+        <div><dt>소득이 없으면 신청할 수 없나요?</dt><dd>개인회생은 일정한 소득이 있는 경우를 전제로 합니다. 소득이 없으면 파산 절차를 함께 검토합니다.</dd></div>
+        <div><dt>신청 전에 갚고 있는 돈이 있는데 괜찮을까요?</dt><dd>일부 채권자에게만 변제하면 문제가 될 수 있어, 상담에서 변제 내역을 먼저 확인합니다.</dd></div>
+      </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-row">
+        <div class="side"><p class="sec-label">다른 업무분야</p></div>
+        <div>
+<h2>함께 보면 좋은 분야</h2>
+<div class="next">
+        <a href="civil.html"><span class="nm"><span class="no">01</span>민·형사</span><span class="arw" aria-hidden="true">→</span></a>
+        <a href="tax.html"><span class="nm"><span class="no">02</span>세무</span><span class="arw" aria-hidden="true">→</span></a>
+        <a href="register.html"><span class="nm"><span class="no">03</span>등기</span><span class="arw" aria-hidden="true">→</span></a>
+        <a href="realestate.html"><span class="nm"><span class="no">05</span>부동산</span><span class="arw" aria-hidden="true">→</span></a>
+      </div>
+<p class="note-line">서로 얽힌 일은 같은 사무실에서 이어서 확인합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cband">
+    <div class="wrap cband-in">
+      <div>
+        <p class="cband-label">상담 안내</p>
+        <h2>상황을 먼저 듣고<br>안내해 드립니다</h2>
+        <p class="cband-lead">전화로 내용을 확인한 뒤 필요한 절차와 준비할 서류를 알려 드립니다. 온라인으로도 상담을 접수하실 수 있습니다.</p>
+      </div>
+      <div class="cband-right">
+        <p class="tel-label">대표전화</p>
+        <a class="tel-no" href="tel:02-6956-8141">02-6956-8141</a>
+        <p class="ars"><span>#1 송무</span><span>#2 세무</span><span>#3 등기</span><span>#4 회생</span><span>#5 안내</span></p>
+        <div class="cta cta-band">
+          <a class="btn btn-white" href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
+          <a class="btn btn-outline" href="/calc/apply.html">상담 신청서 작성</a>
+        </div>
+        <p class="cband-note">상담 시간 평일 09:30~18:00 · 상담 내용은 상담 목적에만 사용합니다.</p>
+      </div>
+    </div>
+  </section>
 
 </main>
 
-<section class="contact-band" aria-label="상담 안내">
-    <div class="contact-card" aria-label="상담 바로가기">
-      <p class="cc-tel-no"><span class="cc-tel-lb">대표전화</span><span class="cc-tel-num">02-6956-8141</span></p>
-      <p class="cc-tel-ars"><span>#1 송무</span><span>#2 세무</span><span>#3 등기</span><span>#4 회생</span><span>#5 안내</span></p>
-      <div class="cc-row">
-        <a class="cc-form" id="ctaForm" href="apply.html" aria-label="상담 신청서 작성">
-          <svg class="ico-line ico-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M13.7 2.9H6.9A2.1 2.1 0 0 0 4.8 5v14a2.1 2.1 0 0 0 2.1 2.1h10.2a2.1 2.1 0 0 0 2.1-2.1V8.3z"/><path d="M13.7 2.9v5.4h5.5"/></svg><span>상담 신청서 작성</span>
-        </a>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <p class="ft-mark">드림종합법률세무사무소</p>
+        <p class="ft-line">변호사 김치현</p>
+        <p class="ft-line">서울특별시 성동구 왕십리로 58, 서울숲포휴 5층 518호</p>
+        <p class="ft-line">대표전화 <a href="tel:02-6956-8141">02-6956-8141</a> · 팩스 02-6956-8140</p>
+        <p class="ft-line">사업자등록번호 151-08-01263</p>
       </div>
+      <nav class="ft-nav" aria-label="하단 안내">
+        <a href="about.html">사무소 소개</a>
+        <a href="civil.html">민·형사 송무</a>
+        <a href="tax.html">세무 신고·기장</a>
+        <a href="register.html">법인 설립 등기</a>
+        <a href="/rehab">개인회생·파산 안내</a>
+        <a href="realestate.html">부동산 중개사고·임대차</a>
+        <a href="lawyer.html">변호사 소개</a>
+        <a href="contact.html">상담 안내</a>
+        <a href="visit.html">오시는 길</a>
+        <a href="/calc/">세무·회생 계산기</a>
+        <a href="/calc/privacy.html">개인정보 처리방침</a>
+      </nav>
     </div>
-    <p class="cb-note">본 계산기는 참고용 모의계산입니다.<br>이자·청산가치·특별한 사정에 따라 실제 변제금액과 인가 여부가 달라질 수 있습니다.<br>계산 결과는 참고용이며, 개별 사안의 법률 자문을 대신하지 않습니다.</p>
-    <p class="cb-ask">써 보시고 불편했던 점이나 바라는 점이 있으면 <a href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener">카카오톡으로 한 줄</a> 남겨 주세요. 다음 버전에 반영하겠습니다.</p>
-    <p class="cb-org">드림종합법률세무사무소 · 변호사 김치현<br>서울 성동구 왕십리로 58, 서울숲포휴 5층<br><a href="check.html">접수 조회</a><br><span class="cb-ad">이 사이트는 드림종합법률세무사무소의 광고입니다<br><a href="privacy">개인정보 처리방침</a></span></p>
-  </section>
+    <div class="ft-bot">
+      <p>© 2026 드림종합법률세무사무소</p>
+      <p>이 사이트는 드림종합법률세무사무소의 광고입니다. · 광고·사이트 운영: 어센트플랜 주식회사</p>
+    </div>
+  </div>
+</footer>
 
-<script>
-(function(){
-  "use strict";
-
-  var S = {
-    debt: 0,
-    income: 0,
-    fam: 2,
-    living: 2519575,
-    livingEdited: false,
-    months: 36,
-    asset: 0,
-    secured: 0,
-    liqMode: 'extend'
-  };
-
-  var $ = function(id){ return document.getElementById(id); };
-  var debtEl = $('debt'), incomeEl = $('income'), livingEl = $('living'), assetEl = $('asset'), securedEl = $('secured');
-  var ctaForm = $('ctaForm');
-
-  /* ── 상담 신청서로 넘기기 ──
-     계산 결과는 화면에 찍지 않는다. '상담 신청서 작성'을 누른 순간에만
-     apply.html 로 넘기고, 신청서에서 보내기 전에는 어디로도 전송되지 않는다. */
-  function setCta(calc, message){
-    var list = [ctaForm, $('sbForm')];
-    for (var i = 0; i < list.length; i++){
-      var el = list[i];
-      if (!el) continue;
-      el.href = 'apply.html';
-      el.setAttribute('data-apply', 'on');
-      el.__apply = { calc: calc, result: message || '' };
-    }
-  }
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    var a = (t && t.closest) ? t.closest('a[data-apply="on"]') : null;
-    if (!a || !a.__apply) return;
-    try {
-      sessionStorage.setItem('dream_apply_v1', JSON.stringify({
-        calc: a.__apply.calc, result: a.__apply.result, ts: Date.now()
-      }));
-    } catch (err) {}
-  });
-
-  // 2026년 기준 중위소득 60% = 개인회생 생계비(최저생계비) 산정 기준
-  // 근거: 보건복지부 고시 제2025-135호(2026.1.1. 시행) 2026년 기준 중위소득 × 60%, 원 단위 반올림
-  //       개인회생사건 처리지침 제7조 제2항 — 개시신청 당시 기준 중위소득의 100분의 60
-  // 100% 금액: 1인 2,564,238 / 2인 4,199,292 / 3인 5,359,036 / 4인 6,494,738 / 5인 7,556,719 / 6인 8,555,952
-  var LIVING_2026 = { 1: 1538543, 2: 2519575, 3: 3215422, 4: 3896843, 5: 4534031, 6: 5133571 };
-  function suggest(n){
-    var k = Math.max(1, Math.min(6, Math.round((n || 1) * 2) / 2));
-    var lo = Math.floor(k), hi = Math.ceil(k);
-    if (lo === hi) return LIVING_2026[lo];
-    return Math.round((LIVING_2026[lo] + LIVING_2026[hi]) / 2);
-  }
-  function num(v){ return Number(v || 0).toLocaleString('en-US'); }
-  function toDigits(raw){
-    var d = String(raw || '').replace(/[^0-9]/g, '');
-    d = d.replace(/^0+(?=\d)/, '');
-    return d.slice(0, 12);
-  }
-  function setMoney(el, value){ el.value = value ? num(value) : ''; }
-  function parseDigits(el){ var d = toDigits(el.value); return d ? parseInt(d, 10) : 0; }
-
-  // "3,960만 원" 형태의 조각으로 변환
-  function parts(v){
-    v = Math.max(0, Math.round(v));
-    if (v >= 100000000){
-      var eok = Math.round((v / 100000000) * 10) / 10;
-      return { v: num(eok), u: '억 원' };
-    }
-    if (v >= 10000) return { v: num(Math.round(v / 10000)), u: '만 원' };
-    return { v: num(v), u: '원' };
-  }
-  function put(el, v){
-    var p = parts(v);
-    el.innerHTML = p.v + '<span class="u">' + p.u + '</span>';
-  }
-  function manLabel(v){
-    var p = parts(v);
-    return p.v + p.u;
-  }
-
-  // ── 렌더 ──
-  function render(){
-    var d = S.debt, inc = S.income, liv = S.living, m = 36, asset = S.asset;
-    var incomeError = inc > 0 && liv >= inc;
-    var avail = incomeError ? 0 : Math.max(0, inc - liv);
-    var incomeTotal = avail * m;
-    var liquidationApplied = !incomeError && asset > 0 && asset > incomeTotal;
-    var rawTotal = liquidationApplied ? asset : incomeTotal;
-    var total = d > 0 ? Math.min(d, rawTotal) : rawTotal;
-    var fixedMonthly = Math.ceil(total / m);
-    var exactMonths = (liquidationApplied && avail > 0) ? (total / avail) : m;
-    var estMonths = (liquidationApplied && avail > 0) ? Math.ceil(exactMonths) : m;
-    var isExtend = liquidationApplied && S.liqMode === 'extend' && avail > 0;
-    var monthlyPay = liquidationApplied ? (isExtend ? avail : fixedMonthly) : avail;
-    var forgive = Math.max(0, d - total);
-    var ready = d > 0 && inc > 0 && !incomeError;
-    var rate = ready ? Math.min(100, (total / d) * 100) : null;
-
-    livingEl.classList.toggle('is-error', incomeError);
-    var lh = $('livingHint');
-    if (incomeError){
-      lh.className = 'hint is-error';
-      lh.textContent = inc === liv
-        ? '소득과 생계비가 같습니다 (월 소득이 생계비보다 많아야 계산됩니다)'
-        : '소득보다 생계비가 큽니다 (월 소득이 생계비보다 많아야 계산됩니다)';
-    } else {
-      lh.className = 'hint';
-      var famText = Number.isInteger(S.fam) ? String(S.fam) : S.fam.toFixed(1);
-      lh.innerHTML = S.livingEdited
-        ? '직접 입력하신 금액입니다 · 2026년 기준중위소득 60% <b>' + num(suggest(S.fam)) + '원</b>'
-        : '2026년 기준중위소득 60% (부양가족 ' + famText + '명 기준' + (Number.isInteger(S.fam) ? '' : ' 중간값') + ', 법원 결정에 따라 달라질 수 있음)';
-    }
-
-    // 보유 재산(청산가치) 힌트 — 60개월 초과 시 입력칸 바로 아래 즉시 안내
-    var ah = $('assetHint');
-    if (asset <= 0){
-      ah.className = 'hint';
-      ah.textContent = '예금·차량 등 재산에서 담보·최우선변제를 뺀 가액';
-    } else if (liquidationApplied && avail > 0 && estMonths > 60){
-      ah.className = 'hint is-error';
-      ah.textContent = '약 ' + manLabel(asset) + ' · 가용소득 기준 60개월(최장 기간)을 초과합니다 (약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월 필요 · 월 변제금 상향 또는 재산 처분 상담 필요)';
-    } else if (liquidationApplied){
-      ah.className = 'hint';
-      ah.innerHTML = '약 <b>' + manLabel(asset) + '</b> · 청산가치 보장의 원칙이 적용되었습니다';
-    } else {
-      ah.className = 'hint';
-      ah.innerHTML = '약 <b>' + manLabel(asset) + '</b> · 변제액과 비교해 안내합니다';
-    }
-
-    // 청산가치 상환 방식 선택 UI
-    var liqOpts = $('liqOpts');
-    if (liquidationApplied && avail > 0){
-      liqOpts.classList.add('show');
-      $('liqExtend').setAttribute('aria-pressed', S.liqMode === 'extend' ? 'true' : 'false');
-      $('liqFixed36').setAttribute('aria-pressed', S.liqMode === 'fixed36' ? 'true' : 'false');
-      var mLabel = (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월';
-      var diffPay = Math.max(0, fixedMonthly - avail);
-      var canExtend = estMonths <= 60;
-      $('liqExtendRec').style.display = canExtend ? 'inline-block' : 'none';
-      $('liqFixedRec').style.display = canExtend ? 'none' : 'inline-block';
-      $('liqExtendSub').textContent = '월 ' + num(avail) + '원 · 약 ' + mLabel + (canExtend ? '' : ' (60개월 초과)');
-      $('liqExtendNote').textContent = canExtend ? '월 부담 그대로 · 탕감액 최대' : '60개월 초과로 재산 처분 등 상담 필요';
-      $('liqFixedSub').textContent = '월 ' + num(fixedMonthly) + '원 · 36개월';
-      $('liqFixedNote').textContent = '월 +' + num(diffPay) + '원 부담↑ (기간을 줄이면 탕감액도 줄어 조정 필요)';
-    } else {
-      liqOpts.classList.remove('show');
-    }
-
-    // 월 변제 예정액
-    if (incomeError){
-      $('availNum').textContent = '—';
-      $('availSub').textContent = '생계비가 월 소득 이상입니다';
-    } else if (liquidationApplied && isExtend){
-      $('availNum').textContent = num(avail);
-      $('availSub').textContent = '기간 연장형 · 월 가용소득 유지 (약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월 상환)';
-    } else if (liquidationApplied){
-      $('availNum').textContent = num(fixedMonthly);
-      $('availSub').textContent = '36개월 단축형 · ' + manLabel(total) + ' ÷ 36개월';
-    } else {
-      $('availNum').textContent = num(monthlyPay);
-      $('availSub').textContent = '월 가용소득 기준';
-    }
-
-    // 탕감액
-    var heroNum = $('forgiveNum');
-    if (incomeError){
-      heroNum.textContent = '계산 불가';
-      heroNum.className = 'amount is-error';
-      $('forgiveExact').textContent = inc === liv
-        ? '소득과 생계비가 같아 월 변제 가능 금액이 없습니다'
-        : '소득보다 생계비가 큽니다 (월 소득이 생계비보다 많아야 계산됩니다)';
-    } else if (ready){
-      put(heroNum, forgive);
-      heroNum.className = 'amount';
-      $('forgiveExact').textContent = '정확히 ' + num(d - total > 0 ? d - total : 0) + '원';
-    } else {
-      heroNum.innerHTML = '—';
-      heroNum.className = 'amount is-empty';
-      $('forgiveExact').textContent = d > 0 ? '월 실수령 소득을 입력해 주세요' : '총 채무액을 입력해 주세요';
-    }
-
-    // 총 변제 예정액
-    if (incomeError){
-      $('totalNum').innerHTML = '—';
-    } else {
-      put($('totalNum'), total);
-    }
-
-    // 재산
-    if (asset > 0){
-      $('assetRow').style.display = 'flex';
-      put($('assetNum'), asset);
-    } else {
-      $('assetRow').style.display = 'none';
-    }
-
-    // 변제율
-    if (rate === null){
-      $('rateNum').textContent = '—';
-      $('rateNum').className = 'p is-empty';
-      $('fill').style.width = '0%';
-    } else {
-      $('rateNum').className = 'p';
-      $('rateNum').textContent = (Math.round(rate * 10) / 10).toFixed(1) + '%';
-      $('fill').style.width = Math.max(0, Math.min(100, rate)) + '%';
-    }
-    $('track').setAttribute('aria-label', '채무 대비 변제율 ' + (rate === null ? '계산 전' : (Math.round(rate*10)/10).toFixed(1) + '%'));
-
-    // 기간 표기
-    $('outPeriod').textContent = isExtend
-      ? (estMonths > 60 ? '60개월 초과 · 조정 필요' : '약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월 기준')
-      : m + '개월 기준';
-
-    // 산식
-    var line = '';
-    if (incomeError){
-      line = '<div class="cl"><span class="cn">!</span><span>월 소득(' + num(inc) + '원) ≤ 월 생계비(' + num(liv) + '원) → <b>가용소득 없음 (계산 불가)</b></span></div>';
-    } else if (inc > 0){
-      var rows = [];
-      rows.push('<div class="cl"><span class="cn">1</span><span>' + num(inc) + '원 − ' + num(liv) + '원 생계비 = <b>' + num(avail) + '원</b> (월 가용소득)</span></div>');
-      rows.push('<div class="cl"><span class="cn">2</span><span>' + num(avail) + '원 × ' + m + '개월 = <b>' + num(incomeTotal) + '원</b> (가용소득 합계)</span></div>');
-      var stepNo = 3;
-      if (liquidationApplied){
-        var modeDesc = isExtend
-          ? '월 ' + num(avail) + '원 × 약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월'
-          : '36개월 × 월 약 ' + num(fixedMonthly) + '원';
-        rows.push('<div class="cl"><span class="cn">' + stepNo + '</span><span>청산가치 보장의 원칙 적용: 보유 재산 ' + num(asset) + '원 &gt; 가용소득 합계 → 총 변제 <b>' + num(total) + '원</b> (' + modeDesc + ')</span></div>');
-        stepNo++;
-      }
-      if (d > 0 && ready){
-        rows.push(total < d
-          ? '<div class="cl"><span class="cn">' + stepNo + '</span><span>' + num(d) + '원 − ' + num(total) + '원 = <b>' + num(forgive) + '원</b> 탕감</span></div>'
-          : '<div class="cl"><span class="cn">' + stepNo + '</span><span>' + num(d) + '원 <b>전액 변제</b> · 탕감 없음</span></div>');
-      }
-      line = rows.join('');
-    } else {
-      line = d > 0 ? '월 소득을 입력하면 계산 과정이 여기에 표시됩니다.' : '금액을 입력하면 계산 과정이 여기에 표시됩니다.';
-    }
-    $('calcLine').innerHTML = line;
-
-    // 안내 문구
-    var msg = $('msg');
-    var text = '', warn = false, isErr = false;
-    if (incomeError){
-      text = (inc === liv ? '소득과 생계비가 같아' : '소득보다 생계비가 커서') + ' 월 변제 가능 금액이 없습니다. 부양가족 수·생계비를 다시 확인하시거나, 개인파산 등 다른 절차를 상담해 주세요.';
-      isErr = true;
-    } else if (d <= 0){
-      text = '';
-    } else if (inc <= 0){
-      text = '월 실수령 소득을 입력하면 예상 탕감액이 계산됩니다.';
-    } else if (liquidationApplied){
-      text = isExtend
-        ? (estMonths > 60
-          ? '청산가치 보장의 원칙에 따라 약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월이 필요해 법정 최장 기간(60개월)을 초과합니다. 일부 재산 처분이나 추가 변제 방안을 상담으로 확인해 주세요.'
-          : '청산가치 보장의 원칙에 따라 월 가용소득(' + num(avail) + '원)을 유지하면서 상환 기간이 약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월로 연장됩니다. 36개월 단축형으로 전환해 비교하실 수 있습니다.')
-        : '청산가치 보장의 원칙에 따라 36개월 기준 월 변제금이 ' + num(fixedMonthly) + '원으로 조정됩니다. 월 부담을 줄이려면 위에서 [기간 연장]을 선택해 보세요.';
-      warn = true;
-    } else if (total >= d){
-      text = '채무 전액을 변제하는 조건이라 예상 탕감액이 0원입니다.';
-    }
-    // 하단 고정 요약
-    var bar = $('sticky');
-    if (ready){
-      put($('sbForgive'), forgive);
-      $('sbRate').textContent = rate === null ? '—' : (Math.round(rate * 10) / 10).toFixed(1) + '%';
-      bar.classList.add('on');
-      document.body.classList.add('hasbar');
-    } else {
-      bar.classList.remove('on');
-      document.body.classList.remove('hasbar');
-    }
-
-    // 상담 신청 링크에 지금 화면의 입력값과 계산 결과를 미리 채운다.
-    var liqPlan = liquidationApplied
-      ? (isExtend
-          ? ' / 선택: 기간 연장형(월 ' + num(avail) + '원 × 약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월)'
-          : ' / 선택: 36개월 단축형(월 ' + num(fixedMonthly) + '원 × 36개월)')
-      : '';
-    var summary = incomeError
-      ? '[개인회생 탕감계산기] 총 채무 ' + num(d) + '원 / 월 소득 ' + num(inc) + '원 / 부양가족 ' + S.fam + '명(생계비 ' + num(liv) + '원) → 생계비가 소득 이상(개인회생·파산 상담 필요)'
-      : ready
-      ? '[개인회생 탕감계산기] 총 채무 ' + num(d) + '원 / 월 소득 ' + num(inc) + '원' +
-        ' / 부양가족 ' + S.fam + '명(생계비 ' + num(liv) + '원) / ' + (isExtend ? '약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) : m) + '개월' +
-        ' / 예상 탕감액 ' + num(forgive) + '원' +
-        (asset > 0 ? ' / 보유 재산 ' + num(asset) + '원' : '') +
-        (S.secured > 0 ? ' / 담보대출 ' + num(S.secured) + '원(계산 제외)' : '') + liqPlan
-      : '[개인회생 탕감계산기] 계산기 입력값 없이 상담 신청';
-    // 무담보 + 담보대출 = 전체 채무를 한 줄로 되읽어 준다.
-    var sumEl = $('debtSum');
-    if (sumEl){
-      if (d > 0 && S.secured > 0){
-        sumEl.hidden = false;
-        sumEl.textContent = '담보 없는 빚 ' + num(d) + '원 + 담보 잡힌 대출 ' + num(S.secured) + '원 = 전체 ' + (function(){
-          var t = d + S.secured, u = [[100000000,'억'],[10000,'만']], out = '';
-          for (var i = 0; i < u.length; i++){ var q = Math.floor(t / u[i][0] / 10) * 10; if (q){ out += q + u[i][1] + ' '; t -= q * u[i][0]; } }
-          return (out + (t > 0 ? num(t) + '원' : '원')).trim();
-        })();
-      } else {
-        sumEl.hidden = true; sumEl.textContent = '';
-      }
-    }
-    setCta('개인회생 탕감계산기', summary);
-
-    msg.textContent = text;
-    msg.className = 'msg' + (text ? ' show' : '') + (isErr ? ' error' : (warn ? ' warn' : ''));
-  }
-
-  // 콤마를 넣어도 커서는 원래 자리에 둔다(가운데 고치기·지우기가 튀지 않게).
-  function formatTyping(el){
-    var raw = el.value;
-    var caret = raw.length;
-    try { if (el.selectionStart != null) caret = el.selectionStart; } catch (e) {}
-    var digitsBefore = raw.slice(0, caret).replace(/[^0-9]/g, '').length;
-    var d = toDigits(raw);
-    var next = d ? num(d) : '';
-    if (next !== raw){
-      el.value = next;
-      var pos = 0, seen = 0;
-      while (pos < next.length && seen < digitsBefore){
-        var c = next.charCodeAt(pos);
-        if (c >= 48 && c <= 57) seen++;
-        pos++;
-      }
-      try { el.setSelectionRange(pos, pos); } catch (e) {}
-    }
-    return d;
-  }
-
-  // ── 입력 처리 ──
-  function bindMoney(el, key, after){
-    el.addEventListener('input', function(){
-      var d = formatTyping(el);
-      S[key] = d ? parseInt(d, 10) : 0;
-      if (after) after();
-      render();
-    });
-    el.addEventListener('change', function(){
-      var d = formatTyping(el);
-      S[key] = d ? parseInt(d, 10) : 0;
-      if (after) after();
-      render();
-    });
-    el.addEventListener('blur', function(){
-      var d = formatTyping(el);
-      el.value = d ? num(d) : '';
-    });
-  }
-
-  bindMoney(debtEl, 'debt', function(){
-    var h = $('debtHint');
-    if (h) h.innerHTML = '';
-  });
-
-  bindMoney(securedEl, 'secured', function(){});
-
-  bindMoney(incomeEl, 'income', function(){
-    var h = $('incomeHint');
-    h.innerHTML = S.income > 0 ? '약 <b>' + manLabel(S.income) + '</b>' : '세금·4대보험을 뺀 실제 통장에 들어오는 금액';
-  });
-
-  bindMoney(livingEl, 'living', function(){
-    S.livingEdited = true;
-    var tag = $('livingTag');
-    tag.textContent = '직접 입력';
-    tag.className = 'tag edit';
-    $('livingHint').innerHTML = '직접 입력하신 금액입니다 · 2026년 기준중위소득 60% <b>' + num(suggest(S.fam)) + '원</b>';
-  });
-
-  bindMoney(assetEl, 'asset', function(){
-    var h = $('assetHint');
-    h.innerHTML = S.asset > 0
-      ? '약 <b>' + manLabel(S.asset) + '</b> · 변제액과 비교해 안내합니다'
-      : '예금·차량 등 재산에서 담보·최우선변제를 뺀 가액';
-  });
-
-  function setFam(n){
-    S.fam = Math.max(1, Math.min(6, Math.round(n * 2) / 2));
-    var famText = Number.isInteger(S.fam) ? String(S.fam) : S.fam.toFixed(1);
-    $('famVal').innerHTML = famText + '<small>명</small>';
-    $('famMinus').disabled = S.fam <= 1;
-    $('famPlus').disabled = S.fam >= 6;
-    if (!S.livingEdited){
-      S.living = suggest(S.fam);
-      setMoney(livingEl, S.living);
-    }
-    var h = $('livingHint');
-    h.innerHTML = S.livingEdited
-      ? '2026년 기준중위소득 60% 제안값 <b>' + num(suggest(S.fam)) + '원</b> · 직접 수정하셨습니다'
-      : '2026년 기준중위소득 60% (부양가족 ' + famText + '명 기준' + (Number.isInteger(S.fam) ? '' : ' 중간값') + ', 법원 결정에 따라 달라질 수 있음)';
-    render();
-  }
-
-  $('famMinus').addEventListener('click', function(){ setFam(S.fam - 0.5); });
-  $('famPlus').addEventListener('click', function(){ setFam(S.fam + 0.5); });
-  $('liqExtend').addEventListener('click', function(){ S.liqMode = 'extend'; render(); });
-  $('liqFixed36').addEventListener('click', function(){ S.liqMode = 'fixed36'; render(); });
-
-
-
-  // 초기 상태
-  setMoney(livingEl, S.living);
-  setFam(2);
-  render();
-})();
-</script>
-<script>
-(function(){
-  var root = document.documentElement;
-  var btns = [].slice.call(document.querySelectorAll('.tone-pick button'));
-  function paint(t){
-    root.setAttribute('data-tone', t);
-    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-tone') === t)); });
-  }
-  paint(root.getAttribute('data-tone') || 'blue');
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var t = b.getAttribute('data-tone');
-      paint(t);
-      try{ localStorage.setItem('dreamTone', t); }catch(e){}
-      try{ if(window.gtag && 'blue' !== t){ gtag('event','tone_select',{tone:t, page:location.pathname}); } }catch(e){}
-    });
-  });
-})();
-</script>
 </body>
 </html>

@@ -1,0 +1,46 @@
+# 드림 사이트 주소 개편 (2026-12-06)
+# 루트(/) = 사무소 소개 사이트, /calc/ = 세무·회생 계산기
+# 예전 주소는 새 주소로 301 이동합니다.
+
+# ── 예전 소개 사이트 주소(/dream/...) → 새 루트 주소 ──
+/dream/ / 301
+/dream / 301
+/dream/index.html / 301
+/dream/about.html /about 301
+/dream/lawyer.html /lawyer 301
+/dream/civil.html /civil 301
+/dream/tax.html /tax 301
+/dream/register.html /register 301
+/dream/rehab.html /rehab 301
+/dream/realestate.html /realestate 301
+/dream/visit.html /visit 301
+/dream/contact.html /contact 301
+/dream/* /:splat 301
+
+# ── 예전 계산기 주소(.html) → /calc/ ──
+/index.html /calc/ 301
+/tax33.html /calc/tax33.html 301
+/rehab.html /calc/rehab.html 301
+/labor.html /calc/labor.html 301
+/tangam.html /calc/tangam.html 301
+/apply.html /calc/apply.html 301
+/33.html /calc/33.html 301
+/4ins.html /calc/4ins.html 301
+/biz.html /calc/biz.html 301
+/check.html /calc/check.html 301
+/free33.html /calc/free33.html 301
+/hoesaeng.html /calc/hoesaeng.html 301
+/list.html /calc/list.html 301
+/site.html /calc/site.html 301
+/privacy.html /calc/privacy.html 301
+
+# ── 예전 계산기 주소(확장자 없는 주소) → /calc/ ──
+/tax33 /calc/tax33.html 301
+/labor /calc/labor.html 301
+/tangam /calc/tangam.html 301
+/apply /calc/apply.html 301
+/check /calc/check.html 301
+/list /calc/list.html 301
+/site /calc/site.html 301
+/hoesaeng /calc/hoesaeng.html 301
+/privacy /calc/privacy.html 301
