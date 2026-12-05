@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script>if (location.hostname.endsWith('github.io')) location.replace('https://ascentplan.co.kr' + location.pathname + location.search + location.hash);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="개인정보 처리방침">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer">
+<title>개인정보 처리방침 | 드림 종합법률세무사무소</title>
+<meta name="description" content="드림 종합법률세무사무소가 상담 신청으로 받는 개인정보의 수집 항목, 이용 목적, 보관 기간, 처리 위탁과 국외 이전을 안내합니다.">
+<style>
+  :root{
+    --navy:#0B2C4D;
+    --blue:#1E4FD8;
+    --blue-deep:#1840B4;
+    --blue-soft:#EEF2FE;
+    --blue-line:#DCE3FB;
+    --ink:#33383D;
+    --muted:#5C6672;
+    --line:#E3E8EE;
+    --bg:#F6F8FA;
+    --white:#fff;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-wrap:break-word;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  b,strong{font-weight:700}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+
+  .site-header{background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px}
+  .site-header .inner{max-width:560px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .brand .mark{width:34px;height:34px;border-radius:9px;background:#fff;padding:3px;flex:0 0 auto}
+  .brand .mark img{display:block;width:100%;height:100%;object-fit:contain}
+  .brand .name{font-size:14.5px;font-weight:700;color:rgba(255,255,255,.9);line-height:1.3}
+  .site-header h1{margin:0;font-size:22px;line-height:1.35;letter-spacing:-.02em;font-weight:700}
+  .site-header .sub{margin:4px 0 0;font-size:15px;color:rgba(255,255,255,.86);line-height:1.45}
+
+  .back{
+    display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;
+    font-size:14.5px;font-weight:700;color:var(--blue-deep);text-decoration:none;
+  }
+  .back svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .back:active{opacity:.7}
+
+  .doc{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 18px 22px;margin:12px 0 0}
+  .doc .lead{margin:0 0 4px;font-size:14.5px;color:var(--muted);line-height:1.65}
+
+  .doc section{padding:16px 0 0;margin:16px 0 0;border-top:1px solid var(--line)}
+  .doc section:first-of-type{padding-top:14px;margin-top:14px}
+  .doc h2{
+    margin:0 0 8px;font-size:16px;line-height:1.45;letter-spacing:-.02em;
+    color:var(--navy);font-weight:700;
+  }
+  .doc h2 .no{color:var(--blue);margin-right:6px}
+  .doc p{margin:0;font-size:15px;color:#3D4753;line-height:1.7}
+  .doc p + p{margin-top:6px}
+  .doc ul{margin:6px 0 0;padding:0 0 0 2px;list-style:none}
+  .doc ul li{
+    position:relative;padding:0 0 0 11px;margin:4px 0 0;
+    font-size:15px;color:#3D4753;line-height:1.65;
+  }
+  .doc ul li::before{
+    content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:#9AA5B1;
+  }
+  .doc .kv{margin:8px 0 0;padding:12px 14px;border-radius:12px;background:#F7FAFF;border:1px solid #E3EAF3}
+  .doc .kv div{display:flex;gap:10px;font-size:14.5px;line-height:1.6;margin:0}
+  .doc .kv div + div{margin-top:5px}
+  .doc .kv dt{flex:0 0 84px;color:var(--muted);font-weight:700;font-size:13.5px;padding-top:1px}
+  .doc .kv dd{margin:0;flex:1 1 auto;color:#3D4753}
+  .doc a{color:var(--blue-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap}
+  .doc .keep{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6}
+
+  .eff{margin:16px 0 0;text-align:center;font-size:12.5px;color:#8794A1;line-height:1.6}
+  .foot{margin:10px 2px 0;text-align:center;font-size:13px;color:#8794A1;line-height:1.6}
+  .foot a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <div class="brand">
+      <span class="mark"><img src="./favicon-192.png" alt=""></span>
+      <span class="name">드림 종합법률세무사무소</span>
+    </div>
+    <h1>개인정보 처리방침</h1>
+    <p class="sub">상담 신청으로 받는 개인정보를 어떻게 사용하고 보관하는지 안내합니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <a class="back" href="./">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+    계산기로 돌아가기
+  </a>
+
+  <article class="doc">
+    <p class="lead">드림 종합법률세무사무소(변호사 김치현)는 상담 신청을 받을 때 필요한 만큼의 개인정보만 받고, 아래와 같이 사용하고 보관합니다.</p>
+
+    <section>
+      <h2><span class="no">1.</span>수집하는 개인정보 항목</h2>
+      <ul>
+        <li>성함, 연락처, 상담 내용(상담 가능 시간 등 신청서에 적으신 내용 포함)</li>
+        <li>계산기에서 이어서 신청하신 경우, 계산 조건과 결과</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="no">2.</span>수집·이용 목적</h2>
+      <p>상담 접수, 상담 진행 및 회신을 위해서만 사용합니다. 그 밖의 목적으로는 사용하지 않습니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="no">3.</span>보유 및 파기</h2>
+      <p>상담이 끝난 뒤 3년간 보관하고 파기합니다. 전자적 파일 형태로 보관된 것은 복구할 수 없는 방법으로 삭제합니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="no">4.</span>동의를 거부할 권리와 불이익</h2>
+      <p>개인정보 수집·이용 동의를 거부하실 수 있습니다. 다만 거부하시면 상담 신청이 제한됩니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="no">5.</span>개인정보 처리 위탁</h2>
+      <p>사이트 운영과 접수 데이터 관리를 어센트플랜 주식회사에 맡기고 있습니다. 위탁하는 개인정보는 상담 신청으로 접수된 성함·연락처·상담 내용이며, 관계 법령에 따라 안전하게 관리되도록 하고 있습니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="no">6.</span>개인정보의 국외 이전</h2>
+      <p>상담 접수 데이터는 Google LLC가 제공하는 Google 스프레드시트에 저장됩니다(Google Apps Script 이용).</p>
+      <dl class="kv">
+        <div><dt>이전받는 자</dt><dd>Google LLC</dd></div>
+        <div><dt>이전 항목</dt><dd>성함, 연락처, 상담 내용</dd></div>
+        <div><dt>이전 시기·방법</dt><dd>접수하실 때 정보통신망을 통해 전송</dd></div>
+        <div><dt>이용 목적</dt><dd>상담 접수 데이터의 보관 및 조회</dd></div>
+        <div><dt>보유 기간</dt><dd>위 3.과 같음(상담 종료 후 3년)</dd></div>
+      </dl>
+      <p>국외 이전을 거부하실 수 있으나, 거부하시면 상담 접수가 어렵습니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="no">7.</span>정보주체의 권리</h2>
+      <p>언제든지 본인 개인정보의 열람·정정·삭제·처리정지를 요구하실 수 있습니다. 아래 문의처로 연락하시면 지체 없이 조치해 드립니다.</p>
+    </section>
+
+    <section>
+      <h2><span class="no">8.</span>문의처</h2>
+      <p>드림 종합법률세무사무소 · 변호사 김치현<br>
+        전화 <a href="tel:0269568141">02-6956-8141</a><br>
+        서울 성동구 왕십리로 58, 서울숲포휴 5층 518호</p>
+    </section>
+  </article>
+
+  <p class="eff">시행일 2026년 12월 5일</p>
+  <p class="foot">
+    드림 종합법률세무사무소 · 변호사 김치현 · 대표전화 02-6956-8141<br>
+    서울 성동구 왕십리로 58, 서울숲포휴 5층 518호<br>
+    이 사이트는 드림 종합법률세무사무소의 광고입니다
+  </p>
+</main>
+
+</body>
+</html>
