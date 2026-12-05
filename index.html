@@ -312,6 +312,9 @@
 
   .segmented{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F4F6F8;padding:5px;border-radius:13px}
   .segmented label{position:relative;display:flex}
+  .entity-pick{margin:0 0 6px}
+  #payField.dim{opacity:.55}
+  #payField .hint.dimnote{color:#8A9099}
   .segmented input{position:absolute;opacity:0;width:1px;height:1px}
   .segmented span{
     display:flex;align-items:center;justify-content:center;text-align:center;flex:1 1 auto;
@@ -518,6 +521,75 @@
   details.notes[open] summary::after{content:"−"}
   details.notes ul{margin:0;padding:0 20px 20px 38px;font-size:16.5px;color:#5C6672;line-height:1.85}
   details.notes li{margin-bottom:7px}
+
+  /* ---------- 지역가입자 건강보험료(참고) 접히는 섹션 ---------- */
+  details.regional{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);margin:0 0 16px;overflow:hidden}
+  details.regional summary{
+    cursor:pointer;list-style:none;padding:17px 20px;min-height:60px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  details.regional summary::-webkit-details-marker{display:none}
+  details.regional summary::after{content:"＋";color:var(--blue-deep);font-weight:700;font-size:22px;line-height:1;flex:0 0 auto}
+  details.regional[open] summary::after{content:"−"}
+  details.regional .rg-sum{display:block;min-width:0;flex:1 1 auto}
+  details.regional .rg-title{
+    display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+    font-size:19px;font-weight:700;color:#2E3238;letter-spacing:-.02em;line-height:1.4;
+  }
+  details.regional .rg-tag{
+    display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;
+    background:var(--gold-soft);border:1px solid #F2D58A;color:#7A5200;
+    font-size:12.5px;font-weight:700;line-height:1;letter-spacing:0;
+  }
+  details.regional .rg-sub{display:block;margin-top:3px;font-size:15px;font-weight:600;color:var(--muted);line-height:1.5;word-break:keep-all}
+  details.regional .rg-body{padding:0 20px 20px;border-top:1px solid var(--line)}
+  details.regional .rg-lead{margin:16px 0 20px;font-size:16.5px;color:#5C6672;line-height:1.72;word-break:keep-all}
+  details.regional .rg-lead b{color:#2E3238}
+  details.regional .field{margin-bottom:22px}
+  details.regional .field-head .rg-flabel{font-size:18px;font-weight:700;color:#2E3238;line-height:1.4}
+  details.regional .rg-sync-row{margin:10px 0 0}
+  details.regional .rg-sync-row[hidden]{display:none}
+  details.regional .rg-sync{
+    appearance:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--blue-deep);
+    background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:9px;
+    padding:8px 12px;cursor:pointer;line-height:1.3;
+  }
+  details.regional .rg-sync:hover{background:#E4EAFC}
+  .rg-two{display:grid;grid-template-columns:1fr;gap:10px}
+  .rg-two .input-line .box{flex:1 1 auto;width:100%}
+  @media (min-width:520px){ .rg-two{grid-template-columns:1fr 1fr} }
+  .rg-total{margin:4px 0 6px;padding:16px 18px;border-radius:14px;background:var(--blue-soft);border:1.5px solid var(--blue-line)}
+  .rg-total-k{font-size:15.5px;font-weight:700;color:#5C6672;letter-spacing:-.01em;line-height:1.45}
+  .rg-total-k span{font-weight:600;color:#7A8390}
+  .rg-total-v{margin-top:2px;font-size:clamp(28px,8vw,32px);font-weight:700;color:var(--blue);letter-spacing:-.02em;line-height:1.22;font-variant-numeric:tabular-nums}
+  .rg-total-s{margin-top:3px;font-size:16px;font-weight:700;color:#5C6672;line-height:1.5}
+  .rg-total-s b{color:#2E3238;font-variant-numeric:tabular-nums}
+  .rg-rows{margin-top:8px}
+  .rg-basis{margin:12px 0 0;font-size:14.5px;line-height:1.7;color:#5C6672;word-break:keep-all}
+  .rg-basis b{color:#2E3238}
+  .rg-bridge{
+    margin:12px 0 0;padding:13px 15px;border-radius:12px;background:#F6F8FA;
+    border:1px solid var(--line);border-left:4px solid #CDD4DE;
+    font-size:15.5px;line-height:1.68;color:#39445A;word-break:keep-all;
+  }
+  .rg-bridge b{color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums}
+  .rg-static{margin:0 0 20px;padding:11px 14px;border-radius:11px;background:#F6F8FA;border:1px solid var(--line);font-size:14.5px;line-height:1.65;color:#5C6672;word-break:keep-all}
+  .rg-static b{color:#2E3238}
+  .rg-notice{margin:14px 0 0;padding:14px 15px;border-radius:12px;background:#fff;border:1.5px dashed var(--line);font-size:14.5px;line-height:1.72;color:#5C6672;word-break:keep-all}
+  .rg-notice b{color:#2E3238}
+  .rg-notice a{color:var(--blue-deep);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  details.rg-more{margin-top:14px;border-top:1px solid var(--line);padding-top:2px}
+  details.rg-more summary{cursor:pointer;list-style:none;padding:10px 0 6px;font-size:15px;font-weight:700;color:#39445A}
+  details.rg-more summary::-webkit-details-marker{display:none}
+  details.rg-more summary::after{content:"＋";margin-left:7px;color:var(--blue-deep);font-weight:700}
+  details.rg-more[open] summary::after{content:"−"}
+  details.rg-more ul{margin:2px 0 0;padding:0 0 2px 18px;font-size:14.5px;line-height:1.78;color:#5C6672}
+  details.rg-more li{margin-bottom:6px}
+  @media (max-width:400px){
+    details.regional summary{padding:16px}
+    details.regional .rg-body{padding:0 16px 18px}
+    details.regional .rg-title{font-size:18px}
+  }
 
   /* 사업 성장 순서 띠 (① 소득세 → ② 직원 급여·4대보험 → ③ 법인 설립) */
   .flow-strip{
@@ -752,10 +824,15 @@
       <h2><span class="dot" aria-hidden="true"></span>조건 입력</h2>
       <p class="lead">연간 순이익과 대표자 급여만 넣으면 두 방식의 연간 부담을 나란히 보여 드립니다.</p>
 
+      <div class="segmented entity-pick" role="radiogroup" aria-label="내 사업 형태">
+        <label><input type="radio" name="entity" value="solo" checked><span>개인사업자</span></label>
+        <label><input type="radio" name="entity" value="corp"><span>법인</span></label>
+      </div>
+
       <div class="field">
         <div class="field-head">
-          <label for="profitInput">연간 순이익</label>
-          <span class="hint">개인사업자는 사업소득, 법인은 급여 지급 전 이익</span>
+          <label for="profitInput" id="profitLabel">연간 사업소득</label>
+          <span class="hint" id="profitHint2">개인사업자 사업소득</span>
         </div>
         <div class="input-line">
           <div class="box">
@@ -776,7 +853,7 @@
         <p class="desc" id="profitHelp">슬라이더 범위를 넘는 금액은 위 칸에 직접 입력하시면 됩니다. 예를 들어 1억 7,000만 원은 170,000,000으로 입력합니다.</p>
       </div>
 
-      <div class="field">
+      <div class="field" id="payField">
         <div class="field-head">
           <label for="payInput">대표자 월 급여</label>
           <span class="hint">법인 전환 시 대표에게<br>지급하는 월 보수</span>
@@ -829,6 +906,74 @@
 
     <div class="diff-card" id="diffCard"></div>
     <p class="result-note">본 계산기는 2026년 기준 모의 계산이며, 공제·감면 항목에 따라 실제 세액이 달라질 수 있습니다.</p>
+
+    <!-- ===== 지역가입자 건강보험료(참고) ===== -->
+    <details class="regional" id="regionalBox">
+      <summary>
+        <span class="rg-sum">
+          <span class="rg-title">지역가입자 건강보험료 <span class="rg-tag">참고</span></span>
+          <span class="rg-sub">재산(주택·전월세)까지 넣어 월 보험료를 계산합니다</span>
+        </span>
+      </summary>
+      <div class="rg-body">
+        <p class="rg-lead">개인사업자(지역가입자) 건강보험료는 <b>소득</b>과 <b>재산</b>에 함께 부과됩니다. 위에서 넣은 연간 순이익을 소득으로 채워 두었으니, <b>재산만 넣으면</b> 재산분까지 포함한 참고 금액이 나옵니다.</p>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rgIncome">연간 소득금액</label>
+            <span class="hint">세대 합산</span>
+          </div>
+          <div class="input-line">
+            <div class="box">
+              <input type="text" id="rgIncome" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" aria-describedby="rgIncomeHint">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <p class="rg-sync-row" id="rgSyncRow" hidden><button type="button" class="rg-sync" id="rgIncomeSync">위 ‘연간 순이익’과 같게 맞추기</button></p>
+          <p class="desc" id="rgIncomeHint">위 ‘연간 순이익’이 자동으로 들어갑니다. 배우자·자녀 소득이 있으면 합산해 주세요. 근로·연금소득은 50%만 반영되므로 절반으로 넣습니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="rgProperty">재산 과표</label>
+            <span class="hint">재산세 과세표준</span>
+          </div>
+          <div class="input-line">
+            <div class="box">
+              <input type="text" id="rgProperty" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" aria-describedby="rgPropertyHint">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <p class="desc" id="rgPropertyHint">재산세 고지서의 <b>과세표준</b> 합계입니다(공시가격이 아닙니다). 주택은 공시가격의 43~60%, 건축물·토지는 70% 수준입니다. 없으면 비워 두세요.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="rg-flabel" id="rgJeonseLabel">전세·월세 (무주택)</span>
+            <span class="hint">집이 있으면 비워 두세요</span>
+          </div>
+          <div class="rg-two" role="group" aria-labelledby="rgJeonseLabel">
+            <div class="input-line">
+              <div class="box">
+                <input type="text" id="rgDeposit" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" aria-label="전세·월세 보증금">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="input-line">
+              <div class="box">
+                <input type="text" id="rgRent" inputmode="numeric" autocomplete="off" enterkeyhint="done" autocapitalize="off" spellcheck="false" value="" aria-label="월세">
+                <span class="unit">/월</span>
+              </div>
+            </div>
+          </div>
+          <p class="desc">왼쪽이 보증금, 오른쪽이 월세입니다. <b>(보증금 + 월세 × 40) × 30%</b>로 평가해 재산에 더합니다.</p>
+        </div>
+
+        <p class="rg-static"><b>자동차</b>는 2024년부터 지역가입자 보험료 부과 대상이 아니어서 계산에 넣지 않았습니다.</p>
+
+        <div id="rgResult" aria-live="polite"></div>
+      </div>
+    </details>
 
     <p class="consult-note"><span class="mark" aria-hidden="true">※</span><span>지역가입자는 재산분 보험료가 별도로 부과되며, 각종 세액공제·감면·업종에 따라 실제 세 부담은 크게 달라질 수 있습니다. <b>정확한 절세 판단은 상담을 통해 확인해 주세요.</b></span></p>
 
@@ -1624,6 +1769,27 @@ var CALC = (function () {
       ' / 부양가족 ' + family + '명 / 예상 차이 ' + diffLabel +
       ' (' + (withdrawal === 'dividend' ? '배당 인출' : '법인 유보') + ' 기준)');
   }
+
+  /* 사업 형태에 따라 입력 칸 이름을 바꾼다 */
+  (function(){
+    var label = document.getElementById('profitLabel');
+    var hint = document.getElementById('profitHint2');
+    var payField = document.getElementById('payField');
+    var payHint = payField ? payField.querySelector('.hint') : null;
+    var payNote = payHint ? payHint.innerHTML : '';
+    function paintEntity(v){
+      var solo = (v !== 'corp');
+      if (label) label.textContent = solo ? '연간 사업소득' : '급여 지급 전 이익';
+      if (hint) hint.innerHTML = solo ? '개인사업자 사업소득' : '법인 순이익 (대표 급여 빼기 전)';
+      if (payField) payField.classList.toggle('dim', solo);
+      if (payHint) payHint.innerHTML = solo ? '법인일 때만 쓰는 칸이에요' : payNote;
+    }
+    var radios = [].slice.call(document.querySelectorAll('input[name="entity"]'));
+    radios.forEach(function(r){
+      r.addEventListener('change', function(){ if (r.checked) paintEntity(r.value); });
+    });
+    paintEntity('solo');
+  })();
 
   var profitField = bindAmount(profitInput, profitRange, 'profit');
   var payField = bindAmount(payInput, payRange, 'pay');
