@@ -105,6 +105,12 @@
     font-size:13.5px;font-weight:700;color:#41597A;
   }
   .from-chip svg{width:14px;height:14px;stroke:#4E6579}
+  .kind{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}
+  .kind label{position:relative;flex:0 0 auto}
+  .kind input{position:absolute;opacity:0;width:1px;height:1px}
+  .kind span{display:inline-block;padding:11px 18px;border:1.5px solid #D6DEEA;border-radius:999px;background:#fff;font-size:16px;font-weight:700;color:#41597A;cursor:pointer}
+  .kind input:checked + span{border-color:#2B5CE0;background:#EEF3FF;color:#1E3F8F}
+  .kind input:focus-visible + span{box-shadow:0 0 0 3px rgba(30,79,216,.16)}
   .field{margin:0 0 16px}
   .field:last-of-type{margin-bottom:6px}
   .field label{display:block;font-size:15.5px;font-weight:700;color:var(--navy);margin:0 0 6px}
@@ -212,6 +218,16 @@
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
       <span id="fromChipText"></span>
     </p>
+
+    <div class="field">
+      <label>상담 종류</label>
+      <div class="kind" id="kindGroup">
+        <label><input type="radio" name="kind" value="등기"><span>등기</span></label>
+        <label><input type="radio" name="kind" value="세무"><span>세무</span></label>
+        <label><input type="radio" name="kind" value="회생"><span>회생</span></label>
+        <label><input type="radio" name="kind" value="기타"><span>기타</span></label>
+      </div>
+    </div>
 
     <div class="field">
       <label for="name">성함</label>
@@ -328,6 +344,24 @@
     $('fromChip').hidden = false;
   }
 
+  /* ── 상담 종류 자동 체크: 들어온 계산기에 따라 미리 골라 둔다 ── */
+  function kindFor(calc){
+    var c = String(calc || '');
+    if (/등기|설립|공과금|법인/.test(c)) return '등기';
+    if (/회생|탕감/.test(c)) return '회생';
+    if (/세무|소득세|원천|3\.3|4대보험|급여|기장/.test(c)) return '세무';
+    return c ? '기타' : '세무';
+  }
+  function pickedKind(){
+    var el = document.querySelector('input[name="kind"]:checked');
+    return el ? el.value : '';
+  }
+  (function(){
+    var k = kindFor(from && from.calc);
+    var el = document.querySelector('input[name="kind"][value="' + k + '"]');
+    if (el) el.checked = true;
+  })();
+
   /* ── 연락처에 하이픈 넣기 ── */
   function digits(v){ return String(v || '').replace(/[^0-9]/g, ''); }
   function formatTel(v){
@@ -429,7 +463,7 @@
       name: name,
       tel: tel,
       msg: msg,
-      calc: (from && from.calc) ? from.calc : '직접 신청',
+      calc: (pickedKind() ? pickedKind() + ' · ' : '') + ((from && from.calc) ? from.calc : '직접 신청'),
       result: (from && from.result) ? from.result : '',
       hp: ''
     };
