@@ -1,0 +1,9 @@
+{
+  // 드림 계산기 정적 사이트를 Cloudflare Workers로 배포하기 위한 설정
+  "name": "dream-calc",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "none"
+  }
+}
