@@ -502,7 +502,7 @@
   })();
 
   /* ── 상담 종류에 따라 상담 내용 예시를 한 단어로 보여 준다 ── */
-  var MSG_PH = { '송무': '예) 소송', '세무': '예) 기장', '등기': '예) 법인 설립 등기', '회생': '예) 개인회생' };
+  var MSG_PH = { '송무': '예) 소송', '세무': '예) 기장', '등기': '예) 법인 설립 등기, 자본금 1억 원', '회생': '예) 개인회생' };
   function syncMsgPlaceholder(){
     var k = pickedKind();
     msgEl.setAttribute('placeholder', MSG_PH[k] || '예) 기장');
