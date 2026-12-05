@@ -74,7 +74,7 @@
     /* 사무소 이름 */
     x.fillStyle = 'rgba(255,255,255,.74)';
     x.font = '700 26px ' + F;
-    x.fillText('드림 종합법률세무사무소', PAD, 86);
+    x.fillText('드림종합법률세무사무소', PAD, 86);
 
     /* 제목 */
     x.fillStyle = '#FFFFFF';
@@ -132,7 +132,7 @@
     x.textAlign = 'center';
     x.fillStyle = MUTED;
     x.font = '700 24px ' + F;
-    x.fillText('드림 종합법률세무사무소 · 02-6956-8141', W / 2, yFoot1, W - PAD * 2);
+    x.fillText('드림종합법률세무사무소 · 02-6956-8141', W / 2, yFoot1, W - PAD * 2);
     x.fillStyle = SUB;
     x.font = '600 21px ' + F;
     x.fillText('접수 확인은 사무소 02-6956-8141로 문의해 주세요', W / 2, yFoot2, W - PAD * 2);
