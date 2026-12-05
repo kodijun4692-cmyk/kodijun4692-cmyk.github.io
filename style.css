@@ -149,6 +149,25 @@ h1 .em{color:var(--green)}
   position:absolute;inset:0;
 }
 
+/* ---------- 첫 화면 브랜드 자리 (옅은 그린 + 계단) ---------- */
+.brand-fig{
+  background:#EEF4F0;display:flex;flex-direction:column;align-items:center;
+  aspect-ratio:1/1;height:auto;overflow:hidden;
+}
+.bf-stair{position:absolute;left:0;bottom:0;width:100%;height:100%;z-index:0}
+.brand-fig .bf-mark{position:relative;inset:auto;z-index:1;width:46%;max-width:252px;height:auto;margin-top:17%;object-fit:contain}
+.bf-fields{
+  position:relative;z-index:1;display:flex;gap:22px;margin-top:5.5%;
+  font-size:13.5px;letter-spacing:0.2em;color:#275A45;
+}
+.bf-fields span{position:relative}
+.bf-fields span+span::before{content:"·";position:absolute;left:-13px;color:#9CC0AC}
+.bf-cap{
+  position:absolute;left:0;bottom:0;width:100%;z-index:1;
+  display:flex;justify-content:space-between;gap:16px;
+  padding:0 8.5% 6.5%;font-size:12.5px;color:#6E7C75;letter-spacing:0.01em;
+}
+
 /* ---------- fields ---------- */
 .fields{padding:96px 0 88px;background:#fff}
 .sec-head{margin-bottom:54px}
