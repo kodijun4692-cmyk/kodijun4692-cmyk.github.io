@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ascentplan.co.kr/sitemap.xml
+Sitemap: https://dreamtaxlaw.com/sitemap-dreamtaxlaw.xml
