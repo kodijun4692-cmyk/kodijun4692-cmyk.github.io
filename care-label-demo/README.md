@@ -2,7 +2,7 @@
 
 의류 케어라벨 발행 프로그램의 **상담용 시제품**입니다. 정적 웹앱(HTML/CSS/JS)이며 백엔드가 없습니다.
 
-- 배포 주소: https://kodijun4692-cmyk.github.io/care-label-demo/
+- 배포 주소: https://ascentplan.co.kr/care-label-demo/
 
 ## 무엇을 보여 주는가
 
