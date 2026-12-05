@@ -35,6 +35,11 @@
 /privacy.html /calc/privacy 301
 
 # ── 예전 계산기 주소(확장자 없는 주소) → /calc/ ──
+/index /calc/ 301
+/33 /calc/33 301
+/4ins /calc/4ins 301
+/biz /calc/biz 301
+/free33 /calc/free33 301
 /tax33 /calc/tax33 301
 /labor /calc/labor 301
 /tangam /calc/tangam 301
