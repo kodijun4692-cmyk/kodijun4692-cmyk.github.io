@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="상담 접수">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>상담 신청 접수 | 드림 종합법률세무사무소</title>
+<style>
+  :root{
+    --navy:#0B2C4D;
+    --blue:#1E4FD8;
+    --blue-deep:#1840B4;
+    --blue-soft:#EEF2FE;
+    --blue-line:#DCE3FB;
+    --ink:#33383D;
+    --muted:#5C6672;
+    --line:#E3E8EE;
+    --bg:#F6F8FA;
+    --white:#fff;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-wrap:break-word;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  b,strong{font-weight:700}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+
+  /* ---------- header ---------- */
+  .site-header{
+    background:var(--blue);color:#fff;
+    padding:calc(14px + env(safe-area-inset-top)) 16px 16px;
+  }
+  .site-header .inner{max-width:560px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .brand .mark{width:34px;height:34px;border-radius:9px;background:#fff;padding:3px;flex:0 0 auto}
+  .brand .mark img{display:block;width:100%;height:100%;object-fit:contain}
+  .brand .name{font-size:14.5px;font-weight:700;color:rgba(255,255,255,.9);line-height:1.3}
+  .site-header h1{margin:0;font-size:22px;line-height:1.35;letter-spacing:-.02em;font-weight:700}
+  .site-header .sub{margin:4px 0 0;font-size:15px;color:rgba(255,255,255,.86);line-height:1.45}
+
+  /* ---------- summary ---------- */
+  .summary{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;margin:14px 0 0}
+  .stats{display:flex;gap:8px}
+  .stat{flex:1 1 0;min-width:0;text-align:center;padding:6px 4px 2px}
+  .stat .k{display:block;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em}
+  .stat .v{display:block;margin-top:2px;font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.2}
+  .stat .v .u{font-size:14px;font-weight:700;color:var(--muted);margin-left:1px}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .refresh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+  .stamp{font-size:13.5px;color:var(--muted);line-height:1.4}
+  .stamp b{color:#41597A;font-weight:700}
+  .refresh{
+    display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+    min-height:44px;padding:9px 16px;border:1.5px solid var(--blue-line);border-radius:999px;
+    background:var(--blue-soft);color:var(--blue-deep);
+    font:inherit;font-size:15px;font-weight:700;letter-spacing:-.01em;cursor:pointer;
+  }
+  .refresh:active{transform:translateY(1px)}
+  .refresh svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .refresh.loading svg{animation:spin .9s linear infinite}
+  .refresh[disabled]{opacity:.65;cursor:default}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- key gate ---------- */
+  .gate{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 16px;margin:14px 0 0}
+  .gate .ico{width:46px;height:46px;border-radius:50%;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;margin:0 0 12px}
+  .gate .ico svg{width:24px;height:24px;stroke:var(--blue-deep);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .gate h2{margin:0 0 6px;font-size:19px;color:var(--navy);letter-spacing:-.02em}
+  .gate p{margin:0 0 14px;font-size:15px;color:var(--muted);line-height:1.55}
+  .gate label{display:block;font-size:14.5px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .gate input{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    font:inherit;font-size:16px;color:var(--ink);padding:13px 14px;letter-spacing:.02em;
+  }
+  .gate input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.14)}
+  .gate .hint{margin:7px 2px 0;font-size:13px;color:var(--muted);line-height:1.45}
+  .gate .send{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:54px;margin:14px 0 0;padding:12px 20px;border:0;border-radius:999px;
+    background:var(--blue);color:#fff;font:inherit;font-size:17px;font-weight:700;letter-spacing:-.02em;cursor:pointer;
+    box-shadow:0 2px 8px rgba(30,79,216,.22);
+  }
+  .gate .send:active{transform:translateY(1px)}
+  .gate .send .spin{
+    width:17px;height:17px;border:2.4px solid rgba(255,255,255,.5);border-top-color:#fff;
+    border-radius:50%;animation:spin .8s linear infinite;display:none;margin-left:8px;
+  }
+  .gate .send.loading .spin{display:block}
+  .gate .msg{margin:10px 0 0;font-size:14.5px;font-weight:700;line-height:1.5;display:none}
+  .gate .msg.show{display:block;color:#B42318}
+
+  /* ---------- list ---------- */
+  .list{margin:14px 0 0;display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:15px 16px}
+  .card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 0 8px}
+  .card .ids{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+  .card .no{
+    display:inline-block;padding:3px 9px;border-radius:8px;
+    background:#E8EEFF;border:1px solid #D3DDFB;color:#1B3E8F;
+    font-size:13px;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  .card .when{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em;font-variant-numeric:tabular-nums;padding-top:2px}
+  .card .tag{
+    flex:0 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    padding:4px 10px;border-radius:999px;background:#F1F4FA;border:1px solid #E1E7F2;
+    font-size:12.5px;font-weight:700;color:#41597A;
+  }
+  .card .who{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .card .who .name{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .card .who .tel{
+    display:inline-flex;align-items:center;gap:6px;
+    min-height:40px;padding:8px 14px;border-radius:999px;
+    background:#EAF7EF;border:1px solid #C8EAD6;color:#166B3A;
+    font-size:16px;font-weight:800;text-decoration:none;letter-spacing:.01em;font-variant-numeric:tabular-nums;
+  }
+  .card .who .tel svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .card .body{margin:10px 0 0;font-size:15.5px;color:var(--ink);line-height:1.6;white-space:pre-wrap}
+  .card .body.empty{color:#9AA5B1;font-size:14.5px}
+  .card details{margin:10px 0 0;border-top:1px dashed var(--line);padding-top:8px}
+  .card details summary{
+    display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;
+    font-size:14.5px;font-weight:700;color:var(--blue-deep);min-height:36px;
+  }
+  .card details summary::-webkit-details-marker{display:none}
+  .card details summary svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+  .card details[open] summary svg{transform:rotate(90deg)}
+  .card details .res{
+    margin:6px 0 0;padding:11px 12px;border-radius:12px;background:#F7F9FC;border:1px solid var(--line);
+    font-size:14px;line-height:1.6;color:#3D4753;white-space:pre-wrap;
+    font-family:inherit;
+  }
+
+  /* ---------- states ---------- */
+  .state{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px 18px;margin:14px 0 0;text-align:center}
+  .state .ico{width:50px;height:50px;border-radius:50%;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .state .ico svg{width:26px;height:26px;stroke:var(--blue-deep);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .state h3{margin:0 0 6px;font-size:17.5px;color:var(--navy);letter-spacing:-.02em}
+  .state p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.6}
+  .state.error .ico{background:#FEF3F2}
+  .state.error .ico svg{stroke:#B42318}
+  .state .retry{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:46px;margin:14px 0 0;padding:10px 20px;border:0;border-radius:999px;
+    background:var(--blue);color:#fff;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;
+  }
+  .state .retry svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  .foot{margin:22px 2px 0;text-align:center;font-size:13px;color:#8794A1;line-height:1.6}
+  .foot a{color:#8794A1;text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <div class="brand">
+      <span class="mark"><img src="./favicon-192.png" alt=""></span>
+      <span class="name">드림 종합법률세무사무소</span>
+    </div>
+    <h1>상담 신청 접수</h1>
+    <p class="sub">계산기 사이트로 들어온 신청을 최신 순으로 봅니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 키 입력 -->
+  <section class="gate" id="gate" hidden>
+    <div class="ico">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2.4"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><path d="M12 14.5v3"/></svg>
+    </div>
+    <h2>접속 키를 넣어 주세요</h2>
+    <p>신청자 이름과 연락처가 담긴 화면이라, 처음 한 번만 키를 확인합니다. 한 번 넣으면 이 기기에 기억해 둡니다.</p>
+    <label for="keyInput">접속 키</label>
+    <input id="keyInput" type="text" inputmode="latin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="키를 붙여넣으세요">
+    <p class="hint">키는 사무실에서 따로 전달받은 값입니다.</p>
+    <button class="send" id="keyBtn" type="button">목록 열기<span class="spin"></span></button>
+    <p class="msg" id="keyMsg"></p>
+  </section>
+
+  <!-- 목록 -->
+  <section id="main" hidden>
+    <div class="summary">
+      <div class="stats">
+        <div class="stat"><span class="k">오늘 접수</span><span class="v"><span id="todayCount">0</span><span class="u">건</span></span></div>
+        <div class="stat"><span class="k">전체</span><span class="v"><span id="totalCount">0</span><span class="u">건</span></span></div>
+      </div>
+      <div class="refresh-row">
+        <span class="stamp">마지막 확인 <b id="stamp">—</b></span>
+        <button class="refresh" id="refreshBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.3 6.4"/><path d="M20 5.5V11h-5.5"/></svg>
+          새로고침
+        </button>
+      </div>
+    </div>
+
+    <div id="list" class="list" hidden></div>
+
+    <div id="empty" class="state" hidden>
+      <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+      <h3>아직 접수된 신청이 없습니다</h3>
+      <p>계산기 사이트에서 상담 신청서가 들어오면<br>이 화면에 한 줄씩 쌓입니다.</p>
+    </div>
+
+    <div id="error" class="state error" hidden>
+      <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></div>
+      <h3 id="errorTitle">목록을 불러오지 못했습니다</h3>
+      <p id="errorText">전화 신호가 약하거나 잠시 서버가 느릴 수 있습니다.<br>아래 버튼으로 다시 시도해 주세요.</p>
+      <button class="retry" id="retryBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.3 6.4"/><path d="M20 5.5V11h-5.5"/></svg>
+        다시 시도
+      </button>
+    </div>
+  </section>
+
+  <p class="foot">
+    드림 종합법률세무사무소 · 상담 신청 접수 목록<br>
+    <a href="#" id="changeKey">접속 키 다시 입력</a>
+  </p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'https://script.google.com/macros/s/AKfycbzIHHKEeQ4ggiGjLHcnDuzCrMxxxvX7e996xOqalvKPX7LkTvR6AuMO_wKf9dO3MhzARA/exec';
+  var STORE_KEY = 'dream_list_key_v1';
+
+  var gate = document.getElementById('gate');
+  var mainEl = document.getElementById('main');
+  var keyInput = document.getElementById('keyInput');
+  var keyBtn = document.getElementById('keyBtn');
+  var keyMsg = document.getElementById('keyMsg');
+  var listEl = document.getElementById('list');
+  var emptyEl = document.getElementById('empty');
+  var errorEl = document.getElementById('error');
+  var errorTitle = document.getElementById('errorTitle');
+  var errorText = document.getElementById('errorText');
+  var refreshBtn = document.getElementById('refreshBtn');
+  var retryBtn = document.getElementById('retryBtn');
+  var todayCount = document.getElementById('todayCount');
+  var totalCount = document.getElementById('totalCount');
+  var stampEl = document.getElementById('stamp');
+
+  var memKey = '';
+  var busy = false;
+
+  function storeGet() {
+    try { return window.localStorage.getItem(STORE_KEY) || ''; } catch (e) { return memKey; }
+  }
+  function storeSet(v) {
+    memKey = v;
+    try { window.localStorage.setItem(STORE_KEY, v); } catch (e) {}
+  }
+  function storeClear() {
+    memKey = '';
+    try { window.localStorage.removeItem(STORE_KEY); } catch (e) {}
+  }
+
+  // 링크에 키를 붙여 보낸 경우(#k=...) 한 번만 받아 저장하고 주소창에서는 지운다.
+  function takeKeyFromHash() {
+    var h = window.location.hash || '';
+    if (h.indexOf('#k=') !== 0) return false;
+    var v = '';
+    try { v = decodeURIComponent(h.slice(3)).trim(); } catch (e) { v = h.slice(3).trim(); }
+    if (v) storeSet(v);
+    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+    return !!v;
+  }
+
+  function showGate(withError) {
+    mainEl.hidden = true;
+    gate.hidden = false;
+    if (withError) {
+      keyMsg.textContent = withError;
+      keyMsg.classList.add('show');
+    } else {
+      keyMsg.classList.remove('show');
+    }
+    keyInput.value = storeGet() || '';
+    try { keyInput.setSelectionRange(keyInput.value.length, keyInput.value.length); } catch (e) {}
+    setTimeout(function () { try { keyInput.focus(); } catch (e) {} }, 60);
+  }
+
+  function showMain() {
+    gate.hidden = true;
+    mainEl.hidden = false;
+  }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function nowLabel() {
+    var d = new Date();
+    return pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function telHref(tel) {
+    var t = String(tel || '').replace(/[^0-9+]/g, '');
+    return t ? 'tel:' + t : '';
+  }
+
+  function cardHtml(it) {
+    var tel = esc(it.tel);
+    var href = telHref(it.tel);
+    var who = '<div class="who"><span class="name">' + esc(it.name) + '</span>' +
+      (href
+        ? '<a class="tel" href="' + esc(href) + '" aria-label="' + tel + '로 전화 걸기">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>' +
+          tel + '</a>'
+        : '<span class="tel" style="background:#F1F4FA;border-color:#E1E7F2;color:#5C6672">연락처 없음</span>') +
+      '</div>';
+
+    var msg = it.msg
+      ? '<p class="body">' + esc(it.msg) + '</p>'
+      : '<p class="body empty">상담 내용은 적지 않았습니다.</p>';
+
+    var res = it.result
+      ? '<details><summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>계산 결과 보기</summary><div class="res">' + esc(it.result) + '</div></details>'
+      : '';
+
+    return '<article class="card">' +
+      '<div class="top"><span class="ids">' +
+      (it.no ? '<span class="no" title="접수번호">' + esc(it.no) + '</span>' : '') +
+      '<span class="tag">' + esc(it.calc || '직접 신청') + '</span></span>' +
+      '<span class="when">' + esc(it.at) + '</span></div>' +
+      who + msg + res +
+      '</article>';
+  }
+
+  function render(data) {
+    todayCount.textContent = data.today || 0;
+    totalCount.textContent = data.total || 0;
+    stampEl.textContent = nowLabel();
+
+    var items = data.items || [];
+    if (!items.length) {
+      listEl.hidden = true;
+      listEl.innerHTML = '';
+      errorEl.hidden = true;
+      emptyEl.hidden = false;
+      return;
+    }
+    emptyEl.hidden = true;
+    errorEl.hidden = true;
+    listEl.innerHTML = items.map(cardHtml).join('');
+    listEl.hidden = false;
+  }
+
+  function setBusy(state) {
+    busy = state;
+    refreshBtn.disabled = state;
+    if (state) refreshBtn.classList.add('loading');
+    else refreshBtn.classList.remove('loading');
+  }
+
+  function showError(title, text) {
+    emptyEl.hidden = true;
+    listEl.hidden = true;
+    errorTitle.textContent = title;
+    if (text) errorText.innerHTML = text;
+    errorEl.hidden = false;
+  }
+
+  function load() {
+    var key = storeGet();
+    if (!key) { showGate(''); return; }
+    showMain();
+    setBusy(true);
+    errorEl.hidden = true;
+
+    var url = API + '?k=' + encodeURIComponent(key) + '&t=' + Date.now();
+
+    fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var data;
+        try { data = JSON.parse(txt); } catch (e) { throw new Error('parse'); }
+        if (!data || data.ok !== true) {
+          if (data && data.error === 'unauthorized') {
+            var err = new Error('unauthorized');
+            err.unauthorized = true;
+            throw err;
+          }
+          throw new Error('server');
+        }
+        render(data);
+      })
+      .catch(function (err) {
+        if (err && err.unauthorized) {
+          storeClear();
+          showMain();
+          showGate('키가 맞지 않습니다. 다시 확인해 주세요.');
+          return;
+        }
+        showError('목록을 불러오지 못했습니다',
+          '전화 신호가 약하거나 잠시 서버가 느릴 수 있습니다.<br>아래 버튼으로 다시 시도해 주세요.');
+      })
+      .then(function () { setBusy(false); });
+  }
+
+  keyBtn.addEventListener('click', function () {
+    var v = (keyInput.value || '').trim();
+    if (!v) {
+      keyMsg.textContent = '접속 키를 넣어 주세요.';
+      keyMsg.classList.add('show');
+      keyInput.focus();
+      return;
+    }
+    keyMsg.classList.remove('show');
+    keyBtn.classList.add('loading');
+    keyBtn.disabled = true;
+    storeSet(v);
+    setTimeout(function () {
+      keyBtn.classList.remove('loading');
+      keyBtn.disabled = false;
+      load();
+    }, 60);
+  });
+
+  keyInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); keyBtn.click(); }
+  });
+
+  refreshBtn.addEventListener('click', function () { if (!busy) load(); });
+  retryBtn.addEventListener('click', function () { load(); });
+
+  document.getElementById('changeKey').addEventListener('click', function (e) {
+    e.preventDefault();
+    storeClear();
+    showGate('');
+  });
+
+  takeKeyFromHash();
+  if (storeGet()) load();
+  else showGate('');
+})();
+</script>
+</body>
+</html>
