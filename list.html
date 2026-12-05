@@ -156,6 +156,50 @@
     font-family:inherit;
   }
 
+  /* ---------- 담당 팀 ---------- */
+  .card .own{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 9px}
+  .card .own .lbl{font-size:12.5px;font-weight:700;color:#8794A1;letter-spacing:-.01em;margin-right:1px}
+  .card .own .unset{font-size:12.5px;font-weight:700;color:#9AA5B1;letter-spacing:-.01em}
+  .card .own .other{font-size:12.5px;font-weight:700;color:#8A5B00;background:#FFF6E6;border:1px solid #F5DFAF;border-radius:999px;padding:3px 9px}
+  .tchip{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:38px;padding:7px 13px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--white);color:#41597A;
+    font:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;
+  }
+  .tchip:active{transform:translateY(1px)}
+  .tchip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .tchip:disabled{cursor:default;opacity:.55}
+  .clear-own{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-height:38px;padding:7px 9px;border-radius:999px;border:1.5px solid transparent;
+    background:transparent;color:#8794A1;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .clear-own svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+
+  /* ---------- filters ---------- */
+  .filters{margin:12px 0 0;padding:0 2px;display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    min-height:40px;padding:8px 15px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--white);color:#41597A;
+    font:inherit;font-size:14.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;
+  }
+  .chip .n{font-size:13px;font-weight:800;color:#8794A1;font-variant-numeric:tabular-nums}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip[aria-pressed="true"] .n{color:rgba(255,255,255,.82)}
+  .hint-line{margin:9px 3px 0;font-size:13px;color:#8794A1;line-height:1.5}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);
+    max-width:calc(100% - 40px);background:rgba(17,24,39,.92);color:#fff;padding:11px 18px;border-radius:999px;
+    font-size:14px;font-weight:700;text-align:center;opacity:0;pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
   /* ---------- states ---------- */
   .state{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px 18px;margin:14px 0 0;text-align:center}
   .state .ico{width:50px;height:50px;border-radius:50%;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
@@ -220,12 +264,22 @@
       </div>
     </div>
 
+    <div id="filters" class="filters" hidden role="group" aria-label="담당 필터"></div>
+    <p class="hint-line" id="ownerHint">담당 팀은 목록에서 지정하면 구글 시트 I열에 저장됩니다.</p>
+
     <div id="list" class="list" hidden></div>
+
+    <div id="filterEmpty" class="state" hidden>
+      <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div>
+      <h3>이 담당으로 배정된 신청이 없습니다</h3>
+      <p>다른 담당을 고르거나 <b>전체</b>를 눌러 보세요.</p>
+    </div>
 
     <div id="empty" class="state" hidden>
       <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
       <h3>아직 접수된 신청이 없습니다</h3>
       <p>계산기 사이트에서 상담 신청서가 들어오면<br>이 화면에 한 줄씩 쌓입니다.</p>
+      <p style="margin-top:8px">담당은 구글 시트 I열에 이름을 적으면 표시됩니다.</p>
     </div>
 
     <div id="error" class="state error" hidden>
@@ -244,6 +298,8 @@
     <a href="#" id="changeKey">접속 키 다시 입력</a>
   </p>
 </main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -267,6 +323,16 @@
   var todayCount = document.getElementById('todayCount');
   var totalCount = document.getElementById('totalCount');
   var stampEl = document.getElementById('stamp');
+  var filtersEl = document.getElementById('filters');
+  var filterEmpty = document.getElementById('filterEmpty');
+  var toast = document.getElementById('toast');
+
+  var TEAMS = ['1팀', '온라인 팀'];
+  var OWN_ALL = '__all';
+  var OWN_NONE = '__none';
+  var ownerFilter = OWN_ALL;   // 지금 고른 담당 필터
+  var items = [];             // 불러온 신청 목록
+  var saving = false;          // 담당 저장 중인지
 
   var memKey = '';
   var busy = false;
@@ -335,6 +401,41 @@
     return '';
   }
 
+  function toastShow(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastShow.t);
+    toastShow.t = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+  }
+
+  // 시트 I열 값(담당 팀). 정해진 두 팀이 아니면 그 값을 그대로 살려 두고 화면에 알린다.
+  function ownerOf(it) {
+    return String(it.owner == null ? '' : it.owner).replace(/\s+/g, ' ').trim();
+  }
+  function isTeam(v) {
+    return TEAMS.indexOf(v) >= 0;
+  }
+
+  function ownerHtml(it) {
+    var ow = ownerOf(it);
+    var no = esc(it.no);
+    var html = '<div class="own"><span class="lbl">담당</span>';
+    if (!ow) {
+      html += '<span class="unset">미배정</span>';
+    } else if (!isTeam(ow)) {
+      html += '<span class="other" title="시트에 적힌 담당 값">' + esc(ow) + '</span>';
+    }
+    for (var i = 0; i < TEAMS.length; i++) {
+      html += '<button type="button" class="tchip" data-no="' + no + '" data-owner="' + esc(TEAMS[i]) + '" ' +
+        'aria-pressed="' + (ow === TEAMS[i] ? 'true' : 'false') + '">' + esc(TEAMS[i]) + '</button>';
+    }
+    if (ow) {
+      html += '<button type="button" class="clear-own" data-no="' + no + '" data-owner="" aria-label="담당 해제">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>해제</button>';
+    }
+    return html + '</div>';
+  }
+
   function cardHtml(it) {
     var tel = esc(it.tel);
     var href = telHref(it.tel);
@@ -362,8 +463,53 @@
       '<span class="badge ' + statusClass(st) + '">' + esc(st) + '</span>' +
       '<span class="tag">' + esc(it.calc || '직접 신청') + '</span></span>' +
       '<span class="when">' + esc(it.at) + '</span></div>' +
+      ownerHtml(it) +
       who + msg + res +
       '</article>';
+  }
+
+  function chipHtml(val, label, count, on) {
+    return '<button type="button" class="chip" data-f="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      esc(label) + '<span class="n">' + count + '</span></button>';
+  }
+
+  // 담당 필터는 두 팀이 정해져 있으므로 '전체 / 미배정 / 1팀 / 온라인 팀' 네 칸 고정.
+  function buildFilters() {
+    var none = 0;
+    var cnt = {};
+    for (var t = 0; t < TEAMS.length; t++) cnt[TEAMS[t]] = 0;
+    for (var i = 0; i < items.length; i++) {
+      var ow = ownerOf(items[i]);
+      if (!ow) none++;
+      else if (cnt[ow] !== undefined) cnt[ow]++;
+    }
+    if (!items.length) {
+      filtersEl.hidden = true;
+      filtersEl.innerHTML = '';
+      return;
+    }
+    var html = chipHtml(OWN_ALL, '전체', items.length, ownerFilter === OWN_ALL) +
+      chipHtml(OWN_NONE, '미배정', none, ownerFilter === OWN_NONE);
+    for (var k = 0; k < TEAMS.length; k++) {
+      html += chipHtml(TEAMS[k], TEAMS[k], cnt[TEAMS[k]], ownerFilter === TEAMS[k]);
+    }
+    filtersEl.innerHTML = html;
+    filtersEl.hidden = false;
+  }
+
+  function visibleItems() {
+    if (ownerFilter === OWN_ALL) return items;
+    if (ownerFilter === OWN_NONE) {
+      return items.filter(function (it) { return !ownerOf(it); });
+    }
+    return items.filter(function (it) { return ownerOf(it) === ownerFilter; });
+  }
+
+  function paint() {
+    var list = visibleItems();
+    listEl.innerHTML = list.map(cardHtml).join('');
+    listEl.hidden = !list.length;
+    filterEmpty.hidden = !!list.length || !items.length;
   }
 
   function render(data) {
@@ -371,18 +517,19 @@
     totalCount.textContent = data.total || 0;
     stampEl.textContent = nowLabel();
 
-    var items = data.items || [];
+    items = data.items || [];
+    errorEl.hidden = true;
+    buildFilters();
+
     if (!items.length) {
       listEl.hidden = true;
       listEl.innerHTML = '';
-      errorEl.hidden = true;
+      filterEmpty.hidden = true;
       emptyEl.hidden = false;
       return;
     }
     emptyEl.hidden = true;
-    errorEl.hidden = true;
-    listEl.innerHTML = items.map(cardHtml).join('');
-    listEl.hidden = false;
+    paint();
   }
 
   function setBusy(state) {
@@ -395,6 +542,8 @@
   function showError(title, text) {
     emptyEl.hidden = true;
     listEl.hidden = true;
+    filtersEl.hidden = true;
+    filterEmpty.hidden = true;
     errorTitle.textContent = title;
     if (text) errorText.innerHTML = text;
     errorEl.hidden = false;
@@ -437,6 +586,87 @@
       .then(function () { setBusy(false); });
   }
 
+  // 담당 지정/해제: 목록 키를 실어 Apps Script doPost action=assign 으로 보낸다.
+  function findItem(no) {
+    for (var i = 0; i < items.length; i++) {
+      if (String(items[i].no || '') === String(no || '')) return items[i];
+    }
+    return null;
+  }
+
+  function lockCard(ownEl, on) {
+    if (!ownEl) return;
+    var btns = ownEl.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) btns[i].disabled = !!on;
+  }
+
+  // 응답을 못 읽었을 때(네트워크·차단) 시트에 빋혔는지 목록을 다시 읽어 확인한다.
+  function checkSaved(no, team) {
+    var url = API + '?k=' + encodeURIComponent(storeGet()) + '&t=' + Date.now();
+    return fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var d;
+        try { d = JSON.parse(txt); } catch (e) { return null; }
+        var list = (d && d.items) || [];
+        for (var i = 0; i < list.length; i++) {
+          if (String(list[i].no || '') === String(no)) return ownerOf(list[i]);
+        }
+        return null;
+      });
+  }
+
+  function assign(it, team, btn) {
+    if (saving) return;
+    var prev = ownerOf(it);
+    if (prev === team) return;   // 이미 그 팀
+    saving = true;
+    var ownEl = btn && btn.closest ? btn.closest('.own') : null;
+    lockCard(ownEl, true);
+
+    var payload = JSON.stringify({ action: 'assign', k: storeGet(), no: it.no, owner: team });
+
+    function done(ok) {
+      saving = false;
+      lockCard(ownEl, false);
+      if (!ok) {
+        toastShow('저장하지 못했습니다. 잠시 후 다시 눌러 주세요.');
+        paint();
+        buildFilters();
+        return;
+      }
+      it.owner = team;
+      toastShow(team ? ('담당을 ' + team + '으로 저장했습니다') : '담당을 해제했습니다');
+      buildFilters();
+      paint();
+    }
+
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: payload,
+      redirect: 'follow'
+    })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        var d = null;
+        try { d = JSON.parse(txt); } catch (e) { d = null; }
+        if (d && d.ok === true) return done(true);
+        if (d && d.ok === false) {
+          if (d.error === 'not_found') { toastShow('시트에서 이 접수번호를 찾지 못했습니다.'); }
+          else if (d.error === 'unauthorized') { toastShow('목록 키가 맞지 않습니다.'); }
+          return done(false);
+        }
+        throw new Error('unreadable');
+      })
+      .catch(function () {
+        // 읽지 못한 것쁄이면 시트에 반영됐을 수 있으니 실제 값을 확인한다.
+        checkSaved(it.no, team)
+          .then(function (now) { done(now === team); })
+          .catch(function () { done(false); });
+      });
+  }
+
   keyBtn.addEventListener('click', function () {
     var v = (keyInput.value || '').trim();
     if (!v) {
@@ -462,6 +692,24 @@
 
   refreshBtn.addEventListener('click', function () { if (!busy) load(); });
   retryBtn.addEventListener('click', function () { load(); });
+
+  filtersEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    if (!btn) return;
+    var v = btn.getAttribute('data-f') || OWN_ALL;
+    if (v === ownerFilter) return;
+    ownerFilter = v;
+    buildFilters();
+    paint();
+  });
+
+  listEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-owner]') : null;
+    if (!btn) return;
+    var it = findItem(btn.getAttribute('data-no'));
+    if (!it) return;
+    assign(it, btn.getAttribute('data-owner') || '', btn);
+  });
 
   document.getElementById('changeKey').addEventListener('click', function (e) {
     e.preventDefault();
