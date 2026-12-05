@@ -1,9 +1,15 @@
 {
-  // 드림 계산기 정적 사이트를 Cloudflare Workers로 배포하기 위한 설정
+  // 드림·어센트플랜 정적 사이트를 Cloudflare Workers로 배포하기 위한 설정
+  // 도메인별로 다른 첫 화면을 보여 주려고 호스트를 가르는 워커(src/worker.js)를 함께 올립니다.
   "name": "dreamtax-calc",
+  "main": "src/worker.js",
   "compatibility_date": "2025-11-01",
   "assets": {
     "directory": ".",
-    "not_found_handling": "none"
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    // 아래 경로만 워커가 먼저 받아 호스트에 따라 갈라 줍니다.
+    // 나머지는 지금처럼 정적 자산이 그대로 서빙됩니다(_redirects 301 포함).
+    "run_worker_first": ["/", "/index.html", "/style.css", "/assets/*", "/privacy", "/privacy.html"]
   }
 }

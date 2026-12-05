@@ -1,0 +1,6 @@
+# Cloudflare Workers 정적 자산으로 올리지 않을 파일 (저장소 루트가 assets.directory 입니다)
+.git/
+src/
+wrangler.jsonc
+ascentplan/captures/
+ascentplan/render_captures.py

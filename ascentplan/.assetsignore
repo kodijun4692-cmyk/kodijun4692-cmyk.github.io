@@ -1,0 +1,4 @@
+# Cloudflare Workers 정적 자산으로 배포할 때 공개하지 않을 파일
+# (assets.directory 가 이 폴더를 가리키는 경우에만 적용됩니다)
+captures/
+render_captures.py
