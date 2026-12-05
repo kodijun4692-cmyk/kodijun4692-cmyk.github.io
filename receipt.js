@@ -135,7 +135,7 @@
     x.fillText('드림 종합법률세무사무소 · 02-6956-8141', W / 2, yFoot1, W - PAD * 2);
     x.fillStyle = SUB;
     x.font = '600 21px ' + F;
-    x.fillText('접수 조회 · ascentplan.co.kr/check', W / 2, yFoot2, W - PAD * 2);
+    x.fillText('접수 확인은 사무소 02-6956-8141로 문의해 주세요', W / 2, yFoot2, W - PAD * 2);
     x.textAlign = 'start';
 
     return c;
