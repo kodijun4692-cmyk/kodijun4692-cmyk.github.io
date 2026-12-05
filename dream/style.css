@@ -211,6 +211,7 @@ h1 .em{color:var(--green)}
   padding:13px 0;border-bottom:1px solid var(--line);
   font-size:14px;
 }
+.vfacts div:last-child{border-bottom:none}
 .vfacts dt{font-size:12px;letter-spacing:0.1em;color:var(--faint);padding-top:3px}
 .vfacts dd{color:var(--ink-2);font-variant-numeric:tabular-nums}
 .vfacts a{text-decoration:none;border-bottom:1px solid #C9CED4;padding-bottom:2px}
