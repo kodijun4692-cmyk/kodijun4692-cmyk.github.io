@@ -153,6 +153,18 @@
   .done{display:none;text-align:center;padding:26px 18px 18px}
   .done .rcp{display:inline-block;margin:2px 0 10px;padding:8px 14px;border-radius:999px;background:#EEF4FF;color:#2B4B8F;font-size:14px;letter-spacing:.02em}
   .done .rcp b{font-weight:800;letter-spacing:.06em}
+  .done .rcp-acts{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}
+  .done .act{flex:0 1 auto;padding:10px 16px;border:1px solid #C9D8EE;border-radius:999px;background:#fff;color:#2B4B8F;font-size:14px;font-weight:600;cursor:pointer}
+  .done .act:active{background:#EEF4FF}
+  @media print{
+    .site-header h1, .site-header .sub, .notice, .done .ico, .done .tel, .done .urgent, .done .back, .done .rcp-acts, .foot, .brand img{display:none !important}
+    .site-header{background:#fff !important;color:#000 !important;padding:0 0 8px !important}
+    .done{box-shadow:none !important;border:0 !important;padding:0 !important;display:block !important}
+    .done h2{font-size:22px;color:#000}
+    .brand .name{display:inline !important;color:#000 !important}
+    .brand{margin-bottom:6px}
+    .done .rcp{background:none;border:1px solid #999;color:#000;font-size:18px;padding:10px 16px}
+  }
   .done.show{display:block}
   .done .ico{width:56px;height:56px;border-radius:50%;background:#E8F5EC;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
   .done .ico svg{width:30px;height:30px;stroke:#1E7C3F}
@@ -233,11 +245,15 @@
     <h2>접수되었습니다</h2>
     <p class="rcp">접수번호 <b id="rcpNo">-</b></p>
     <p>남겨주신 번호로 확인 후 연락드리겠습니다.</p>
-    <p>급하시면 아래 번호로 바로 전화 주셔도 됩니다.</p>
+    <p class="urgent">급하시면 아래 번호로 바로 전화 주셔도 됩니다.</p>
     <a class="tel" href="tel:0269568141">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4.9" y="3.2" width="11" height="17.4" rx="2.9"/><path d="M18.2 9.3a3.5 3.5 0 0 1 0 5.4"/><path d="M20.7 6.3a7.7 7.7 0 0 1 0 11.4"/></svg>
       02-6956-8141
     </a>
+    <div class="rcp-acts">
+      <button type="button" class="act" id="copyBtn">접수번호 복사</button>
+      <button type="button" class="act" id="printBtn">접수번호 인쇄</button>
+    </div>
     <div><a class="back" href="./">계산기로 돌아가기</a></div>
   </section>
 
@@ -266,6 +282,20 @@
   var doneBox = $('doneBox');
   var consentEl = $('consent');
   var consentWrap = $('consentWrap');
+  var copyBtn = $('copyBtn');
+  var printBtn = $('printBtn');
+  if (printBtn) printBtn.addEventListener('click', function(){ window.print(); });
+  if (copyBtn) copyBtn.addEventListener('click', function(){
+    var val = ($('rcpNo') && $('rcpNo').textContent) || '';
+    function done(){ copyBtn.textContent = '복사됨'; setTimeout(function(){ copyBtn.textContent = '접수번호 복사'; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(val).then(done, function(){});
+    } else {
+      var ta = document.createElement('textarea'); ta.value = val; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(err){}
+      document.body.removeChild(ta);
+    }
+  });
   var from = null;
 
   /* ── 계산기에서 넘어온 값(계산기 이름 + 계산 결과) ──
