@@ -492,7 +492,10 @@
     return el ? el.value : '';
   }
   (function(){
-    var k = kindFor(from && from.calc);
+    /* 주소에 ?kind=송무 처럼 붙여 오면 그것을 먼저 고른다 (카카오·문자로 보내는 링크용) */
+    var qk = '';
+    try { qk = new URLSearchParams(location.search).get('kind') || ''; } catch(e){}
+    var k = qk || kindFor(from && from.calc);
     if (!k) return;
     var el = document.querySelector('input[name="kind"][value="' + k + '"]');
     if (el) el.checked = true;
