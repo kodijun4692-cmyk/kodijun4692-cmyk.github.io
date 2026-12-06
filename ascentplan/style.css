@@ -277,10 +277,10 @@ h1 .em{color:var(--teal)}
 }
 .vfacts dt{font-size:12px;letter-spacing:0.08em;color:var(--faint);padding-top:3px}
 .vfacts dd{color:var(--ink-2);font-variant-numeric:tabular-nums}
-.visit-fig{background:#fff;border:1px solid var(--line);padding:10px;max-width:496px}
+.visit-fig{background:#fff;border:1px solid var(--line);padding:10px;max-width:none}
 .visit-fig picture{display:block}
 /* 지도 원본 945px 폭 — 표시 폭은 그 절반(472px)까지만 씁니다. */
-.visit-fig img{width:100%;max-width:472px;height:auto;margin:0 auto}
+.visit-fig img{width:100%;height:auto;display:block}
 .figcap{margin-top:10px;padding:0 2px 2px;font-size:12px;color:var(--muted)}
 
 .drive-note{
@@ -641,3 +641,9 @@ h1 .em{color:var(--teal)}
   .doc-list > div{grid-template-columns:72px minmax(0,1fr);gap:12px;font-size:13px}
   .doc-block h2{font-size:16.5px}
 }
+.vmap-frame{position:relative;overflow:hidden;background:#fff}
+.vmap-frame img{display:block;width:100%;height:auto}
+.vmap-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vmap-route .rt-halo{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.vmap-route .rt{fill:none;stroke:#1A6271;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.vmap-route .dot{fill:#1A6271}
