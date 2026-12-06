@@ -927,3 +927,13 @@ h1,h2,h3,h4,.big-line,.phead-lead,.stmt-big,.law-name,.vaddr,.kwp-b,.law-card-na
   .office-photos{grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
   .office-photos img{aspect-ratio:1/1}
 }
+
+.photoband{display:grid;grid-template-columns:1.5fr 1fr .62fr;gap:6px;background:#fff}
+.photoband figure{margin:0;overflow:hidden}
+.photoband img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.photoband figure:nth-child(3) img{object-position:center top}
+@media (max-width:760px){
+  .photoband{grid-template-columns:1fr 1fr;gap:4px}
+  .photoband figure:nth-child(3){display:none}
+  .photoband img{aspect-ratio:1/1}
+}
