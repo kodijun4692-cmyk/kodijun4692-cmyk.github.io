@@ -845,8 +845,8 @@ h1,h2,h3,h4,.big-line,.phead-lead,.stmt-big,.law-name,.vaddr,.kwp-b,.law-card-na
   .vcard{margin-top:32px;padding:24px 22px 26px}
   .vcard-mark{width:44px}
   .vcontact{grid-template-columns:1fr;margin-top:14px}
-  .vcontact > div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-left:0;border-bottom:1px solid var(--line-gray)}
-  .vcontact > div:last-child{border-bottom:0;padding-bottom:0}
+  .vcontact > div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:9px 0;border-left:0;border-bottom:0}
+  .vcontact > div:last-child{padding-bottom:0}
   .vcontact dd{margin-top:0;font-size:16px}
   .vpark{margin-top:44px;grid-template-columns:1fr;gap:24px;padding-top:34px}
   .vpark h2{margin-top:8px;font-size:22px}
