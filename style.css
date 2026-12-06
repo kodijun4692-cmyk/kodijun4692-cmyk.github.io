@@ -916,3 +916,5 @@ h1,h2,h3,h4,.big-line,.phead-lead,.stmt-big,.law-name,.vaddr,.kwp-b,.law-card-na
   .hd-in{gap:10px}
   .hd-act{gap:10px}
 }
+.ft-mark{display:flex;align-items:center;gap:8px}
+.ft-mark-img{width:22px;height:auto;opacity:.9}

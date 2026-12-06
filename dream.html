@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<!--
+  드림종합법률세무사무소 소개 페이지 — 밝은 시안 (2026-12-06 초안)
+  · 기존 페이지는 건드리지 않고 새 파일로 만든 화면입니다. (어두운 남색 시안은 dream-dark.html)
+  · 배포 전 확인: 김치현 변호사님 사진, 경력·학력, 상담 신청 링크(APPLY 주석), 오시는 길 교통 안내.
+-->
+<html lang="ko">
+<head>
+<script>if (location.hostname.endsWith('github.io')) location.replace('https://ascentplan.co.kr' + location.pathname + location.search + location.hash);</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJWRXJFWK0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NJWRXJFWK0');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>사무소 소개 | 드림종합법률세무사무소</title>
+<meta name="description" content="서울 성동구 서울숲포휴에 있는 드림종합법률세무사무소입니다. 민·형사 송무, 세무 신고·기장, 법인 설립 등기, 개인회생·파산 신청 안내를 한 사무실에서 상담합니다. (변호사 김치현)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="드림종합법률세무사무소">
+<meta property="og:title" content="사무소 소개 | 드림종합법률세무사무소">
+<meta property="og:description" content="민·형사 송무, 세무 신고·기장, 법인 설립 등기, 개인회생·파산 안내. 서울 성동구 서울숲포휴 5층, 드림종합법률세무사무소.">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --ivory:#FBF8F2;
+    --ivory-2:#F4EEE3;
+    --paper:#FFFFFF;
+    --brown:#6E5439;
+    --brown-deep:#43321F;
+    --brown-soft:#8A6C4C;
+    --gold:#B08A4F;
+    --gold-line:#D9C39C;
+    --line:#E7DDCB;
+    --line-soft:#F0E8DA;
+    --ink:#2C2620;
+    --muted:#6E6459;
+    --radius:4px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:17px;line-height:1.78;
+    -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;
+  }
+  b,strong{font-weight:700}
+  a{color:inherit}
+  img{max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .serif{
+    font-family:"Nanum Myeongjo","AppleMyungjo","Noto Serif CJK KR","Batang","Times New Roman",serif;
+    font-weight:700;
+  }
+  .num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+  /* ---------- 상단 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    background:rgba(251,248,242,.94);
+    -webkit-backdrop-filter:saturate(1.2) blur(10px);
+    backdrop-filter:saturate(1.2) blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:62px}
+  .brand{display:flex;align-items:baseline;gap:9px;text-decoration:none;min-width:0}
+  .brand .wm{font-size:22px;letter-spacing:.02em;color:var(--brown-deep);line-height:1}
+  .brand .nm{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--muted);white-space:nowrap}
+  .topnav{display:none}
+  .topnav a{
+    font-size:14px;font-weight:600;color:#5A5147;text-decoration:none;
+    padding:9px 12px;letter-spacing:-.01em;
+  }
+  .topnav a:hover{color:var(--brown-deep);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold-line)}
+  .top-right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .top-tel{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:14px;font-weight:700;color:var(--brown-deep);text-decoration:none;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .top-tel svg{width:14px;height:14px;fill:currentColor;flex:0 0 auto}
+  .top-cta{
+    display:none;align-items:center;justify-content:center;
+    height:38px;padding:0 16px;background:var(--brown);color:#fff;text-decoration:none;
+    font-size:13.5px;font-weight:700;letter-spacing:-.01em;border-radius:2px;
+  }
+  .top-cta:hover{background:var(--brown-deep)}
+
+  /* ---------- 첫 화면 ---------- */
+  .hero{padding:34px 0 8px;position:relative}
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:26px;
+    grid-template-areas:"text" "fields" "figure";align-items:start;
+  }
+  .hero-text{grid-area:text;min-width:0}
+  .hero-fields{grid-area:fields;min-width:0}
+  .hero-figure{grid-area:figure}
+  .kicker{
+    display:flex;align-items:center;gap:10px;margin:0 0 18px;
+    font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--gold);
+  }
+  .kicker::before{content:"";width:26px;height:1px;background:var(--gold-line)}
+  h1{
+    margin:0 0 18px;
+    font-size:clamp(30px,8.6vw,50px);line-height:1.4;letter-spacing:-.015em;
+    color:var(--brown-deep);
+  }
+  h1 em{font-style:normal;position:relative;white-space:nowrap}
+  h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:7px;
+    background:rgba(176,138,79,.18);z-index:-1;
+  }
+  .hero-lead{margin:0 0 24px;max-width:520px;font-size:16px;line-height:1.85;color:#4C443A}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px}
+  .cta-stack{display:grid;grid-template-columns:1fr;gap:10px}
+  .cta-stack .btn{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:13px 20px;text-decoration:none;
+    font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.25;border-radius:2px;
+    border:1px solid transparent;
+  }
+  .btn svg{width:17px;height:17px;flex:0 0 auto}
+  .btn-solid{background:var(--brown);color:#fff;border-color:var(--brown)}
+  .btn-solid:hover{background:var(--brown-deep);border-color:var(--brown-deep)}
+  .btn-line{background:transparent;color:var(--brown);border-color:var(--gold-line)}
+  .btn-line:hover{background:#fff;border-color:var(--brown-soft)}
+  .hero-meta{
+    margin:20px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.01em;line-height:1.7;
+    display:flex;flex-wrap:wrap;gap:4px 12px;
+  }
+  .hero-meta span + span::before{content:"·";margin-right:12px;color:var(--gold-line)}
+
+  .hero-figure{position:relative;margin:0}
+  .hero-figure .frame{
+    position:absolute;top:-10px;right:-10px;width:58%;height:58%;
+    border-top:1px solid var(--gold-line);border-right:1px solid var(--gold-line);
+    pointer-events:none;
+  }
+  .hero-figure img{
+    position:relative;display:block;width:100%;height:100%;object-fit:cover;
+    aspect-ratio:3/4;border:1px solid var(--line);
+  }
+  .hero-figure figcaption{
+    position:relative;margin:10px 0 0;font-size:11.5px;letter-spacing:.1em;color:var(--muted);
+  }
+
+  /* ---------- 업무분야 ---------- */
+  .sec-kicker{
+    display:block;font-size:11.5px;font-weight:700;letter-spacing:.22em;color:var(--gold);margin:0 0 10px;
+  }
+  .fields-label{
+    margin:0 0 12px;font-size:11.5px;font-weight:700;letter-spacing:.22em;color:var(--gold);
+  }
+  .field-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+    background:var(--line-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  }
+  .f-item{background:var(--ivory);padding:15px 14px 16px 0}
+  .f-item:nth-child(even){padding-left:16px}
+  .f-no{
+    display:block;font-size:11px;letter-spacing:.14em;color:var(--gold);line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .f-name{margin:9px 0 5px;font-size:19px;line-height:1.3;letter-spacing:-.01em;color:var(--brown-deep)}
+  .f-desc{margin:0;font-size:13px;line-height:1.6;color:#5C5348}
+
+  /* ---------- 공통 섹션 ---------- */
+  .sec{padding:60px 0 0}
+  .sec h2{margin:0 0 14px;font-size:clamp(23px,5.6vw,31px);line-height:1.42;letter-spacing:-.015em;color:var(--brown-deep)}
+  .sec-lead{margin:0 0 28px;font-size:15.5px;line-height:1.85;color:#4C443A;max-width:640px}
+
+  /* ---------- 사무소 소개 ---------- */
+  .about-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
+  .about-text p{margin:0;font-size:15.5px;line-height:1.95;color:#423B33}
+  .about-text p + p{margin-top:14px}
+  .about-text .lead-line{
+    margin:0 0 20px;font-size:19px;line-height:1.75;letter-spacing:-.01em;color:var(--brown-deep);
+  }
+  .rule{width:44px;height:1px;background:var(--gold-line);margin:24px 0}
+  .about-facts{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .about-facts li{display:flex;gap:14px;font-size:14px;line-height:1.7;color:#423B33}
+  .about-facts .k{flex:0 0 56px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--gold);padding-top:3px}
+  .about-facts a{color:var(--brown-deep);font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold-line)}
+  .about-facts a:hover{border-bottom-color:var(--brown)}
+  .figure{margin:0}
+  .figure img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line)}
+  .figure figcaption{margin:10px 0 0;font-size:11.5px;letter-spacing:.1em;color:var(--muted)}
+
+  /* ---------- 변호사 ---------- */
+  .lawyer-wrap{background:var(--ivory-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:64px}
+  .lawyer-wrap .wrap{padding-top:56px;padding-bottom:56px}
+  .lawyer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
+  .portrait{position:relative;margin:0}
+  .portrait .ph{
+    position:relative;aspect-ratio:4/5;background:#FCFAF5;border:1px solid var(--gold-line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    overflow:hidden;
+  }
+  .portrait .ph::before{
+    content:"";position:absolute;inset:9px;border:1px solid var(--line);pointer-events:none;
+  }
+  .portrait .ph .wm{
+    font-size:64px;line-height:1;color:rgba(110,84,57,.16);letter-spacing:.06em;
+  }
+  .portrait .ph .need{
+    font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--brown-soft);
+    border:1px dashed var(--gold-line);padding:5px 9px;background:rgba(255,255,255,.7);
+  }
+  .portrait figcaption{margin:10px 0 0;font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .lawyer-name{margin:0 0 4px;font-size:clamp(26px,6.6vw,34px);line-height:1.35;letter-spacing:-.01em;color:var(--brown-deep)}
+  .lawyer-role{margin:0 0 18px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+  .lawyer-text{margin:0;max-width:620px;font-size:15px;line-height:1.9;color:#423B33}
+  .draft{
+    margin:24px 0 0;padding:16px 18px;max-width:620px;border:1px dashed var(--gold-line);background:#FCFAF5;
+  }
+  .draft .dh{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--brown-soft)}
+  .draft ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+  .draft li{position:relative;padding-left:12px;font-size:13px;line-height:1.65;color:#6E6459}
+  .draft li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:1px;background:var(--gold)}
+
+  /* ---------- 업무분야 상세 ---------- */
+  .detail-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .detail-row{
+    display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;
+    padding:22px 0;border-bottom:1px solid var(--line);
+  }
+  .d-no{font-size:12px;letter-spacing:.12em;color:var(--gold);padding-top:7px;font-variant-numeric:tabular-nums}
+  .detail-row h3{margin:0 0 6px;font-size:20px;line-height:1.35;letter-spacing:-.01em;color:var(--brown-deep)}
+  .d-sum{margin:0 0 10px;font-size:14.5px;line-height:1.75;color:#423B33}
+  .d-list{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+  .d-list li{position:relative;padding-left:11px;font-size:13.5px;line-height:1.7;color:#5C5348}
+  .d-list li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:1px;background:var(--gold-line)}
+  .note-line{
+    margin:18px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);
+    font-size:13px;line-height:1.75;color:#5C5348;
+  }
+
+  /* ---------- 상담 ---------- */
+  .contact{
+    margin-top:64px;background:#F3EADA;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .contact .wrap{padding-top:52px;padding-bottom:54px}
+  .contact h2{color:var(--brown-deep)}
+  .contact-lead{margin:0 0 24px;font-size:15px;line-height:1.85;color:#4C443A;max-width:560px}
+  .tel-line{margin:0 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+  .tel-no{
+    display:inline-block;font-size:clamp(30px,8.4vw,42px);line-height:1.25;letter-spacing:-.01em;
+    color:var(--brown-deep);text-decoration:none;font-variant-numeric:tabular-nums;
+  }
+  .tel-no:hover{color:var(--brown)}
+  .ars{margin:8px 0 24px;font-size:12.5px;color:#6E6459;line-height:1.8}
+  .ars span{white-space:nowrap}
+  .ars span + span::before{content:"·";margin:0 6px;color:var(--gold-line)}
+  .contact .cta-row .btn-line{background:rgba(255,255,255,.6)}
+  .contact-note{margin:16px 0 0;font-size:12px;color:#7B7064;line-height:1.7}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+
+  /* ---------- 오시는 길 ---------- */
+  .visit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
+  .visit-card{padding:0}
+  .addr{margin:0 0 6px;font-size:17px;line-height:1.8;font-weight:700;color:var(--brown-deep)}
+  .addr-sub{margin:0 0 20px;font-size:14px;line-height:1.8;color:#4C443A}
+  .visit-list{margin:0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:9px}
+  .visit-list li{display:flex;gap:14px;font-size:14px;line-height:1.75;color:#423B33}
+  .visit-list .k{flex:0 0 46px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--gold);padding-top:3px}
+  .visit-list a{color:var(--brown-deep);font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold-line)}
+  .map-link{
+    display:inline-flex;align-items:center;gap:7px;margin-top:20px;
+    min-height:44px;padding:10px 16px;border:1px solid var(--gold-line);
+    font-size:13.5px;font-weight:700;color:var(--brown);text-decoration:none;background:#fff;
+  }
+  .map-link:hover{border-color:var(--brown-soft);color:var(--brown-deep)}
+  .map-link svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- 하단 ---------- */
+  .site-footer{border-top:1px solid var(--line);margin-top:0;padding:34px 0 42px;background:var(--ivory)}
+  .f-name{margin:0 0 4px;font-size:17px;letter-spacing:.01em;color:var(--brown-deep)}
+  .f-rep{margin:0 0 12px;font-size:12.5px;letter-spacing:.04em;color:var(--muted)}
+  .f-info{margin:0;display:grid;gap:3px;font-size:13px;line-height:1.8;color:#5C5348}
+  .f-info span{display:block}
+  .f-info a{color:inherit;text-decoration:none;border-bottom:1px solid var(--gold-line)}
+  .f-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line-soft)}
+  .f-links a{font-size:13px;font-weight:700;color:var(--brown);text-decoration:none}
+  .f-links a:hover{text-decoration:underline;text-underline-offset:4px}
+  .f-copy{margin:16px 0 0;font-size:11.5px;line-height:1.8;color:#8A8072}
+  .f-ad{margin:4px 0 0;font-size:11px;line-height:1.8;color:#8A8072}
+
+  :focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+  /* ---------- 넓은 화면 ---------- */
+  @media (min-width:600px){
+    .topnav{display:flex;gap:2px;margin-left:auto}
+    .top-cta{display:inline-flex}
+    .hero{padding-top:48px}
+    .hero-grid{
+      grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+      grid-template-areas:"text figure" "fields fields";
+      column-gap:40px;row-gap:40px;align-items:center;
+    }
+    .hero-figure{margin:0 10px 0 0}
+    .field-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .f-item{padding:18px 18px 20px}
+    .f-item:first-child{padding-left:0}
+    .f-item:nth-child(even){padding-left:18px}
+    .f-name{font-size:20px}
+    .about-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+    .about-facts li:first-child{grid-column:1 / -1}
+    .cta-row{gap:12px}
+    .cta-stack{display:flex;flex-wrap:wrap;gap:12px}
+    .cta-stack .btn{width:auto}
+    .contact .cta-row{gap:12px}
+  }
+  @media (min-width:880px){
+    .wrap{padding:0 28px}
+    .hero{padding:64px 0 30px}
+    .hero-grid{gap:56px}
+    .hero-lead{font-size:16.5px}
+    .hero-grid{column-gap:56px;row-gap:48px}
+    .f-item{padding:22px 22px 24px}
+    .f-item:first-child{padding-left:0}
+    .f-item:nth-child(even){padding-left:22px}
+    .sec{padding-top:84px}
+    .sec-lead{margin-bottom:36px}
+    .about-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:52px}
+    .lawyer-wrap{margin-top:88px}
+    .lawyer-wrap .wrap{padding-top:76px;padding-bottom:76px}
+    .lawyer-grid{grid-template-columns:320px minmax(0,1fr);gap:52px}
+    .detail-row{grid-template-columns:60px minmax(0,1fr);padding:28px 0}
+    .detail-row .d-body{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:4px 40px;align-items:start}
+    .detail-row h3{grid-column:1;margin-bottom:0}
+    .d-sum{grid-column:1;margin-bottom:0}
+    .d-list{grid-column:2;grid-row:1 / span 2;margin-top:3px}
+    .contact{margin-top:88px}
+    .contact .wrap{padding-top:64px;padding-bottom:66px}
+    .contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+    .contact-left h2{margin-bottom:16px}
+    .contact-lead{margin-bottom:0}
+    .contact-right{padding-top:2px}
+    .visit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px}
+    .figure img{aspect-ratio:auto;height:100%;min-height:330px;max-height:520px}
+    #visit .figure img{aspect-ratio:4/3;height:auto;min-height:0;max-height:420px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="드림종합법률세무사무소 첫 화면">
+      <span class="wm serif">드림</span>
+      <span class="nm">종합법률세무사무소</span>
+    </a>
+    <nav class="topnav" aria-label="페이지 안내">
+      <a href="#about">사무소 소개</a>
+      <a href="#lawyer">변호사</a>
+      <a href="#fields">업무분야</a>
+      <a href="#visit">오시는 길</a>
+    </nav>
+    <div class="top-right">
+      <a class="top-tel" href="tel:02-6956-8141" aria-label="대표전화 02-6956-8141로 전화">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.6 20 4 13.4 4 5c0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-1.9 1.9z"/></svg>
+        02-6956-8141
+      </a>
+      <a class="top-cta" href="#contact">상담 안내</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= 첫 화면 ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="kicker">서울 성동구 · 서울숲포휴 5층</p>
+        <h1 class="serif">법률과 세무를,<br><em>한 사무실</em>에서</h1>
+        <p class="hero-lead">민·형사 송무부터 세무 신고·기장, 법인 설립 등기, 개인회생·파산까지. 상담할 곳을 나누지 않아도 되도록 네 가지 업무를 한 사무실에서 봅니다.</p>
+        <div class="cta-row cta-stack">
+          <a class="btn btn-solid" href="tel:02-6956-8141">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.6 20 4 13.4 4 5c0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-1.9 1.9z"/></svg>
+            전화 상담 02-6956-8141
+          </a>
+          <a class="btn btn-line" href="#contact">상담 안내 보기</a>
+        </div>
+        <p class="hero-meta"><span>변호사 김치현</span><span>서울숲포휴 5층 518호</span></p>
+      </div>
+  <!-- 업무분야: 첫 화면에서 한눈에 보이도록 히어로 안에 둡니다 -->
+  <div class="hero-fields" role="group" aria-label="업무분야">
+    <p class="fields-label">업무분야</p>
+  <div class="field-grid">
+      <div class="f-item">
+        <span class="f-no">01</span>
+        <h3 class="f-name serif">민·형사</h3>
+        <p class="f-desc">민사 소송·형사 사건 변호</p>
+      </div>
+      <div class="f-item">
+        <span class="f-no">02</span>
+        <h3 class="f-name serif">세무</h3>
+        <p class="f-desc">세무 신고·기장, 원천세</p>
+      </div>
+      <div class="f-item">
+        <span class="f-no">03</span>
+        <h3 class="f-name serif">등기</h3>
+        <p class="f-desc">법인 설립·변경 등기</p>
+      </div>
+      <div class="f-item">
+        <span class="f-no">04</span>
+        <h3 class="f-name serif">회생</h3>
+        <p class="f-desc">개인회생·파산 안내</p>
+      </div>
+    </div>
+  </div>
+
+      <figure class="hero-figure">
+        <span class="frame" aria-hidden="true"></span>
+        <img src="./dream-assets/consult-room.jpg" alt="드림종합법률세무사무소 상담실 내부" fetchpriority="high">
+        <figcaption>상담실 · 서울숲포휴 5층</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= 사무소 소개 ================= -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="sec-kicker">사무소 소개</span>
+          <h2 class="serif">법률과 세무가 만나는 자리</h2>
+          <p class="lead-line serif">법률과 세무를 따로 떼어 보기 어려운 일을, 한 사무실에서 함께 확인합니다.</p>
+          <p>드림종합법률세무사무소는 서울 성동구 서울숲포휴 5층에 있습니다. 민·형사 송무와 세무 신고·기장, 법인 설립 등기, 개인회생·파산 신청 안내를 한 사무실에서 상담합니다.</p>
+          <p>사업을 시작하면서 등기와 세금을 같이 봐야 할 때, 채무 문제로 법원 절차와 소득 자료를 함께 정리해야 할 때처럼 두 가지가 얽힌 일이 있습니다. 상담할 때 사건의 법률적인 부분과 세금 계산을 같은 자리에서 확인합니다.</p>
+          <div class="rule" aria-hidden="true"></div>
+          <ul class="about-facts">
+            <li><span class="k">주소</span><span>서울특별시 성동구 왕십리로 58,<br>서울숲포휴 5층 518호</span></li>
+            <li><span class="k">전화</span><span><a href="tel:02-6956-8141">02-6956-8141</a></span></li>
+            <li><span class="k">카카오톡</span><span>1:1 상담 09:00~18:00</span></li>
+          </ul>
+        </div>
+        <figure class="figure">
+          <img src="./dream-assets/office-wide.jpg" alt="드림종합법률세무사무소 사무실 내부">
+          <figcaption>사무실 · 서울숲포휴 5층</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 변호사 ================= -->
+  <section class="lawyer-wrap" id="lawyer">
+    <div class="wrap">
+      <div class="lawyer-grid">
+        <!-- TODO(배포 전): 김치현 변호사님 실제 사진으로 교체. .ph 안을 <img>로 바꾸면 됩니다. -->
+        <figure class="portrait">
+          <div class="ph" role="img" aria-label="김치현 변호사 사진 자리">
+            <span class="wm serif" aria-hidden="true">김치현</span>
+            <span class="need">김치현 변호사님 사진 필요</span>
+          </div>
+          <figcaption>변호사 김치현</figcaption>
+        </figure>
+        <div>
+          <span class="sec-kicker">변호사</span>
+          <h2 class="lawyer-name serif">김치현 변호사</h2>
+          <p class="lawyer-role">드림종합법률세무사무소 변호사</p>
+          <p class="lawyer-text">드림종합법률세무사무소를 이끌고 있습니다. 민·형사 송무와 등기, 회생 상담을 사무소에서 함께 진행합니다.</p>
+          <div class="draft">
+            <p class="dh">변호사님 확인 후 채울 내용</p>
+            <ul>
+              <li>학력·경력 (법무법인·검찰·법원 등 이력)</li>
+              <li>주요 업무 이력과 사건 분야</li>
+              <li>대표 사진</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 업무분야 상세 ================= -->
+  <section class="sec" id="fields">
+    <div class="wrap">
+      <span class="sec-kicker">업무분야</span>
+      <h2 class="serif">분야별로 이렇게 봅니다</h2>
+      <p class="sec-lead">분야별로 상담하고, 서로 얽힌 부분은 같은 자리에서 함께 확인합니다.</p>
+
+      <ol class="detail-list">
+        <li class="detail-row" id="f1">
+          <span class="d-no" aria-hidden="true">01</span>
+          <div class="d-body">
+            <h3 class="serif">민·형사 송무</h3>
+            <p class="d-sum">민사 소송과 형사 사건을 변호합니다.</p>
+            <ul class="d-list">
+              <li>민사 소송·지급명령 등 법원 절차</li>
+              <li>형사 사건의 변호와 수사·재판 대응</li>
+              <li>계약·대여금 등 분쟁의 사전 검토</li>
+            </ul>
+          </div>
+        </li>
+        <li class="detail-row" id="f2">
+          <span class="d-no" aria-hidden="true">02</span>
+          <div class="d-body">
+            <h3 class="serif">세무</h3>
+            <p class="d-sum">신고와 기장, 원천세를 맡습니다.</p>
+            <ul class="d-list">
+              <li>부가가치세·종합소득세·법인세 신고</li>
+              <li>장부 기장과 결산 자료 정리</li>
+              <li>원천세 신고와 지급명세서 제출</li>
+            </ul>
+          </div>
+        </li>
+        <li class="detail-row" id="f3">
+          <span class="d-no" aria-hidden="true">03</span>
+          <div class="d-body">
+            <h3 class="serif">등기</h3>
+            <p class="d-sum">법인 설립과 변경 등기를 처리합니다.</p>
+            <ul class="d-list">
+              <li>법인 설립 등기</li>
+              <li>법인 변경 등기</li>
+              <li>등기에 필요한 서류 준비와 확인</li>
+            </ul>
+          </div>
+        </li>
+        <li class="detail-row" id="f4">
+          <span class="d-no" aria-hidden="true">04</span>
+          <div class="d-body">
+            <h3 class="serif">회생</h3>
+            <p class="d-sum">개인회생·파산 신청 절차를 안내합니다.</p>
+            <ul class="d-list">
+              <li>개인회생·파산 신청 요건과 절차 안내</li>
+              <li>신청 서류와 채무·소득 자료 확인</li>
+              <li>법원 절차 안내</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <p class="note-line">사안에 따라 업무 범위와 진행 방식이 달라질 수 있습니다. 상담 때 확인해 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 상담 안내 ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+      <div class="contact-left">
+        <span class="sec-kicker">상담 안내</span>
+        <h2 class="serif">상황을 먼저 듣고<br>안내해 드립니다</h2>
+        <p class="contact-lead">전화로 내용을 확인한 뒤 필요한 절차와 준비할 서류를 알려 드립니다. 온라인으로도 상담을 접수하실 수 있습니다.</p>
+      </div>
+      <div class="contact-right">
+      <p class="tel-line">대표전화</p>
+      <a class="tel-no serif" href="tel:02-6956-8141">02-6956-8141</a>
+      <p class="ars">
+        <span>#1 송무</span><span>#2 세무</span><span>#3 등기</span><span>#4 회생</span><span>#5 안내</span>
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-solid" href="https://pf.kakao.com/_QVxnxmn/chat" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2c-5 0-9 3.1-9 6.9 0 2.4 1.6 4.5 4 5.8l-.9 3.3c-.1.4.3.7.6.5l3.9-2.6c.5.1.9.1 1.4.1 5 0 9-3.1 9-6.9s-4-7.1-9-7.1z" fill="currentColor"/></svg>
+          카카오톡 1:1 상담
+        </a>
+        <!-- APPLY: 새 드림 도메인으로 옮긴 뒤 상담 신청 경로를 확정해야 합니다. 지금은 같은 사이트의 상대경로로 연결해 둔 초안입니다. -->
+        <a class="btn btn-line" href="apply.html">상담 신청서 작성</a>
+      </div>
+
+      <p class="contact-note">카카오톡 1:1 상담 09:00~18:00 · 상담 내용은 상담 목적에만 사용합니다.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 오시는 길 ================= -->
+  <section class="sec" id="visit">
+    <div class="wrap">
+      <span class="sec-kicker">오시는 길</span>
+      <h2 class="serif">서울숲포휴 5층</h2>
+      <p class="sec-lead">성동구 왕십리로변, 서울숲포휴 5층 518호입니다.</p>
+
+      <div class="visit-grid">
+        <div class="visit-card">
+          <p class="addr serif">서울특별시 성동구 왕십리로 58<br>서울숲포휴 5층 518호</p>
+          <p class="addr-sub">5층에 내리면 ‘종합법률사무소 드림’ 간판이 있습니다.</p>
+          <ul class="visit-list">
+            <li><span class="k">전화</span><span><a href="tel:02-6956-8141">02-6956-8141</a></span></li>
+            <li><span class="k">팩스</span><span>02-6956-8140</span></li>
+            <li><span class="k">방문</span><span>방문 전에 전화로 시간을 확인해 주세요.</span></li>
+          </ul>
+          <a class="map-link" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%99%95%EC%8B%AD%EB%A6%AC%EB%A1%9C%2058" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            네이버 지도에서 보기
+          </a>
+        </div>
+        <figure class="figure">
+          <img src="./dream-assets/entrance.jpg" alt="서울숲포휴 5층 드림종합법률세무사무소 입구">
+          <figcaption>5층 입구 · 종합법률사무소 드림</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="f-name serif">드림종합법률세무사무소</p>
+    <p class="f-rep">변호사 김치현</p>
+    <div class="f-info">
+      <span>서울특별시 성동구 왕십리로 58, 서울숲포휴 5층 518호</span>
+      <span>대표전화 <a href="tel:02-6956-8141">02-6956-8141</a> · 팩스 02-6956-8140</span>
+      <span>사업자등록번호 151-08-01263</span>
+    </div>
+    <nav class="f-links" aria-label="하단 안내">
+      <a href="./">계산기 모음</a>
+      <a href="privacy.html">개인정보 처리방침</a>
+      <a href="#contact">상담 안내</a>
+    </nav>
+    <p class="f-copy">© 2026 드림종합법률세무사무소</p>
+    <p class="f-ad">이 사이트는 드림종합법률세무사무소의 광고입니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
