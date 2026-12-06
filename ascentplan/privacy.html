@@ -140,5 +140,25 @@
   </div>
 </footer>
 
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로">TOP</button>
+
+<script>
+(function () {
+  var t = document.getElementById('toTop');
+  if (!t) return;
+  var shown = false;
+  function update() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var next = y > 640;
+    if (next !== shown) { shown = next; t.classList.toggle('on', next); }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  t.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
 </body>
 </html>

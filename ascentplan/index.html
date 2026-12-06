@@ -51,7 +51,7 @@
 }
 </script>
 </head>
-<body>
+<body class="has-bar">
 
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
@@ -389,6 +389,46 @@
     </div>
   </div>
 </footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로">TOP</button>
+
+<div class="mobile-bar">
+  <a href="#contact">상담 신청서 쓰기</a>
+</div>
+
+<script>
+(function () {
+  var t = document.getElementById('toTop');
+  var bar = document.querySelector('.mobile-bar');
+  var contact = document.getElementById('contact');
+  var shown = false;
+  var atForm = false;
+
+  function update() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var next = y > 560;
+    if (next !== shown) { shown = next; if (t) t.classList.toggle('on', next); }
+    if (bar) bar.classList.toggle('on', shown && !atForm);
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+
+  if (t) {
+    t.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* 상담 신청서가 화면에 들어오면 하단 바를 접어 신청 버튼을 가리지 않게 합니다. */
+  if (bar && contact && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      atForm = entries[0].isIntersecting;
+      update();
+    }, { rootMargin: '0px 0px -55% 0px' }).observe(contact);
+  }
+})();
+</script>
 
 <script>
 (function () {
