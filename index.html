@@ -7,11 +7,11 @@
 <head>
 <meta charset="utf-8">
 <script>
-// 옛 주소(github.io) 첫 화면을 홈 화면에 담아 두신 경우, 앱처럼 열리면 계산기로 보냅니다.
-// (2026-12-06 주소 개편 전에는 그 첫 화면이 계산기였습니다.)
-if (location.hostname.endsWith('github.io') &&
-    window.matchMedia('(display-mode: standalone)').matches) {
-  location.replace('/calc/');
+// 옛 주소(kodijun4692-cmyk.github.io)는 2026-12-06 개편 전까지 첫 화면이 계산기였습니다.
+// 블로그·카톡에 걸어 둔 옛 링크와 홈 화면에 담아 둔 아이콘이 홈페이지가 아니라
+// 계산기로 열리도록, 이 주소로 들어오면 계산기 화면(/calc/)으로 보냅니다.
+if (location.hostname.endsWith('github.io')) {
+  location.replace('https://dreamtaxlaw.com/calc/' + location.search + location.hash);
 }
 </script>
 <meta name="naver-site-verification" content="b0a64edeb16a05084fd534e732dac927e24bfd0a" />
