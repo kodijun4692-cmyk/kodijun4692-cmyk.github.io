@@ -158,7 +158,6 @@ h1 .em{color:var(--green)}
   display:flex;justify-content:space-between;align-items:baseline;gap:16px;
   font-size:11.5px;color:#7C8880;letter-spacing:0.04em;
 }
-.hero-cap span:last-child{font-variant-numeric:tabular-nums;color:#94A099}
 
 /* ---------- fields ---------- */
 .fields{padding:96px 0 84px;background:#fff}
