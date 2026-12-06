@@ -59,9 +59,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offse
 /* ---------- header ---------- */
 .hd{
   position:sticky;top:0;z-index:30;
-  background:rgba(255,255,255,.95);
-  -webkit-backdrop-filter:saturate(140%) blur(10px);
-  backdrop-filter:saturate(140%) blur(10px);
+  background:#fff;
   border-bottom:1px solid var(--line);
 }
 .hd-in{display:flex;align-items:center;height:86px;gap:44px}
