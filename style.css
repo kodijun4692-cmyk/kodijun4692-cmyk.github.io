@@ -635,8 +635,8 @@ h1 .em{color:var(--green)}
 .flow-step h3{margin-top:20px;font-size:19px;font-weight:600;letter-spacing:-0.03em;line-height:1.4;color:#fff}
 .flow-step p{margin-top:9px;font-size:13.5px;line-height:1.68;color:rgba(255,255,255,.68)}
 .flow-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:52px;padding-top:30px;border-top:1px solid rgba(255,255,255,.18)}
-.flow-cta .btn-solid{background:var(--beige);color:#14343C}
-.flow-cta .btn-solid:hover{background:var(--beige-d);color:#fff}
+.flow-cta .btn-solid{background:#fff;color:var(--teal-d)}
+.flow-cta .btn-solid:hover{background:var(--paper-2)}
 .flow-step h3::after{content:"";display:block;width:18px;height:2px;margin-top:12px;background:var(--beige);opacity:.9}
 .flow-note{font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.6)}
 
