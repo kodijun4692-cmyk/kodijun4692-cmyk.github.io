@@ -593,7 +593,8 @@ h1 .em{color:var(--teal)}
 .ask-send:hover{background:var(--teal-d)}
 .ask-send:disabled{background:#8FA6AC;cursor:default}
 .ask-fine{margin-top:12px;font-size:12px;color:var(--faint);text-align:center}
-.ask-alt{margin-top:7px;font-size:12px;text-align:center}
+.ask-alt{display:none;margin-top:7px;font-size:12px;text-align:center}
+.ask-alt.show{display:block}
 .ask-alt a{color:var(--muted);text-underline-offset:2px}
 
 .ask-done{padding:46px 6px 40px;text-align:center}

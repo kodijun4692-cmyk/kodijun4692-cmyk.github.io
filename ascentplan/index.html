@@ -29,7 +29,7 @@
 <link rel="icon" href="./assets/favicon-32.png" sizes="32x32">
 <link rel="icon" href="./assets/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-<link rel="stylesheet" href="./style.css?v=d120b13">
+<link rel="stylesheet" href="./style.css?v=d120b14">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -447,13 +447,16 @@
   var sending = false;
   var timer = null;
 
+  var alt = document.querySelector('.ask-alt');
   function showError(text) {
     msg.textContent = text;
     msg.className = 'ask-msg show';
+    if (alt) alt.classList.add('show');
   }
   function clearError() {
     msg.textContent = '';
     msg.className = 'ask-msg';
+    if (alt) alt.classList.remove('show');
     consentWrap.classList.remove('err');
   }
   function pickedKind() {
