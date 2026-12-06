@@ -324,7 +324,7 @@ h1 .em{color:var(--teal)}
 .ft-nav a{text-decoration:none;color:var(--muted)}
 .ft-nav a:hover{color:var(--ink)}
 .ft-bot{
-  margin-top:42px;padding-top:22px;border-top:1px solid var(--line);
+  margin-top:34px;padding-top:0;
   display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
   font-size:12px;color:var(--faint);
 }
@@ -482,7 +482,7 @@ h1 .em{color:var(--teal)}
   .ft{padding:38px 0 32px;font-size:12px}
   .ft-line{font-size:12px;line-height:1.7}
   .ft-nav{grid-template-columns:1fr 1fr;gap:7px 16px;font-size:12px}
-  .ft-bot{margin-top:28px;padding-top:16px;font-size:12px;line-height:1.7;flex-direction:column;gap:6px}
+  .ft-bot{margin-top:24px;padding-top:0;font-size:12px;line-height:1.7;flex-direction:column;gap:6px}
 
   /* 모바일 상담 바 · 맨 위로 */
   .has-bar{padding-bottom:78px}
