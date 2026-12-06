@@ -155,7 +155,7 @@ h1 .em{color:var(--teal)}
   position:relative;z-index:1;
   display:flex;flex-direction:column;align-items:center;gap:26px;
 }
-.hero-mark{width:74%;max-width:348px;height:auto}
+.hero-mark{width:84%;max-width:400px;height:auto}
 .hero-word{width:38%;max-width:178px;height:auto;opacity:.9}
 .hero-line{
   position:absolute;right:-30px;bottom:-6px;width:74%;color:var(--teal-l);
@@ -369,7 +369,7 @@ h1 .em{color:var(--teal)}
   .hero{padding:54px 0 72px}
   .hero-in{grid-template-columns:1fr;gap:40px}
   .hero-fig{min-height:0;padding:52px 40px 76px}
-  .hero-mark{max-width:230px;width:52%}
+  .hero-mark{max-width:270px;width:62%}
   .hero-word{max-width:124px;width:28%}
   .hero-line{display:none}
   h1{font-size:clamp(36px,6vw,52px)}
@@ -428,7 +428,7 @@ h1 .em{color:var(--teal)}
   .hero-facts li{gap:12px}
   .hero-fig{padding:40px 26px 68px}
   .hero-fig::before{left:20px;top:20px;width:24px}
-  .hero-mark{width:62%;max-width:200px}
+  .hero-mark{width:72%;max-width:240px}
   .hero-word{width:34%;max-width:110px}
   .hero-cap{left:20px;right:20px;bottom:16px;padding-top:12px;font-size:12px}
 
