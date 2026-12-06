@@ -145,15 +145,11 @@ h1 .em{color:var(--teal)}
 .hero-facts span{font-size:12px;letter-spacing:0.08em;color:var(--faint)}
 
 .hero-fig{
-  position:relative;overflow:hidden;
-  background:var(--mist);
-  border:1px solid #DCE7EB;
+  position:relative;
+  background:#FFFFFF;
+  border:1px solid var(--line);
   display:flex;align-items:center;justify-content:center;
-  min-height:440px;padding:72px 56px 88px;
-}
-.hero-fig::before{
-  content:"";position:absolute;left:32px;top:32px;width:32px;height:1px;
-  background:var(--gold);
+  min-height:440px;padding:88px 56px 96px;
 }
 .hero-lockup{
   position:relative;z-index:1;
