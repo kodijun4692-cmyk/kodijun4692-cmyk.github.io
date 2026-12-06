@@ -252,7 +252,7 @@ h1 .em{color:var(--green)}
 .visit-note{margin-top:16px;font-size:13px;color:var(--muted)}
 .visit-fig{overflow:hidden;background:var(--soft);max-width:320px;justify-self:end;width:100%}
 .visit-fig{aspect-ratio:4/5}
-.visit-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%}
+.visit-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:52% 68%}
 
 /* ---------- contact band ---------- */
 .cband{background:var(--green);color:#fff;padding:82px 0 78px}
@@ -939,3 +939,12 @@ h1,h2,h3,h4,.big-line,.phead-lead,.stmt-big,.law-name,.vaddr,.kwp-b,.law-card-na
   .photoband figure:nth-child(3){display:none}
   .photoband img{aspect-ratio:1/1}
 }
+
+/* 첫 화면 오른쪽: 실제 사진 + 아래 띠 */
+.brand-photo{aspect-ratio:1/1;display:block;padding:0;background:#EDF3F5}
+.brand-photo .bf-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.brand-photo .bf-fields{position:absolute;z-index:2;left:8.5%;right:8.5%;bottom:9.6%;margin:0;color:#fff;justify-content:flex-start}
+.brand-photo .bf-fields span+span::before{color:rgba(255,255,255,.55)}
+.brand-photo .bf-cap{z-index:2;color:rgba(255,255,255,.9);padding:0 8.5% 5%}
+.brand-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;z-index:1;
+  background:linear-gradient(to top,rgba(15,45,55,.82),rgba(15,45,55,.35) 55%,rgba(15,45,55,0))}
