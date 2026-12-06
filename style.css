@@ -272,16 +272,16 @@ h1 .em{color:var(--green)}
 .ars{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums}
 .cta-band{margin-top:30px}
 .cta-band .btn{height:50px;padding:0 24px;font-size:14.5px}
-.cta-kakao{margin-top:18px}
+.cta-kakao{margin-top:0}
 .cta-kakao a{
-  display:inline-flex;align-items:center;gap:7px;padding-bottom:3px;
-  font-size:13px;font-weight:600;letter-spacing:-0.01em;
-  color:rgba(255,255,255,.78);text-decoration:none;
-  border-bottom:1px solid rgba(255,255,255,.3);
-  transition:color .16s ease,border-color .16s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;height:50px;padding:0 24px;border-radius:2px;
+  border:1px solid rgba(194,166,100,.85);color:#E4D3AC;text-decoration:none;white-space:nowrap;
+  font-size:14.5px;font-weight:600;letter-spacing:-0.01em;
+  transition:background .16s ease,border-color .16s ease;
 }
-.cta-kakao a:hover{color:#fff;border-color:#fff}
-.cta-kakao span{font-size:12px}
+.cta-kakao a:hover{background:rgba(194,166,100,.14);border-color:#C2A664;color:#F0E4C6}
+.cta-kakao span{font-size:12px;font-weight:600}
 .cband-note{margin-top:18px;font-size:12.5px;color:rgba(255,255,255,.8)}
 
 /* ---------- footer ---------- */
@@ -427,8 +427,9 @@ h1 .em{color:var(--green)}
   .cband-right{padding-top:28px}
   .tel-no{font-size:34px}
   .ars{gap:4px 14px;font-size:12px}
-  .cta-band{margin-top:24px;flex-direction:column}
-  .cta-band .btn{width:100%;height:48px;font-size:14px}
+  .cta-band{margin-top:24px;grid-template-columns:1fr}
+  .cta-band .btn,.cta-band .cta-kakao a{width:100%;height:48px;font-size:14px}
+  .cta-band .cta-kakao a{font-size:13px;padding:0 10px}
   .cband-note{font-size:12px;line-height:1.6}
 
   .ft{padding:40px 0 34px;font-size:12px}
@@ -948,3 +949,8 @@ h1,h2,h3,h4,.big-line,.phead-lead,.stmt-big,.law-name,.vaddr,.kwp-b,.law-card-na
 .brand-photo .bf-cap{z-index:2;color:rgba(255,255,255,.9);padding:0 8.5% 5%}
 .brand-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;z-index:1;
   background:linear-gradient(to top,rgba(15,45,55,.82),rgba(15,45,55,.35) 55%,rgba(15,45,55,0))}
+
+.cta-band{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cta-band .cta-col{display:grid;gap:10px}
+.cta-band .cta-col .btn,.cta-band .cta-col .cta-kakao a{width:100%}
+.cta-band > .btn{width:100%}
