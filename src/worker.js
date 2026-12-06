@@ -11,6 +11,11 @@
  */
 
 const ASCENT_HOSTS = ['ascentplan.co.kr'];
+const CALC_HOSTS = ['calc.dreamtaxlaw.com'];
+
+function isCalcHost(host) {
+  return CALC_HOSTS.indexOf(host) !== -1;
+}
 
 function isAscentHost(host) {
   return ASCENT_HOSTS.indexOf(host) !== -1 || host.endsWith('.ascentplan.co.kr');
@@ -39,6 +44,20 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const host = url.hostname.toLowerCase();
+
+    // 계산기 전용 주소(calc.dreamtaxlaw.com): 어떤 경로로 들어와도 /calc/ 아래 계산기를 보여 줍니다.
+    if (isCalcHost(host)) {
+      const p = url.pathname;
+      if (p === '/' || p === '/index.html' || p === '/calc' || p === '/calc/') {
+        return env.ASSETS.fetch(assetRequest('/calc/index.html', url, request));
+      }
+      if (p.startsWith('/calc/')) return env.ASSETS.fetch(request);
+      if (p === '/privacy' || p === '/privacy.html') {
+        return env.ASSETS.fetch(assetRequest('/calc/privacy.html', url, request));
+      }
+      if (p === '/style.css') return env.ASSETS.fetch(request);
+      return env.ASSETS.fetch(assetRequest('/calc' + p, url, request));
+    }
 
     if (isAscentHost(host)) {
       const target = ascentAssetPath(url.pathname);
