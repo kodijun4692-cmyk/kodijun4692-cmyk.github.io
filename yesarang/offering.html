@@ -109,7 +109,11 @@
   .btn-copy:active { transform: scale(0.985); background: #1740B4; }
 
   .toast {
-    margin-top: 14px;
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    width: calc(100% - 48px);
+    max-width: 412px;
     text-align: center;
     font-size: 16px;
     font-weight: 700;
@@ -117,13 +121,14 @@
     background: var(--primary-light);
     border: 1px solid var(--primary-border);
     border-radius: 12px;
-    padding: 12px;
+    padding: 13px 12px;
+    box-shadow: 0 6px 20px rgba(17, 24, 39, 0.12);
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translate(-50%, 10px);
     transition: opacity 0.18s, transform 0.18s;
     pointer-events: none;
   }
-  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   .notice {
     background: #FFF8E8;
