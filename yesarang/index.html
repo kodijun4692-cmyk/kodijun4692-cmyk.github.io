@@ -413,6 +413,46 @@
     margin-bottom: 14px;
     line-height: 1.45;
   }
+  .radio-cards {
+    display: grid;
+    gap: 8px;
+  }
+  .radio-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 14px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .radio-card input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+  }
+  .radio-card.on {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: #16307A;
+  }
+  .issue-note {
+    background: #FFF7E3;
+    border: 1px solid #EFD7A2;
+    color: #6B4E00;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
   .rrn-row {
     display: flex;
     align-items: center;
@@ -670,6 +710,20 @@
         </div>
         <div id="qDonorItems"></div>
         <button type="button" class="btn-add-fam" onclick="addDonor('q')">+ 기부금 영수증 대상자 추가</button>
+        <div class="field" style="margin-bottom:12px;">
+          <label class="lbl">기부금 영수증 발급 방식 <span class="req">*</span></label>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="qIssueMode" value="세대주 합산" onchange="toggleIssue('q')">
+              <span>세대주 앞으로 가족 합산 발급</span>
+            </label>
+            <div class="issue-note" id="qIssueNote" style="display:none;">※ 세대주 앞으로 합산 시, 세대원은 별도 중복 발급되지 않습니다.</div>
+            <label class="radio-card">
+              <input type="radio" name="qIssueMode" value="본인 개별" onchange="toggleIssue('q')">
+              <span>각자 본인 명의로 개별 발급</span>
+            </label>
+          </div>
+        </div>
         <div class="hint" style="margin-bottom:12px;">입력하신 주민등록번호는 재정부 담당자만 확인하며, 기부금 영수증 발급 목적 외에는 사용하지 않습니다.</div>
         <label class="check-box">
           <input type="checkbox" id="qAgreeRrn">
@@ -715,6 +769,31 @@
       <div class="field">
         <label class="lbl" for="birth">생년월일 6자리 <span class="req">*</span></label>
         <input type="tel" id="birth" inputmode="numeric" placeholder="예: 800101 (동명이인 구분용)" maxlength="6" oninput="onlyDigits(this)" required>
+      </div>
+
+      <div class="field">
+        <label class="lbl">우리 집 세대주(가장)는 누구인가요? <span class="req">*</span></label>
+        <div class="radio-cards">
+          <label class="radio-card">
+            <input type="radio" name="headType" value="self" onchange="toggleHead()">
+            <span>내가 세대주(가장)입니다</span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="headType" value="other" onchange="toggleHead()">
+            <span>가족 중 다른 분이 세대주입니다</span>
+          </label>
+        </div>
+        <div id="headOther" style="display:none; margin-top:10px;">
+          <div class="field" style="margin-bottom:10px;">
+            <label class="lbl" for="headName">세대주 성명</label>
+            <input type="text" id="headName" placeholder="예: 정창영" autocomplete="off">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="headRel">세대주와의 관계</label>
+            <select id="headRel" aria-label="세대주와의 관계" onchange="paintSelect(this)"></select>
+          </div>
+        </div>
+        <div class="hint" id="headHint">세대주(가장)를 먼저 골라 주세요. 본인이 세대주이면 성명과 관계가 자동으로 채워집니다.</div>
       </div>
 
       <div class="field">
@@ -792,6 +871,22 @@
         <div id="donorItems"></div>
         <button type="button" class="btn-add-fam" onclick="addDonor('f')">+ 기부금 영수증 대상자 추가</button>
 
+        <div class="field" style="margin-bottom:12px;">
+          <label class="lbl">기부금 영수증 발급 방식 <span class="req">*</span></label>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="fIssueMode" value="세대주 합산" onchange="toggleIssue('f')">
+              <span>세대주 앞으로 가족 합산 발급</span>
+            </label>
+            <div class="issue-note" id="fIssueNote" style="display:none;">※ 세대주 앞으로 합산 시, 세대원은 별도 중복 발급되지 않습니다.</div>
+            <label class="radio-card">
+              <input type="radio" name="fIssueMode" value="본인 개별" onchange="toggleIssue('f')">
+              <span>각자 본인 명의로 개별 발급</span>
+            </label>
+          </div>
+          <div class="hint">맞벌이나 소득 있는 성인 자녀는 본인 명의, 부양가족 공제를 받는 세대원은 세대주 앞으로 합산해 주세요.</div>
+        </div>
+
         <div class="hint" style="margin-bottom:12px;">입력하신 주민등록번호는 재정부 담당자만 확인하며, 기부금 영수증 발급 목적 외에는 사용하지 않습니다.</div>
 
         <div class="field">
@@ -866,6 +961,13 @@ var DUTY_GROUPS = [
   ['세부·은퇴 직분', ['서리집사', '시무권사', '은퇴권사', '시무장로', '은퇴장로', '원로장로', '원로목사']],
   ['그 외', ['해당 없음']]
 ];
+// 세대주와의 관계 — ‘나는 세대주에게 어떤 사람인가’를 고릅니다(디모데 ‘세대주와 관계’와 같은 기준).
+var HEAD_REL_GROUPS = [
+  ['배우자', ['아내', '남편']],
+  ['자녀·부모', ['아들', '딸', '아버지', '어머니']],
+  ['시부모·처부모', ['시아버지', '시어머니', '장인', '장모']],
+  ['형제·기타', ['형', '오빠', '누나', '언니', '동생', '손자', '손녀', '기타']]
+];
 function listHas(groups, value) {
   for (var i = 0; i < groups.length; i++) {
     if (groups[i][1].indexOf(value) >= 0) return true;
@@ -902,6 +1004,55 @@ function paintSelect(el) {
   if (!el) return;
   if (el.value) el.classList.remove('unset');
   else el.classList.add('unset');
+}
+
+/* ---------------- 세대주·발급방식 선택 ---------------- */
+function paintRadioGroup(name) {
+  var list = document.getElementsByName(name);
+  for (var i = 0; i < list.length; i++) {
+    var lab = list[i].closest('.radio-card');
+    if (!lab) continue;
+    if (list[i].checked) lab.classList.add('on');
+    else lab.classList.remove('on');
+  }
+}
+function radioValue(name) {
+  var list = document.getElementsByName(name);
+  for (var i = 0; i < list.length; i++) if (list[i].checked) return list[i].value;
+  return '';
+}
+function setRadio(name, value) {
+  var list = document.getElementsByName(name);
+  var found = false;
+  for (var i = 0; i < list.length; i++) {
+    list[i].checked = (list[i].value === value);
+    if (list[i].checked) found = true;
+  }
+  paintRadioGroup(name);
+  return found;
+}
+function toggleHead() {
+  var other = radioValue('headType') === 'other';
+  document.getElementById('headOther').style.display = other ? 'block' : 'none';
+  document.getElementById('headHint').textContent = other
+    ? '세대주 성명과 세대주와의 관계를 입력해 주세요.'
+    : '본인이 세대주이면 세대주 성명과 관계가 자동으로 저장됩니다.';
+  paintRadioGroup('headType');
+}
+function toggleIssue(ctx) {
+  var note = document.getElementById((ctx === 'q' ? 'q' : 'f') + 'IssueNote');
+  if (note) note.style.display = (radioValue(ctx === 'q' ? 'qIssueMode' : 'fIssueMode') === '세대주 합산') ? 'block' : 'none';
+  paintRadioGroup(ctx === 'q' ? 'qIssueMode' : 'fIssueMode');
+}
+// 교적에 저장된 세대주·관계를 화면에 맞춰 놓습니다.
+function fillHead(ownName, headName, relation) {
+  var self = String(ownName || '').replace(/\s+/g, '');
+  var head = String(headName || '').replace(/\s+/g, '');
+  var isOther = !!(head && self && head !== self);
+  setRadio('headType', isOther ? 'other' : (self ? 'self' : ''));
+  fillSelect('headRel', HEAD_REL_GROUPS, '세대주와의 관계 선택', isOther ? (relation || '') : '');
+  document.getElementById('headName').value = isOther ? (headName || '') : '';
+  toggleHead();
 }
 function zoneOf(m) {
   if (!m) return '';
@@ -1168,6 +1319,10 @@ function resetAll() {
   document.getElementById('receiptBody').classList.remove('open');
   document.getElementById('qNeedReceipt').checked = false;
   document.getElementById('qReceiptBody').classList.remove('open');
+  setRadio('fIssueMode', '');
+  setRadio('qIssueMode', '');
+  toggleIssue('f');
+  toggleIssue('q');
   document.getElementById('agreeBasic').checked = false;
   document.getElementById('agreeConfirm').checked = false;
   document.getElementById('famExisting').style.display = 'none';
@@ -1176,6 +1331,8 @@ function resetAll() {
   document.getElementById('addrHint').style.display = 'none';
   fillSelect('zone', ZONE_GROUPS, '선택해 주세요', '');
   fillSelect('duty', DUTY_GROUPS, '선택해 주세요', '');
+  fillSelect('headRel', HEAD_REL_GROUPS, '세대주와의 관계 선택', '');
+  fillHead('', '', '');
   state = { mode: null, member: null, original: null, lastFamily: [], submittedCount: 0 };
   var snEl = document.getElementById('rsSubmitted');
   if (snEl) { snEl.style.display = 'none'; snEl.innerHTML = ''; }
@@ -1200,6 +1357,7 @@ function startEdit() {
   document.getElementById('birth').value = (m.birth || '').replace(/[^0-9]/g, '').slice(2, 8);
   fillSelect('zone', ZONE_GROUPS, '선택해 주세요', zoneOf(m));
   fillSelect('duty', DUTY_GROUPS, '선택해 주세요', dutyChoice(m));
+  fillHead(m.name, m.head, m.relation);
   document.getElementById('addr1').value = m.address || '';
   document.getElementById('addr2').value = '';
   document.getElementById('addrHint').style.display = m.address ? 'block' : 'none';
@@ -1242,6 +1400,7 @@ function startNew() {
   document.getElementById('birth').value = key.length === 6 ? key : '';
   fillSelect('zone', ZONE_GROUPS, '선택해 주세요', '');
   fillSelect('duty', DUTY_GROUPS, '선택해 주세요', '');
+  fillHead('', '', '');
   document.getElementById('addr1').value = '';
   document.getElementById('addr2').value = '';
   document.getElementById('addrHint').style.display = 'none';
@@ -1540,6 +1699,7 @@ function submitConfirm() {
     var r = collectDonors('q');
     if (r.error) { showMsg('confirmMsg', r.error); return; }
     if (!r.donors.length) { showMsg('confirmMsg', '기부금 영수증 대상자를 1명 이상 입력해 주세요.'); return; }
+    if (!radioValue('qIssueMode')) { showMsg('confirmMsg', '기부금 영수증 발급 방식을 선택해 주세요.'); return; }
     donors = r.donors;
   }
 
@@ -1549,20 +1709,27 @@ function submitConfirm() {
   }
 
   var m = state.member;
+  var mName = m.name || '';
+  var mHead = m.head || '';
+  var headIsOther = !!(mHead && mName && mHead.replace(/\s+/g, '') !== mName.replace(/\s+/g, ''));
   var payload = {
     mode: '수정없음',
     memberId: m.id || '',
-    name: m.name || '',
+    name: mName,
     phone: m.phone || '',
     birth: m.birth || '',
     address: m.address || '',
     zone: zoneOf(m),
     duty: dutyOf(m),
-    relation: m.relation || '',
+    relation: headIsOther ? (m.relation || '') : '본인',
+    headType: headIsOther ? 'other' : 'self',
+    headName: headIsOther ? mHead : mName,
+    headRel: headIsOther ? (m.relation || '') : '본인',
     original: state.original,
     dirFamily: [],
     needReceipt: needReceipt,
     donors: donors,
+    issueMode: needReceipt ? radioValue('qIssueMode') : '',
     prevCount: state.submittedCount || 0,
     submittedAt: new Date().toISOString()
   };
@@ -1590,9 +1757,24 @@ function handleSubmit(e) {
   var addr2 = document.getElementById('addr2').value.trim();
   var zoneVal = document.getElementById('zone').value;
   var dutyVal = document.getElementById('duty').value;
+  var headType = radioValue('headType');
+  var headNameVal = document.getElementById('headName').value.trim();
+  var headRelVal = document.getElementById('headRel').value;
 
   if (!name || !phone || birth.length !== 6 || !addr1) {
     alert('성명, 휴대폰 번호, 생년월일 6자리, 집주소를 모두 입력해 주세요.');
+    return false;
+  }
+  if (!headType) {
+    alert('우리 집 세대주(가장)가 누구인지 선택해 주세요.');
+    return false;
+  }
+  if (headType === 'other' && !headNameVal) {
+    alert('세대주 성명을 입력해 주세요.');
+    return false;
+  }
+  if (headType === 'other' && !headRelVal) {
+    alert('세대주와의 관계를 선택해 주세요.');
     return false;
   }
   if (!document.getElementById('agreeBasic').checked) {
@@ -1648,6 +1830,7 @@ function handleSubmit(e) {
     var r = collectDonors('f');
     if (r.error) { alert(r.error); return false; }
     if (!r.donors.length) { alert('기부금 영수증 대상자를 1명 이상 입력해 주세요.'); return false; }
+    if (!radioValue('fIssueMode')) { alert('기부금 영수증 발급 방식을 선택해 주세요.'); return false; }
     donors = r.donors;
   }
 
@@ -1666,10 +1849,14 @@ function handleSubmit(e) {
     address: addr1 + (addr2 ? ' ' + addr2 : ''),
     zone: zoneVal,
     duty: dutyVal,
-    relation: state.member ? (state.member.relation || '') : '',
+    relation: headType === 'other' ? headRelVal : '본인',
+    headType: headType,
+    headName: headType === 'other' ? headNameVal : name,
+    headRel: headType === 'other' ? headRelVal : '본인',
     dirFamily: dirFamily,
     needReceipt: needReceipt,
     donors: donors,
+    issueMode: needReceipt ? radioValue('fIssueMode') : '',
     prevCount: state.submittedCount || 0,
     submittedAt: new Date().toISOString()
   };
@@ -1690,6 +1877,7 @@ function handleSubmit(e) {
 /* ---------------- 처음 화면 준비 ---------------- */
 fillSelect('zone', ZONE_GROUPS, '선택해 주세요', '');
 fillSelect('duty', DUTY_GROUPS, '선택해 주세요', '');
+fillSelect('headRel', HEAD_REL_GROUPS, '세대주와의 관계 선택', '');
 </script>
 </body>
 </html>

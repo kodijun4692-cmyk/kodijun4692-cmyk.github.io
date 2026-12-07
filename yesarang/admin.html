@@ -83,13 +83,13 @@
   .gate .msg{margin:10px 2px 0;font-size:14px;font-weight:700;color:#B42318;display:none}
   .gate .msg.show{display:block}
 
-  .tabs{display:flex;gap:8px;margin:16px 0 0}
+  .tabs{display:flex;gap:7px;margin:16px 0 0}
   .tab{
-    flex:1 1 0;min-height:46px;padding:10px 8px;border:1.5px solid var(--line);border-radius:14px;
-    background:var(--white);color:#41597A;font:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;
-    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+    flex:1 1 0;min-height:48px;padding:9px 4px;border:1.5px solid var(--line);border-radius:14px;
+    background:var(--white);color:#41597A;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;
+    cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.25;
   }
-  .tab .n{font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tab .n{font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
   .tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
   .tab[aria-selected="true"] .n{color:rgba(255,255,255,.85)}
 
@@ -114,6 +114,7 @@
   .badge.new{background:#E9F7EE;border-color:#C6E7D2;color:#166B3A}
   .badge.same{background:#EEF2FE;border-color:#D3DDFB;color:#23407C}
   .badge.family{background:#F4F5F7;border-color:#E1E4E9;color:#59616B}
+  .badge.issue{background:#FDF0F5;border-color:#F3CADB;color:#9C2450}
 
   dl{margin:0;border-top:1px solid var(--line)}
   dl .r{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
@@ -124,6 +125,102 @@
   .empty{background:var(--white);border:1px dashed var(--line);border-radius:16px;padding:26px 16px;text-align:center;color:var(--muted);font-size:14.5px}
   .err{background:#FDECEA;border:1px solid #F3C3BC;color:#8E2A20;border-radius:14px;padding:12px 14px;margin:12px 0 0;font-size:14px;font-weight:600}
   .foot{text-align:center;margin:20px 0 0;font-size:12.5px;color:var(--muted)}
+
+  /* ---------- QR 헌금 스캔 ---------- */
+  .qr-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin:12px 0 0}
+  .qr-title{margin:0 0 10px;font-size:15.5px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:7px}
+  .qr-title .step{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--blue-soft);color:var(--blue-deep);font-size:12.5px;font-weight:900;flex:0 0 auto}
+  .field{margin:0 0 10px}
+  .field:last-child{margin-bottom:0}
+  .field > label{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:5px}
+  .field input[type="date"],
+  .field input[type="text"],
+  .field input[type="tel"],
+  .field select{
+    width:100%;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:11px;
+    background:#fff;color:var(--ink);font:inherit;font-size:16px;outline:none;
+  }
+  .field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+  .field-row{display:flex;gap:8px}
+  .field-row .field{flex:1 1 0;min-width:0}
+  .btn-scan{
+    width:100%;min-height:54px;border:0;border-radius:999px;background:var(--blue);color:#fff;
+    font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 2px 8px rgba(30,79,216,.22);
+  }
+  .btn-scan.stop{background:#B42318;box-shadow:none}
+  .btn-scan[disabled]{opacity:.6}
+  .scan-wrap{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;background:#000}
+  .scan-wrap video{display:block;width:100%;max-height:58vh;object-fit:cover}
+  .scan-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .scan-frame::before{content:"";width:64%;aspect-ratio:1/1;border:3px solid rgba(255,255,255,.92);border-radius:16px;box-shadow:0 0 0 2000px rgba(0,0,0,.3)}
+  .scan-tip{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .qr-or{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--muted);font-size:12.5px;font-weight:700}
+  .qr-or::before,.qr-or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .qr-search{
+    width:100%;height:48px;padding:0 13px;border:1.5px solid var(--line);border-radius:11px;
+    background:#fff;color:var(--ink);font:inherit;font-size:16px;outline:none;
+  }
+  .qr-search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+  .qr-results{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:300px;overflow:auto}
+  .qr-hit{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;
+    border:1px solid var(--line);border-radius:11px;background:#fff;font:inherit;cursor:pointer;
+  }
+  .qr-hit:active{background:var(--blue-soft)}
+  .qr-hit .id{font-size:12px;font-weight:800;color:var(--muted);min-width:34px;font-variant-numeric:tabular-nums}
+  .qr-hit .nm{font-size:15.5px;font-weight:800;color:var(--navy)}
+  .qr-hit .zn{font-size:12.5px;color:var(--muted);margin-left:auto;text-align:right;line-height:1.35}
+  .qr-empty{font-size:13.5px;color:var(--muted);padding:10px 2px}
+
+  .picked{position:relative;margin:12px 0 0;border-radius:18px;padding:18px 16px 16px;background:linear-gradient(160deg,#0B2C4D,#1E4FD8);color:#fff;box-shadow:0 6px 18px rgba(11,44,77,.18)}
+  .picked .no{font-size:13px;font-weight:800;color:rgba(255,255,255,.82);letter-spacing:.06em}
+  .picked .nm{font-size:29px;font-weight:900;letter-spacing:-.03em;margin:1px 0 6px;line-height:1.2}
+  .picked .meta{font-size:14.5px;color:rgba(255,255,255,.94);font-weight:600;line-height:1.5}
+  .picked .again{position:absolute;right:12px;top:12px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+
+  .amt-row{display:flex;align-items:center;gap:8px}
+  .amt-row input{
+    flex:1;min-width:0;height:58px;padding:0 14px;border:1.5px solid var(--line);border-radius:13px;
+    background:#fff;color:var(--navy);font:inherit;font-size:25px;font-weight:800;text-align:right;
+    letter-spacing:.01em;font-variant-numeric:tabular-nums;outline:none;
+  }
+  .amt-row input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+  .amt-unit{font-size:15px;font-weight:800;color:var(--muted);flex:0 0 auto}
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+  .quick button{min-height:44px;border:1.5px solid var(--blue-line);border-radius:11px;background:var(--blue-soft);color:var(--blue-deep);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+  .quick button:active{transform:translateY(1px)}
+  .quick button.wide{grid-column:span 3;background:#fff;color:var(--muted);border-color:var(--line)}
+  .btn-save{
+    width:100%;min-height:56px;margin-top:12px;border:0;border-radius:14px;background:var(--blue);color:#fff;
+    font:inherit;font-size:17.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(30,79,216,.24);
+  }
+  .btn-save[disabled]{opacity:.6;cursor:default}
+
+  .off-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 4px}
+  .off-head h3{margin:0;font-size:16px;color:var(--navy);letter-spacing:-.02em}
+  .off-head .sum{font-size:19px;font-weight:900;color:var(--blue-deep);font-variant-numeric:tabular-nums}
+  .off-head .sum span{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px}
+  .off-sub{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+  .off-toggle{margin:0 0 8px;border:1px solid var(--line);background:#fff;color:#41597A;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .off-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .off-row:last-child{border-bottom:0}
+  .off-row .nm{font-weight:800;color:var(--navy)}
+  .off-row .id{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--blue-soft);border-radius:6px;padding:1px 5px;font-variant-numeric:tabular-nums}
+  .off-row .kd{font-size:12.5px;color:var(--muted)}
+  .off-row .am{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy)}
+  .btn-xlsx{
+    width:100%;min-height:52px;margin-top:12px;border:1.5px solid var(--blue);border-radius:13px;background:#fff;
+    color:var(--blue-deep);font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;
+  }
+  .btn-xlsx[disabled]{opacity:.5;cursor:default}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    max-width:88vw;background:rgba(11,44,77,.96);color:#fff;padding:12px 18px;border-radius:999px;
+    font-size:14.5px;font-weight:700;z-index:60;opacity:0;pointer-events:none;transition:opacity .18s;text-align:center;
+  }
+  .toast.show{opacity:1}
 </style>
 </head>
 <body>
@@ -132,7 +229,7 @@
   <div class="inner">
     <div class="brand"><span class="dot">예</span><span class="name">예사랑교회 재정부</span></div>
     <h1>접수 확인</h1>
-    <p class="sub">성도님 신청서 · 기부금 영수증 접수 현황</p>
+    <p class="sub">성도님 신청서 · 기부금 영수증 · QR 헌금</p>
   </div>
 </header>
 
@@ -169,19 +266,103 @@
       <button type="button" class="tab" id="tabReceipts" role="tab" aria-selected="false" onclick="setTab('receipts')">
         기부금 영수증 <span class="n" id="tabNReceipts">0</span>
       </button>
+      <button type="button" class="tab" id="tabOffer" role="tab" aria-selected="false" onclick="setTab('offerings')">
+        QR 헌금 스캔 <span class="n" id="tabNOffer">0</span>
+      </button>
     </div>
 
     <div class="filters" id="filters"></div>
     <div class="list" id="list"></div>
-    <div class="foot">예사랑교회 재정부 · 서울 송파구 오금동</div>
+
+    <!-- ============ QR 헌금 스캔 ============ -->
+    <div id="qrPane" hidden>
+
+      <div class="qr-card">
+        <div class="qr-title"><span class="step">1</span>헌금 정보</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="qrDate">헌금일자</label>
+            <input type="date" id="qrDate" onchange="renderOfferings()">
+          </div>
+          <div class="field">
+            <label for="qrKind">헌금종류</label>
+            <select id="qrKind"></select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="qrBy">입력자(계수자)</label>
+          <input type="text" id="qrBy" placeholder="예: 최미경" autocomplete="name" onchange="saveBy()" onblur="saveBy()">
+        </div>
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-title"><span class="step">2</span>성도님 QR 스캔</div>
+        <button type="button" class="btn-scan" id="scanBtn" onclick="toggleScan()">카메라로 QR 스캔</button>
+        <div class="scan-wrap" id="scanWrap" hidden>
+          <video id="scanVideo" playsinline muted autoplay></video>
+          <div class="scan-frame"></div>
+          <div class="scan-tip">QR을 네모 안에 맞춰 주세요</div>
+        </div>
+        <div class="qr-or">또는 교번·이름으로 찾기</div>
+        <input type="text" class="qr-search" id="qrSearch" inputmode="text" placeholder="교번(예: 78) 또는 이름" autocomplete="off" oninput="renderSearch()">
+        <div class="qr-results" id="qrResults"></div>
+      </div>
+
+      <div class="picked" id="qrPicked" hidden>
+        <button type="button" class="again" onclick="clearPicked()">다시 고르기</button>
+        <div class="no" id="pkNo"></div>
+        <div class="nm" id="pkName"></div>
+        <div class="meta" id="pkMeta"></div>
+      </div>
+
+      <div class="qr-card" id="qrAmountCard" hidden>
+        <div class="qr-title"><span class="step">3</span>금액 입력</div>
+        <div class="amt-row">
+          <input type="tel" id="qrAmt" inputmode="numeric" placeholder="0" oninput="fmtAmount(this)">
+          <span class="amt-unit">원</span>
+        </div>
+        <div class="quick">
+          <button type="button" onclick="addAmount(10000)">+1만</button>
+          <button type="button" onclick="addAmount(30000)">+3만</button>
+          <button type="button" onclick="addAmount(50000)">+5만</button>
+          <button type="button" onclick="addAmount(100000)">+10만</button>
+          <button type="button" onclick="addAmount(200000)">+20만</button>
+          <button type="button" onclick="clearAmount()">초기화</button>
+        </div>
+        <button type="button" class="btn-save" id="saveBtn" onclick="saveOffering()">헌금 저장</button>
+      </div>
+
+      <div class="qr-card">
+        <div class="off-head">
+          <h3 id="offTitle">오늘 헌금</h3>
+          <div class="sum"><b id="offSum">0</b><span>원</span></div>
+        </div>
+        <div class="off-sub" id="offSub">0건</div>
+        <button type="button" class="off-toggle" id="offToggle" onclick="toggleOfferScope()">전체 내역 보기</button>
+        <div id="qrList"></div>
+        <button type="button" class="btn-xlsx" id="xlsxBtn" onclick="downloadXlsx()">디모데 업로드용 엑셀(.xlsx) 받기</button>
+      </div>
+
+      <div class="foot">예사랑교회 재정부 · 서울 송파구 오금동</div>
+    </div>
   </div>
 
 </div>
 
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOEIzHITaz9xFJedXYVCCHr3ihshGlItVBWjJ4Y4zGj9RCDLHpCDUmfDiReFoLAkA-/exec";
 var KEY_STORE = 'yesarangAdminKey';
-var state = { key: '', tab: 'members', filter: 'all', data: null, loading: false };
+var BY_STORE = 'yesarangOfferingBy';
+var state = { key: '', tab: 'members', filter: 'all', data: null, loading: false, offerAll: false };
+var picked = null, saving = false, scanStream = null, scanRaf = 0;
+
+var KIND_LIST = ['주정헌금', '십일조', '감사헌금', '선교헌금', '건축헌금', '절기헌금', '주일헌금', '기타'];
+// 디모데 헌금 업로드 엑셀(sample_iodetail_ins.xlsx)과 같은 열 순서
+var XLSX_HEADER = ['일자', '헌금자 ID', '헌금자', '생년월일', '휴대전화', '은행', '과목1', '과목2', '과목3', '과목4', '금액', '배우자', '메모', '주', '예배 시간', '계전자', '계전 파트'];
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -192,6 +373,25 @@ function fmtAt(v) {
   var t = String(v || '');
   var m = t.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2})/);
   return m ? m[2] + '-' + m[3] + ' ' + m[4] : t;
+}
+function money(n) {
+  var v = Number(n || 0);
+  return v.toLocaleString('ko-KR');
+}
+function todayStr() {
+  var d = new Date();
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function toast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { el.classList.remove('show'); }, 2400);
+}
+function vibrate() {
+  try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
 }
 function readKey() {
   var k = '';
@@ -266,6 +466,16 @@ function jsonpGet(base) {
   });
 }
 
+/** 구글 스크립트는 응답을 못 읽는 환경이 있어 no-cors 로 보낸 뒤 목록을 다시 받아 확인합니다. */
+function postJSON(payload) {
+  return fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: JSON.stringify(payload)
+  });
+}
+
 function load(showSpin) {
   if (!state.key) { showGate(); return; }
   if (state.loading) return;
@@ -310,6 +520,7 @@ function showGate(msg) {
 function showError(t) {
   var l = document.getElementById('list');
   if (!l) return;
+  l.hidden = false;
   l.innerHTML = '<div class="err">' + esc(t) + '</div>';
 }
 
@@ -328,10 +539,23 @@ function render() {
   document.getElementById('stRepeat').innerHTML = (d.repeatCount || 0) + '<span class="u">건</span>';
   document.getElementById('tabNMembers').textContent = d.total;
   document.getElementById('tabNReceipts').textContent = d.receiptTotal;
+  var offs = d.offerings || [];
+  var today = document.getElementById('qrDate').value || todayStr();
+  document.getElementById('tabNOffer').textContent = offs.filter(function (o) { return o.date === today; }).length;
   document.getElementById('stamp').innerHTML = '마지막 확인 <b>' + esc(fmtAt(d.now)) + '</b>';
   document.getElementById('tabMembers').setAttribute('aria-selected', state.tab === 'members' ? 'true' : 'false');
   document.getElementById('tabReceipts').setAttribute('aria-selected', state.tab === 'receipts' ? 'true' : 'false');
+  document.getElementById('tabOffer').setAttribute('aria-selected', state.tab === 'offerings' ? 'true' : 'false');
 
+  var qr = state.tab === 'offerings';
+  document.getElementById('qrPane').hidden = !qr;
+  document.getElementById('filters').hidden = qr;
+  document.getElementById('list').hidden = qr;
+
+  if (qr) {
+    renderOfferings();
+    return;
+  }
   if (state.tab === 'members') renderFilters();
   else document.getElementById('filters').innerHTML = '';
   renderList();
@@ -376,6 +600,8 @@ function memberRows(m) {
   var rows = [];
   var zd = [m.zone, m.duty].filter(function (v) { return v; }).join(' · ');
   if (zd) rows.push(['구역·직분', esc(zd), '']);
+  var head = [m.head, m.headRel].filter(function (v) { return v; }).join(' · ');
+  if (head) rows.push(['세대주', esc(head), '']);
   if (m.phone) rows.push(['연락처', '<a href="tel:' + esc(m.phone.replace(/[^0-9+]/g, '')) + '" style="color:var(--blue-deep);text-decoration:none;font-weight:600;">' + esc(m.phone) + '</a>', 'mono']);
   if (m.birth) rows.push(['생년월일', esc(m.birth), 'mono']);
   if (m.address) rows.push(['주소', esc(m.address), '']);
@@ -435,6 +661,7 @@ function renderList() {
       h += '<article class="card">' +
         '<div class="top"><div class="who"><span class="name">' + esc(r.name) + '</span>' +
         (r.countLabel ? '<span class="badge count">' + esc(r.countLabel) + '</span>' : '') +
+        (r.issue ? '<span class="badge issue">' + esc(r.issue) + '</span>' : '') +
         '</div><span class="when">' + esc(fmtAt(r.at)) + '</span></div>' +
         '<dl>' + receiptRows(r) + '</dl></article>';
     }
@@ -442,8 +669,384 @@ function renderList() {
   document.getElementById('list').innerHTML = h;
 }
 
+/* ======================= QR 헌금 스캔 ======================= */
+
+function initQr() {
+  var sel = document.getElementById('qrKind');
+  var h = '';
+  for (var i = 0; i < KIND_LIST.length; i++) {
+    h += '<option value="' + esc(KIND_LIST[i]) + '">' + esc(KIND_LIST[i]) + '</option>';
+  }
+  sel.innerHTML = h;
+  document.getElementById('qrDate').value = todayStr();
+  try {
+    var by = localStorage.getItem(BY_STORE) || '';
+    if (by) document.getElementById('qrBy').value = by;
+  } catch (e) {}
+}
+function saveBy() {
+  try { localStorage.setItem(BY_STORE, document.getElementById('qrBy').value.trim()); } catch (e) {}
+}
+function offeringDate() {
+  return document.getElementById('qrDate').value || todayStr();
+}
+
+function fmtAmount(el) {
+  var v = String(el.value || '').replace(/[^0-9]/g, '');
+  el.value = v ? Number(v).toLocaleString('ko-KR') : '';
+}
+function currentAmount() {
+  return Number(String(document.getElementById('qrAmt').value || '').replace(/[^0-9]/g, '')) || 0;
+}
+function addAmount(n) {
+  var v = currentAmount() + n;
+  document.getElementById('qrAmt').value = v.toLocaleString('ko-KR');
+}
+function clearAmount() {
+  document.getElementById('qrAmt').value = '';
+}
+
+function roster() {
+  return (state.data && state.data.roster) || [];
+}
+function memberById(id) {
+  var list = roster();
+  for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return list[i];
+  return null;
+}
+
+function pickMember(id) {
+  var m = memberById(id);
+  if (!m) return;
+  picked = m;
+  stopScan();
+  document.getElementById('qrPicked').hidden = false;
+  document.getElementById('qrAmountCard').hidden = false;
+  document.getElementById('pkNo').textContent = m.id ? '교번 No.' + m.id : '교번 없음';
+  document.getElementById('pkName').textContent = m.name;
+  var meta = [];
+  if (m.zone) meta.push(m.zone);
+  if (m.duty) meta.push(m.duty);
+  if (m.head && m.head !== m.name) meta.push('세대주 ' + m.head);
+  document.getElementById('pkMeta').textContent = meta.join(' · ');
+  document.getElementById('qrSearch').value = '';
+  document.getElementById('qrResults').innerHTML = '';
+  vibrate();
+  try { document.getElementById('qrPicked').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+  setTimeout(function () { document.getElementById('qrAmt').focus(); }, 250);
+}
+function clearPicked() {
+  picked = null;
+  document.getElementById('qrPicked').hidden = true;
+  document.getElementById('qrAmountCard').hidden = true;
+  clearAmount();
+  document.getElementById('qrSearch').value = '';
+  document.getElementById('qrResults').innerHTML = '';
+  stopScan();
+}
+
+function renderSearch() {
+  var q = String(document.getElementById('qrSearch').value || '').trim().replace(/\s+/g, '');
+  var box = document.getElementById('qrResults');
+  if (!q) { box.innerHTML = ''; return; }
+  var list = roster();
+  var hits = list.filter(function (m) {
+    return String(m.id) === q || String(m.id).indexOf(q) === 0 || (m.name || '').indexOf(q) >= 0;
+  }).slice(0, 10);
+  if (!hits.length) {
+    box.innerHTML = '<div class="qr-empty">‘' + esc(q) + '’에 맞는 성도님이 없습니다. 교번이나 이름을 다시 확인해 주세요.</div>';
+    return;
+  }
+  var h = '';
+  for (var i = 0; i < hits.length; i++) {
+    var m = hits[i];
+    var sub = [m.zone, m.duty].filter(function (v) { return v; }).join(' · ');
+    h += '<button type="button" class="qr-hit" onclick="pickMember(\'' + esc(m.id) + '\')">' +
+      '<span class="id">' + (m.id ? esc(m.id) : '—') + '</span>' +
+      '<span class="nm">' + esc(m.name) + '</span>' +
+      '<span class="zn">' + esc(sub) + '</span></button>';
+  }
+  box.innerHTML = h;
+}
+
+function matchCode(text) {
+  var s = String(text || '').trim();
+  if (!s) return null;
+  var list = roster();
+  var i;
+  for (i = 0; i < list.length; i++) if (String(list[i].id) === s) return list[i];
+  var flat = s.replace(/\s+/g, '');
+  for (i = 0; i < list.length; i++) if ((list[i].name || '') === flat) return list[i];
+  var param = s.match(/[?&#](?:id|no|num|code)=([0-9]+)/i);
+  if (param) {
+    for (i = 0; i < list.length; i++) if (String(list[i].id) === param[1]) return list[i];
+  }
+  if (/^\d{1,5}$/.test(s)) {
+    var n = String(parseInt(s, 10));
+    for (i = 0; i < list.length; i++) if (String(list[i].id) === n) return list[i];
+  }
+  return null;
+}
+
+function onScanned(text) {
+  var m = matchCode(text);
+  if (m) {
+    pickMember(m.id);
+    toast(m.name + ' 님 · ' + (m.zone || '구역 미입력'));
+  } else {
+    toast('QR에서 성도를 찾지 못했습니다. 교번·이름으로 찾아 주세요.');
+    document.getElementById('qrSearch').focus();
+  }
+}
+
+function toggleScan() {
+  if (scanStream) stopScan();
+  else startScan();
+}
+function startScan() {
+  if (typeof jsQR !== 'function') {
+    toast('스캔 기능을 불러오지 못했습니다. 교번·이름으로 찾아 주세요.');
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    toast('이 브라우저에서는 카메라를 쓸 수 없습니다. 교번·이름으로 찾아 주세요.');
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
+    .then(function (stream) {
+      scanStream = stream;
+      var v = document.getElementById('scanVideo');
+      v.srcObject = stream;
+      v.setAttribute('playsinline', '');
+      v.muted = true;
+      document.getElementById('scanWrap').hidden = false;
+      var btn = document.getElementById('scanBtn');
+      btn.textContent = '스캔 끄기';
+      btn.classList.add('stop');
+      var go = function () { v.play().catch(function () {}); tickScan(); };
+      if (v.readyState >= 2) go(); else v.onloadedmetadata = go, go();
+    })
+    .catch(function (err) {
+      var name = (err && err.name) || '';
+      var msg = '카메라를 열지 못했습니다.';
+      if (/NotAllowed|Permission|Security/i.test(name)) msg = '카메라 권한이 꺼져 있습니다. 브라우저 설정에서 카메라를 허용해 주세요.';
+      else if (/NotFound|Overconstrained/i.test(name)) msg = '카메라를 찾지 못했습니다.';
+      toast(msg + ' 교번·이름으로 찾아 주세요.');
+      stopScan();
+    });
+}
+var scanCanvas = null, scanCtx = null;
+function tickScan() {
+  if (!scanStream) return;
+  var v = document.getElementById('scanVideo');
+  if (v && v.readyState >= 2 && v.videoWidth) {
+    if (!scanCanvas) { scanCanvas = document.createElement('canvas'); scanCtx = scanCanvas.getContext('2d'); }
+    if (scanCanvas.width !== v.videoWidth || scanCanvas.height !== v.videoHeight) {
+      scanCanvas.width = v.videoWidth;
+      scanCanvas.height = v.videoHeight;
+    }
+    scanCtx.drawImage(v, 0, 0, scanCanvas.width, scanCanvas.height);
+    try {
+      var img = scanCtx.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
+      var code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+      if (code && code.data) {
+        var text = code.data;
+        stopScan();
+        onScanned(text);
+        return;
+      }
+    } catch (e) {}
+  }
+  scanRaf = requestAnimationFrame(tickScan);
+}
+function stopScan() {
+  if (scanRaf) { cancelAnimationFrame(scanRaf); scanRaf = 0; }
+  if (scanStream) {
+    try { scanStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    scanStream = null;
+  }
+  var v = document.getElementById('scanVideo');
+  if (v) { try { v.pause(); } catch (e) {} v.srcObject = null; }
+  var wrap = document.getElementById('scanWrap');
+  if (wrap) wrap.hidden = true;
+  var btn = document.getElementById('scanBtn');
+  if (btn) { btn.textContent = '카메라로 QR 스캔'; btn.classList.remove('stop'); }
+}
+
+function offeringsForScope() {
+  var all = (state.data && state.data.offerings) || [];
+  if (state.offerAll) return all.slice();
+  var d = offeringDate();
+  return all.filter(function (o) { return o.date === d; });
+}
+function renderOfferings() {
+  var rows = offeringsForScope();
+  var sum = 0;
+  for (var i = 0; i < rows.length; i++) sum += Number(rows[i].amount || 0);
+  var d = offeringDate();
+  document.getElementById('offTitle').textContent = state.offerAll ? '전체 헌금 내역' : (d === todayStr() ? '오늘 헌금' : d + ' 헌금');
+  document.getElementById('offSum').textContent = money(sum);
+  document.getElementById('offSub').textContent = rows.length + '건' + (state.offerAll ? ' · 전체 기간' : '');
+  document.getElementById('offToggle').textContent = state.offerAll ? '선택한 날짜만 보기' : '전체 내역 보기';
+  var list = document.getElementById('qrList');
+  if (!rows.length) {
+    list.innerHTML = '<div class="qr-empty">아직 저장된 헌금이 없습니다. 위에서 성도님 QR을 찍고 금액을 입력해 주세요.</div>';
+  } else {
+    var h = '';
+    for (var j = rows.length - 1; j >= 0; j--) {
+      var o = rows[j];
+      h += '<div class="off-row">' +
+        (o.id ? '<span class="id">' + esc(o.id) + '</span>' : '') +
+        '<span class="nm">' + esc(o.name) + '</span>' +
+        '<span class="kd">' + esc(o.kind) + (o.by ? ' · ' + esc(o.by) : '') + '</span>' +
+        '<span class="am">' + money(o.amount) + '원</span></div>';
+    }
+    list.innerHTML = h;
+  }
+  var xb = document.getElementById('xlsxBtn');
+  xb.disabled = rows.length === 0;
+}
+function toggleOfferScope() {
+  state.offerAll = !state.offerAll;
+  renderOfferings();
+}
+
+function saveOffering() {
+  if (saving) return;
+  if (!picked) { toast('성도님을 먼저 선택해 주세요.'); return; }
+  saveBy();
+  var by = (document.getElementById('qrBy').value || '').trim();
+  if (!by) {
+    toast('입력자(계수자) 이름을 입력해 주세요.');
+    document.getElementById('qrBy').focus();
+    return;
+  }
+  var date = offeringDate();
+  var kind = document.getElementById('qrKind').value || '주정헌금';
+  var amount = currentAmount();
+  if (!(amount > 0)) {
+    toast('금액을 입력해 주세요.');
+    document.getElementById('qrAmt').focus();
+    return;
+  }
+  var before = ((state.data && state.data.offerings) || []).filter(function (o) {
+    return o.date === date && String(o.id) === String(picked.id) && Number(o.amount) === amount && o.by === by;
+  }).length;
+
+  saving = true;
+  var btn = document.getElementById('saveBtn');
+  btn.disabled = true;
+  btn.textContent = '저장 중…';
+  var sent = { date: date, kind: kind, id: String(picked.id || ''), name: picked.name, zone: picked.zone || '', amount: amount, by: by };
+
+  postJSON({
+    action: 'add_offering', k: state.key,
+    date: sent.date, kind: sent.kind, id: sent.id, name: sent.name, zone: sent.zone, amount: sent.amount, by: sent.by
+  }).then(function () {
+    verifyOffering(sent, before);
+  }).catch(function () {
+    finishSave(false);
+    toast('전송에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+  });
+}
+
+function verifyOffering(sent, before) {
+  var tries = 0;
+  function finish(ok) { finishSave(ok); }
+  function attempt() {
+    tries += 1;
+    apiGet({ action: 'admin_list', k: state.key, t: Date.now() })
+      .then(function (res) {
+        if (res && res.ok) {
+          state.data = res;
+          var now = (res.offerings || []).filter(function (o) {
+            return o.date === sent.date && String(o.id) === String(sent.id) && Number(o.amount) === sent.amount && o.by === sent.by;
+          }).length;
+          if (now > before) {
+            render();
+            finish(true);
+            return;
+          }
+        }
+        if (tries < 4) setTimeout(attempt, 1200);
+        else finish(false);
+      })
+      .catch(function () {
+        if (tries < 4) setTimeout(attempt, 1200);
+        else finish(false);
+      });
+  }
+  setTimeout(attempt, 500);
+}
+
+function finishSave(ok) {
+  saving = false;
+  var btn = document.getElementById('saveBtn');
+  btn.disabled = false;
+  btn.textContent = '헌금 저장';
+  if (ok) {
+    var name = picked ? picked.name : '';
+    var amt = currentAmount();
+    toast(name + ' 님 ' + money(amt) + '원 저장되었습니다');
+    picked = null;
+    document.getElementById('qrPicked').hidden = true;
+    document.getElementById('qrAmountCard').hidden = true;
+    clearAmount();
+    document.getElementById('tabNOffer').textContent = ((state.data && state.data.offerings) || []).filter(function (o) { return o.date === offeringDate(); }).length;
+    renderOfferings();
+  } else {
+    toast('저장 확인이 늦어지고 있습니다. 잠시 뒤 새로고침해서 내역을 확인해 주세요.');
+  }
+}
+
+function buildXlsxRows() {
+  var rows = offeringsForScope();
+  var map = {};
+  var list = roster();
+  for (var i = 0; i < list.length; i++) map[String(list[i].id)] = list[i];
+  var aoa = [XLSX_HEADER.slice()];
+  for (var j = 0; j < rows.length; j++) {
+    var o = rows[j];
+    var m = map[String(o.id)] || {};
+    aoa.push([
+      o.date,
+      (o.id && /^[0-9]+$/.test(String(o.id))) ? Number(o.id) : (o.id || ''),
+      o.name,
+      m.birth || '',
+      m.phone || '',
+      '',
+      o.kind,
+      '', '', '',
+      Number(o.amount || 0),
+      '', '', '', '',
+      o.by || '',
+      ''
+    ]);
+  }
+  return aoa;
+}
+
+function downloadXlsx() {
+  if (typeof XLSX === 'undefined') { toast('엑셀 기능을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'); return; }
+  var rows = offeringsForScope();
+  if (!rows.length) { toast('내려받을 헌금 내역이 없습니다.'); return; }
+  var aoa = buildXlsxRows();
+  var ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [
+    { wch: 11 }, { wch: 8 }, { wch: 10 }, { wch: 11 }, { wch: 14 }, { wch: 7 },
+    { wch: 10 }, { wch: 8 }, { wch: 8 }, { wch: 8 }, { wch: 10 }, { wch: 8 },
+    { wch: 16 }, { wch: 5 }, { wch: 10 }, { wch: 10 }, { wch: 8 }
+  ];
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+  var name = '헌금입력_' + (state.offerAll ? '전체' : offeringDate()) + '.xlsx';
+  XLSX.writeFile(wb, name);
+  toast(rows.length + '건 · ' + name);
+}
+
 /* 시작 */
 (function init() {
+  initQr();
   state.key = readKey();
   if (state.key) load(false);
   else showGate('');
