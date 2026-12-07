@@ -13,14 +13,14 @@
 <title>예사랑교회 성도 정보 및 기부금 영수증 신청</title>
 <style>
   :root {
-    --bg: #F6F5F0;
+    --bg: #F4F7FC;
     --card: #FFFFFF;
-    --primary: #2D5A43;
-    --primary-light: #EAF2ED;
-    --primary-border: #C4D9CD;
-    --text: #1E2421;
-    --muted: #5F6B64;
-    --line: #DDE2DF;
+    --primary: #1E4FD8;
+    --primary-light: #EEF2FF;
+    --primary-border: #C7D7FE;
+    --text: #111827;
+    --muted: #526075;
+    --line: #DCE3EF;
     --danger: #C0392B;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -152,7 +152,7 @@
     border-color: var(--primary);
   }
   input::placeholder {
-    color: #9AA59E;
+    color: #98A2B3;
   }
   .hint {
     margin-top: 5px;
@@ -190,7 +190,7 @@
     font-size: 17px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(45, 90, 67, 0.22);
+    box-shadow: 0 4px 12px rgba(30, 79, 216, 0.22);
   }
   .btn-primary-lg:disabled {
     opacity: 0.6;
@@ -226,7 +226,7 @@
     align-items: center;
     gap: 10px;
     margin: 18px 0 10px;
-    color: #8A948D;
+    color: #6B7789;
     font-size: 13px;
   }
   .or-line::before,
@@ -252,7 +252,7 @@
   }
   .msg.info {
     background: var(--primary-light);
-    color: #214533;
+    color: #16307A;
     border: 1px solid var(--primary-border);
   }
   .who {
@@ -281,7 +281,7 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     overflow: hidden;
-    background: #FCFDFC;
+    background: #FBFCFE;
   }
   .info-row {
     display: flex;
@@ -317,7 +317,7 @@
     margin-bottom: 14px;
     font-size: 14px;
     line-height: 1.5;
-    color: #214533;
+    color: #16307A;
   }
   .banner strong { color: var(--primary); }
   .check-box {
@@ -325,7 +325,7 @@
     align-items: flex-start;
     gap: 10px;
     padding: 12px 14px;
-    background: #F9FAF9;
+    background: #F7F9FD;
     border: 1px solid var(--line);
     border-radius: 10px;
     cursor: pointer;
@@ -381,7 +381,7 @@
     border-radius: 10px;
     padding: 12px 14px;
     font-size: 13.5px;
-    color: #214533;
+    color: #16307A;
     margin-bottom: 14px;
     line-height: 1.45;
   }
@@ -402,7 +402,7 @@
     height: 48px;
     padding: 0 12px;
     border: 1px solid var(--line);
-    background: #F4F5F4;
+    background: #F1F4FA;
     color: var(--muted);
     border-radius: 10px;
     font-size: 13px;
@@ -420,7 +420,7 @@
     font-size: 17px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(45, 90, 67, 0.22);
+    box-shadow: 0 4px 12px rgba(30, 79, 216, 0.22);
   }
   .btn-submit:disabled {
     opacity: 0.6;
@@ -432,7 +432,7 @@
     border-top: 1px dashed var(--line);
   }
   .fam-existing {
-    background: #F9FAF9;
+    background: #F7F9FD;
     border: 1px dashed var(--primary-border);
     border-radius: 10px;
     padding: 12px 14px;
@@ -459,7 +459,7 @@
     display: block;
   }
   .fam-item {
-    background: #F9FAF9;
+    background: #F7F9FD;
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 14px;
@@ -705,7 +705,7 @@
       <div class="opt-body" id="receiptBody">
         <div class="notice">
           소득세법 제160조의3에 따라 <strong>기부금 영수증 발급 및 국세청 연말정산 간소화 등록</strong> 목적 외에는 사용하지 않으며 안전하게 보관·관리됩니다.
-          <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #B5CEBF;font-weight:700;color:#1B3D2C;">※ 기부금 영수증을 원하시는 성도님은 헌금 시 성함을 꼭 기재해 주시고, 같이 사는 가족은 연말정산 기부금 영수증 발급이 가능합니다. 기부금 대상자가 불분명한 경우는 다시 확인 요청드리겠습니다.</div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #EBD39B;font-weight:700;color:#1F2937;">※ 기부금 영수증을 원하시는 성도님은 헌금 시 성함을 꼭 기재해 주시고, 같이 사는 가족은 연말정산 기부금 영수증 발급이 가능합니다. 기부금 대상자가 불분명한 경우는 다시 확인 요청드리겠습니다.</div>
         </div>
 
         <div id="donorItems"></div>
@@ -740,7 +740,7 @@
 <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <script>
 // 구글 시트 웹앱 연결 주소 (Apps Script 배포 후 .../exec 주소를 여기에 입력합니다)
-var APPS_SCRIPT_URL = "";
+var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOEIzHITaz9xFJedXYVCCHr3ihshGlItVBWjJ4Y4zGj9RCDLHpCDUmfDiReFoLAkA-/exec";
 
 var state = { mode: null, member: null, original: null, lastFamily: [] };
 
