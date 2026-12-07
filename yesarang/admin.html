@@ -1288,7 +1288,7 @@ function renderExpenses() {
     for (var k = 0; k < links.length && k < 6; k++) {
       var th = driveThumb_(links[k], ids[k]);
       rh += '<a class="rcpt" href="' + esc(links[k]) + '" target="_blank" rel="noopener" aria-label="영수증 ' + (k + 1) + ' 보기">' +
-        (th ? '<img src="' + esc(th) + '" alt="영수증 ' + (k + 1) + '" loading="lazy">' : '') + '</a>';
+        (th ? '<img src="' + esc(th) + '" alt="영수증 ' + (k + 1) + '">' : '') + '</a>';
     }
     if (links.length > 6) rh += '<a class="rcpt-more" href="' + esc(links[0]) + '" target="_blank" rel="noopener">+' + (links.length - 6) + '</a>';
 
