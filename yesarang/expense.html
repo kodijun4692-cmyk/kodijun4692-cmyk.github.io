@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="예사랑 지출결의서">
+<meta name="theme-color" content="#1E4FD8">
+<title>예사랑교회 지출결의서</title>
+<style>
+  :root{
+    --bg:#F4F7FC;
+    --card:#FFFFFF;
+    --blue:#1E4FD8;
+    --blue-deep:#1840B4;
+    --blue-soft:#EEF2FE;
+    --blue-line:#C7D7FE;
+    --navy:#0B2C4D;
+    --text:#111827;
+    --muted:#526075;
+    --line:#DCE3EF;
+    --danger:#C0392B;
+    --ok:#0F7B4F;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;
+    -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+    padding:0 0 calc(110px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px}
+
+  .site-header{
+    background:linear-gradient(160deg,#0B2C4D 0%,#1E4FD8 100%);
+    color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 20px;
+  }
+  .site-header .inner{max-width:480px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .brand .dot{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:0 0 auto}
+  .brand .name{font-size:14px;font-weight:700;color:rgba(255,255,255,.92)}
+  .site-header h1{margin:0;font-size:23px;line-height:1.3;letter-spacing:-.02em;font-weight:800}
+  .site-header .sub{margin:6px 0 0;font-size:14.5px;color:rgba(255,255,255,.86)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:14px 0 0;box-shadow:0 2px 8px rgba(15,32,64,.03)}
+  .sec-title{margin:0 0 14px;font-size:17px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px;letter-spacing:-.02em}
+  .stepnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:900;flex:0 0 auto}
+  .sec-title .hint{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted)}
+
+  .field{margin:0 0 13px}
+  .field:last-child{margin-bottom:0}
+  label.lbl{display:block;font-size:13.5px;font-weight:800;color:#3F4A5A;margin:0 0 6px}
+  label.lbl .req{color:var(--blue)}
+  label.lbl .or{font-weight:700;color:var(--muted);font-size:12.5px;margin:0 3px}
+  input[type=text],input[type=tel],input[type=date],input[type=number],select{
+    width:100%;height:48px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;
+    background:#fff;color:var(--text);font:inherit;font-size:16px;outline:none;appearance:none;
+  }
+  select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526075' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:17px;padding-right:36px}
+  input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+  input[readonly]{background:#F7F9FC;color:#41597A}
+  .row{display:flex;gap:9px}
+  .row>*{flex:1 1 0;min-width:0}
+
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;
+    border:0;border-radius:999px;background:var(--blue);color:#fff;font:inherit;font-size:16.5px;font-weight:800;
+    cursor:pointer;box-shadow:0 3px 10px rgba(30,79,216,.22);
+  }
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-primary[disabled]{opacity:.6;cursor:default}
+  .btn-ghost{
+    width:100%;min-height:44px;border:1.5px solid var(--blue-line);border-radius:12px;background:var(--blue-soft);
+    color:var(--blue-deep);font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  }
+  .linkbtn{border:0;background:none;color:var(--blue-deep);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:6px 2px}
+
+  .msg{display:none;margin:10px 0 0;padding:11px 13px;border-radius:12px;font-size:13.5px;font-weight:600;line-height:1.55}
+  .msg.show{display:block}
+  .msg.err{background:#FDECEA;border:1px solid #F3C3BC;color:#8E2A20}
+  .msg.info{background:var(--blue-soft);border:1px solid var(--blue-line);color:#23407C}
+  .msg.ok{background:#E9F7EE;border:1px solid #C6E7D2;color:#166B3A}
+
+  /* 조회 결과 */
+  .req-picked{position:relative;border-radius:16px;padding:16px 14px;background:linear-gradient(150deg,#0B2C4D,#1E4FD8);color:#fff;margin:0 0 12px}
+  .req-picked .no{font-size:12.5px;font-weight:800;color:rgba(255,255,255,.8);letter-spacing:.04em}
+  .req-picked .nm{font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1.2;margin:2px 0 4px}
+  .req-picked .meta{font-size:13.5px;color:rgba(255,255,255,.92);font-weight:600}
+  .req-picked .again{position:absolute;right:10px;top:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+  .saved-acct{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:11px 12px;border:1px solid #C6E7D2;background:#F1FAF4;border-radius:12px;font-size:13.5px;color:#166B3A;font-weight:700;line-height:1.5}
+  .saved-acct .ic{flex:0 0 auto}
+
+  /* 모드 전환 */
+  .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 6px}
+  .mode-btn{
+    min-height:66px;border:1.5px solid var(--line);border-radius:15px;background:#fff;color:#41597A;
+    font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;
+  }
+  .mode-btn .t{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
+  .mode-btn .d{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.3;text-align:center}
+  .mode-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(30,79,216,.2)}
+  .mode-btn[aria-pressed="true"] .d{color:rgba(255,255,255,.86)}
+
+  /* 지출항목 선택 */
+  .picker{
+    width:100%;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;
+  }
+  .picker .val{font-size:16.5px;font-weight:800;color:var(--navy)}
+  .picker .val.ph{color:#98A2B3;font-weight:600}
+  .picker .tag{margin-left:auto;font-size:12px;font-weight:800;color:var(--blue-deep);background:var(--blue-soft);border-radius:999px;padding:3px 9px}
+
+  .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .chip-big{
+    min-height:56px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);
+    font:inherit;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .chip-big[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(30,79,216,.2)}
+  .chip-big .amt{display:none}
+
+  .amt-wrap{position:relative}
+  .amt-wrap input{
+    height:60px;padding:0 46px 0 14px;text-align:right;font-size:25px;font-weight:900;color:var(--navy);
+    letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+  }
+  .amt-wrap .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:800;color:var(--muted)}
+
+  /* 결제 구분 */
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .pay-btn{
+    min-height:78px;border:1.5px solid var(--line);border-radius:15px;background:#fff;cursor:pointer;font:inherit;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 8px;color:#41597A;
+  }
+  .pay-btn .ic{font-size:21px;line-height:1}
+  .pay-btn .t{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .pay-btn .d{font-size:11.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.3}
+  .pay-btn[aria-pressed="true"]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-deep);box-shadow:0 0 0 1px var(--blue) inset}
+  .pay-btn[aria-pressed="true"] .d{color:#3F5BA8}
+  .acct-box{margin:12px 0 0;padding:14px 13px 4px;border:1px solid var(--blue-line);border-radius:15px;background:#FAFBFF}
+  .acct-box .ttl{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--blue-deep)}
+  .acct-note{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+  /* 영수증 */
+  .up-label{
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:1.5px dashed var(--blue-line);
+    border-radius:14px;background:var(--blue-soft);color:var(--blue-deep);font-size:15.5px;font-weight:800;cursor:pointer;
+  }
+  .up-label .ic{font-size:19px}
+  .up-note{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 0}
+  .thumb{position:relative;border-radius:10px;overflow:hidden;background:#E9EEF6;aspect-ratio:1/1}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .x{position:absolute;right:3px;top:3px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(11,44,77,.82);color:#fff;font-size:12px;font-weight:800;line-height:1;cursor:pointer}
+  .thumb .kb{position:absolute;left:0;right:0;bottom:0;background:rgba(11,44,77,.66);color:#fff;font-size:10px;font-weight:700;text-align:center;padding:1px 0}
+  .file-sum{margin:9px 0 0;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .check-line{display:flex;align-items:center;gap:9px;margin:12px 0 0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#FBFCFE;cursor:pointer}
+  .check-line input{width:20px;height:20px;accent-color:var(--blue);flex:0 0 auto}
+  .check-line span{font-size:14px;font-weight:700;color:#41597A}
+
+  /* 제출 바 */
+  .submit-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(244,247,252,.96);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .submit-bar .inner{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .submit-bar .sum{flex:0 0 auto;min-width:86px}
+  .submit-bar .sum .k{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .submit-bar .sum .v{display:block;font-size:19px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .submit-bar .btn-primary{flex:1;min-height:54px;font-size:17px}
+
+  /* 완료 화면 */
+  .done{text-align:center;padding:26px 18px}
+  .done .badge{display:inline-block;background:#E9F7EE;border:1px solid #C6E7D2;color:#166B3A;font-size:13px;font-weight:800;border-radius:999px;padding:5px 13px;margin:0 0 12px}
+  .done h2{margin:0 0 8px;font-size:21px;color:var(--navy);letter-spacing:-.02em}
+  .done p{margin:0 0 6px;font-size:14.5px;color:var(--muted);line-height:1.6}
+  .done .box{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;background:#FAFBFD;padding:14px;text-align:left}
+  .done .box .r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;border-bottom:1px solid var(--line)}
+  .done .box .r:last-child{border-bottom:0}
+  .done .box .r b{color:var(--navy);font-variant-numeric:tabular-nums}
+  .done .btn-primary{margin:18px 0 0}
+
+  /* 항목 선택 시트 */
+  .sheet-mask{position:fixed;inset:0;background:rgba(10,22,40,.45);z-index:60;display:flex;align-items:flex-end}
+  .sheet{width:100%;max-width:480px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:82vh;display:flex;flex-direction:column}
+  .sheet .bar{width:40px;height:4px;border-radius:999px;background:#D6DEE9;margin:0 auto 10px}
+  .sheet h3{margin:0 0 10px;font-size:17px;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .sheet h3 button{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:4px}
+  .sheet .search{height:46px;margin:0 0 10px}
+  .sheet .list{overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
+  .item-btn{
+    width:100%;min-height:48px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);
+    font:inherit;font-size:15.5px;font-weight:700;text-align:left;padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;
+  }
+  .item-btn:active{background:var(--blue-soft)}
+  .item-btn .ft{margin-left:auto;font-size:11px;font-weight:800;color:var(--blue-deep);background:var(--blue-soft);border-radius:999px;padding:2px 8px}
+  .item-btn[aria-selected="true"]{border-color:var(--blue);background:var(--blue-soft)}
+  .sheet .empty{padding:26px 8px;text-align:center;color:var(--muted);font-size:14px}
+
+  .foot{text-align:center;margin:22px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:88vw;background:rgba(11,44,77,.96);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:opacity .18s;text-align:center}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <div class="brand"><span class="dot">예</span><span class="name">예사랑교회 재정부</span></div>
+    <h1>지출결의서</h1>
+    <p class="sub">부서 지출을 폰으로 간편하게 올려 주세요</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- 1. 청구인 조회 -->
+  <div class="card" id="lookupCard">
+    <h2 class="sec-title"><span class="stepnum">1</span>청구인 조회</h2>
+    <div class="field">
+      <label class="lbl" for="lkName">성명 <span class="req">*</span></label>
+      <input type="text" id="lkName" placeholder="예: 최미경" autocomplete="name">
+    </div>
+    <div class="field">
+      <label class="lbl" for="lkKey">생년월일 6자리 <span class="or">또는</span> 휴대폰 뒷 4자리 <span class="req">*</span></label>
+      <input type="tel" id="lkKey" inputmode="numeric" maxlength="8" placeholder="예: 710907 또는 6376" oninput="onlyDigits(this)">
+    </div>
+    <button type="button" class="btn-primary" id="lookupBtn" onclick="doLookup()">청구인 조회</button>
+    <button type="button" class="linkbtn" id="skipBtn" onclick="skipLookup()">교적 조회 없이 이름만으로 작성하기</button>
+    <div class="msg" id="lookupMsg"></div>
+  </div>
+
+  <div class="card" id="reqCard" hidden>
+    <div class="req-picked">
+      <button type="button" class="again" onclick="resetLookup()">다시 조회</button>
+      <div class="no" id="reqNo"></div>
+      <div class="nm" id="reqName"></div>
+      <div class="meta" id="reqMeta"></div>
+    </div>
+    <div class="saved-acct" id="savedAcct" hidden>
+      <span class="ic">계좌</span>
+      <span id="savedAcctText"></span>
+    </div>
+    <div class="msg info show" id="unregMsg" hidden style="margin-top:10px;">교적에 없는 이름이라도 그대로 청구하실 수 있습니다.</div>
+  </div>
+
+  <!-- 2. 청구 내용 -->
+  <div class="card" id="formCard">
+    <h2 class="sec-title"><span class="stepnum">2</span>청구 내용</h2>
+
+    <div class="mode-switch" role="group" aria-label="청구 방식">
+      <button type="button" class="mode-btn" id="modeGeneral" aria-pressed="true" onclick="setMode('general')">
+        <span class="t">일반 청구</span>
+        <span class="d">부서·항목 직접 선택</span>
+      </button>
+      <button type="button" class="mode-btn" id="modeServe" aria-pressed="false" onclick="setMode('serve')">
+        <span class="t">봉사부 간편 청구</span>
+        <span class="d">주일 식사·장보기</span>
+      </button>
+    </div>
+
+    <div style="margin-top:14px;">
+      <div class="field" id="deptField">
+        <label class="lbl" for="dept">소속 / 부서 <span class="req">*</span></label>
+        <select id="dept">
+          <option value="">부서를 선택해 주세요</option>
+          <option>아동부</option>
+          <option>중고등부</option>
+          <option>청년부</option>
+          <option>영유아유치</option>
+          <option>남전도회</option>
+          <option>여전도회</option>
+          <option>찬양대</option>
+          <option>예배부</option>
+          <option>교육부</option>
+          <option>선교부</option>
+          <option>봉사부</option>
+          <option>관리/운영</option>
+          <option>교역자</option>
+          <option>기타</option>
+        </select>
+      </div>
+
+      <div class="field" id="serveDeptField" hidden>
+        <label class="lbl">소속 / 부서</label>
+        <input type="text" id="serveDept" value="봉사부" readonly>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="expDate">지출일자 <span class="req">*</span></label>
+        <input type="date" id="expDate">
+      </div>
+
+      <div class="field" id="itemField">
+        <label class="lbl">지출항목 <span class="req">*</span></label>
+        <button type="button" class="picker" id="itemPicker" onclick="openSheet()">
+          <span class="val ph" id="itemLabel">디모데 지출항목 43개 중 선택</span>
+          <span class="tag" id="itemTag" hidden>선택</span>
+        </button>
+      </div>
+
+      <div class="field" id="serveItemField" hidden>
+        <label class="lbl">지출항목 <span class="req">*</span></label>
+        <div class="chips" id="serveItems"></div>
+      </div>
+
+      <div class="field" id="memoField">
+        <label class="lbl" for="memo">내역 / 적요 <span class="req">*</span></label>
+        <input type="text" id="memo" placeholder="예: 주일 아동부 간식 구매" maxlength="60">
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label class="lbl" for="amount">금액 <span class="req">*</span></label>
+        <div class="amt-wrap">
+          <input type="tel" id="amount" inputmode="numeric" placeholder="0" oninput="fmtAmount(this)">
+          <span class="unit">원</span>
+        </div>
+        <p class="up-note" id="amountNote" hidden>봉사부는 영수증 여러 장의 <b>합계 금액</b>을 적어 주세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 영수증 -->
+  <div class="card" id="receiptCard">
+    <h2 class="sec-title"><span class="stepnum">3</span>영수증 사진 <span class="hint">여러 장 한 번에</span></h2>
+    <label class="up-label" for="fileInput">
+      <span class="ic">📷</span><span id="upLabel">영수증 사진 찍기 · 올리기</span>
+    </label>
+    <input type="file" id="fileInput" accept="image/*" multiple hidden onchange="onFiles(event)">
+    <p class="up-note">사진은 자동으로 줄여서(장변 1280px) 올라갑니다. 한 번에 10장까지.</p>
+    <div class="thumbs" id="thumbs"></div>
+    <p class="file-sum" id="fileSum" hidden></p>
+    <label class="check-line" for="noReceipt">
+      <input type="checkbox" id="noReceipt" onchange="toggleNoReceipt(this)">
+      <span>영수증 없음 (시장·현금 구매)</span>
+    </label>
+  </div>
+
+  <!-- 4. 결제 방법 -->
+  <div class="card" id="payCard">
+    <h2 class="sec-title"><span class="stepnum">4</span>결제 구분</h2>
+    <div class="pay-grid" role="group" aria-label="결제 구분">
+      <button type="button" class="pay-btn" id="payTransfer" aria-pressed="true" onclick="setPay('transfer')">
+        <span class="ic">🏦</span>
+        <span class="t">계좌이체 청구</span>
+        <span class="d">본인 선결제 환급<br>또는 업체·강사 직접 이체</span>
+      </button>
+      <button type="button" class="pay-btn" id="payCardBtn" aria-pressed="false" onclick="setPay('card')">
+        <span class="ic">💳</span>
+        <span class="t">교회 체크카드</span>
+        <span class="d">교회 카드로 결제<br>(계좌 입력 없음)</span>
+      </button>
+    </div>
+
+    <div class="acct-box" id="acctBox">
+      <p class="ttl">입금받을 계좌</p>
+      <div class="field">
+        <label class="lbl" for="bank">은행</label>
+        <select id="bank">
+          <option value="">은행 선택</option>
+          <option>농협</option>
+          <option>국민</option>
+          <option>신한</option>
+          <option>우리</option>
+          <option>하나</option>
+          <option>기업</option>
+          <option>카카오뱅크</option>
+          <option>토스뱅크</option>
+          <option>새마을금고</option>
+          <option>우체국</option>
+          <option>SC제일</option>
+          <option>부산</option>
+          <option>대구</option>
+          <option>경남</option>
+          <option>광주</option>
+          <option>전북</option>
+          <option>제주</option>
+          <option>수협</option>
+          <option>기타</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="account">계좌번호</label>
+        <input type="tel" id="account" inputmode="numeric" placeholder="'-' 없이 숫자만" oninput="onlyAcct(this)">
+      </div>
+      <div class="field">
+        <label class="lbl" for="holder">예금주</label>
+        <input type="text" id="holder" placeholder="예: 최미경" autocomplete="name">
+      </div>
+      <p class="acct-note">한 번 입력하시면 다음 청구 때 자동으로 불러옵니다.</p>
+    </div>
+  </div>
+
+  <p class="foot">예사랑교회 재정부 · 서울 송파구 오금동<br>문의는 재정부로 연락해 주세요.</p>
+</div>
+
+<div class="submit-bar">
+  <div class="inner">
+    <div class="sum"><span class="k">합계 금액</span><span class="v" id="sumView">0원</span></div>
+    <button type="button" class="btn-primary" id="submitBtn" onclick="submitExpense()">지출결의서 제출</button>
+  </div>
+</div>
+
+<!-- 완료 -->
+<div class="wrap" id="doneBox" hidden>
+  <div class="card done">
+    <span class="badge">접수 완료</span>
+    <h2>지출결의서를 올렸습니다</h2>
+    <p>재정부에서 확인한 뒤 <b>지급·처리완료</b>로 바꿔 드립니다.</p>
+    <div class="box" id="doneInfo"></div>
+    <button type="button" class="btn-primary" onclick="newExpense()">새 지출결의서 작성</button>
+  </div>
+</div>
+
+<!-- 항목 선택 시트 -->
+<div class="sheet-mask" id="sheetMask" hidden onclick="if(event.target===this)closeSheet()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="지출항목 선택">
+    <div class="bar"></div>
+    <h3>지출항목 <button type="button" onclick="closeSheet()">닫기</button></h3>
+    <input type="text" class="search" id="itemSearch" placeholder="항목 이름으로 찾기 (예: 중식, 행사)" oninput="renderItemList()">
+    <div class="list" id="itemList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOEIzHITaz9xFJedXYVCCHr3ihshGlItVBWjJ4Y4zGj9RCDLHpCDUmfDiReFoLAkA-/exec";
+
+/* 디모데 교회관리(2026년) 실제 지출 항목 43개 — 과목1에 그대로 들어갑니다 */
+var EXPENSE_ITEMS = [
+  '상회비','외부강사','행사비','행정소모품','급량비','접대비','선물비','교역자연수비',
+  '경조비','목사님사례비','사택관리비','차량유지비','자녀교육비','총회연금',
+  '부교역자-김찬일','부교역자-노현호','반주자','반주자2 (박솔외)','성찬비','주보비',
+  '강단미화','성가대','홍보비','대외선교비','전도비','구제비','중식비','김장비',
+  '친교비','장학비','양육비','아동부','중고등부','청년부','체육선교부','건물관리비',
+  '제세공과금','비품비','차량운영비','건축적금','건축기금','예비비','특별사업비'
+];
+/* 자주 쓰는 항목은 목록 위쪽에 먼저 보여 줍니다 */
+var FREQUENT = ['중식비','친교비','급량비','행사비','행정소모품','선물비','강단미화','주보비','비품비','예비비'];
+var SERVE_ITEMS = ['중식비','친교비','김장비','급량비','접대비'];
+
+var state = {
+  requester: null,     // {name, id, key, account}
+  mode: 'general',
+  item: '',
+  pay: 'transfer',
+  receipts: [],        // {name, data, kb}
+  submitting: false
+};
+
+/* ---------------- 공통 ---------------- */
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function money(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+function onlyDigits(el) { el.value = String(el.value || '').replace(/[^0-9]/g, '').slice(0, 8); }
+function onlyAcct(el) { el.value = String(el.value || '').replace(/[^0-9-]/g, '').slice(0, 24); }
+function todayStr() {
+  var d = new Date();
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function toast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { el.classList.remove('show'); }, 2600);
+}
+function vibrate() { try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {} }
+function showMsg(id, text, kind) {
+  var el = document.getElementById(id);
+  el.className = 'msg show ' + (kind || 'err');
+  el.innerHTML = text;
+}
+function hideMsg(id) {
+  var el = document.getElementById(id);
+  el.className = 'msg';
+  el.innerHTML = '';
+}
+
+/* ---------------- 조회 ---------------- */
+function apiGet(params) {
+  return new Promise(function (resolve, reject) {
+    var qs = Object.keys(params).map(function (k) {
+      return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+    }).join('&');
+    var base = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf('?') >= 0 ? '&' : '?') + qs;
+    var settled = false;
+    function done(j) { if (settled) return; settled = true; resolve(j); }
+    function failed() { if (settled) return; settled = true; reject(new Error('network')); }
+    var jsonpTried = false;
+    function tryJsonp() {
+      if (jsonpTried || settled) return;
+      jsonpTried = true;
+      jsonpGet(base).then(done, failed);
+    }
+    var timer = setTimeout(tryJsonp, 20000);
+    var ctrl = null;
+    try { ctrl = new AbortController(); } catch (e) {}
+    fetch(base, { method: 'GET', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(timer); done(j); })
+      .catch(function () { clearTimeout(timer); tryJsonp(); });
+  });
+}
+var jsonpSeq = 0;
+function jsonpGet(base) {
+  return new Promise(function (resolve, reject) {
+    jsonpSeq += 1;
+    var cb = 'yesarangExpCb' + jsonpSeq + '_' + Date.now();
+    var s = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(); reject(new Error('timeout')); }, 25000);
+    function finish() {
+      clearTimeout(timer);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    window[cb] = function (data) { if (finished) return; finished = true; finish(); resolve(data); };
+    s.onerror = function () { if (finished) return; finished = true; finish(); reject(new Error('network')); };
+    s.src = base + '&callback=' + encodeURIComponent(cb);
+    document.body.appendChild(s);
+  });
+}
+
+function doLookup() {
+  hideMsg('lookupMsg');
+  var name = document.getElementById('lkName').value.replace(/\s+/g, '');
+  var key = document.getElementById('lkKey').value.replace(/[^0-9]/g, '');
+  if (!name) { showMsg('lookupMsg', '성명을 입력해 주세요.'); return; }
+  if (!(key.length === 4 || key.length === 6 || key.length === 8)) {
+    showMsg('lookupMsg', '생년월일 6자리 또는 휴대폰 뒷 4자리를 입력해 주세요.'); return;
+  }
+  var btn = document.getElementById('lookupBtn');
+  btn.disabled = true; btn.textContent = '조회 중...';
+
+  apiGet({ action: 'lookup', name: name, key: key, t: Date.now() })
+    .then(function (res) {
+      btn.disabled = false; btn.textContent = '청구인 조회';
+      if (!res || !res.ok) { showMsg('lookupMsg', '조회 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+      if (res.found && res.member) {
+        var m = res.member;
+        state.requester = {
+          name: m.name, id: m.id || '', key: key,
+          account: res.account || null,
+          meta: [m.zoneLabel, m.dutyLabel].filter(function (v) { return v; }).join(' · ')
+        };
+        renderRequester();
+        if (res.account) applyAccount(res.account, true);
+        else applyAccount(null);
+      } else {
+        state.requester = { name: name, id: '', key: key, account: res.account || null, meta: '', unregistered: true };
+        renderRequester();
+        if (res.account) applyAccount(res.account, true);
+        else applyAccount(null);
+      }
+    })
+    .catch(function () {
+      btn.disabled = false; btn.textContent = '청구인 조회';
+      showMsg('lookupMsg', '조회 연결에 실패했습니다. 인터넷 연결을 확인하신 뒤 [교적 조회 없이 이름만으로 작성하기]로도 진행하실 수 있습니다.');
+    });
+}
+
+function skipLookup() {
+  var name = document.getElementById('lkName').value.replace(/\s+/g, '');
+  if (!name) { showMsg('lookupMsg', '성명을 먼저 입력해 주세요.'); document.getElementById('lkName').focus(); return; }
+  var key = document.getElementById('lkKey').value.replace(/[^0-9]/g, '');
+  state.requester = { name: name, id: '', key: key, account: null, meta: '', unregistered: true };
+  renderRequester();
+  applyAccount(null);
+}
+
+function renderRequester() {
+  var r = state.requester;
+  if (!r) return;
+  document.getElementById('reqName').textContent = r.name;
+  document.getElementById('reqNo').textContent = r.id ? ('교번 No.' + r.id) : (r.unregistered ? '교적 미등록' : '청구인');
+  document.getElementById('reqMeta').textContent = r.meta || (r.unregistered ? '이름으로 접수합니다' : '');
+  document.getElementById('unregMsg').hidden = !r.unregistered;
+  document.getElementById('reqCard').hidden = false;
+  document.getElementById('lookupCard').hidden = true;
+  if (!document.getElementById('holder').value) document.getElementById('holder').value = r.name;
+  try { document.getElementById('reqCard').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+}
+
+function resetLookup() {
+  state.requester = null;
+  document.getElementById('reqCard').hidden = true;
+  document.getElementById('lookupCard').hidden = false;
+  hideMsg('lookupMsg');
+  document.getElementById('lkName').focus();
+}
+
+function applyAccount(acct, saved) {
+  if (!acct) {
+    document.getElementById('savedAcct').hidden = true;
+    return;
+  }
+  var bankSel = document.getElementById('bank');
+  var opts = bankSel.options, found = false;
+  for (var i = 0; i < opts.length; i++) if (opts[i].value === acct.bank) { bankSel.selectedIndex = i; found = true; break; }
+  if (!found && acct.bank) {
+    var o = document.createElement('option'); o.text = acct.bank; o.value = acct.bank; bankSel.appendChild(o); bankSel.value = acct.bank;
+  }
+  document.getElementById('account').value = acct.account || '';
+  document.getElementById('holder').value = acct.holder || (state.requester ? state.requester.name : '');
+  document.getElementById('savedAcct').hidden = false;
+  document.getElementById('savedAcctText').innerHTML = '저장된 계좌를 불러왔습니다<br><b>' + esc(acct.bank || '') + ' ' + esc(acct.account || '') + ' (' + esc(acct.holder || '') + ')</b>';
+  if (!saved) document.getElementById('savedAcctText').textContent = '계좌를 입력해 주세요.';
+}
+
+/* ---------------- 모드 ---------------- */
+function setMode(mode) {
+  state.mode = mode;
+  var serve = mode === 'serve';
+  document.getElementById('modeGeneral').setAttribute('aria-pressed', serve ? 'false' : 'true');
+  document.getElementById('modeServe').setAttribute('aria-pressed', serve ? 'true' : 'false');
+  document.getElementById('deptField').hidden = serve;
+  document.getElementById('serveDeptField').hidden = !serve;
+  document.getElementById('itemField').hidden = serve;
+  document.getElementById('serveItemField').hidden = !serve;
+  document.getElementById('amountNote').hidden = !serve;
+  document.getElementById('upLabel').textContent = serve ? '영수증 사진 여러 장 올리기' : '영수증 사진 찍기 · 올리기';
+  document.getElementById('memo').placeholder = serve ? '예: 주일 식자재 장보기' : '예: 주일 아동부 간식 구매';
+  if (serve) {
+    // 간편 청구는 부서가 봉사부로 고정되고 항목도 5개 중에서만 고릅니다.
+    document.getElementById('dept').value = '봉사부';
+    if (SERVE_ITEMS.indexOf(state.item) < 0) state.item = '';
+    renderServeItems();
+    if (!document.getElementById('memo').value) document.getElementById('memo').value = '주일 식자재 장보기';
+  } else {
+    if (EXPENSE_ITEMS.indexOf(state.item) < 0) state.item = '';
+    renderItemLabel();
+  }
+  vibrate();
+}
+
+function renderServeItems() {
+  var box = document.getElementById('serveItems');
+  var h = '';
+  for (var i = 0; i < SERVE_ITEMS.length; i++) {
+    var it = SERVE_ITEMS[i];
+    var on = state.item === it;
+    h += '<button type="button" class="chip-big" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="pickServeItem(\'' + esc(it) + '\')">' + esc(it) + '</button>';
+  }
+  box.innerHTML = h;
+}
+function pickServeItem(it) {
+  state.item = it;
+  renderServeItems();
+  renderItemLabel();
+  vibrate();
+}
+
+/* ---------------- 지출항목 선택 ---------------- */
+function openSheet() {
+  document.getElementById('sheetMask').hidden = false;
+  document.getElementById('itemSearch').value = '';
+  renderItemList();
+  setTimeout(function () { try { document.getElementById('itemSearch').focus(); } catch (e) {} }, 120);
+}
+function closeSheet() {
+  document.getElementById('sheetMask').hidden = true;
+}
+function renderItemList() {
+  var q = String(document.getElementById('itemSearch').value || '').replace(/\s+/g, '');
+  var list = EXPENSE_ITEMS.filter(function (n) {
+    return !q || n.replace(/\s+/g, '').indexOf(q) >= 0;
+  });
+  // 자주 쓰는 항목 먼저
+  list.sort(function (a, b) {
+    var fa = FREQUENT.indexOf(a), fb = FREQUENT.indexOf(b);
+    if (fa >= 0 && fb >= 0) return fa - fb;
+    if (fa >= 0) return -1;
+    if (fb >= 0) return 1;
+    return EXPENSE_ITEMS.indexOf(a) - EXPENSE_ITEMS.indexOf(b);
+  });
+  var box = document.getElementById('itemList');
+  if (!list.length) { box.innerHTML = '<div class="empty">‘' + esc(q) + '’에 맞는 항목이 없습니다.</div>'; return; }
+  var h = '';
+  for (var i = 0; i < list.length; i++) {
+    var it = list[i];
+    h += '<button type="button" class="item-btn" aria-selected="' + (state.item === it ? 'true' : 'false') + '" onclick="pickItem(\'' + esc(it) + '\')">' +
+      esc(it) + (FREQUENT.indexOf(it) >= 0 ? '<span class="ft">자주</span>' : '') + '</button>';
+  }
+  box.innerHTML = h;
+}
+function pickItem(it) {
+  state.item = it;
+  renderItemLabel();
+  closeSheet();
+  vibrate();
+}
+function renderItemLabel() {
+  var el = document.getElementById('itemLabel');
+  var tag = document.getElementById('itemTag');
+  if (state.item) {
+    el.textContent = state.item;
+    el.classList.remove('ph');
+    tag.hidden = false;
+  } else {
+    el.textContent = '디모데 지출항목 43개 중 선택';
+    el.classList.add('ph');
+    tag.hidden = true;
+  }
+}
+
+/* ---------------- 금액 ---------------- */
+function fmtAmount(el) {
+  var v = String(el.value || '').replace(/[^0-9]/g, '').slice(0, 12);
+  el.value = v ? Number(v).toLocaleString('ko-KR') : '';
+  updateSum();
+}
+function amountValue() {
+  return Number(String(document.getElementById('amount').value || '').replace(/[^0-9]/g, '')) || 0;
+}
+function updateSum() {
+  document.getElementById('sumView').textContent = money(amountValue()) + '원';
+}
+
+/* ---------------- 영수증 ---------------- */
+function toggleNoReceipt(cb) {
+  var input = document.getElementById('fileInput');
+  if (cb.checked) {
+    state.receipts = [];
+    renderThumbs();
+    document.getElementById('upLabel').textContent = '영수증 없이 접수합니다';
+    input.disabled = true;
+  } else {
+    input.disabled = false;
+    document.getElementById('upLabel').textContent = state.mode === 'serve' ? '영수증 사진 여러 장 올리기' : '영수증 사진 찍기 · 올리기';
+  }
+}
+
+function compressImage(file) {
+  return new Promise(function (resolve) {
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var MAX = 1280;
+        var w = img.naturalWidth, h = img.naturalHeight;
+        var scale = Math.min(1, MAX / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale));
+        var ch = Math.max(1, Math.round(h * scale));
+        var canvas = document.createElement('canvas');
+        canvas.width = cw; canvas.height = ch;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var data = canvas.toDataURL('image/jpeg', 0.75);
+        URL.revokeObjectURL(url);
+        resolve({ name: file.name || ('receipt_' + Date.now() + '.jpg'), data: data, kb: Math.round(data.length * 0.75 / 1024) });
+      } catch (e) {
+        URL.revokeObjectURL(url);
+        resolve(null);
+      }
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+    img.src = url;
+  });
+}
+
+function onFiles(ev) {
+  var files = Array.prototype.slice.call(ev.target.files || []);
+  ev.target.value = '';
+  if (!files.length) return;
+  var room = 10 - state.receipts.length;
+  if (room <= 0) { toast('사진은 10장까지 올릴 수 있습니다.'); return; }
+  var batch = files.slice(0, room);
+  toast('사진을 줄이는 중…');
+  Promise.all(batch.map(compressImage)).then(function (list) {
+    var ok = list.filter(function (v) { return v && v.data; });
+    state.receipts = state.receipts.concat(ok);
+    renderThumbs();
+    if (ok.length) toast(ok.length + '장을 올렸습니다.');
+    else toast('사진을 읽지 못했습니다. 다른 사진으로 다시 시도해 주세요.');
+  });
+}
+
+function renderThumbs() {
+  var box = document.getElementById('thumbs');
+  var h = '';
+  for (var i = 0; i < state.receipts.length; i++) {
+    var r = state.receipts[i];
+    h += '<div class="thumb"><img src="' + r.data + '" alt="영수증 ' + (i + 1) + '">' +
+      '<button type="button" class="x" onclick="removeReceipt(' + i + ')" aria-label="삭제">✕</button>' +
+      '<span class="kb">' + r.kb + 'KB</span></div>';
+  }
+  box.innerHTML = h;
+  var sum = document.getElementById('fileSum');
+  if (state.receipts.length) {
+    var total = state.receipts.reduce(function (a, b) { return a + b.kb; }, 0);
+    sum.hidden = false;
+    sum.textContent = state.receipts.length + '장 · 합계 약 ' + total.toLocaleString('ko-KR') + 'KB';
+  } else {
+    sum.hidden = true;
+  }
+}
+function removeReceipt(i) {
+  state.receipts.splice(i, 1);
+  renderThumbs();
+}
+
+/* ---------------- 결제 구분 ---------------- */
+function setPay(kind) {
+  state.pay = kind;
+  var transfer = kind === 'transfer';
+  document.getElementById('payTransfer').setAttribute('aria-pressed', transfer ? 'true' : 'false');
+  document.getElementById('payCardBtn').setAttribute('aria-pressed', transfer ? 'false' : 'true');
+  document.getElementById('acctBox').hidden = !transfer;
+  vibrate();
+}
+
+/* ---------------- 제출 ---------------- */
+function postData(payload) {
+  return fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: JSON.stringify(payload)
+  });
+}
+
+function validate() {
+  if (!state.requester) return '먼저 위에서 청구인을 조회해 주세요.';
+  if (!state.requester.name) return '청구인 성명이 없습니다. 다시 조회해 주세요.';
+  var dept = state.mode === 'serve' ? '봉사부' : document.getElementById('dept').value;
+  if (!dept) return '소속/부서를 선택해 주세요.';
+  if (!state.item) return state.mode === 'serve' ? '지출항목을 하나 선택해 주세요.' : '지출항목을 선택해 주세요.';
+  if (!document.getElementById('expDate').value) return '지출일자를 선택해 주세요.';
+  if (!document.getElementById('memo').value.trim()) return '내역(적요)을 적어 주세요.';
+  if (!(amountValue() > 0)) return '금액을 입력해 주세요.';
+  if (!state.receipts.length && !document.getElementById('noReceipt').checked) {
+    return '영수증 사진을 올리거나 [영수증 없음]을 체크해 주세요.';
+  }
+  if (state.pay === 'transfer') {
+    if (!document.getElementById('bank').value) return '입금받을 은행을 선택해 주세요.';
+    if (!document.getElementById('account').value.replace(/[^0-9]/g, '')) return '계좌번호를 입력해 주세요.';
+    if (!document.getElementById('holder').value.trim()) return '예금주를 입력해 주세요.';
+  }
+  return '';
+}
+
+function submitExpense() {
+  if (state.submitting) return;
+  var err = validate();
+  if (err) { toast(err); return; }
+
+  var dept = state.mode === 'serve' ? '봉사부' : document.getElementById('dept').value;
+  var memo = document.getElementById('memo').value.trim();
+  var amount = amountValue();
+  var date = document.getElementById('expDate').value;
+  var payload = {
+    action: 'submit_expense',
+    name: state.requester.name,
+    memberId: state.requester.id || '',
+    dept: dept,
+    date: date,
+    item: state.item,
+    memo: memo,
+    amount: amount,
+    payType: state.pay === 'transfer' ? '계좌이체' : '교회 체크카드',
+    bank: state.pay === 'transfer' ? document.getElementById('bank').value : '',
+    account: state.pay === 'transfer' ? document.getElementById('account').value.replace(/[^0-9-]/g, '') : '',
+    holder: state.pay === 'transfer' ? document.getElementById('holder').value.trim() : '',
+    noReceipt: document.getElementById('noReceipt').checked,
+    images: state.receipts.map(function (r) { return { name: r.name, data: r.data }; })
+  };
+
+  state.submitting = true;
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = '올리는 중…';
+
+  postData(payload).then(function () {
+    verifySubmit(payload);
+  }).catch(function () {
+    finishSubmit(false);
+  });
+}
+
+function verifySubmit(payload) {
+  if (!state.requester || !state.requester.key) { finishSubmit(true); return; }
+  var tries = 0;
+  function attempt() {
+    tries += 1;
+    apiGet({
+      action: 'expense_check',
+      name: payload.name,
+      key: state.requester.key,
+      amount: payload.amount,
+      date: payload.date,
+      t: Date.now()
+    }).then(function (res) {
+      if (res && res.ok && res.found) { finishSubmit(true, res); return; }
+      if (tries < 4) setTimeout(attempt, 1200);
+      else finishSubmit(true, null, true);
+    }).catch(function () {
+      if (tries < 4) setTimeout(attempt, 1200);
+      else finishSubmit(true, null, true);
+    });
+  }
+  setTimeout(attempt, 600);
+}
+
+function finishSubmit(ok, info, pending) {
+  state.submitting = false;
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = false;
+  btn.textContent = '지출결의서 제출';
+  if (!ok) { toast('전송에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); return; }
+
+  var p = {
+    name: state.requester ? state.requester.name : '',
+    dept: state.mode === 'serve' ? '봉사부' : document.getElementById('dept').value,
+    item: state.item,
+    amount: amountValue(),
+    date: document.getElementById('expDate').value,
+    pay: state.pay === 'transfer' ? '계좌이체' : '교회 체크카드'
+  };
+  var rows = [
+    ['청구인', esc(p.name) + (state.requester && state.requester.id ? ' (교번 ' + esc(state.requester.id) + ')' : '')],
+    ['소속·항목', esc(p.dept) + ' · ' + esc(p.item)],
+    ['지출일자', esc(p.date)],
+    ['금액', '<b>' + money(p.amount) + '원</b>'],
+    ['결제구분', esc(p.pay)],
+    ['영수증', state.receipts.length ? state.receipts.length + '장' : '없음']
+  ];
+  if (info && info.at) rows.push(['접수일시', esc(info.at)]);
+  var h = '';
+  for (var i = 0; i < rows.length; i++) {
+    h += '<div class="r"><span>' + rows[i][0] + '</span><span>' + rows[i][1] + '</span></div>';
+  }
+  if (pending) h += '<div class="r"><span>확인</span><span>저장 확인 중입니다</span></div>';
+  document.getElementById('doneInfo').innerHTML = h;
+  document.getElementById('doneBox').hidden = false;
+  document.querySelector('.site-header').style.display = 'none';
+  document.querySelectorAll('.wrap')[0].hidden = true;
+  document.querySelector('.submit-bar').hidden = true;
+  window.scrollTo(0, 0);
+  vibrate();
+}
+
+function newExpense() {
+  state.receipts = [];
+  state.item = '';
+  document.getElementById('noReceipt').checked = false;
+  document.getElementById('fileInput').disabled = false;
+  document.getElementById('memo').value = '';
+  document.getElementById('amount').value = '';
+  document.getElementById('expDate').value = todayStr();
+  updateSum();
+  renderThumbs();
+  renderItemLabel();
+  renderServeItems();
+  document.getElementById('doneBox').hidden = true;
+  document.querySelector('.site-header').style.display = '';
+  document.querySelectorAll('.wrap')[0].hidden = false;
+  document.querySelector('.submit-bar').hidden = false;
+  window.scrollTo(0, 0);
+}
+
+/* 시작 */
+(function init() {
+  document.getElementById('expDate').value = todayStr();
+  renderItemLabel();
+  renderServeItems();
+  updateSum();
+  setPay('transfer');
+  document.getElementById('lkName').focus();
+})();
+</script>
+</body>
+</html>

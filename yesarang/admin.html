@@ -46,6 +46,24 @@
   .site-header .sub{margin:4px 0 0;font-size:14.5px;color:rgba(255,255,255,.86)}
 
   .summary{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px;margin:14px 0 0}
+  .cash{display:flex;flex-direction:column;gap:6px}
+  .cash-row{display:flex;align-items:baseline;gap:8px;padding:8px 10px;border-radius:12px}
+  .cash-row.in{background:#EEF2FE;border:1px solid #DCE3FB}
+  .cash-row.out{background:#FFF8E7;border:1px solid #F2E2B6}
+  .cash-row .k{flex:0 0 auto;font-size:13px;font-weight:800;color:#23407C;display:flex;align-items:center;gap:5px}
+  .cash-row.out .k{color:#8A5B00}
+  .cash-row .k em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .cash-row.out .k em{color:#9A7A2E}
+  .cash-row .v{margin-left:auto;font-size:19px;font-weight:900;color:var(--navy);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.2}
+  .cash-row.out .v{color:#7A5200}
+  .cash-row .u{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .cash-row .n{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+  .mini{display:flex;gap:6px;margin:8px 0 0;padding:8px 2px 0;border-top:1px solid var(--line)}
+  .mini .m{flex:1 1 0;min-width:0;text-align:center}
+  .mini .m .k{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .mini .m .v{display:block;font-size:16px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.3}
+  .mini .m .v .u{font-size:11px;font-weight:700;color:var(--muted);margin-left:1px}
+  .mini .m + .m{border-left:1px solid var(--line)}
   .stats{display:flex;gap:6px}
   .stat{flex:1 1 0;min-width:0;text-align:center;padding:4px 2px}
   .stat .k{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
@@ -83,11 +101,11 @@
   .gate .msg{margin:10px 2px 0;font-size:14px;font-weight:700;color:#B42318;display:none}
   .gate .msg.show{display:block}
 
-  .tabs{display:flex;gap:7px;margin:16px 0 0}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:16px 0 0}
   .tab{
-    flex:1 1 0;min-height:48px;padding:9px 4px;border:1.5px solid var(--line);border-radius:14px;
+    min-height:50px;padding:9px 6px;border:1.5px solid var(--line);border-radius:14px;
     background:var(--white);color:#41597A;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;
-    cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.25;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.25;
   }
   .tab .n{font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
   .tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -221,6 +239,44 @@
     font-size:14.5px;font-weight:700;z-index:60;opacity:0;pointer-events:none;transition:opacity .18s;text-align:center;
   }
   .toast.show{opacity:1}
+
+  /* ---------- 지출 결의서 ---------- */
+  .exp-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+  .exp-top{display:flex;align-items:flex-start;gap:8px;margin:0 0 8px}
+  .exp-top .who{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+  .exp-top .name{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .exp-top .when{flex:0 0 auto;margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums;text-align:right;line-height:1.35}
+  .badge.wait{background:#FFF3D6;border-color:#EBD39B;color:#8A5B00}
+  .badge.done{background:#E9F7EE;border-color:#C6E7D2;color:#166B3A}
+  .badge.pay{background:#EEF2FE;border-color:#D3DDFB;color:#23407C}
+  .exp-item{margin:0 0 2px;font-size:15.5px;font-weight:800;color:#1F3B63;letter-spacing:-.01em}
+  .exp-item .dept{font-weight:700;color:var(--muted);font-size:13.5px;margin-right:4px}
+  .exp-memo{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .exp-amt{display:flex;align-items:baseline;gap:6px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#F7F9FC;border:1px solid var(--line)}
+  .exp-amt .k{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .exp-amt .v{margin-left:auto;font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .exp-amt .u{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .acct-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0 0;padding:9px 11px;border:1px solid var(--blue-line);background:var(--blue-soft);border-radius:11px;font-size:14px;color:#23407C;font-weight:700}
+  .acct-line .mono{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .copy-btn{margin-left:auto;flex:0 0 auto;border:1px solid var(--blue);background:#fff;color:var(--blue-deep);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+  .rcpts{display:flex;gap:7px;margin:10px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .rcpt{flex:0 0 auto;width:74px;height:74px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#E9EEF6;display:block}
+  .rcpt img{width:100%;height:100%;object-fit:cover;display:block}
+  .rcpt-more{flex:0 0 auto;width:74px;height:74px;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--muted);background:#FAFBFD;text-decoration:none}
+  .exp-acts{display:flex;gap:8px;margin:12px 0 0}
+  .exp-acts button{flex:1 1 0;min-height:44px;border-radius:11px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  .btn-done{border:0;background:var(--blue);color:#fff}
+  .btn-undo{border:1.5px solid var(--line);background:#fff;color:#41597A}
+  .exp-acts button[disabled]{opacity:.55;cursor:default}
+  .exp-export{margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+  .exp-export .row{display:flex;align-items:center;gap:8px;margin:0 0 9px}
+  .exp-export .row label{font-size:13px;font-weight:800;color:var(--muted);flex:0 0 auto}
+  .exp-export select{flex:1;height:42px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14.5px;color:var(--ink);outline:none}
+  .btn-xlsx-exp{width:100%;min-height:52px;border:1.5px solid var(--blue);border-radius:13px;background:var(--blue-soft);color:var(--blue-deep);font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
+  .btn-xlsx-exp[disabled]{opacity:.5;cursor:default}
+  .by-add{display:flex;gap:7px;margin:7px 0 0}
+  .by-add input{flex:1;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font:inherit;font-size:16px;outline:none}
+  .by-add button{flex:0 0 auto;min-height:46px;padding:0 16px;border:0;border-radius:11px;background:var(--blue);color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -245,10 +301,22 @@
 
   <div id="main" hidden>
     <div class="summary">
-      <div class="stats">
-        <div class="stat"><span class="k">교적 접수</span><span class="v" id="stMembers">0<span class="u">건</span></span></div>
-        <div class="stat"><span class="k">기부금 영수증</span><span class="v" id="stReceipts">0<span class="u">건</span></span></div>
-        <div class="stat"><span class="k">2차 이상</span><span class="v" id="stRepeat">0<span class="u">건</span></span></div>
+      <div class="cash">
+        <div class="cash-row in">
+          <span class="k">수입 <em>QR 헌금</em></span>
+          <b class="v" id="stIn">0</b><span class="u">원</span>
+          <span class="n" id="stInN">0건</span>
+        </div>
+        <div class="cash-row out">
+          <span class="k">지출 <em>지출결의서</em></span>
+          <b class="v" id="stOut">0</b><span class="u">원</span>
+          <span class="n" id="stOutN">0건</span>
+        </div>
+      </div>
+      <div class="mini">
+        <div class="m"><span class="k">교적 접수</span><span class="v" id="stMembers">0<span class="u">건</span></span></div>
+        <div class="m"><span class="k">기부금 영수증</span><span class="v" id="stReceipts">0<span class="u">건</span></span></div>
+        <div class="m"><span class="k">지출 대기</span><span class="v" id="stExpWait">0<span class="u">건</span></span></div>
       </div>
       <div class="refresh-row">
         <span class="stamp" id="stamp">불러오는 중…</span>
@@ -269,10 +337,31 @@
       <button type="button" class="tab" id="tabOffer" role="tab" aria-selected="false" onclick="setTab('offerings')">
         QR 헌금 스캔 <span class="n" id="tabNOffer">0</span>
       </button>
+      <button type="button" class="tab" id="tabExpense" role="tab" aria-selected="false" onclick="setTab('expenses')">
+        지출 결의서 <span class="n" id="tabNExpense">0</span>
+      </button>
     </div>
 
     <div class="filters" id="filters"></div>
     <div class="list" id="list"></div>
+
+    <!-- ============ 지출 결의서 ============ -->
+    <div id="expPane" hidden>
+      <div class="filters" id="expFilters"></div>
+      <div class="list" id="expList"></div>
+      <div class="exp-export">
+        <div class="row">
+          <label for="expBank">출금 계좌</label>
+          <select id="expBank">
+            <option>농협 주거래</option>
+            <option>새마을금고</option>
+            <option>농협(어린이집)</option>
+            <option>농협(장학기금)</option>
+          </select>
+        </div>
+        <button type="button" class="btn-xlsx-exp" id="expXlsxBtn" onclick="downloadExpenseXlsx()">디모데 지출 엑셀(.xlsx) 받기</button>
+      </div>
+    </div>
 
     <!-- ============ QR 헌금 스캔 ============ -->
     <div id="qrPane" hidden>
@@ -291,7 +380,12 @@
         </div>
         <div class="field" style="margin-bottom:0;">
           <label for="qrBy">입력자(계수자)</label>
-          <input type="text" id="qrBy" placeholder="예: 최미경" autocomplete="name" onchange="saveBy()" onblur="saveBy()">
+          <select id="qrBy" onchange="onByChange()"></select>
+          <input type="text" id="qrByManual" placeholder="이름 직접 입력" autocomplete="name" hidden onchange="saveBy()" onblur="saveBy()">
+          <div class="by-add" id="qrByAdd" hidden>
+            <input type="text" id="qrNewBy" placeholder="새 계수자 이름" autocomplete="off">
+            <button type="button" onclick="addCounter()">추가</button>
+          </div>
         </div>
       </div>
 
@@ -357,10 +451,16 @@
 var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOEIzHITaz9xFJedXYVCCHr3ihshGlItVBWjJ4Y4zGj9RCDLHpCDUmfDiReFoLAkA-/exec";
 var KEY_STORE = 'yesarangAdminKey';
 var BY_STORE = 'yesarangOfferingBy';
-var state = { key: '', tab: 'members', filter: 'all', data: null, loading: false, offerAll: false };
+var BY_CUSTOM_STORE = 'yesarangOfferingByCustom';
+var BY_DEFAULTS = ['최미경', '박종미', '이지은'];
+var state = { key: '', tab: 'members', filter: 'all', expFilter: 'all', data: null, loading: false, offerAll: false };
 var picked = null, saving = false, scanStream = null, scanRaf = 0;
 
-var KIND_LIST = ['주정헌금', '십일조', '감사헌금', '선교헌금', '건축헌금', '절기헌금', '주일헌금', '기타'];
+// 디모데 교회관리(2026년) 실제 수입 항목(헌금 종류) 16개
+var KIND_LIST = ['주일헌금', '십일조', '감사', '선교', '건축', '아동부', '중고등부', '청년부',
+  '일천번제', '신년', '부활절', '맥추감사', '추수감사', '성탄절', '기타', '어린이집'];
+// 디모데 지출 업로드 엑셀(sample_iodetailOut_ins.xlsx)과 같은 열 순서
+var EXP_XLSX_HEADER = ['일자', '청구인 ID', '청구자', '은행', '과목1', '과목2', '과목3', '과목4', '금액', '수령인', '메모', '주'];
 // 디모데 헌금 업로드 엑셀(sample_iodetail_ins.xlsx)과 같은 열 순서
 var XLSX_HEADER = ['일자', '헌금자 ID', '헌금자', '생년월일', '휴대전화', '은행', '과목1', '과목2', '과목3', '과목4', '금액', '배우자', '메모', '주', '예배 시간', '계전자', '계전 파트'];
 
@@ -534,26 +634,40 @@ function modeBadge(mode) {
 
 function render() {
   var d = state.data;
+  var offs = d.offerings || [];
+  var exps = d.expenses || [];
+  var waitN = exps.filter(function (e) { return e.status !== '지급완료'; }).length;
+  document.getElementById('stIn').textContent = money(d.offeringTotal || 0);
+  document.getElementById('stOut').textContent = money(d.expenseTotal || 0);
+  document.getElementById('stInN').textContent = offs.length + '건';
+  document.getElementById('stOutN').textContent = exps.length + '건' + (waitN ? ' · 대기 ' + waitN : '');
   document.getElementById('stMembers').innerHTML = d.total + '<span class="u">건</span>';
   document.getElementById('stReceipts').innerHTML = d.receiptTotal + '<span class="u">건</span>';
-  document.getElementById('stRepeat').innerHTML = (d.repeatCount || 0) + '<span class="u">건</span>';
+  document.getElementById('stExpWait').innerHTML = waitN + '<span class="u">건</span>';
   document.getElementById('tabNMembers').textContent = d.total;
   document.getElementById('tabNReceipts').textContent = d.receiptTotal;
-  var offs = d.offerings || [];
   var today = document.getElementById('qrDate').value || todayStr();
   document.getElementById('tabNOffer').textContent = offs.filter(function (o) { return o.date === today; }).length;
+  document.getElementById('tabNExpense').textContent = exps.length;
   document.getElementById('stamp').innerHTML = '마지막 확인 <b>' + esc(fmtAt(d.now)) + '</b>';
   document.getElementById('tabMembers').setAttribute('aria-selected', state.tab === 'members' ? 'true' : 'false');
   document.getElementById('tabReceipts').setAttribute('aria-selected', state.tab === 'receipts' ? 'true' : 'false');
   document.getElementById('tabOffer').setAttribute('aria-selected', state.tab === 'offerings' ? 'true' : 'false');
+  document.getElementById('tabExpense').setAttribute('aria-selected', state.tab === 'expenses' ? 'true' : 'false');
 
   var qr = state.tab === 'offerings';
+  var ex = state.tab === 'expenses';
   document.getElementById('qrPane').hidden = !qr;
-  document.getElementById('filters').hidden = qr;
-  document.getElementById('list').hidden = qr;
+  document.getElementById('expPane').hidden = !ex;
+  document.getElementById('filters').hidden = qr || ex;
+  document.getElementById('list').hidden = qr || ex;
 
   if (qr) {
     renderOfferings();
+    return;
+  }
+  if (ex) {
+    renderExpenses();
     return;
   }
   if (state.tab === 'members') renderFilters();
@@ -679,13 +793,75 @@ function initQr() {
   }
   sel.innerHTML = h;
   document.getElementById('qrDate').value = todayStr();
-  try {
-    var by = localStorage.getItem(BY_STORE) || '';
-    if (by) document.getElementById('qrBy').value = by;
-  } catch (e) {}
+  var saved = '';
+  try { saved = localStorage.getItem(BY_STORE) || ''; } catch (e) {}
+  buildByOptions(saved);
 }
+
+function byCustoms() {
+  try {
+    var a = JSON.parse(localStorage.getItem(BY_CUSTOM_STORE) || '[]');
+    if (!Array.isArray(a)) return [];
+    return a.filter(function (v) { return typeof v === 'string' && v.trim(); });
+  } catch (e) { return []; }
+}
+
+/** 입력자(계수자) 선택 상자 — 기본 3명 + 저장된 계수자 + 직접 입력 + 새 계수자 추가 */
+function buildByOptions(selected) {
+  var sel = document.getElementById('qrBy');
+  var list = BY_DEFAULTS.slice();
+  var customs = byCustoms();
+  for (var i = 0; i < customs.length; i++) {
+    if (list.indexOf(customs[i]) < 0) list.push(customs[i]);
+  }
+  var h = '';
+  for (var j = 0; j < list.length; j++) {
+    h += '<option value="' + esc(list[j]) + '">' + esc(list[j]) + '</option>';
+  }
+  h += '<option value="__manual">직접 입력</option>';
+  h += '<option value="__add">+ 새 계수자 추가</option>';
+  sel.innerHTML = h;
+  if (selected === '__manual' || selected === '__add') sel.value = selected;
+  else if (selected && list.indexOf(selected) >= 0) sel.value = selected;
+  else sel.value = list[0];
+  onByChange(true);
+}
+
+function onByChange(silent) {
+  var v = document.getElementById('qrBy').value;
+  var manual = document.getElementById('qrByManual');
+  var addBox = document.getElementById('qrByAdd');
+  manual.hidden = v !== '__manual';
+  addBox.hidden = v !== '__add';
+  if (v === '__manual') { setTimeout(function () { try { manual.focus(); } catch (e) {} }, 60); }
+  else if (v === '__add') { setTimeout(function () { try { document.getElementById('qrNewBy').focus(); } catch (e) {} }, 60); }
+  else if (!silent) saveBy();
+}
+
+function addCounter() {
+  var input = document.getElementById('qrNewBy');
+  var name = String(input.value || '').replace(/\s+/g, ' ').trim();
+  if (!name) { toast('새 계수자 이름을 입력해 주세요.'); input.focus(); return; }
+  var customs = byCustoms();
+  if (BY_DEFAULTS.indexOf(name) < 0 && customs.indexOf(name) < 0) customs.push(name);
+  try { localStorage.setItem(BY_CUSTOM_STORE, JSON.stringify(customs)); } catch (e) {}
+  input.value = '';
+  buildByOptions(name);
+  saveBy();
+  toast(name + ' 님을 계수자로 추가했습니다.');
+}
+
+function byName() {
+  var v = document.getElementById('qrBy').value;
+  if (v === '__manual') return String(document.getElementById('qrByManual').value || '').trim();
+  if (v === '__add') return '';
+  return String(v || '').trim();
+}
+
 function saveBy() {
-  try { localStorage.setItem(BY_STORE, document.getElementById('qrBy').value.trim()); } catch (e) {}
+  var v = byName();
+  if (!v) return;
+  try { localStorage.setItem(BY_STORE, v); } catch (e) {}
 }
 function offeringDate() {
   return document.getElementById('qrDate').value || todayStr();
@@ -915,9 +1091,9 @@ function saveOffering() {
   if (saving) return;
   if (!picked) { toast('성도님을 먼저 선택해 주세요.'); return; }
   saveBy();
-  var by = (document.getElementById('qrBy').value || '').trim();
+  var by = byName();
   if (!by) {
-    toast('입력자(계수자) 이름을 입력해 주세요.');
+    toast('입력자(계수자) 이름을 골라 주세요.');
     document.getElementById('qrBy').focus();
     return;
   }
@@ -1042,6 +1218,202 @@ function downloadXlsx() {
   var name = '헌금입력_' + (state.offerAll ? '전체' : offeringDate()) + '.xlsx';
   XLSX.writeFile(wb, name);
   toast(rows.length + '건 · ' + name);
+}
+
+/* ======================= 지출 결의서 ======================= */
+
+function expStatusBadge(status) {
+  return status === '지급완료'
+    ? '<span class="badge done">완료</span>'
+    : '<span class="badge wait">대기중</span>';
+}
+
+function driveThumb_(link, id) {
+  var fid = id || '';
+  if (!fid) {
+    var m = String(link || '').match(/[\/]d\/([A-Za-z0-9_-]{10,})/);
+    if (m) fid = m[1];
+  }
+  return fid ? ('https://drive.google.com/thumbnail?id=' + encodeURIComponent(fid) + '&sz=w240') : '';
+}
+
+function renderExpenses() {
+  var exps = (state.data.expenses || []).slice();
+  var counts = {
+    all: exps.length,
+    wait: exps.filter(function (e) { return e.status !== '지급완료'; }).length,
+    done: exps.filter(function (e) { return e.status === '지급완료'; }).length,
+    transfer: exps.filter(function (e) { return e.payType !== '교회 체크카드'; }).length,
+    card: exps.filter(function (e) { return e.payType === '교회 체크카드'; }).length
+  };
+  var defs = [
+    ['all', '전체', counts.all],
+    ['wait', '대기중', counts.wait],
+    ['done', '지급·처리완료', counts.done],
+    ['transfer', '계좌이체', counts.transfer],
+    ['card', '체크카드', counts.card]
+  ];
+  var fh = '';
+  for (var i = 0; i < defs.length; i++) {
+    var on = state.expFilter === defs[i][0];
+    fh += '<button type="button" class="chip" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="setExpFilter(\'' + defs[i][0] + '\')">' +
+      defs[i][1] + '<span class="n">' + defs[i][2] + '</span></button>';
+  }
+  document.getElementById('expFilters').innerHTML = fh;
+
+  var rows = exps.filter(function (e) {
+    if (state.expFilter === 'wait') return e.status !== '지급완료';
+    if (state.expFilter === 'done') return e.status === '지급완료';
+    if (state.expFilter === 'transfer') return e.payType !== '교회 체크카드';
+    if (state.expFilter === 'card') return e.payType === '교회 체크카드';
+    return true;
+  });
+
+  var box = document.getElementById('expList');
+  if (!rows.length) {
+    box.innerHTML = '<div class="empty">' +
+      (exps.length ? '해당하는 지출결의서가 없습니다.' : '아직 올라온 지출결의서가 없습니다.<br>부서원께 지출결의서 주소(yesarang/expense.html)를 보내 주세요.') +
+      '</div>';
+    document.getElementById('expXlsxBtn').disabled = exps.length === 0;
+    return;
+  }
+
+  var h = '';
+  for (var j = 0; j < rows.length; j++) {
+    var e = rows[j];
+    var transfer = e.payType !== '교회 체크카드';
+    var links = e.links || [];
+    var ids = e.receiptIds || [];
+    var rh = '';
+    for (var k = 0; k < links.length && k < 6; k++) {
+      var th = driveThumb_(links[k], ids[k]);
+      rh += '<a class="rcpt" href="' + esc(links[k]) + '" target="_blank" rel="noopener" aria-label="영수증 ' + (k + 1) + ' 보기">' +
+        (th ? '<img src="' + esc(th) + '" alt="영수증 ' + (k + 1) + '" loading="lazy">' : '') + '</a>';
+    }
+    if (links.length > 6) rh += '<a class="rcpt-more" href="' + esc(links[0]) + '" target="_blank" rel="noopener">+' + (links.length - 6) + '</a>';
+
+    h += '<article class="exp-card">' +
+      '<div class="exp-top"><div class="who">' +
+        '<span class="name">' + esc(e.name) + '</span>' +
+        expStatusBadge(e.status) +
+        '<span class="badge pay">' + esc(e.payType) + '</span>' +
+        (e.id ? '<span class="badge family">교번 ' + esc(e.id) + '</span>' : '') +
+      '</div><span class="when">' + esc(fmtAt(e.at)) + '</span></div>' +
+      '<p class="exp-item"><span class="dept">' + esc(e.dept) + '</span>' + esc(e.item) + '</p>' +
+      (e.memo ? '<p class="exp-memo">' + esc(e.memo) + (e.date ? ' · 지출일 ' + esc(e.date.slice(5)) : '') + '</p>' : '') +
+      '<div class="exp-amt"><span class="k">금액</span><span class="v">' + money(e.amount) + '</span><span class="u">원</span></div>' +
+      (transfer && (e.bank || e.account)
+        ? '<div class="acct-line"><span>' + esc(e.bank) + ' <span class="mono">' + esc(e.account) + '</span>' + (e.holder ? ' (' + esc(e.holder) + ')' : '') + '</span>' +
+          '<button type="button" class="copy-btn" onclick="copyAccount(this,\'' + esc(e.account) + '\')">계좌 복사</button></div>'
+        : '') +
+      (rh ? '<div class="rcpts">' + rh + '</div>' : '') +
+      '<div class="exp-acts">' +
+        (e.status === '지급완료'
+          ? '<button type="button" class="btn-undo" onclick="updateExpense(' + e.row + ',\'대기중\',this)">대기 되돌리기</button>'
+          : '<button type="button" class="btn-done" onclick="updateExpense(' + e.row + ',\'지급완료\',this)">지급·처리완료</button>') +
+      '</div>' +
+      '</article>';
+  }
+  box.innerHTML = h;
+  document.getElementById('expXlsxBtn').disabled = exps.length === 0;
+}
+
+function setExpFilter(f) {
+  state.expFilter = f;
+  renderExpenses();
+}
+
+function copyAccount(btn, text) {
+  var v = String(text || '').replace(/[^0-9-]/g, '');
+  if (!v) { toast('복사할 계좌번호가 없습니다.'); return; }
+  function done() {
+    toast('계좌번호 ' + v + ' 복사했습니다.');
+    if (btn) { var t = btn.textContent; btn.textContent = '복사됨'; setTimeout(function () { btn.textContent = t; }, 1400); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(v).then(done).catch(function () { legacyCopy(v, done); });
+  } else {
+    legacyCopy(v, done);
+  }
+}
+function legacyCopy(text, done) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    done();
+  } catch (e) {
+    toast('계좌번호: ' + text);
+  }
+}
+
+function updateExpense(row, status, btn) {
+  if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
+  postJSON({ action: 'update_expense_status', k: state.key, row: row, status: status }).then(function () {
+    var list = (state.data && state.data.expenses) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].row === row) {
+        list[i].status = status;
+        list[i].doneAt = status === '지급완료' ? nowText() : '';
+      }
+    }
+    render();
+    toast(status === '지급완료' ? '지급·처리완료로 바꿨습니다.' : '대기중으로 되돌렸습니다.');
+    setTimeout(function () { load(false); }, 1600);
+  }).catch(function () {
+    if (btn) { btn.disabled = false; }
+    toast('저장에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    render();
+  });
+}
+
+function nowText() {
+  var d = new Date();
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+}
+
+function downloadExpenseXlsx() {
+  if (typeof XLSX === 'undefined') { toast('엑셀 기능을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'); return; }
+  var exps = ((state.data && state.data.expenses) || []).slice();
+  if (!exps.length) { toast('내려받을 지출결의서가 없습니다.'); return; }
+  exps.sort(function (a, b) {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return a.row - b.row;
+  });
+  var bank = document.getElementById('expBank').value;
+  var aoa = [EXP_XLSX_HEADER.slice()];
+  for (var i = 0; i < exps.length; i++) {
+    var e = exps[i];
+    var transfer = e.payType !== '교회 체크카드';
+    aoa.push([
+      e.date,
+      (e.id && /^[0-9]+$/.test(String(e.id))) ? Number(e.id) : (e.id || ''),
+      e.name,
+      bank,
+      e.item,
+      '', '', '',
+      Number(e.amount || 0),
+      transfer ? (e.holder || '') : '',
+      e.memo || '',
+      ''
+    ]);
+  }
+  var ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [
+    { wch: 11 }, { wch: 9 }, { wch: 10 }, { wch: 12 }, { wch: 16 }, { wch: 8 }, { wch: 8 }, { wch: 8 },
+    { wch: 11 }, { wch: 10 }, { wch: 24 }, { wch: 5 }
+  ];
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+  var name = '지출결의서_디모데업로드_' + todayStr() + '.xlsx';
+  XLSX.writeFile(wb, name);
+  toast(exps.length + '건 · ' + name);
 }
 
 /* 시작 */
