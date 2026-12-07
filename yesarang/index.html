@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="예사랑교회">
 <meta property="og:type" content="website">
-<meta property="og:title" content="예사랑교회 | 성도 정보 및 기부금 영수증 신청">
-<meta property="og:description" content="교적부 정리 및 연말정산 기부금 영수증 발급을 위한 온라인 신청서입니다.">
-<title>예사랑교회 성도 정보 및 기부금 영수증 신청</title>
+<meta property="og:title" content="예사랑교회 | 성도님 정보 등록·수정">
+<meta property="og:description" content="교적 정리 및 연말정산 영수증 안내">
+<title>예사랑교회 성도님 정보 등록·수정</title>
 <style>
   :root {
     --bg: #F4F7FC;
@@ -153,6 +153,34 @@
   }
   input::placeholder {
     color: #98A2B3;
+  }
+  select {
+    width: 100%;
+    height: 48px;
+    padding: 0 40px 0 14px;
+    font-size: 16px;
+    font-family: inherit;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23526075' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    color: var(--text);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.15s;
+  }
+  select:focus {
+    border-color: var(--primary);
+  }
+  select.unset {
+    color: #98A2B3;
+  }
+  select option,
+  select optgroup {
+    color: var(--text);
   }
   .hint {
     margin-top: 5px;
@@ -545,8 +573,8 @@
 <div class="wrap">
   <div class="header">
     <span class="badge">예사랑교회</span>
-    <h1>성도 정보 및 기부금 영수증 신청</h1>
-    <p class="subtitle">교적부 정리와 연말정산 기부금 영수증 발급을 위해 성도님 정보를 확인합니다.</p>
+    <h1>성도님 정보 등록·수정</h1>
+    <p class="subtitle">교적 정리 및 연말정산 영수증 안내</p>
   </div>
 
   <!-- ============ 1단계: 기존 교적 확인 ============ -->
@@ -645,6 +673,17 @@
       <div class="field">
         <label class="lbl" for="birth">생년월일 6자리 <span class="req">*</span></label>
         <input type="tel" id="birth" inputmode="numeric" placeholder="예: 800101 (동명이인 구분용)" maxlength="6" oninput="onlyDigits(this)" required>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="zone">구역</label>
+        <select id="zone" aria-label="구역 선택" onchange="paintSelect(this)"></select>
+        <div class="hint" id="zoneHint">비어 있으면 목록을 눌러 골라 주세요. (예: 5구역, 청년부)</div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="duty">직분</label>
+        <select id="duty" aria-label="직분 선택" onchange="paintSelect(this)"></select>
       </div>
 
       <div class="field">
@@ -769,6 +808,75 @@ function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/* ---------------- 구역·직분 선택 목록 ---------------- */
+// 실제 기존교적부에 쓰이고 있는 값을 기준으로 만들었습니다.
+var ZONE_GROUPS = [
+  ['장년 구역', ['1구역', '2구역', '3구역', '4구역', '5구역', '새신자']],
+  ['청년·교회학교', ['청년부', '중고등부', '아동부', '영유아유치']],
+  ['그 외', ['미배정']]
+];
+var DUTY_GROUPS = [
+  ['기본 직분', ['성도', '집사', '안수집사', '권사', '장로', '전도사', '강도사', '목사']],
+  ['세부·은퇴 직분', ['서리집사', '시무권사', '은퇴권사', '시무장로', '은퇴장로', '원로장로', '원로목사']],
+  ['그 외', ['해당 없음']]
+];
+function listHas(groups, value) {
+  for (var i = 0; i < groups.length; i++) {
+    if (groups[i][1].indexOf(value) >= 0) return true;
+  }
+  return false;
+}
+function optionsHtml(groups, placeholder, value) {
+  var h = '<option value="">' + esc(placeholder) + '</option>';
+  for (var i = 0; i < groups.length; i++) {
+    h += '<optgroup label="' + esc(groups[i][0]) + '">';
+    for (var j = 0; j < groups[i][1].length; j++) {
+      var v = groups[i][1][j];
+      h += '<option value="' + esc(v) + '"' + (v === value ? ' selected' : '') + '>' + esc(v) + '</option>';
+    }
+    h += '</optgroup>';
+  }
+  return h;
+}
+function fillSelect(id, groups, placeholder, value) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = optionsHtml(groups, placeholder, value || '');
+  // 교적에 목록에 없는 값이 들어 있으면 그 값을 그대로 하나 더 넣어 선택되게 합니다.
+  if (value && !listHas(groups, value)) {
+    var o = document.createElement('option');
+    o.value = value;
+    o.textContent = value;
+    o.selected = true;
+    el.appendChild(o);
+  }
+  paintSelect(el);
+}
+function paintSelect(el) {
+  if (!el) return;
+  if (el.value) el.classList.remove('unset');
+  else el.classList.add('unset');
+}
+function zoneOf(m) {
+  if (!m) return '';
+  return m.zoneLabel || m.churchSchool || m.youth || m.zone || '';
+}
+function dutyOf(m) {
+  if (!m) return '';
+  if (m.dutyLabel) return m.dutyLabel;
+  var parts = [];
+  if (m.duty1) parts.push(m.duty1);
+  if (m.duty2 && m.duty2 !== m.duty1) parts.push(m.duty2);
+  return parts.join(' · ');
+}
+// 드롭다운에서 미리 선택해 둘 값 (더 자세한 직분2 를 우선)
+function dutyChoice(m) {
+  if (!m) return '';
+  if (m.duty2 && listHas(DUTY_GROUPS, m.duty2)) return m.duty2;
+  if (m.duty1 && listHas(DUTY_GROUPS, m.duty1)) return m.duty1;
+  return m.duty2 || m.duty1 || '';
 }
 
 /* ---------------- 주소 검색 ---------------- */
@@ -903,29 +1011,39 @@ function doLookup() {
 
 function renderResult(res) {
   var m = res.member;
+  var zoneVal = zoneOf(m);
+  var dutyVal = dutyOf(m);
   state.member = m;
   state.lastFamily = res.family || [];
   state.original = {
     '이름': m.name || '',
     '생년월일': m.birth || '',
     '휴대전화': m.phone || '',
-    '지번주소': m.address || ''
+    '지번주소': m.address || '',
+    '구역': zoneVal,
+    '직분': dutyVal
   };
 
   document.getElementById('rsName').textContent = m.name || '';
   var chips = [];
-  if (m.division) chips.push(m.division === '장년' ? (m.detail || '장년') : (m.division + (m.detail ? ' · ' + m.detail : '')));
-  if (m.duty1) chips.push(m.duty1);
-  else if (m.duty2) chips.push(m.duty2);
-  document.getElementById('rsChip').textContent = chips.join(' · ');
+  if (zoneVal) chips.push(zoneVal);
+  if (dutyVal) chips.push(dutyVal);
+  var chipEl = document.getElementById('rsChip');
+  if (chips.length) {
+    chipEl.style.display = 'inline-block';
+    chipEl.textContent = chips.join(' · ');
+  } else {
+    chipEl.style.display = 'none';
+    chipEl.textContent = '';
+  }
 
   var rows = [
     ['생년월일', m.birth || ''],
     ['휴대전화', m.phone || ''],
+    ['구역', zoneVal || '미입력'],
+    ['직분', dutyVal || '미입력'],
     ['주소', m.address || ''],
-    ['세대주', (m.head || '') + (m.relation ? ' (' + m.relation + ')' : '')],
-    ['직분', [m.duty1, m.duty2].filter(Boolean).join(' · ')],
-    ['구역·부서', [m.zone, m.churchSchool, m.group].filter(Boolean).join(' · ')]
+    ['세대주', (m.head || '') + (m.relation ? ' (' + m.relation + ')' : '')]
   ];
   var html = '';
   for (var i = 0; i < rows.length; i++) {
@@ -935,12 +1053,26 @@ function renderResult(res) {
   document.getElementById('rsInfo').innerHTML = html;
 
   var famWrap = document.getElementById('rsFamilyBox');
-  if (res.family && res.family.length) {
+  var fam = (res.familyMembers && res.familyMembers.length)
+    ? res.familyMembers
+    : (res.family || []).map(function (n) { return { name: n }; });
+  if (fam.length) {
+    var fh = '';
+    for (var fi = 0; fi < fam.length; fi++) {
+      var fm = fam[fi] || {};
+      var extra = [];
+      if (fm.relation) extra.push(fm.relation);
+      if (fm.zoneLabel) extra.push(fm.zoneLabel);
+      if (fm.dutyLabel) extra.push(fm.dutyLabel);
+      fh += '<div>' + esc(fm.name || '') +
+        (extra.length ? ' <span style="color:var(--muted);font-weight:500;">(' + esc(extra.join(' · ')) + ')</span>' : '') +
+        '</div>';
+    }
     famWrap.style.display = 'block';
-    document.getElementById('rsFamily').textContent = res.family.join(', ');
+    document.getElementById('rsFamily').innerHTML = fh;
   } else {
     famWrap.style.display = 'none';
-    document.getElementById('rsFamily').textContent = '';
+    document.getElementById('rsFamily').innerHTML = '';
   }
 
   document.getElementById('lookupCard').style.display = 'none';
@@ -974,6 +1106,8 @@ function resetAll() {
   document.getElementById('addrCurrent').style.display = 'none';
   document.getElementById('formModeChip').style.display = 'none';
   document.getElementById('addrHint').style.display = 'none';
+  fillSelect('zone', ZONE_GROUPS, '선택해 주세요', '');
+  fillSelect('duty', DUTY_GROUPS, '선택해 주세요', '');
   state = { mode: null, member: null, original: null, lastFamily: [] };
   hideMsg('lookupMsg');
   hideMsg('confirmMsg');
@@ -994,6 +1128,8 @@ function startEdit() {
   document.getElementById('name').value = m.name || '';
   document.getElementById('phone').value = m.phone || '';
   document.getElementById('birth').value = (m.birth || '').replace(/[^0-9]/g, '').slice(2, 8);
+  fillSelect('zone', ZONE_GROUPS, '선택해 주세요', zoneOf(m));
+  fillSelect('duty', DUTY_GROUPS, '선택해 주세요', dutyChoice(m));
   document.getElementById('addr1').value = m.address || '';
   document.getElementById('addr2').value = '';
   document.getElementById('addrHint').style.display = m.address ? 'block' : 'none';
@@ -1034,6 +1170,8 @@ function startNew() {
   document.getElementById('phone').value = '';
   var key = document.getElementById('lkKey').value.replace(/[^0-9]/g, '');
   document.getElementById('birth').value = key.length === 6 ? key : '';
+  fillSelect('zone', ZONE_GROUPS, '선택해 주세요', '');
+  fillSelect('duty', DUTY_GROUPS, '선택해 주세요', '');
   document.getElementById('addr1').value = '';
   document.getElementById('addr2').value = '';
   document.getElementById('addrHint').style.display = 'none';
@@ -1076,6 +1214,10 @@ function addDirFamily() {
     '<div class="fam-grid" style="margin-bottom:0;">' +
     '<input type="tel" class="df-birth" inputmode="numeric" placeholder="생년월일 6자리" maxlength="6" oninput="onlyDigits(this)">' +
     '<input type="tel" class="df-phone" inputmode="numeric" placeholder="연락처 (선택)" maxlength="13" oninput="fmtPhone(this)">' +
+    '</div>' +
+    '<div class="fam-grid" style="margin-top:8px;margin-bottom:0;">' +
+    '<select class="df-zone unset" aria-label="가족 구역" onchange="paintSelect(this)">' + optionsHtml(ZONE_GROUPS, '구역 (선택)', '') + '</select>' +
+    '<select class="df-duty unset" aria-label="가족 직분" onchange="paintSelect(this)">' + optionsHtml(DUTY_GROUPS, '직분 (선택)', '') + '</select>' +
     '</div>' +
     '<label class="check-box" style="background:#FFF;margin-top:8px;padding:10px 12px;font-size:13.5px;">' +
     '<input type="checkbox" class="df-receipt" onchange="toggleFamReceipt(this)">' +
@@ -1275,6 +1417,8 @@ function submitConfirm() {
     phone: m.phone || '',
     birth: m.birth || '',
     address: m.address || '',
+    zone: zoneOf(m),
+    duty: dutyOf(m),
     relation: m.relation || '',
     original: state.original,
     dirFamily: [],
@@ -1304,6 +1448,8 @@ function handleSubmit(e) {
   var birth = document.getElementById('birth').value.trim();
   var addr1 = document.getElementById('addr1').value.trim();
   var addr2 = document.getElementById('addr2').value.trim();
+  var zoneVal = document.getElementById('zone').value;
+  var dutyVal = document.getElementById('duty').value;
 
   if (!name || !phone || birth.length !== 6 || !addr1) {
     alert('성명, 휴대폰 번호, 생년월일 6자리, 집주소를 모두 입력해 주세요.');
@@ -1323,10 +1469,12 @@ function handleSubmit(e) {
       var fr = dfItems[i].querySelector('.df-rel').value.trim();
       var fb = dfItems[i].querySelector('.df-birth').value.trim();
       var fp = dfItems[i].querySelector('.df-phone').value.trim();
+      var fz = dfItems[i].querySelector('.df-zone').value;
+      var fd = dfItems[i].querySelector('.df-duty').value;
       var fRec = dfItems[i].querySelector('.df-receipt').checked;
       var f1 = dfItems[i].querySelector('.df-rrn1').value.trim();
       var f2 = dfItems[i].querySelector('.df-rrn2').value.trim();
-      if (fn || fr || fb || fp || fRec || f1 || f2) {
+      if (fn || fr || fb || fp || fRec || f1 || f2 || fz || fd) {
         if (!fn) {
           alert('교적부에 추가하신 가족의 성명을 입력해 주세요.');
           return false;
@@ -1339,7 +1487,7 @@ function handleSubmit(e) {
           famReceipt = true;
         }
         dirFamily.push({
-          name: fn, rel: fr, birth: fb, phone: fp,
+          name: fn, rel: fr, birth: fb, phone: fp, zone: fz, duty: fd,
           needReceipt: fRec, rrn: fRec ? f1 + '-' + f2 : ''
         });
       }
@@ -1376,6 +1524,8 @@ function handleSubmit(e) {
     phone: phone,
     birth: birth,
     address: addr1 + (addr2 ? ' ' + addr2 : ''),
+    zone: zoneVal,
+    duty: dutyVal,
     relation: state.member ? (state.member.relation || '') : '',
     dirFamily: dirFamily,
     needReceipt: needReceipt,
@@ -1395,6 +1545,10 @@ function handleSubmit(e) {
   });
   return false;
 }
+
+/* ---------------- 처음 화면 준비 ---------------- */
+fillSelect('zone', ZONE_GROUPS, '선택해 주세요', '');
+fillSelect('duty', DUTY_GROUPS, '선택해 주세요', '');
 </script>
 </body>
 </html>
