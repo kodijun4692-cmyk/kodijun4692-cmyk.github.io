@@ -597,8 +597,9 @@
 
     <button type="button" class="btn-primary-lg" id="lookupBtn" onclick="doLookup()">내 정보 조회</button>
 
-    <div class="or-line"><span>교적에 처음 등록하시나요?</span></div>
+    <div class="or-line"><span>새로 오셨거나 조회가 안 되시나요?</span></div>
     <button type="button" class="btn-outline-lg" style="margin-top:0;" onclick="startNew()">신규 등록(처음 입력)하기</button>
+    <div class="hint" style="text-align:center; margin-top:8px;">기존 성도님 중에 등록이 안 되시는 분들은 신규로 입력해 주시면 확인하도록 하겠습니다.</div>
   </div>
 
   <!-- ============ 1단계 결과: 등록 정보 확인 ============ -->
@@ -997,7 +998,7 @@ function doLookup() {
         return;
       }
       if (res && res.ok && res.found === false) {
-        showMsg('lookupMsg', '<strong>등록된 교적을 찾지 못했습니다.</strong><br>생년월일이나 휴대폰 번호를 다시 확인해 주세요. 교적에 처음 등록하시는 경우 아래 [신규 등록(처음 입력)하기]를 눌러 주세요.');
+        showMsg('lookupMsg', '<strong>일치하는 교적 정보를 찾지 못했습니다.</strong><br>생년월일이나 휴대폰 번호를 다시 확인해 주세요. 기존 성도님 중에 등록이 안 되시는 분들은 아래 [신규 등록(처음 입력)하기]로 입력해 주시면 확인하도록 하겠습니다.');
         return;
       }
       showMsg('lookupMsg', '조회 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.');
