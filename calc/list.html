@@ -158,26 +158,24 @@
     font-family:inherit;
   }
 
-  /* ---------- 담당 팀 ---------- */
-  .card .own{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 9px}
-  .card .own .lbl{font-size:12.5px;font-weight:700;color:#8794A1;letter-spacing:-.01em;margin-right:1px}
-  .card .own .unset{font-size:12.5px;font-weight:700;color:#9AA5B1;letter-spacing:-.01em}
-  .card .own .other{font-size:12.5px;font-weight:700;color:#8A5B00;background:#FFF6E6;border:1px solid #F5DFAF;border-radius:999px;padding:3px 9px}
-  .tchip{
-    display:inline-flex;align-items:center;justify-content:center;
-    min-height:38px;padding:7px 13px;border-radius:999px;
-    border:1.5px solid var(--line);background:var(--white);color:#41597A;
-    font:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;
+  /* ---------- 담당 팀 (드롭다운) ---------- */
+  .card .own{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .card .own .lbl{flex:0 0 auto;font-size:12.5px;font-weight:700;color:#8794A1;letter-spacing:-.01em}
+  .ownsel{
+    flex:1 1 auto;min-width:0;min-height:44px;
+    -webkit-appearance:none;appearance:none;
+    padding:10px 38px 10px 13px;border:1.5px solid var(--line);border-radius:12px;
+    background-color:var(--white);
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%2341597A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px;
+    font:inherit;font-size:15px;font-weight:700;color:var(--navy);letter-spacing:-.01em;
+    text-overflow:ellipsis;cursor:pointer;
   }
-  .tchip:active{transform:translateY(1px)}
-  .tchip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-  .tchip:disabled{cursor:default;opacity:.55}
-  .clear-own{
-    display:inline-flex;align-items:center;justify-content:center;gap:4px;
-    min-height:38px;padding:7px 9px;border-radius:999px;border:1.5px solid transparent;
-    background:transparent;color:#8794A1;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
-  }
-  .clear-own svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round}
+  .ownsel:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.14)}
+  .ownsel:active{transform:translateY(1px)}
+  .ownsel.unset{color:#8794A1;font-weight:600;background-color:#FAFBFD}
+  .ownsel.legacy{color:#8A5B00;border-color:#F5DFAF;background-color:#FFF6E6}
+  .ownsel:disabled{cursor:default;opacity:.6}
 
   /* ---------- filters ---------- */
   .filters{margin:12px 0 0;padding:0 2px;display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;
@@ -267,7 +265,7 @@
     </div>
 
     <div id="filters" class="filters" hidden role="group" aria-label="담당 필터"></div>
-    <p class="hint-line" id="ownerHint">담당 팀은 목록에서 지정하면 구글 시트 I열에 저장됩니다.</p>
+    <p class="hint-line" id="ownerHint">담당은 카드의 드롭다운에서 고르면 구글 시트 I열에 바로 저장됩니다.</p>
 
     <div id="list" class="list" hidden></div>
 
@@ -328,7 +326,7 @@
   var filterEmpty = document.getElementById('filterEmpty');
   var toast = document.getElementById('toast');
 
-  var TEAMS = ['1팀', '온라인 팀'];
+  var TEAMS = ['1팀 본부장님', '2팀 이동우실장님', '3팀 양성욱실장님'];
   var OWN_ALL = '__all';
   var OWN_NONE = '__none';
   var ownerFilter = OWN_ALL;   // 지금 고른 담당 필터
@@ -409,7 +407,7 @@
     toastShow.t = setTimeout(function () { toast.classList.remove('show'); }, 2000);
   }
 
-  // 시트 I열 값(담당 팀). 정해진 두 팀이 아니면 그 값을 그대로 살려 두고 화면에 알린다.
+  // 시트 I열 값(담당). 정해진 세 팀이 아니면 그 값을 그대로 살려 드롭다운에 '(기존)'으로 보여 준다.
   function ownerOf(it) {
     return String(it.owner == null ? '' : it.owner).replace(/\s+/g, ' ').trim();
   }
@@ -417,24 +415,22 @@
     return TEAMS.indexOf(v) >= 0;
   }
 
+  // 담당 드롭다운. 미배정 + 세 팀, 지금 값이 옛 팀이면 '(기존)' 항목을 맨 위에 둔다.
   function ownerHtml(it) {
     var ow = ownerOf(it);
-    var no = esc(it.no);
-    var html = '<div class="own"><span class="lbl">담당</span>';
-    if (!ow) {
-      html += '<span class="unset">미배정</span>';
-    } else if (!isTeam(ow)) {
-      html += '<span class="other" title="시트에 적힌 담당 값">' + esc(ow) + '</span>';
+    var legacy = !!ow && !isTeam(ow);
+    var cls = 'ownsel' + (ow ? (legacy ? ' legacy' : '') : ' unset');
+    var html = '<label class="own"><span class="lbl">담당</span>' +
+      '<select class="' + cls + '" data-no="' + esc(it.no) + '" aria-label="담당 배정">';
+    if (legacy) {
+      html += '<option value="' + esc(ow) + '" disabled selected>' + esc(ow) + ' (기존)</option>';
     }
+    html += '<option value=""' + (ow ? '' : ' selected') + '>미배정</option>';
     for (var i = 0; i < TEAMS.length; i++) {
-      html += '<button type="button" class="tchip" data-no="' + no + '" data-owner="' + esc(TEAMS[i]) + '" ' +
-        'aria-pressed="' + (ow === TEAMS[i] ? 'true' : 'false') + '">' + esc(TEAMS[i]) + '</button>';
+      html += '<option value="' + esc(TEAMS[i]) + '"' + (ow === TEAMS[i] ? ' selected' : '') + '>' +
+        esc(TEAMS[i]) + '</option>';
     }
-    if (ow) {
-      html += '<button type="button" class="clear-own" data-no="' + no + '" data-owner="" aria-label="담당 해제">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>해제</button>';
-    }
-    return html + '</div>';
+    return html + '</select></label>';
   }
 
   function cardHtml(it) {
@@ -474,7 +470,17 @@
       esc(label) + '<span class="n">' + count + '</span></button>';
   }
 
-  // 담당 필터는 두 팀이 정해져 있으므로 '전체 / 미배정 / 1팀 / 온라인 팀' 네 칸 고정.
+  // 담당 필터는 세 팀이 정해져 있으므로 '전체 / 미배정 / 세 팀' 고정,
+  // 시트에 옛 팀 이름이 남아 있으면 그 값을 따로 한 칸 더 둔다.
+  function legacyOwners() {
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var ow = ownerOf(items[i]);
+      if (ow && !isTeam(ow) && out.indexOf(ow) < 0) out.push(ow);
+    }
+    return out;
+  }
+
   function buildFilters() {
     var none = 0;
     var cnt = {};
@@ -491,6 +497,12 @@
     }
     var html = chipHtml(OWN_ALL, '전체', items.length, ownerFilter === OWN_ALL) +
       chipHtml(OWN_NONE, '미배정', none, ownerFilter === OWN_NONE);
+    var olds = legacyOwners();
+    for (var o = 0; o < olds.length; o++) {
+      var n = 0;
+      for (var j = 0; j < items.length; j++) if (ownerOf(items[j]) === olds[o]) n++;
+      html += chipHtml(olds[o], olds[o] + ' (기존)', n, ownerFilter === olds[o]);
+    }
     for (var k = 0; k < TEAMS.length; k++) {
       html += chipHtml(TEAMS[k], TEAMS[k], cnt[TEAMS[k]], ownerFilter === TEAMS[k]);
     }
@@ -595,10 +607,9 @@
     return null;
   }
 
-  function lockCard(ownEl, on) {
-    if (!ownEl) return;
-    var btns = ownEl.querySelectorAll('button');
-    for (var i = 0; i < btns.length; i++) btns[i].disabled = !!on;
+  function lockOwn(el, on) {
+    if (!el) return;
+    el.disabled = !!on;
   }
 
   // 응답을 못 읽었을 때(네트워크·차단) 시트에 빋혔는지 목록을 다시 읽어 확인한다.
@@ -617,23 +628,26 @@
       });
   }
 
-  function assign(it, team, btn) {
-    if (saving) return;
-    if (!it.no) { toastShow('접수번호가 없어 팀을 지정할 수 없습니다.'); return; }
+  function assign(it, team, sel) {
     var prev = ownerOf(it);
-    if (prev === team) return;   // 이미 그 팀
+    if (saving) { if (sel) sel.value = prev; return; }
+    if (!it.no) {
+      toastShow('접수번호가 없어 담당을 지정할 수 없습니다.');
+      if (sel) sel.value = prev;
+      return;
+    }
+    if (prev === team) return;   // 이미 그 담당
     saving = true;
-    var ownEl = btn && btn.closest ? btn.closest('.own') : null;
-    lockCard(ownEl, true);
+    lockOwn(sel, true);
 
     var payload = JSON.stringify({ action: 'assign', k: storeGet(), no: it.no, owner: team });
 
     function done(ok) {
       saving = false;
-      lockCard(ownEl, false);
+      lockOwn(sel, false);
       if (!ok) {
-        toastShow('저장하지 못했습니다. 잠시 후 다시 눌러 주세요.');
-        paint();
+        toastShow('저장하지 못했습니다. 잠시 후 다시 골라 주세요.');
+        paint();                 // 실패하면 골랐던 값을 지우고 시트 값으로 되돌린다
         buildFilters();
         return;
       }
@@ -705,12 +719,12 @@
     paint();
   });
 
-  listEl.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('button[data-owner]') : null;
-    if (!btn) return;
-    var it = findItem(btn.getAttribute('data-no'));
+  listEl.addEventListener('change', function (e) {
+    var sel = e.target && e.target.closest ? e.target.closest('select[data-no]') : null;
+    if (!sel) return;
+    var it = findItem(sel.getAttribute('data-no'));
     if (!it) return;
-    assign(it, btn.getAttribute('data-owner') || '', btn);
+    assign(it, sel.value || '', sel);
   });
 
   document.getElementById('changeKey').addEventListener('click', function (e) {
