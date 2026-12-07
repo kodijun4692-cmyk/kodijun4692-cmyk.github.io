@@ -1041,15 +1041,15 @@ function doLookup() {
         return;
       }
       if (res && res.ok && res.found === false) {
-        var extra = '';
         var subCount = Number(res.submittedCount || 0);
         if (subCount > 0) {
           var subAt = formatSubmittedAt_(res.lastSubmittedAt);
-          extra = '<br><span style="display:inline-block;margin-top:8px;padding:8px 10px;background:#FFF7E3;border:1px solid #EFD7A2;border-radius:8px;color:#6B4E00;font-weight:600;">' +
-            '이미 ' + subCount + '차 접수가 완료되었습니다' + (subAt ? ' (' + esc(subAt) + ')' : '') +
-            '. 다시 제출하시면 <strong>' + (subCount + 1) + '차로 기록</strong>됩니다.</span>';
+          showMsg('lookupMsg', '<strong>이미 ' + subCount + '차 접수가 완료되었습니다.</strong>' +
+            (subAt ? ' (최근: ' + esc(subAt) + ')' : '') +
+            '<br>수정하실 내용이 있으면 아래 [신규 등록(처음 입력)하기]로 다시 제출해 주세요. <strong>' + (subCount + 1) + '차로 기록</strong>됩니다.', 'info');
+          return;
         }
-        showMsg('lookupMsg', '<strong>일치하는 교적 정보를 찾지 못했습니다.</strong><br>생년월일이나 휴대폰 번호를 다시 확인해 주세요. 기존 성도님 중에 등록이 안 되시는 분들은 아래 [신규 등록(처음 입력)하기]로 입력해 주시면 확인하도록 하겠습니다.' + extra);
+        showMsg('lookupMsg', '<strong>일치하는 교적 정보를 찾지 못했습니다.</strong><br>생년월일이나 휴대폰 번호를 다시 확인해 주세요. 기존 성도님 중에 등록이 안 되시는 분들은 아래 [신규 등록(처음 입력)하기]로 입력해 주시면 확인하도록 하겠습니다.');
         return;
       }
       showMsg('lookupMsg', '조회 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.');
