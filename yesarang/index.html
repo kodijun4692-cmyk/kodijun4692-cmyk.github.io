@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="예사랑교회">
+<meta property="og:type" content="website">
+<meta property="og:title" content="예사랑교회 | 성도 정보 및 기부금 영수증 신청">
+<meta property="og:description" content="교적부 정리 및 연말정산 기부금 영수증 발급을 위한 온라인 신청서입니다.">
+<title>예사랑교회 성도 정보 및 기부금 영수증 신청</title>
+<style>
+  :root {
+    --bg: #F6F5F0;
+    --card: #FFFFFF;
+    --primary: #2D5A43;
+    --primary-light: #EAF2ED;
+    --primary-border: #C4D9CD;
+    --text: #1E2421;
+    --muted: #5F6B64;
+    --line: #DDE2DF;
+    --danger: #C0392B;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    word-break: keep-all;
+    padding: 20px 16px 48px;
+  }
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .header {
+    text-align: center;
+    padding: 8px 4px 20px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  }
+  .sec-title {
+    margin: 0 0 16px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .field {
+    margin-bottom: 16px;
+  }
+  .field:last-child {
+    margin-bottom: 0;
+  }
+  label.lbl {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .req {
+    color: var(--danger);
+    margin-left: 2px;
+  }
+  input[type="text"],
+  input[type="tel"],
+  input[type="password"] {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    font-size: 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus {
+    border-color: var(--primary);
+  }
+  input::placeholder {
+    color: #9AA59E;
+  }
+  .hint {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .addr-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .addr-row input {
+    flex: 1;
+  }
+  .btn-sub {
+    height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .check-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #F9FAF9;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .check-box input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+  .opt-card {
+    background: var(--card);
+    border: 2px solid var(--primary-border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .opt-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--primary);
+  }
+  .opt-toggle input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+  .opt-desc {
+    margin: 6px 0 0 34px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .opt-body {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+  }
+  .opt-body.open {
+    display: block;
+  }
+  .notice {
+    background: var(--primary-light);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: #214533;
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+  .rrn-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rrn-row input {
+    text-align: center;
+    letter-spacing: 0.06em;
+  }
+  .rrn-dash {
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .btn-eye {
+    height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    background: #F4F5F4;
+    color: var(--muted);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-submit {
+    width: 100%;
+    height: 54px;
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(45, 90, 67, 0.22);
+  }
+  .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .fam-wrap {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+  .fam-list {
+    display: none;
+    margin-top: 12px;
+  }
+  .fam-list.open {
+    display: block;
+  }
+  .fam-item {
+    background: #F9FAF9;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .fam-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .btn-del {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .fam-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .btn-add-fam {
+    width: 100%;
+    height: 44px;
+    background: #FFFFFF;
+    border: 1.5px dashed var(--primary);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 14px;
+  }
+  .done-box {
+    display: none;
+    text-align: center;
+    padding: 36px 20px;
+  }
+  .done-icon {
+    width: 56px;
+    height: 56px;
+    line-height: 56px;
+    margin: 0 auto 14px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <span class="badge">예사랑교회</span>
+    <h1>성도 정보 및 기부금 영수증 신청</h1>
+    <p class="subtitle">교적부 정리와 연말정산 기부금 영수증 발급을 위해 성도님 정보를 확인합니다.</p>
+  </div>
+
+  <form id="churchForm" onsubmit="return handleSubmit(event)">
+    <div class="card">
+      <div class="sec-title">1. 기본 정보 (교적 확인용)</div>
+
+      <div class="field">
+        <label class="lbl" for="name">성명 <span class="req">*</span></label>
+        <input type="text" id="name" placeholder="예: 홍길동" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="phone">휴대폰 번호 <span class="req">*</span></label>
+        <input type="tel" id="phone" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" oninput="fmtPhone(this)" required>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="birth">생년월일 6자리 <span class="req">*</span></label>
+        <input type="tel" id="birth" inputmode="numeric" placeholder="예: 710907 (동명이인 구분용)" maxlength="6" oninput="onlyDigits(this)" required>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="addr1">집주소 <span class="req">*</span></label>
+        <div class="addr-row">
+          <input type="text" id="addr1" placeholder="주소 검색을 눌러 주세요" readonly onclick="openPostcode()" required>
+          <button type="button" class="btn-sub" onclick="openPostcode()">주소 검색</button>
+        </div>
+        <div id="postcodeLayer" style="display:none;position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px;height:360px;">
+          <button type="button" onclick="closePostcode()" style="position:absolute;right:8px;top:6px;z-index:2;background:#fff;border:1px solid #ccc;border-radius:6px;padding:2px 8px;font-size:13px;cursor:pointer;">닫기</button>
+        </div>
+        <input type="text" id="addr2" placeholder="상세주소 (동·호수 입력)">
+      </div>
+
+      <div class="field">
+        <label class="check-box">
+          <input type="checkbox" id="agreeBasic">
+          <span><strong>[필수]</strong> 교회 교적부 정리 및 연락 안내 목적의 개인정보 수집·이용에 동의합니다.</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="opt-card">
+      <label class="opt-toggle">
+        <input type="checkbox" id="needReceipt" onchange="toggleReceipt()">
+        <span>연말정산 기부금 영수증도 신청 (선택)</span>
+      </label>
+      <p class="opt-desc">체크하시면 주민등록번호 입력 칸이 열립니다. 필요하신 분만 체크해 주세요.</p>
+
+      <div class="opt-body" id="receiptBody">
+        <div class="notice">
+          소득세법 제160조의3에 따라 <strong>기부금 영수증 발급 및 국세청 연말정산 간소화 등록</strong> 목적 외에는 사용하지 않으며 안전하게 보관·관리됩니다.
+          <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #B5CEBF;font-weight:700;color:#1B3D2C;">※ 기부금 영수증을 원하시는 성도님은 헌금 시 성함을 꼭 기재해 주시고, 같이 사는 가족은 연말정산 기부금 영수증 발급이 가능합니다. 기부금 대상자가 불분명한 경우는 다시 확인 요청드리겠습니다.</div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">주민등록번호 <span class="req">*</span></label>
+          <div class="rrn-row">
+            <input type="tel" id="rrn1" inputmode="numeric" placeholder="앞 6자리" maxlength="6" oninput="onlyDigits(this)">
+            <span class="rrn-dash">-</span>
+            <input type="password" id="rrn2" inputmode="numeric" placeholder="뒤 7자리" maxlength="7" oninput="onlyDigits(this)">
+            <button type="button" class="btn-eye" onclick="toggleRrn('rrn2')">보기</button>
+          </div>
+          <div class="hint">입력하신 번호는 안전하게 암호화되어 재정부 담당자에게만 전달됩니다.</div>
+        </div>
+
+        <div class="fam-wrap">
+          <label class="check-box" style="background:#FFF; border-color: var(--primary-border);">
+            <input type="checkbox" id="hasFamily" onchange="toggleFamily()">
+            <span><strong>같이 사는 가족 중</strong> 기부금 영수증 대상자가 더 있습니다 (선택)</span>
+          </label>
+          <div class="fam-list" id="famList">
+            <div id="famItems"></div>
+            <button type="button" class="btn-add-fam" onclick="addFamily()">+ 가족 1명 더 추가하기</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label class="check-box">
+            <input type="checkbox" id="agreeRrn">
+            <span><strong>[필수]</strong> 기부금 영수증 발급을 위한 고유식별정보(주민등록번호) 수집·이용에 동의합니다.</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit" id="submitBtn">신청서 제출하기</button>
+  </form>
+
+  <div class="card done-box" id="doneBox">
+    <div class="done-icon">✓</div>
+    <h2 style="margin:0 0 8px;font-size:20px;">신청이 접수되었습니다</h2>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:15px;">참여해 주셔서 감사합니다.<br>확인 후 예사랑교회 재정부에서 처리해 드리겠습니다.</p>
+    <button type="button" class="btn-sub" onclick="location.reload()">처음으로 돌아가기</button>
+  </div>
+
+  <div class="footer">
+    문의: 예사랑교회 재정부 · 서울 송파구 오금동
+  </div>
+</div>
+
+<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script>
+// 구글 시트 웹앱 연결 주소 (연동 후 여기에 주소를 입력합니다)
+var APPS_SCRIPT_URL = "";
+
+function onlyDigits(el) {
+  el.value = el.value.replace(/[^0-9]/g, '');
+}
+function fmtPhone(el) {
+  var v = el.value.replace(/[^0-9]/g, '');
+  if (v.length <= 3) el.value = v;
+  else if (v.length <= 7) el.value = v.slice(0,3) + '-' + v.slice(3);
+  else el.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7,11);
+}
+function openPostcode() {
+  var wrap = document.getElementById('postcodeLayer');
+  wrap.style.display = 'block';
+  new daum.Postcode({
+    oncomplete: function(data) {
+      var addr = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
+      if (data.buildingName) addr += ' (' + data.buildingName + ')';
+      document.getElementById('addr1').value = '(' + data.zonecode + ') ' + addr;
+      wrap.style.display = 'none';
+      document.getElementById('addr2').focus();
+    },
+    width: '100%',
+    height: '100%'
+  }).embed(wrap);
+}
+function closePostcode() {
+  document.getElementById('postcodeLayer').style.display = 'none';
+}
+function toggleReceipt() {
+  var cb = document.getElementById('needReceipt');
+  var body = document.getElementById('receiptBody');
+  if (cb.checked) body.classList.add('open');
+  else body.classList.remove('open');
+}
+function toggleRrn(id) {
+  var el = document.getElementById(id || 'rrn2');
+  el.type = (el.type === 'password') ? 'text' : 'password';
+}
+var famSeq = 0;
+function toggleFamily() {
+  var cb = document.getElementById('hasFamily');
+  var list = document.getElementById('famList');
+  if (cb.checked) {
+    list.classList.add('open');
+    if (document.getElementById('famItems').children.length === 0) addFamily();
+  } else {
+    list.classList.remove('open');
+  }
+}
+function addFamily() {
+  famSeq += 1;
+  var idx = famSeq;
+  var div = document.createElement('div');
+  div.className = 'fam-item';
+  div.id = 'fam_' + idx;
+  div.innerHTML =
+    '<div class="fam-head"><span>가족 정보</span>' +
+    (idx > 1 ? '<button type="button" class="btn-del" onclick="removeFamily(' + idx + ')">삭제</button>' : '') +
+    '</div>' +
+    '<div class="fam-grid">' +
+    '<input type="text" class="fam-name" placeholder="가족 성명">' +
+    '<input type="text" class="fam-rel" placeholder="관계 (예: 배우자)">' +
+    '</div>' +
+    '<div class="rrn-row">' +
+    '<input type="tel" class="fam-rrn1" inputmode="numeric" placeholder="앞 6자리" maxlength="6" oninput="onlyDigits(this)">' +
+    '<span class="rrn-dash">-</span>' +
+    '<input type="password" class="fam-rrn2" id="fam_rrn_' + idx + '" inputmode="numeric" placeholder="뒤 7자리" maxlength="7" oninput="onlyDigits(this)">' +
+    '<button type="button" class="btn-eye" onclick="toggleRrn(\'fam_rrn_' + idx + '\')">보기</button>' +
+    '</div>';
+  document.getElementById('famItems').appendChild(div);
+}
+function removeFamily(idx) {
+  var el = document.getElementById('fam_' + idx);
+  if (el) el.remove();
+}
+function handleSubmit(e) {
+  e.preventDefault();
+  var name = document.getElementById('name').value.trim();
+  var phone = document.getElementById('phone').value.trim();
+  var birth = document.getElementById('birth').value.trim();
+  var addr1 = document.getElementById('addr1').value.trim();
+  var addr2 = document.getElementById('addr2').value.trim();
+  if (!name || !phone || birth.length !== 6 || !addr1) {
+    alert('성명, 휴대폰 번호, 생년월일 6자리, 집주소를 모두 입력해 주세요.');
+    return false;
+  }
+  if (!document.getElementById('agreeBasic').checked) {
+    alert('기본 개인정보 수집·이용에 동의해 주세요.');
+    return false;
+  }
+  var needReceipt = document.getElementById('needReceipt').checked;
+  var rrn = '';
+  var family = [];
+  if (needReceipt) {
+    var r1 = document.getElementById('rrn1').value.trim();
+    var r2 = document.getElementById('rrn2').value.trim();
+    if (r1.length !== 6 || r2.length !== 7) {
+      alert('주민등록번호 13자리를 정확히 입력해 주세요.');
+      return false;
+    }
+    if (!document.getElementById('agreeRrn').checked) {
+      alert('기부금 영수증 발급을 위한 고유식별정보 동의에 체크해 주세요.');
+      return false;
+    }
+    rrn = r1 + '-' + r2;
+    if (document.getElementById('hasFamily').checked) {
+      var items = document.querySelectorAll('#famItems .fam-item');
+      for (var i = 0; i < items.length; i++) {
+        var fn = items[i].querySelector('.fam-name').value.trim();
+        var fr = items[i].querySelector('.fam-rel').value.trim();
+        var f1 = items[i].querySelector('.fam-rrn1').value.trim();
+        var f2 = items[i].querySelector('.fam-rrn2').value.trim();
+        if (fn || f1 || f2) {
+          if (!fn || f1.length !== 6 || f2.length !== 7) {
+            alert('추가하신 가족의 성명과 주민등록번호 13자리를 모두 입력해 주세요.');
+            return false;
+          }
+          family.push({ name: fn, rel: fr, rrn: f1 + '-' + f2 });
+        }
+      }
+    }
+  }
+  if (!APPS_SCRIPT_URL) {
+    alert('현재 시트 연동 준비 중입니다. (관리자 연결 후 실제 접수가 저장됩니다.)');
+    return false;
+  }
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = '제출 중...';
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: name,
+      phone: phone,
+      birth: birth,
+      address: addr1 + (addr2 ? ' ' + addr2 : ''),
+      needReceipt: needReceipt,
+      rrn: rrn,
+      family: family,
+      submittedAt: new Date().toISOString()
+    })
+  }).then(function() {
+    document.getElementById('churchForm').style.display = 'none';
+    document.getElementById('doneBox').style.display = 'block';
+    window.scrollTo(0, 0);
+  }).catch(function() {
+    alert('전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+    btn.disabled = false;
+    btn.textContent = '신청서 제출하기';
+  });
+  return false;
+}
+</script>
+</body>
+</html>
