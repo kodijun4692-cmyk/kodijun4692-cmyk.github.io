@@ -801,24 +801,31 @@ function apiGet(params) {
     }).join('&');
     var base = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf('?') >= 0 ? '&' : '?') + qs;
 
+    // 구글 스크립트는 첫 호출(콜드 스타트)에 20초 안팎 걸릴 때가 있어 넉넉히 기다립니다.
     var settled = false;
-    var timer = setTimeout(function () {
-      if (!settled) { settled = true; jsonpGet(base).then(resolve, reject); }
-    }, 7000);
+    function done(j) { if (settled) return; settled = true; resolve(j); }
+    function failed() { if (settled) return; settled = true; reject(new Error('network')); }
 
-    fetch(base, { method: 'GET', cache: 'no-store' })
+    var jsonpTried = false;
+    function tryJsonp() {
+      if (jsonpTried || settled) return;
+      jsonpTried = true;
+      jsonpGet(base).then(done, failed);
+    }
+
+    var timer = setTimeout(tryJsonp, 20000);
+    var ctrl = null;
+    try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+
+    fetch(base, { method: 'GET', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        if (settled) return;
-        settled = true;
         clearTimeout(timer);
-        resolve(j);
+        done(j);
       })
       .catch(function () {
-        if (settled) return;
-        settled = true;
         clearTimeout(timer);
-        jsonpGet(base).then(resolve, reject);
+        tryJsonp();
       });
   });
 }
@@ -830,7 +837,7 @@ function jsonpGet(base) {
     var cb = 'yesarangCb' + jsonpSeq + '_' + Date.now();
     var s = document.createElement('script');
     var finished = false;
-    var timer = setTimeout(function () { finish(); reject(new Error('timeout')); }, 12000);
+    var timer = setTimeout(function () { finish(); reject(new Error('timeout')); }, 25000);
 
     function finish() {
       clearTimeout(timer);
