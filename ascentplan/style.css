@@ -1,6 +1,6 @@
 @font-face{
   font-family:"Pretendard";
-  src:url("./assets/fonts/pretendard.woff2") format("woff2-variations");
+  src:url("./assets/fonts/pretendard.woff2") format("woff2");
   font-weight:45 920;
   font-style:normal;
   font-display:swap;
@@ -12,7 +12,7 @@
   --ink-2:#3A474D;
   --muted:#57646A;
   --faint:#6C7A80;
-  --line:#E1E8EC;
+  --line:#D9E3E8;
   --soft:#F6F9FA;
   --mist:#EDF3F5;
   --mist-2:#E2ECEF;
@@ -32,7 +32,7 @@ body{
   font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size:15px;
   line-height:1.72;
-  letter-spacing:-0.012em;
+  letter-spacing:-0.02em;
   word-break:keep-all;
   overflow-wrap:anywhere;
   line-break:strict;
