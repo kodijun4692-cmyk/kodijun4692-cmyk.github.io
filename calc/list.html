@@ -414,6 +414,10 @@
   function isTeam(v) {
     return TEAMS.indexOf(v) >= 0;
   }
+  // 필터 칩에는 '1팀'처럼 짧게 보여 준다. 실제 값(시트 I열·data-f)은 TEAMS 그대로 쓴다.
+  function teamShort(v) {
+    return String(v == null ? '' : v).split(' ')[0];
+  }
 
   // 담당 드롭다운. 미배정 + 세 팀, 지금 값이 옛 팀이면 '(기존)' 항목을 맨 위에 둔다.
   function ownerHtml(it) {
@@ -504,7 +508,7 @@
       html += chipHtml(olds[o], olds[o] + ' (기존)', n, ownerFilter === olds[o]);
     }
     for (var k = 0; k < TEAMS.length; k++) {
-      html += chipHtml(TEAMS[k], TEAMS[k], cnt[TEAMS[k]], ownerFilter === TEAMS[k]);
+      html += chipHtml(TEAMS[k], teamShort(TEAMS[k]), cnt[TEAMS[k]], ownerFilter === TEAMS[k]);
     }
     filtersEl.innerHTML = html;
     filtersEl.hidden = false;
