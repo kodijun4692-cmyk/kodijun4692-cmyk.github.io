@@ -1712,6 +1712,8 @@ function submitConfirm() {
   var mName = m.name || '';
   var mHead = m.head || '';
   var headIsOther = !!(mHead && mName && mHead.replace(/\s+/g, '') !== mName.replace(/\s+/g, ''));
+  // 교적에 세대주 정보가 없으면 확인만 한 접수에서 임의로 '본인'을 넣지 않습니다.
+  var headType = mHead ? (headIsOther ? 'other' : 'self') : 'unknown';
   var payload = {
     mode: '수정없음',
     memberId: m.id || '',
@@ -1721,10 +1723,10 @@ function submitConfirm() {
     address: m.address || '',
     zone: zoneOf(m),
     duty: dutyOf(m),
-    relation: headIsOther ? (m.relation || '') : '본인',
-    headType: headIsOther ? 'other' : 'self',
-    headName: headIsOther ? mHead : mName,
-    headRel: headIsOther ? (m.relation || '') : '본인',
+    relation: headType === 'other' ? (m.relation || '') : (headType === 'self' ? '본인' : (m.relation || '')),
+    headType: headType,
+    headName: headType === 'other' ? mHead : (headType === 'self' ? mName : ''),
+    headRel: headType === 'other' ? (m.relation || '') : (headType === 'self' ? '본인' : ''),
     original: state.original,
     dirFamily: [],
     needReceipt: needReceipt,
