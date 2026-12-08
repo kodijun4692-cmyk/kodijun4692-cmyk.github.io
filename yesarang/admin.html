@@ -1632,7 +1632,8 @@ function renderRecon() {
 
   if (!st.rows.length) {
     box.innerHTML = '<div class="qr-empty">이 날짜에 저장된 헌금이 없습니다. 스캔해서 넣으면 여기에 종류별로 모입니다.</div>';
-  } else {
+  } else if (!box.contains(document.activeElement)) {
+    // 실제 합계를 입력하는 중에는 줄을 다시 그리지 않습니다(커서가 날아가지 않게).
     var h = '';
     for (var i = 0; i < st.rows.length; i++) {
       var r = st.rows[i];
@@ -2304,6 +2305,17 @@ function downloadExpenseXlsx() {
   state.key = readKey();
   if (state.key) load(false);
   else showGate('');
+
+  // 재정부원 여러 명이 동시에 입력하므로, QR 탭을 열어 둔 동안 주기적으로 목록을 맞춥니다.
+  setInterval(function () {
+    if (state.tab !== 'offerings' || state.loading || saving) return;
+    if (document.visibilityState !== 'visible') return;
+    if (!state.key) return;
+    load(false);
+  }, 60000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && state.tab === 'offerings' && !saving && state.key) load(false);
+  });
 })();
 </script>
 </body>
