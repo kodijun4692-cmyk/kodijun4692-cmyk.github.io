@@ -129,6 +129,9 @@
     letter-spacing:-.01em;font-variant-numeric:tabular-nums;
   }
   .amt-wrap .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:800;color:var(--muted)}
+  .zero-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .zero-row button{min-height:48px;border:1.5px solid var(--blue);border-radius:12px;background:#fff;color:var(--blue);font:inherit;font-size:19px;font-weight:900;letter-spacing:2px;cursor:pointer}
+  .zero-row button:active{background:var(--blue-soft);transform:translateY(1px)}
 
   /* 결제 구분 */
   .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -318,6 +321,10 @@
         <div class="amt-wrap">
           <input type="tel" id="amount" inputmode="numeric" placeholder="0" oninput="fmtAmount(this)">
           <span class="unit">원</span>
+        </div>
+        <div class="zero-row">
+          <button type="button" onclick="appendZeros()" aria-label="0 세 개 붙이기">000</button>
+          <button type="button" onclick="backspaceAmount()" aria-label="한 자리 지우기">⌫ 한 자리</button>
         </div>
         <p class="up-note" id="amountNote" hidden>봉사부는 영수증 여러 장의 <b>합계 금액</b>을 적어 주세요.</p>
       </div>
@@ -721,6 +728,22 @@ function fmtAmount(el) {
 }
 function amountValue() {
   return Number(String(document.getElementById('amount').value || '').replace(/[^0-9]/g, '')) || 0;
+}
+/** 회계용 000 키 — 3,000원은 3 + 000 */
+function appendZeros() {
+  var el = document.getElementById('amount');
+  var v = String(el.value || '').replace(/[^0-9]/g, '');
+  if (!v) return;
+  v = (v + '000').slice(0, 12);
+  el.value = Number(v).toLocaleString('ko-KR');
+  updateSum();
+}
+/** 한 자리 지우기 — 폰 키보드 지우개가 없는 경우 대비 */
+function backspaceAmount() {
+  var el = document.getElementById('amount');
+  var v = String(el.value || '').replace(/[^0-9]/g, '').slice(0, -1);
+  el.value = v ? Number(v).toLocaleString('ko-KR') : '';
+  updateSum();
 }
 function updateSum() {
   document.getElementById('sumView').textContent = money(amountValue()) + '원';
