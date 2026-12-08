@@ -377,6 +377,40 @@
   .by-add{display:flex;gap:7px;margin:7px 0 0}
   .by-add input{flex:1;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font:inherit;font-size:16px;outline:none}
   .by-add button{flex:0 0 auto;min-height:46px;padding:0 16px;border:0;border-radius:11px;background:var(--blue);color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+
+  /* ---------- 새 접수 결재함 ---------- */
+  .tabs .tab.wide{grid-column:1 / -1}
+  .tab .n.hot{color:#B42318;font-weight:900}
+  .tab[aria-selected="true"] .n.hot{color:#FFD9D2}
+  .stamp .auto{color:#12894F;font-weight:800}
+  .ik-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px 15px;margin:12px 0 0}
+  .ik-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px}
+  .ik-head h3{margin:0;font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .ik-head .sub{font-size:12.5px;font-weight:800;color:var(--muted);text-align:right;line-height:1.4;font-variant-numeric:tabular-nums}
+  .ik-note{margin:9px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .ik-note b{color:#41597A}
+  .ik-alert{margin:11px 0 0;padding:11px 12px;border-radius:12px;background:#FFF8E7;border:1px solid #F2E2B6;color:#7A5200;font-size:13px;font-weight:700;line-height:1.55}
+  .ik-alert b{color:#5A3E00}
+  .ik-alert ol{margin:6px 0 0;padding-left:18px;font-weight:600}
+  .ik-alert li{margin:2px 0}
+  .ik-state{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#F2FBF5;border:1px solid #C6E7D2;font-size:12.5px;font-weight:800;color:#166B3A;font-variant-numeric:tabular-nums}
+  .ik-rows{border-top:1px solid var(--line);margin:8px 0 0}
+  .ik-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .ik-row:last-child{border-bottom:0}
+  .ik-row .n{font-weight:800;color:var(--navy);letter-spacing:-.01em}
+  .ik-row .r{font-size:12.5px;color:var(--muted);font-weight:700}
+  .ik-row .z{font-size:12px;color:var(--muted);margin-left:auto;text-align:right;line-height:1.4;font-variant-numeric:tabular-nums}
+  .ik-row .st{flex:0 0 auto;font-size:11px;font-weight:800;color:#166B3A;background:#E9F7EE;border:1px solid #C6E7D2;border-radius:999px;padding:1px 7px}
+  .ik-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+  .ik-done{width:100%;min-height:50px;border:0;border-radius:12px;background:#12894F;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(18,137,79,.2)}
+  .ik-done[disabled]{opacity:.6;cursor:default}
+  .ik-undo{flex:0 0 auto;min-height:44px;padding:0 14px;border:1.5px solid var(--line);background:#fff;color:#41597A;border-radius:11px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+  .ik-confirm{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#41597A;cursor:pointer;padding:5px 0;min-height:44px}
+  .ik-confirm input{width:21px;height:21px;accent-color:#12894F;flex:0 0 auto}
+  .ik-done-note{font-size:12px;font-weight:700;color:var(--muted)}
+  .ik-change{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#FFF6E6;border:1px solid #F5DFAF;color:#8A5B00;font-size:12.5px;font-weight:700;line-height:1.5}
+  .btn-recon-save{width:100%;min-height:50px;margin-top:8px;border:1.5px solid #C6E7D2;border-radius:13px;background:#F2FBF5;color:#166B3A;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+  .btn-recon-save[disabled]{opacity:.55;cursor:default}
 </style>
 </head>
 <body>
@@ -441,6 +475,9 @@
       <button type="button" class="tab" id="tabExpense" role="tab" aria-selected="false" onclick="setTab('expenses')">
         지출 결의서 <span class="n" id="tabNExpense">0</span>
       </button>
+      <button type="button" class="tab wide" id="tabIntake" role="tab" aria-selected="false" onclick="setTab('intake')">
+        새 접수 결재함 <span class="n" id="tabNIntake">0</span>
+      </button>
     </div>
 
     <div class="filters" id="filters"></div>
@@ -462,6 +499,26 @@
         </div>
         <button type="button" class="btn-xlsx-exp" id="expXlsxBtn" onclick="downloadExpenseXlsx()">디모데 지출 엑셀(.xlsx) 받기</button>
       </div>
+    </div>
+
+    <!-- ============ 새 접수 결재함 ============ -->
+    <div id="intakePane" hidden>
+      <div class="ik-card">
+        <div class="ik-head">
+          <h3>새 접수 결재함</h3>
+          <span class="sub" id="ikSub">—</span>
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="ikBy">처리자 (완료를 누르는 사람)</label>
+          <select id="ikBy" onchange="onIntakeByChange()"></select>
+          <input type="text" id="ikByManual" placeholder="이름 직접 입력" autocomplete="name" hidden onchange="saveIntakeBy()" onblur="saveIntakeBy()">
+        </div>
+        <p class="ik-note">이지은·박종미 님 중 <b>한 분만</b> <b>처리완료</b>를 누르면 그 접수가 완료로 넘어갑니다. 누가 언제 처리했는지가 함께 남아, 최미경 님이 나중에 확인할 수 있습니다.</p>
+        <div class="ik-alert" id="ikAlert" hidden></div>
+      </div>
+      <div class="filters" id="ikFilters"></div>
+      <div class="list" id="ikList"></div>
+      <div class="foot">15초마다 새 접수를 자동으로 확인합니다 · 다른 화면에서 눌러도 함께 반영됩니다</div>
     </div>
 
     <!-- ============ QR 헌금 스캔 ============ -->
@@ -609,6 +666,7 @@
           <button type="button" class="s" onclick="copyRecon()">결과 복사</button>
         </div>
         <button type="button" class="btn-xlsx" id="reconXlsxBtn" onclick="downloadReconXlsx()">대조 결과 엑셀(.xlsx) 받기</button>
+        <button type="button" class="btn-recon-save" id="reconSaveBtn" onclick="saveReconToSheet()">대조 결과를 시트(헌금대조)에 저장</button>
         <div class="note-inline" id="reconNote">스캔 합계는 저장된 헌금 기록의 합계입니다. 실제 계수한 금액을 적으면 차액이 바로 보입니다.</div>
       </div>
 
@@ -629,8 +687,12 @@ var KEY_STORE = 'yesarangAdminKey';
 var BY_STORE = 'yesarangOfferingBy';
 var BY_CUSTOM_STORE = 'yesarangOfferingByCustom';
 var BY_DEFAULTS = ['최미경', '박종미', '이지은', '남연우'];
-var state = { key: '', tab: 'members', filter: 'all', expFilter: 'all', data: null, loading: false, offerAll: false, adminUser: '', byTouched: false };
-var picked = null, saving = false, scanStream = null, scanRaf = 0;
+// 새 접수 결재함 — 처리자 기억, 자동 맞춤 주기
+var INTAKE_BY_STORE = 'yesarangIntakeBy';
+var INTAKE_BY_DEFAULT = ['이지은', '박종미', '최미경'];
+var AUTO_MS = 15000;
+var state = { key: '', tab: 'members', filter: 'all', expFilter: 'all', intakeFilter: 'wait', data: null, loading: false, offerAll: false, adminUser: '', byTouched: false };
+var picked = null, saving = false, scanStream = null, scanRaf = 0, intakeSaving = false;
 
 // 디모데 교회관리(2026년) 실제 수입 항목(헌금 종류) 16개 — 처음 기본값.
 // 이 목록은 화면(종류 관리)에서 고칠 수 있고, 고친 내용은 이 기기의 localStorage 에 저장됩니다.
@@ -826,7 +888,7 @@ function postJSON(payload) {
   });
 }
 
-function load(showSpin) {
+function load(showSpin, silent) {
   if (!state.key) { showGate(); return; }
   if (state.loading) return;
   state.loading = true;
@@ -846,17 +908,29 @@ function load(showSpin) {
           showGate('접속 키가 맞지 않습니다. 다시 확인해 주세요.');
           return;
         }
+        if (silent) { if (stamp) stamp.textContent = '연결이 잠시 끊겼습니다. 다시 시도합니다.'; return; }
         showError('목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
         return;
       }
+      var prevPend = state.data ? intakePendingCount(state.data) : -1;
       state.data = res;
       document.getElementById('gate').hidden = true;
       document.getElementById('main').hidden = false;
+      // 사용자가 금액(qrAmt)을 치던 중이어도 화면 맞추기가 그 칸을 지우지 않게 한 번 더 지켜 줍니다.
+      var amtEl = document.getElementById('qrAmt');
+      var amtVal = amtEl ? amtEl.value : '';
       render();
+      if (amtEl && amtEl.value !== amtVal) amtEl.value = amtVal;
+      // 결재함을 보고 있는데 새 접수가 늘었으면 알려 줍니다.
+      if (prevPend >= 0 && state.tab === 'intake') {
+        var nowPend = intakePendingCount(res);
+        if (nowPend > prevPend) { toast('새 접수 ' + (nowPend - prevPend) + '건이 들어왔습니다.'); vibrate(); }
+      }
     })
     .catch(function () {
       state.loading = false;
       if (btn) { btn.classList.remove('loading'); btn.disabled = false; }
+      if (silent) { if (stamp) stamp.textContent = '연결이 잠시 끊겼습니다. 다시 시도합니다.'; return; }
       showError('연결에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
     });
 }
@@ -899,19 +973,27 @@ function render() {
   var today = document.getElementById('qrDate').value || todayStr();
   document.getElementById('tabNOffer').textContent = offs.filter(function (o) { return o.date === today; }).length;
   document.getElementById('tabNExpense').textContent = exps.length;
-  document.getElementById('stamp').innerHTML = '마지막 확인 <b>' + esc(fmtAt(d.now)) + '</b>';
+  var ikOn = state.tab === 'intake';
+  var ikPend = intakePendingCount(d);
+  var ikBadge = document.getElementById('tabNIntake');
+  ikBadge.textContent = ikPend;
+  ikBadge.className = 'n' + (ikPend ? ' hot' : '');
+  document.getElementById('stamp').innerHTML = '마지막 확인 <b>' + esc(fmtAt(d.now)) + '</b>' +
+    ((state.tab === 'offerings' || ikOn) ? ' <span class="auto">· ' + (AUTO_MS / 1000) + '초 자동</span>' : '');
   applyAdminUser(d.adminUser);
   document.getElementById('tabMembers').setAttribute('aria-selected', state.tab === 'members' ? 'true' : 'false');
   document.getElementById('tabReceipts').setAttribute('aria-selected', state.tab === 'receipts' ? 'true' : 'false');
   document.getElementById('tabOffer').setAttribute('aria-selected', state.tab === 'offerings' ? 'true' : 'false');
   document.getElementById('tabExpense').setAttribute('aria-selected', state.tab === 'expenses' ? 'true' : 'false');
+  document.getElementById('tabIntake').setAttribute('aria-selected', ikOn ? 'true' : 'false');
 
   var qr = state.tab === 'offerings';
   var ex = state.tab === 'expenses';
   document.getElementById('qrPane').hidden = !qr;
   document.getElementById('expPane').hidden = !ex;
-  document.getElementById('filters').hidden = qr || ex;
-  document.getElementById('list').hidden = qr || ex;
+  document.getElementById('intakePane').hidden = !ikOn;
+  document.getElementById('filters').hidden = qr || ex || ikOn;
+  document.getElementById('list').hidden = qr || ex || ikOn;
 
   if (qr) {
     buildKindSelect(document.getElementById('qrKind').value);
@@ -922,6 +1004,10 @@ function render() {
   }
   if (ex) {
     renderExpenses();
+    return;
+  }
+  if (ikOn) {
+    renderIntake();
     return;
   }
   if (state.tab === 'members') renderFilters();
@@ -1048,6 +1134,11 @@ function applyAdminUser(name) {
   var label = document.getElementById('whoamiName');
   if (label) label.textContent = n;
   if (box) box.hidden = false;
+  // 결재함 처리자 기본값 — 직접 입력 중이면 그대로 두고, 아니면 저장된 이름 / 내(접속자) 이름으로
+  if (document.getElementById('ikBy')) {
+    var curBy = document.getElementById('ikBy').value;
+    buildIntakeByOptions(curBy === '__manual' ? '__manual' : (intakeBySaved() || n || curBy));
+  }
   if (state.byTouched) return;
   var sel = document.getElementById('qrBy');
   if (!sel) return;
@@ -2325,22 +2416,479 @@ function downloadExpenseXlsx() {
   toast(exps.length + '건 · ' + name);
 }
 
+/* ======================= 새 접수 결재함 ======================= */
+
+var INTAKE_REDEPLOY_HTML =
+  '<b>서버(Apps Script)를 한 번 다시 배포해야 저장됩니다.</b><br>' +
+  '결재함의 처리완료·최종확인은 새 기능이라, 시트의 Apps Script가 아직 이 저장을 모릅니다. ' +
+  '지금 누르면 시트에 남지 않으니, 아래 순서로 한 번만 다시 배포해 주세요.' +
+  '<ol><li>구글 시트 → 확장 프로그램(앱스 스크립트) → Apps Script</li>' +
+  '<li><b>apps_script_v2.gs</b> 내용을 붙여 넣고 저장</li>' +
+  '<li>배포 → 배포 관리 → 편집 → 버전 <b>‘새 버전’</b> → 배포</li></ol>' +
+  '배포한 뒤 이 화면을 새로고침하면 이 안내가 사라집니다.';
+
+function intakeBySaved() {
+  try { return localStorage.getItem(INTAKE_BY_STORE) || ''; } catch (e) { return ''; }
+}
+function intakeNames() {
+  var list = INTAKE_BY_DEFAULT.slice();
+  if (state.adminUser && list.indexOf(state.adminUser) < 0) list.push(state.adminUser);
+  var saved = intakeBySaved();
+  if (saved && saved !== '__manual' && list.indexOf(saved) < 0) list.push(saved);
+  return list;
+}
+/** 처리자 선택상자 — 이지은·박종미·최미경 + (접속자) + 직접 입력. 고른 이름은 이 기기에 기억됩니다. */
+function buildIntakeByOptions(selected) {
+  var sel = document.getElementById('ikBy');
+  if (!sel) return;
+  var list = intakeNames();
+  var sig = list.join('|');
+  if (sel.getAttribute('data-sig') !== sig) {
+    var h = '';
+    for (var i = 0; i < list.length; i++) h += '<option value="' + esc(list[i]) + '">' + esc(list[i]) + '</option>';
+    h += '<option value="__manual">직접 입력</option>';
+    sel.innerHTML = h;
+    sel.setAttribute('data-sig', sig);
+  }
+  var cur = String(selected || sel.value || '');
+  if (cur === '__manual' || list.indexOf(cur) >= 0) sel.value = cur;
+  else if (state.adminUser && list.indexOf(state.adminUser) >= 0) sel.value = state.adminUser;
+  else sel.value = list[0];
+  onIntakeByChange(true);
+}
+function onIntakeByChange(silent) {
+  var sel = document.getElementById('ikBy');
+  var manual = document.getElementById('ikByManual');
+  if (!sel || !manual) return;
+  var v = sel.value;
+  manual.hidden = v !== '__manual';
+  if (v === '__manual') {
+    if (!silent) setTimeout(function () { try { manual.focus(); } catch (e) {} }, 60);
+    return;
+  }
+  if (!silent) { manual.value = ''; saveIntakeBy(); }
+}
+function intakeByName() {
+  var sel = document.getElementById('ikBy');
+  if (!sel) return '';
+  if (sel.value === '__manual') {
+    var m = document.getElementById('ikByManual');
+    return String((m && m.value) || '').replace(/\s+/g, ' ').trim();
+  }
+  return String(sel.value || '').trim();
+}
+function saveIntakeBy() {
+  var v = intakeByName();
+  if (!v) return;
+  try { localStorage.setItem(INTAKE_BY_STORE, v); } catch (e) {}
+}
+/** 최종확인(디모데 반영) 체크는 최미경 님 몫입니다. */
+function canConfirmIntake() {
+  var u = String(state.adminUser || '').trim();
+  return !u || u === '최미경';
+}
+
+/** 결재 대상인 접수인가 — 신규·신규(가족)·수정제출(+가족추가). 수정없음은 제외. */
+function intakeIsAction(m) {
+  var mode = String((m && m.mode) || '');
+  if (/수정없음/.test(mode)) return false;
+  return /신규|수정제출/.test(mode);
+}
+
+/**
+ * 같은 접수(같은 접수일시·같은 신청자)의 행들을 한 묶음으로 뽑습니다.
+ * 한 성도가 가족과 함께 넣은 접수는 한 장으로 보여 한 번에 처리할 수 있게 합니다.
+ */
+function intakeBundlesOf(data) {
+  var members = (data && data.members) || [];
+  var map = {}, order = [];
+  for (var i = 0; i < members.length; i++) {
+    var m = members[i];
+    var act = intakeIsAction(m);
+    var key = String(m.at || '') + '|' + String(m.applicant || m.name || '') + '|' + (act ? 'a' : 's');
+    if (!map[key]) {
+      map[key] = { key: key, at: m.at || '', applicant: m.applicant || m.name || '', actionable: act, rows: [] };
+      order.push(key);
+    }
+    map[key].rows.push(m);
+  }
+  var out = [];
+  for (var j = 0; j < order.length; j++) {
+    var b = map[order[j]];
+    b.rows.sort(function (x, y) { return (x.row || 0) - (y.row || 0); });
+    var primary = null;
+    for (var k = 0; k < b.rows.length; k++) {
+      if (String(b.rows[k].name || '') === String(b.applicant || '')) { primary = b.rows[k]; break; }
+    }
+    b.primary = primary || b.rows[0];
+    var done = 0;
+    b.worker = ''; b.doneAt = '';
+    b.confirmed = false; b.confirmBy = ''; b.confirmAt = '';
+    for (var q = 0; q < b.rows.length; q++) {
+      var r = b.rows[q];
+      if (String(r.status || '') === '처리완료') done += 1;
+      if (r.worker) b.worker = r.worker;
+      if (r.doneAt) b.doneAt = r.doneAt;
+      if (String(r.confirm || '') === '확인') {
+        b.confirmed = true;
+        if (r.confirmBy) b.confirmBy = r.confirmBy;
+        if (r.confirmAt) b.confirmAt = r.confirmAt;
+      }
+    }
+    b.doneCount = done;
+    b.isDone = done > 0 && done === b.rows.length;
+    out.push(b);
+  }
+  out.sort(function (a, b2) {
+    if (a.at !== b2.at) return a.at < b2.at ? 1 : -1;
+    return (b2.primary.row || 0) - (a.primary.row || 0);
+  });
+  var pend = [], doneL = [], same = [];
+  for (var z = 0; z < out.length; z++) {
+    if (!out[z].actionable) same.push(out[z]);
+    else if (out[z].isDone) doneL.push(out[z]);
+    else pend.push(out[z]);
+  }
+  return { all: out, pending: pend, done: doneL, same: same };
+}
+function intakePendingCount(data) {
+  return intakeBundlesOf(data || state.data).pending.length;
+}
+
+function intakeCardHtml(b) {
+  var p = b.primary;
+  var h = '<article class="card">';
+  h += '<div class="top"><div class="who"><span class="name">' +
+    esc(b.rows.length > 1 ? (b.applicant || p.name) : p.name) + '</span>' +
+    modeBadge(p.mode) +
+    (b.rows.length > 1 ? '<span class="badge count">가족 ' + (b.rows.length - 1) + '명</span>' : '') +
+    (p.countLabel ? '<span class="badge family">' + esc(p.countLabel) + '</span>' : '') +
+    '</div><span class="when">' + esc(fmtAt(b.at)) + '</span></div>';
+
+  var changes = [];
+  for (var i = 0; i < b.rows.length; i++) {
+    var ch = String(b.rows[i].change || '').trim();
+    if (ch && changes.indexOf(ch) < 0) changes.push(ch);
+  }
+  if (changes.length) h += '<p class="ik-change">변경 ' + esc(changes.join(' / ')) + '</p>';
+
+  if (b.rows.length > 1) {
+    h += '<div class="ik-rows">';
+    for (var r = 0; r < b.rows.length; r++) {
+      var m = b.rows[r];
+      var z = [m.zone, m.duty].filter(function (v) { return v; }).join(' · ');
+      h += '<div class="ik-row"><span class="n">' + esc(m.name) + '</span>' +
+        (m.relation ? '<span class="r">' + esc(m.relation) + '</span>' : '') +
+        (b.actionable && String(m.status || '') === '처리완료' ? '<span class="st">완료</span>' : '') +
+        (z ? '<span class="z">' + esc(z) + '</span>' : '') + '</div>';
+    }
+    h += '</div>';
+  } else {
+    h += '<dl>' + memberRows(p) + '</dl>';
+  }
+
+  if (b.isDone) {
+    h += '<div class="ik-state">✓ 처리 완료 · ' + esc(b.worker || '—') + ' · ' + esc(fmtAt(b.doneAt)) +
+      (b.confirmed ? ' · 최종확인 ' + esc(b.confirmBy || '') : '') + '</div>';
+  }
+
+  if (b.actionable) {
+    h += '<div class="ik-acts">';
+    if (b.isDone) {
+      h += '<button type="button" class="ik-undo" data-bundle="' + esc(b.key) + '" onclick="intakeUndo(this)">되돌리기</button>';
+      if (canConfirmIntake()) {
+        h += '<label class="ik-confirm"><input type="checkbox" data-bundle="' + esc(b.key) + '" onchange="intakeConfirm(this)"' +
+          (b.confirmed ? ' checked' : '') + '> 디모데 반영 확인</label>';
+      } else if (b.confirmed) {
+        h += '<span class="ik-done-note">최종확인 ' + esc(b.confirmBy || '') + ' · ' + esc(fmtAt(b.confirmAt)) + '</span>';
+      }
+    } else {
+      h += '<button type="button" class="ik-done" data-bundle="' + esc(b.key) + '" onclick="intakeComplete(this)">처리완료' +
+        (b.rows.length > 1 ? ' (' + b.rows.length + '건)' : '') + '</button>';
+    }
+    h += '</div>';
+  }
+  h += '</article>';
+  return h;
+}
+
+function renderIntake() {
+  var b = intakeBundlesOf(state.data);
+  document.getElementById('ikSub').textContent = '대기 ' + b.pending.length + ' · 완료 ' + b.done.length +
+    (b.same.length ? ' · 수정없음 ' + b.same.length : '');
+  var defs = [['wait', '처리 대기', b.pending.length], ['done', '처리 완료', b.done.length], ['same', '수정없음', b.same.length]];
+  var fh = '';
+  for (var i = 0; i < defs.length; i++) {
+    var on = state.intakeFilter === defs[i][0];
+    fh += '<button type="button" class="chip" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="setIntakeFilter(\'' + defs[i][0] + '\')">' +
+      defs[i][1] + '<span class="n">' + defs[i][2] + '</span></button>';
+  }
+  document.getElementById('ikFilters').innerHTML = fh;
+
+  var items = state.intakeFilter === 'done' ? b.done : (state.intakeFilter === 'same' ? b.same : b.pending);
+  var box = document.getElementById('ikList');
+  if (!items.length) {
+    box.innerHTML = '<div class="empty">' +
+      (state.intakeFilter === 'done' ? '아직 처리 완료한 접수가 없습니다.'
+        : state.intakeFilter === 'same' ? '수정없음으로 접수된 건이 없습니다.'
+        : '처리할 새 접수가 없습니다. 모두 처리되었습니다.') + '</div>';
+  } else {
+    var h = '';
+    for (var j = 0; j < items.length; j++) h += intakeCardHtml(items[j]);
+    box.innerHTML = h;
+  }
+
+  var al = document.getElementById('ikAlert');
+  if (state.data && state.data.intakeReady === true) al.hidden = true;
+  else { al.innerHTML = INTAKE_REDEPLOY_HTML; al.hidden = false; }
+}
+
+function setIntakeFilter(f) {
+  state.intakeFilter = f;
+  renderIntake();
+}
+function initIntake() {
+  buildIntakeByOptions(intakeBySaved() || state.adminUser || '');
+}
+function showIntakeRedeploy() {
+  var al = document.getElementById('ikAlert');
+  if (!al) return;
+  al.innerHTML = INTAKE_REDEPLOY_HTML;
+  al.hidden = false;
+  try { al.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+}
+
+function intakeBundleByKey(key) {
+  var b = intakeBundlesOf(state.data);
+  var groups = [b.pending, b.done, b.same];
+  for (var g = 0; g < groups.length; g++) {
+    for (var i = 0; i < groups[g].length; i++) {
+      if (groups[g][i].key === key) return groups[g][i];
+    }
+  }
+  return null;
+}
+function intakeSnapshot(rows) {
+  return rows.map(function (m) {
+    return { row: m.row, status: m.status || '', worker: m.worker || '', doneAt: m.doneAt || '',
+      confirm: m.confirm || '', confirmAt: m.confirmAt || '', confirmBy: m.confirmBy || '' };
+  });
+}
+function restoreIntake(snap) {
+  var members = (state.data && state.data.members) || [];
+  for (var i = 0; i < snap.length; i++) {
+    for (var j = 0; j < members.length; j++) {
+      if (members[j].row === snap[i].row) {
+        members[j].status = snap[i].status;
+        members[j].worker = snap[i].worker;
+        members[j].doneAt = snap[i].doneAt;
+        members[j].confirm = snap[i].confirm;
+        members[j].confirmAt = snap[i].confirmAt;
+        members[j].confirmBy = snap[i].confirmBy;
+        break;
+      }
+    }
+  }
+}
+function intakeApplyLocal(rows, status, by, confirmFlag, at) {
+  for (var i = 0; i < rows.length; i++) {
+    var m = rows[i];
+    if (status === '처리완료') {
+      m.status = '처리완료'; m.worker = by; m.doneAt = at;
+    } else {
+      m.status = ''; m.worker = ''; m.doneAt = '';
+      m.confirm = ''; m.confirmAt = ''; m.confirmBy = '';
+    }
+    if (confirmFlag === '1') { m.confirm = '확인'; m.confirmAt = at; m.confirmBy = state.adminUser || by; }
+    else if (confirmFlag === '0') { m.confirm = ''; m.confirmAt = ''; m.confirmBy = ''; }
+  }
+}
+
+function intakeComplete(el) {
+  var b = intakeBundleByKey(el.getAttribute('data-bundle'));
+  if (!b) { toast('접수를 다시 불러온 뒤 눌러 주세요.'); return; }
+  intakeSend(b, '처리완료', null);
+}
+function intakeUndo(el) {
+  var b = intakeBundleByKey(el.getAttribute('data-bundle'));
+  if (!b) { toast('접수를 다시 불러온 뒤 눌러 주세요.'); return; }
+  var msg = b.rows.length > 1
+    ? '이 접수 ' + b.rows.length + '건을 다시 \'처리 대기\'로 돌릴까요?'
+    : '이 접수를 다시 \'처리 대기\'로 돌릴까요?';
+  if (!confirm(msg)) return;
+  intakeSend(b, '', null);
+}
+function intakeConfirm(el) {
+  var b = intakeBundleByKey(el.getAttribute('data-bundle'));
+  if (!b) { el.checked = !el.checked; toast('접수를 다시 불러온 뒤 눌러 주세요.'); return; }
+  if (!canConfirmIntake()) { el.checked = !el.checked; toast('최종확인은 최미경 님이 체크합니다.'); return; }
+  intakeSend(b, '처리완료', el.checked ? '1' : '0');
+}
+
+/** 결재함 저장 — 처리완료/되돌리기/최종확인. 보낸 뒤 목록을 다시 읽어 실제로 남았는지 확인합니다. */
+function intakeSend(b, status, confirmFlag) {
+  if (intakeSaving) return;
+  if (!(state.data && state.data.intakeReady === true)) {
+    showIntakeRedeploy();
+    toast('Apps Script를 새 버전으로 다시 배포한 뒤 눌러 주세요.');
+    return;
+  }
+  var by = intakeByName();
+  if (!by) {
+    toast('처리자 이름을 먼저 골라 주세요.');
+    var sel = document.getElementById('ikBy');
+    if (sel) sel.focus();
+    return;
+  }
+  var rows = [];
+  for (var i = 0; i < b.rows.length; i++) rows.push(b.rows[i].row);
+  var payload = { action: 'intake_status', k: state.key, rows: rows.join(','), status: status, by: by };
+  if (confirmFlag != null) payload.confirm = confirmFlag;
+  var before = intakeSnapshot(b.rows);
+  intakeSaving = true;
+  intakeApplyLocal(b.rows, status, by, confirmFlag, nowText());
+  render();
+  postJSON(payload)
+    .then(function () { verifyIntake(rows, status, confirmFlag, before); })
+    .catch(function () {
+      intakeSaving = false;
+      restoreIntake(before);
+      render();
+      toast('전송에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+    });
+}
+
+function verifyIntake(rowNums, status, confirmFlag, before) {
+  var tries = 0;
+  function fail(res) {
+    intakeSaving = false;
+    if (res && res.ok) state.data = res; else restoreIntake(before);
+    render();
+    showIntakeRedeploy();
+    toast('시트에 저장되지 않았습니다. Apps Script 재배포가 필요합니다.');
+  }
+  function attempt() {
+    tries += 1;
+    apiGet({ action: 'admin_list', k: state.key, t: Date.now() })
+      .then(function (res) {
+        if (res && res.ok) {
+          var okAll = true, found = 0;
+          var members = res.members || [];
+          for (var i = 0; i < rowNums.length; i++) {
+            var m = null;
+            for (var j = 0; j < members.length; j++) {
+              if (members[j].row === rowNums[i]) { m = members[j]; break; }
+            }
+            if (!m) continue;
+            found += 1;
+            if (String(m.status || '') !== String(status || '')) okAll = false;
+            if (confirmFlag === '1' && String(m.confirm || '') !== '확인') okAll = false;
+            if (confirmFlag === '0' && String(m.confirm || '') !== '') okAll = false;
+          }
+          if (found && okAll) {
+            intakeSaving = false;
+            state.data = res;
+            render();
+            vibrate();
+            toast(status === '처리완료'
+              ? (rowNums.length > 1 ? '접수 ' + rowNums.length + '건을 처리완료로 넘겼습니다.' : '처리완료로 넘겼습니다.')
+              : '처리 대기로 되돌렸습니다.');
+            return;
+          }
+          if (res.intakeReady !== true) { fail(res); return; }
+        }
+        if (tries < 4) setTimeout(attempt, 1200);
+        else fail(null);
+      })
+      .catch(function () {
+        if (tries < 4) setTimeout(attempt, 1200);
+        else fail(null);
+      });
+  }
+  setTimeout(attempt, 700);
+}
+
+/** 자동 맞춤을 해도 되는 조용한 상태인지 — 스캔 중·저장 중·경고창이 떠 있을 때는 쉬어 갑니다. */
+function autoIdle() {
+  if (document.visibilityState !== 'visible') return false;
+  if (!state.key || state.loading || saving || intakeSaving) return false;
+  var act = document.activeElement;
+  if (state.tab === 'offerings') {
+    if (scanStream) return false;                                    // 카메라 스캔 중
+    var dupe = document.getElementById('dupeBox');
+    if (dupe && !dupe.hidden) return false;                          // 중복 경고창
+    var conflict = document.getElementById('conflictBox');
+    if (conflict && !conflict.hidden) return false;                   // 명의 확인창
+    // 금액을 치는 중에는 건너뜁니다(이미 친 값은 맞춤을 해도 그대로 유지됩니다).
+    var amt = document.getElementById('qrAmt');
+    if (amt && act === amt) return false;
+    return true;
+  }
+  if (state.tab === 'intake') return true;
+  return false;
+}
+
+/* ---------- 대조 결과를 헌금대조 시트에 남기기 ---------- */
+function saveReconToSheet() {
+  if (!state.key) return;
+  if (!(state.data && state.data.intakeReady === true)) { showIntakeRedeploy(); return; }
+  var d = reconData();
+  if (!d.rows.length) { toast('저장할 대조 결과가 없습니다.'); return; }
+  var btn = document.getElementById('reconSaveBtn');
+  var list = d.rows.concat([d.total]);   // 전체 줄까지 함께 남깁니다
+  if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
+  apiGet({ action: 'recon_check', k: state.key, date: d.date, t: Date.now() })
+    .catch(function () { return { ok: false }; })
+    .then(function (base) {
+      var baseCount = (base && base.ok && Number(base.count)) ? Number(base.count) : 0;
+      postJSON({ action: 'save_reconcile', k: state.key, date: d.date, rows: list })
+        .then(function () { verifyRecon(d.date, baseCount + list.length, btn); })
+        .catch(function () {
+          if (btn) { btn.disabled = false; btn.textContent = '대조 결과를 시트(헌금대조)에 저장'; }
+          toast('전송에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+        });
+    });
+}
+function verifyRecon(date, expectCount, btn) {
+  var tries = 0;
+  function done(ok, info) {
+    if (btn) { btn.disabled = false; btn.textContent = '대조 결과를 시트(헌금대조)에 저장'; }
+    if (ok) toast('대조 결과를 헌금대조 시트에 저장했습니다.' + (info && info.at ? ' (' + fmtAt(info.at) + ')' : ''));
+    else { showIntakeRedeploy(); toast('시트에 저장되지 않았습니다. Apps Script 재배포가 필요합니다.'); }
+  }
+  function attempt() {
+    tries += 1;
+    apiGet({ action: 'recon_check', k: state.key, date: date, t: Date.now() })
+      .then(function (res) {
+        if (res && res.ok && res.found && Number(res.count) >= expectCount) { done(true, res); return; }
+        if (tries < 4) setTimeout(attempt, 1200); else done(false, null);
+      })
+      .catch(function () {
+        if (tries < 4) setTimeout(attempt, 1200); else done(false, null);
+      });
+  }
+  setTimeout(attempt, 700);
+}
+
 /* 시작 */
 (function init() {
   initQr();
+  initIntake();
   state.key = readKey();
   if (state.key) load(false);
   else showGate('');
 
-  // 재정부원 여러 명이 동시에 입력하므로, QR 탭을 열어 둔 동안 주기적으로 목록을 맞춥니다.
+  // 재정부원 여러 명이 함께 쓰므로, 헌금 스캔·결재함 화면을 열어 둔 동안 15초마다 조용히 목록을 맞춥니다.
+  // 입력 중(금액 칸에 커서가 있는 등)·저장 중·경고창이 떠 있을 때는 건너뜁니다.
   setInterval(function () {
-    if (state.tab !== 'offerings' || state.loading || saving) return;
-    if (document.visibilityState !== 'visible') return;
-    if (!state.key) return;
-    load(false);
-  }, 60000);
+    if (!autoIdle()) return;
+    load(false, true);
+  }, AUTO_MS);
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && state.tab === 'offerings' && !saving && state.key) load(false);
+    if (document.visibilityState !== 'visible') return;
+    if (state.tab !== 'offerings' && state.tab !== 'intake') return;
+    if (saving || intakeSaving || !state.key) return;
+    load(false, true);
   });
 })();
 </script>
