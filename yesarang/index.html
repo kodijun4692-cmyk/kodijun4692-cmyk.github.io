@@ -187,6 +187,13 @@
     font-size: 13px;
     color: var(--muted);
   }
+  .addr-comment {
+    margin-top: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--danger);
+  }
   .addr-row {
     display: flex;
     gap: 8px;
@@ -817,6 +824,7 @@
           <button type="button" onclick="closePostcode()" style="position:absolute;right:8px;top:6px;z-index:2;background:#fff;border:1px solid #ccc;border-radius:6px;padding:2px 8px;font-size:13px;cursor:pointer;">닫기</button>
         </div>
         <input type="text" id="addr2" placeholder="상세주소 (동·호수 입력)">
+        <div class="addr-comment" id="addrComment" style="display:none;"></div>
         <div class="fam-existing" id="addrCurrent" style="display:none;margin-top:8px;">
           <div class="fe-title">교적에 저장된 주소</div>
           <div class="fe-list" id="addrCurrentText"></div>
@@ -949,6 +957,18 @@ function esc(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+/* ---------------- 주소칸 빨간 코멘트 ---------------- */
+// 신규·직접 입력 / 조회로 불러온 경우에 따라 문구가 다릅니다.
+var ADDR_COMMENT_NEW = '기부금 영수증 발행을 위해 자택 주소를 정확히 입력해 주세요.';
+var ADDR_COMMENT_EDIT = '기부금 영수증 발행을 위해 자택 주소가 정확한지 확인해 주세요.';
+function showAddrComment(text) {
+  var el = document.getElementById('addrComment');
+  if (!el) return;
+  if (!text) { el.style.display = 'none'; el.textContent = ''; return; }
+  el.textContent = text;
+  el.style.display = 'block';
+}
+
 /* ---------------- 구역·직분 선택 목록 ---------------- */
 // 실제 기존교적부에 쓰이고 있는 값을 기준으로 만들었습니다.
 var ZONE_GROUPS = [
@@ -958,9 +978,7 @@ var ZONE_GROUPS = [
   ['모름', ['모름']]
 ];
 var DUTY_GROUPS = [
-  ['기본 직분', ['성도', '집사', '안수집사', '권사', '장로', '전도사', '강도사', '목사']],
-  ['세부·은퇴 직분', ['서리집사', '시무권사', '은퇴권사', '시무장로', '은퇴장로', '원로장로', '원로목사']],
-  ['그 외', ['해당 없음']],
+  ['기본 직분', ['성도', '집사', '안수집사', '권사', '장로', '목사']],
   ['모름', ['모름']]
 ];
 // 세대주와의 관계 — ‘나는 세대주에게 어떤 사람인가’를 고릅니다(디모데 ‘세대주와 관계’와 같은 기준).
@@ -992,13 +1010,15 @@ function fillSelect(id, groups, placeholder, value) {
   var el = document.getElementById(id);
   if (!el) return;
   el.innerHTML = optionsHtml(groups, placeholder, value || '');
-  // 교적에 목록에 없는 값이 들어 있으면 그 값을 그대로 하나 더 넣어 선택되게 합니다.
+  // 교적에 목록에 없는 값이 들어 있으면(예: 서리집사) 지우지 않고
+  // '선택해 주세요' 바로 아래에 그 값을 그대로 넣어 선택되게 합니다.
   if (value && !listHas(groups, value)) {
     var o = document.createElement('option');
     o.value = value;
     o.textContent = value;
     o.selected = true;
-    el.appendChild(o);
+    var ref = el.children.length > 1 ? el.children[1] : null;
+    el.insertBefore(o, ref);
   }
   paintSelect(el);
 }
@@ -1068,12 +1088,11 @@ function dutyOf(m) {
   if (m.duty2 && m.duty2 !== m.duty1) parts.push(m.duty2);
   return parts.join(' · ');
 }
-// 드롭다운에서 미리 선택해 둘 값 (더 자세한 직분2 를 우선)
+// 드롭다운에서 미리 선택해 둘 값
+// 목록에 없는 세부 직분(서리집사·은퇴권사 등)도 교적 값을 그대로 보여 주고 그대로 제출합니다.
 function dutyChoice(m) {
   if (!m) return '';
-  if (m.duty2 && listHas(DUTY_GROUPS, m.duty2)) return m.duty2;
-  if (m.duty1 && listHas(DUTY_GROUPS, m.duty1)) return m.duty1;
-  return m.duty2 || m.duty1 || '';
+  return dutyOf(m);
 }
 
 /* ---------------- 주소 검색 ---------------- */
@@ -1329,6 +1348,7 @@ function resetAll() {
   document.getElementById('agreeConfirm').checked = false;
   document.getElementById('famExisting').style.display = 'none';
   document.getElementById('addrCurrent').style.display = 'none';
+  showAddrComment('');
   document.getElementById('formModeChip').style.display = 'none';
   document.getElementById('addrHint').style.display = 'none';
   fillSelect('zone', ZONE_GROUPS, '선택해 주세요', '');
@@ -1363,6 +1383,7 @@ function startEdit() {
   document.getElementById('addr1').value = m.address || '';
   document.getElementById('addr2').value = '';
   document.getElementById('addrHint').style.display = m.address ? 'block' : 'none';
+  showAddrComment(ADDR_COMMENT_EDIT);
   if (m.address) {
     document.getElementById('addrCurrentText').textContent = m.address;
     document.getElementById('addrCurrent').style.display = 'block';
@@ -1408,6 +1429,7 @@ function startNew() {
   document.getElementById('addrHint').style.display = 'none';
   document.getElementById('famExisting').style.display = 'none';
   document.getElementById('addrCurrent').style.display = 'none';
+  showAddrComment(ADDR_COMMENT_NEW);
 
   document.getElementById('lookupCard').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
