@@ -107,7 +107,12 @@
     document.body.appendChild(panel);
 
     var open = false;
+    var savedY = 0;
     function setOpen(next) {
+      if (next === open) return;
+      // 메뉴를 열면 html에 overflow:hidden이 걸려 스크롤 위치가 0으로 밀리므로,
+      // 열기 전 위치를 기억했다가 닫을 때 되돌린다.
+      if (next) savedY = window.pageYOffset || document.documentElement.scrollTop || 0;
       open = next;
       panel.hidden = !open;
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -117,6 +122,7 @@
         panel.classList.add('is-on');
       } else {
         panel.classList.remove('is-on');
+        if (savedY) window.scrollTo(0, savedY);
       }
     }
     btn.addEventListener('click', function () { setOpen(!open); });
