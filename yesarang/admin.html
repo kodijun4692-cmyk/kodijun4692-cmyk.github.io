@@ -73,6 +73,9 @@
   .refresh-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
   .stamp{font-size:13px;color:var(--muted);line-height:1.4}
   .stamp b{color:#41597A;font-weight:700}
+  .whoami{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:12px 2px -2px;font-size:13px;font-weight:700;color:var(--muted)}
+  .whoami .on{width:7px;height:7px;border-radius:50%;background:#18A46B}
+  .whoami b{font-size:14.5px;font-weight:900;color:var(--navy);letter-spacing:-.01em}
   .refresh{
     display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
     min-height:42px;padding:8px 15px;border:1.5px solid var(--blue-line);border-radius:999px;
@@ -300,6 +303,7 @@
   </div>
 
   <div id="main" hidden>
+    <div class="whoami" id="whoami" hidden><span class="on" aria-hidden="true"></span>접속: <b id="whoamiName">—</b> 님</div>
     <div class="summary">
       <div class="cash">
         <div class="cash-row in">
@@ -452,8 +456,8 @@ var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOEIzHITaz9xFJed
 var KEY_STORE = 'yesarangAdminKey';
 var BY_STORE = 'yesarangOfferingBy';
 var BY_CUSTOM_STORE = 'yesarangOfferingByCustom';
-var BY_DEFAULTS = ['최미경', '박종미', '이지은'];
-var state = { key: '', tab: 'members', filter: 'all', expFilter: 'all', data: null, loading: false, offerAll: false };
+var BY_DEFAULTS = ['최미경', '박종미', '이지은', '남연우'];
+var state = { key: '', tab: 'members', filter: 'all', expFilter: 'all', data: null, loading: false, offerAll: false, adminUser: '', byTouched: false };
 var picked = null, saving = false, scanStream = null, scanRaf = 0;
 
 // 디모데 교회관리(2026년) 실제 수입 항목(헌금 종류) 16개
@@ -650,6 +654,7 @@ function render() {
   document.getElementById('tabNOffer').textContent = offs.filter(function (o) { return o.date === today; }).length;
   document.getElementById('tabNExpense').textContent = exps.length;
   document.getElementById('stamp').innerHTML = '마지막 확인 <b>' + esc(fmtAt(d.now)) + '</b>';
+  applyAdminUser(d.adminUser);
   document.getElementById('tabMembers').setAttribute('aria-selected', state.tab === 'members' ? 'true' : 'false');
   document.getElementById('tabReceipts').setAttribute('aria-selected', state.tab === 'receipts' ? 'true' : 'false');
   document.getElementById('tabOffer').setAttribute('aria-selected', state.tab === 'offerings' ? 'true' : 'false');
@@ -785,6 +790,27 @@ function renderList() {
 
 /* ======================= QR 헌금 스캔 ======================= */
 
+/** 서버가 알려 준 로그인 재정부원 성함을 상단에 표시하고, 계수자 기본값으로 선택합니다. */
+function applyAdminUser(name) {
+  var n = String(name || '').trim();
+  if (!n) return;
+  state.adminUser = n;
+  var box = document.getElementById('whoami');
+  var label = document.getElementById('whoamiName');
+  if (label) label.textContent = n;
+  if (box) box.hidden = false;
+  if (state.byTouched) return;
+  var sel = document.getElementById('qrBy');
+  if (!sel) return;
+  for (var i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].value === n) {
+      if (sel.value !== n) { sel.value = n; onByChange(true); }
+      try { localStorage.setItem(BY_STORE, n); } catch (e) {}
+      return;
+    }
+  }
+}
+
 function initQr() {
   var sel = document.getElementById('qrKind');
   var h = '';
@@ -795,7 +821,7 @@ function initQr() {
   document.getElementById('qrDate').value = todayStr();
   var saved = '';
   try { saved = localStorage.getItem(BY_STORE) || ''; } catch (e) {}
-  buildByOptions(saved);
+  buildByOptions(state.adminUser || saved);
 }
 
 function byCustoms() {
@@ -806,7 +832,7 @@ function byCustoms() {
   } catch (e) { return []; }
 }
 
-/** 입력자(계수자) 선택 상자 — 기본 3명 + 저장된 계수자 + 직접 입력 + 새 계수자 추가 */
+/** 입력자(계수자) 선택 상자 — 기본 4명 + 저장된 계수자 + 직접 입력 + 새 계수자 추가 */
 function buildByOptions(selected) {
   var sel = document.getElementById('qrBy');
   var list = BY_DEFAULTS.slice();
@@ -835,7 +861,7 @@ function onByChange(silent) {
   addBox.hidden = v !== '__add';
   if (v === '__manual') { setTimeout(function () { try { manual.focus(); } catch (e) {} }, 60); }
   else if (v === '__add') { setTimeout(function () { try { document.getElementById('qrNewBy').focus(); } catch (e) {} }, 60); }
-  else if (!silent) saveBy();
+  else if (!silent) { state.byTouched = true; saveBy(); }
 }
 
 function addCounter() {
