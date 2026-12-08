@@ -881,7 +881,7 @@ h1,h2,h3,h4,.big-line,.phead-lead,.stmt-big,.law-name,.vaddr,.kwp-b,.law-card-na
   .ui-menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
   .ui-menu-btn span{transition:transform .16s ease,opacity .16s ease}
 
-  html.ui-menu-open,body{overflow:hidden}
+  html.ui-menu-open,html.ui-menu-open body{overflow:hidden}
   .ui-menu[hidden]{display:none}
   .ui-menu{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;padding:0 22px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;transition:opacity .16s ease}
   .ui-menu.is-on{opacity:1}
