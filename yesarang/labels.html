@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="헌금 봉투 QR 라벨">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>예사랑교회 헌금 봉투 QR 라벨</title>
+<style>
+  :root{
+    --navy:#0B2C4D;
+    --blue:#1E4FD8;
+    --blue-deep:#1840B4;
+    --blue-soft:#EEF2FE;
+    --blue-line:#DCE3FB;
+    --ink:#33383D;
+    --muted:#5C6672;
+    --line:#E3E8EE;
+    --bg:#F6F8FA;
+    --white:#fff;
+    --gold:#E8B93B;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.55;
+    -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+    word-break:keep-all;overflow-wrap:break-word;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  b,strong{font-weight:700}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+  .site-header{background:var(--blue);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 18px}
+  .site-header .inner{max-width:560px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+  .brand .dot{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:0 0 auto}
+  .brand .name{font-size:14px;font-weight:700;color:rgba(255,255,255,.92)}
+  .site-header h1{margin:0;font-size:22px;line-height:1.32;letter-spacing:-.02em;font-weight:800}
+  .site-header .sub{margin:4px 0 0;font-size:14.5px;color:rgba(255,255,255,.86)}
+
+  .gate{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 16px;margin:14px 0 0}
+  .gate h2{margin:0 0 6px;font-size:19px;color:var(--navy);letter-spacing:-.02em}
+  .gate p{margin:0 0 14px;font-size:14.5px;color:var(--muted)}
+  .gate input{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    font:inherit;font-size:16px;color:var(--ink);padding:13px 14px;
+  }
+  .gate input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.14)}
+  .gate .send{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;
+    margin:12px 0 0;padding:12px 20px;border:0;border-radius:999px;
+    background:var(--blue);color:#fff;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;
+    box-shadow:0 2px 8px rgba(30,79,216,.22);
+  }
+  .gate .msg{margin:10px 2px 0;font-size:14px;font-weight:700;color:#B42318;display:none}
+  .gate .msg.show{display:block}
+
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin:12px 0 0}
+  .card h2{margin:0 0 10px;font-size:15.5px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:7px}
+  .card h2 .step{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--blue-soft);color:var(--blue-deep);font-size:12.5px;font-weight:900;flex:0 0 auto}
+  .card h2 .hint{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    flex:0 0 auto;min-height:40px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+    background:var(--white);color:#41597A;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .chip .n{font-weight:800;color:var(--muted);margin-left:3px;font-variant-numeric:tabular-nums}
+  .chip[aria-pressed="true"]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-deep)}
+  .chip[aria-pressed="true"] .n{color:var(--blue-deep)}
+
+  .row2{display:flex;gap:8px;margin:10px 0 0}
+  .row2 button{
+    flex:1 1 0;min-height:44px;border:1px solid var(--blue-line);border-radius:11px;
+    background:var(--blue-soft);color:var(--blue-deep);font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  }
+  .row2 button.ghost{background:#fff;color:var(--muted);border-color:var(--line)}
+
+  .search{
+    width:100%;height:46px;padding:0 13px;border:1.5px solid var(--line);border-radius:11px;
+    background:#fff;color:var(--ink);font:inherit;font-size:16px;outline:none;
+  }
+  .search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+
+  .mlist{margin:10px 0 0;max-height:44vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .mrow{display:flex;align-items:center;gap:10px;padding:9px 11px;border-bottom:1px solid var(--line);cursor:pointer}
+  .mrow:last-child{border-bottom:0}
+  .mrow input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--blue)}
+  .mrow .id{font-size:12px;font-weight:800;color:var(--muted);min-width:30px;font-variant-numeric:tabular-nums}
+  .mrow .nm{font-size:15.5px;font-weight:800;color:var(--navy)}
+  .mrow .zn{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
+  .mrow.on{background:var(--blue-soft)}
+  .mempty{font-size:13.5px;color:var(--muted);padding:14px 12px}
+
+  .spec{display:flex;align-items:baseline;gap:8px;padding:11px 13px;border-radius:12px;background:var(--blue-soft);border:1px solid var(--blue-line);color:#23407C;font-size:14px;font-weight:800}
+  .spec span{font-size:12.5px;font-weight:700;color:#41597A}
+
+  .marg{margin:10px 0 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#FAFBFD}
+  .marg .mrow2{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+  .marg .mrow2:last-child{margin:0}
+  .marg .k{flex:0 0 62px;font-size:13px;font-weight:800;color:var(--muted)}
+  .marg button{
+    width:38px;height:38px;border:1px solid var(--blue-line);border-radius:9px;background:#fff;
+    color:var(--blue-deep);font:inherit;font-size:14px;font-weight:800;cursor:pointer;line-height:1;
+  }
+  .marg input{
+    width:74px;height:38px;padding:0 6px;border:1.5px solid var(--line);border-radius:9px;background:#fff;
+    font:inherit;font-size:15px;font-weight:800;color:var(--navy);text-align:center;outline:none;
+    font-variant-numeric:tabular-nums;
+  }
+  .marg input:focus{border-color:var(--blue)}
+  .marg .u{font-size:12.5px;font-weight:700;color:var(--muted)}
+
+  .opt{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:700;color:#41597A;margin:8px 0 0}
+  .opt input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--blue);flex:0 0 auto}
+  .opt small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.45}
+
+  .btn-make{
+    width:100%;min-height:56px;margin:14px 0 0;border:0;border-radius:14px;background:var(--blue);color:#fff;
+    font:inherit;font-size:17.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(30,79,216,.24);
+  }
+  .btn-make[disabled]{opacity:.55;cursor:default}
+  .row3{display:flex;gap:7px;margin:9px 0 0}
+  .row3 button{
+    flex:1 1 0;min-height:48px;border:1px solid var(--line);border-radius:11px;background:#fff;
+    color:#41597A;font:inherit;font-size:13px;font-weight:800;cursor:pointer;line-height:1.25;padding:6px 4px;
+  }
+  .btn-print{
+    width:100%;min-height:56px;margin:10px 0 0;border:1.5px solid var(--blue);border-radius:14px;background:#fff;color:var(--blue-deep);
+    font:inherit;font-size:17px;font-weight:800;cursor:pointer;
+  }
+  .btn-print[disabled]{opacity:.5;cursor:default}
+  .btn-back{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:10px 0 0;
+    border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--muted);font:inherit;font-size:14px;font-weight:700;text-decoration:none;
+  }
+
+  .note{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:#F7F9FC;border:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.55}
+  .note b{color:#41597A}
+  .sumline{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--blue-soft);border:1px solid var(--blue-line);color:#23407C;font-size:14.5px;font-weight:800}
+  .sumline span{font-weight:700;color:#41597A;font-size:13px}
+  .errtxt{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#FDECEA;border:1px solid #F3C3BC;color:#8E2A20;font-size:14px;font-weight:700}
+
+  /* ---------- 미리보기 ---------- */
+  .previewbox{margin:12px 0 0;padding:10px;border:1px solid var(--line);border-radius:14px;background:#E9EEF6}
+  .previewhead{display:flex;align-items:baseline;gap:6px;margin:0 0 8px;font-size:12.5px;font-weight:800;color:#41597A;flex-wrap:wrap}
+  .previewhead span{font-weight:600;color:var(--muted)}
+  .previewctrl{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+  .previewctrl button{
+    min-height:36px;padding:0 11px;border:1px solid var(--blue-line);border-radius:9px;background:#fff;
+    color:var(--blue-deep);font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  }
+  .previewctrl button:active{transform:translateY(1px)}
+  .previewctrl .zl{margin-left:auto;font-size:12.5px;font-weight:800;color:#41597A;font-variant-numeric:tabular-nums}
+  #previewScale{overflow:auto;max-height:72vh;-webkit-overflow-scrolling:touch;background:#fff;border-radius:6px}
+  #printArea{background:#fff;box-shadow:0 2px 10px rgba(11,44,77,.14);margin:0 auto}
+  #printArea .sheet:last-child{box-shadow:none}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    max-width:88vw;background:rgba(11,44,77,.96);color:#fff;padding:12px 18px;border-radius:999px;
+    font-size:14.5px;font-weight:700;z-index:60;opacity:0;pointer-events:none;transition:opacity .18s;text-align:center;
+  }
+  .toast.show{opacity:1}
+  .foot{text-align:center;margin:18px 0 0;font-size:12.5px;color:var(--muted)}
+
+  .kindbox{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;background:#FAFBFD;padding:0 12px}
+  .kindbox summary{cursor:pointer;padding:11px 0;font-size:13.5px;font-weight:800;color:#41597A;list-style:none}
+  .kindbox summary::-webkit-details-marker{display:none}
+  .kindbox summary::before{content:'＋';display:inline-block;margin-right:6px;color:var(--blue);font-weight:900}
+  .kindbox[open] summary::before{content:'－'}
+  .kindlist{display:flex;flex-direction:column;gap:6px;padding:0 0 10px}
+  .kindrow{display:flex;align-items:center;gap:5px}
+  .kindrow .code{flex:0 0 auto;min-width:34px;text-align:center;font-size:11px;font-weight:900;color:#23407C;background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:6px;padding:2px 4px}
+  .kindrow input{flex:1 1 0;min-width:0;height:38px;padding:0 8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13.5px;color:var(--ink);outline:none}
+  .kindrow input:focus{border-color:var(--blue)}
+  .kindrow .del{flex:0 0 auto;width:32px;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#B42318;font:inherit;font-size:15px;font-weight:800;cursor:pointer;line-height:1}
+  .kindadd{display:flex;gap:5px;align-items:center;padding:0 0 12px}
+  .kindadd input{flex:1 1 0;min-width:0;height:38px;padding:0 8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13.5px;outline:none}
+  .kindadd button{flex:0 0 auto;min-height:38px;padding:0 12px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+
+  /* ---------- 인쇄 시트: A4 65칸 (38.1 × 21.2mm, 5열 × 13행) ---------- */
+  .sheet{
+    width:210mm;height:297mm;background:#fff;position:relative;
+    display:grid;grid-template-columns:repeat(5,38.1mm);grid-auto-rows:21.2mm;
+    align-content:start;justify-content:start;
+    padding:var(--mt,4.7mm) 0 0 var(--ml,4.6mm);
+    page-break-after:always;break-after:page;overflow:hidden;
+  }
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+  .lbl{
+    display:flex;align-items:center;gap:.7mm;overflow:hidden;background:#fff;
+    padding:.6mm .7mm;
+  }
+  .lbl .qrbox{flex:0 0 auto;width:15mm;height:15mm;background:#fff}
+  .lbl .qrbox svg{display:block;width:100%;height:100%}
+  .lbl .t{flex:1 1 auto;min-width:0;overflow:hidden}
+  .lbl .lnm{font-size:7.8pt;font-weight:900;color:#000;letter-spacing:-.02em;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lbl .lkd{font-size:6.6pt;font-weight:800;color:#111;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.3mm}
+  .lbl .lid{font-size:5.6pt;font-weight:700;color:#555;line-height:1.1;margin-top:.2mm;font-variant-numeric:tabular-nums}
+
+  /* 화면 미리보기에서만 칸 경계선을 보여 줍니다 (실제 인쇄에는 나가지 않음) */
+  @media screen{
+    .lbl{outline:.2mm dashed #C9D2DE;outline-offset:-.2mm}
+  }
+
+  @media print{
+    html,body{background:#fff!important;padding:0!important;margin:0!important}
+    .site-header,.wrap.no-print,.toast,.no-print{display:none!important}
+    #previewWrap{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
+    #printArea{box-shadow:none!important;margin:0!important;zoom:1!important}
+    .previewbox{padding:0!important;border:0!important;background:#fff!important;margin:0!important;border-radius:0!important}
+    .previewhead,.previewctrl{display:none!important}
+    #previewScale{overflow:visible!important;max-height:none!important}
+    .lbl{outline:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    @page{size:A4;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header no-print">
+  <div class="inner">
+    <div class="brand"><span class="dot">예</span><span class="name">예사랑교회 재정부</span></div>
+    <h1>헌금 봉투 QR 라벨</h1>
+    <p class="sub">A4 65칸 라벨지에 맞춰 인쇄 · 스캔하면 성도와 헌금종류가 자동으로 잡힙니다</p>
+  </div>
+</header>
+
+<div class="wrap no-print">
+
+  <div class="gate" id="gate" hidden>
+    <h2>접속 키를 입력해 주세요</h2>
+    <p>재정부 담당자만 쓸 수 있는 화면입니다.</p>
+    <input type="password" id="keyInput" inputmode="text" autocomplete="off" placeholder="접속 키">
+    <button type="button" class="send" onclick="submitKey()">들어가기</button>
+    <div class="msg" id="keyMsg"></div>
+  </div>
+
+  <div id="main" hidden>
+
+    <div class="card">
+      <h2><span class="step">1</span>헌금 종류</h2>
+      <div class="chips" id="kindChips"></div>
+      <details class="kindbox" id="kindBox">
+        <summary>헌금 종류 관리 (이름·수입 계정 추가·수정)</summary>
+        <div class="kindlist" id="kindList"></div>
+        <div class="kindadd">
+          <input type="text" id="kindNewName" placeholder="새 헌금 종류 (예: 한마음)" autocomplete="off">
+          <input type="text" id="kindNewAcct" placeholder="수입 계정 (선택)" autocomplete="off">
+          <button type="button" onclick="addKind()">추가</button>
+        </div>
+        <div class="note" style="margin:0 0 12px;">QR에는 <b>종류 코드</b>가 들어갑니다. 이름이나 수입 계정을 바꿔도 이미 인쇄한 라벨은 그대로 스캔됩니다.</div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">2</span>라벨 받을 성도 <span class="hint" id="selHint">0명 선택</span></h2>
+      <div class="chips" id="zoneChips"></div>
+      <div style="margin-top:10px">
+        <input type="text" class="search" id="mSearch" placeholder="이름 또는 교번으로 찾기" autocomplete="off" oninput="renderMembers()">
+      </div>
+      <div class="row2">
+        <button type="button" onclick="selectAll(true)">전체 선택</button>
+        <button type="button" class="ghost" onclick="selectAll(false)">선택 해제</button>
+      </div>
+      <div class="mlist" id="mList"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">3</span>라벨지 위치 맞춤</h2>
+      <div class="spec">A4 65칸 <span>38.1 × 21.2mm · 5열 × 13행</span></div>
+      <div class="marg">
+        <div class="mrow2">
+          <span class="k">위 여백</span>
+          <button type="button" onclick="nudge('mt',-0.5)" aria-label="위 여백 0.5mm 줄이기">−</button>
+          <input type="number" id="mtInput" step="0.1" min="0" max="30" value="4.7" onchange="setMargin('mt',this.value)">
+          <button type="button" onclick="nudge('mt',0.5)" aria-label="위 여백 0.5mm 늘리기">＋</button>
+          <span class="u">mm</span>
+        </div>
+        <div class="mrow2">
+          <span class="k">왼쪽 여백</span>
+          <button type="button" onclick="nudge('ml',-0.5)" aria-label="왼쪽 여백 0.5mm 줄이기">−</button>
+          <input type="number" id="mlInput" step="0.1" min="0" max="30" value="4.6" onchange="setMargin('ml',this.value)">
+          <button type="button" onclick="nudge('ml',0.5)" aria-label="왼쪽 여백 0.5mm 늘리기">＋</button>
+          <span class="u">mm</span>
+        </div>
+      </div>
+      <div class="note" style="margin-top:10px;">라벨지를 처음 쓸 때는 <b>빈 종이에 한 장 시험 인쇄</b>해 보고, 칸이 조금씩 어긋나면 위·왼쪽 여백을 0.1mm씩 조정하세요. 브랜드마다 여백이 조금씩 다릅니다.</div>
+      <label class="opt"><input type="checkbox" id="optId" checked onchange="build()">
+        <span>교번 표시<small>교적ID 짧은 숫자(예: 145)를 라벨에 작게 함께 인쇄합니다</small></span></label>
+    </div>
+
+    <button type="button" class="btn-make" id="makeBtn" onclick="build('normal')">라벨 만들기</button>
+    <div class="row3">
+      <button type="button" onclick="build('same')">테스트 인쇄<br>같은 종류 65장</button>
+      <button type="button" onclick="build('mixed')">테스트 인쇄<br>종류별로 골고루</button>
+    </div>
+    <button type="button" class="btn-print" id="printBtn" onclick="doPrint()" disabled>인쇄하기 (Ctrl/Cmd+P)</button>
+    <a class="btn-back" href="admin.html">재정부 앱(QR 헌금 스캔)으로 돌아가기</a>
+
+    <div class="note">
+      <b>인쇄 요령</b> · 프린터 설정에서 용지 ‘A4’, 배율 <b>100%(용지에 맞춤 끄기)</b>, 여백 <b>없음</b>으로 인쇄하세요.
+      감열식(영수증) 프린터는 글자가 사라지므로 일반 잉크젯·레이저 프린터로 인쇄해 주세요. 인쇄는 컴퓨터(크롬)에서 하는 편이 가장 정확합니다.
+    </div>
+
+    <div class="note">
+      라벨 QR에는 <b>YS|교번|종류코드|종류 이름</b>이 들어갑니다(예: YS|145|JU|주일헌금). 코드가 기준값이라 이름을 바꿔도 이미 인쇄한 라벨이 그대로 동작하고, 다른 기기에서는 이름으로도 찾을 수 있습니다. 교번이 없는 신규 성도는 <b>YS|N:이름|…</b>로 만들어집니다.
+    </div>
+
+    <div class="note">
+      <b>봉투에 자녀·가족 이름이 함께 적혀 와도</b> 라벨의 성도(교번) 한 사람 명의로 저장됩니다. 교적에 없는 이름은 이 라벨의 대표 성도에게 귀속되고,
+      기부금영수증은 가족 합산 없이 <b>개인별 금액</b>으로만 발급됩니다. 스캔 화면의 ‘봉투에 함께 적힌 이름’ 칸에 적어 두면 그 자리에서 확인합니다.
+    </div>
+
+    <div id="result"></div>
+
+    <div class="foot">예사랑교회 재정부 · 서울 송파구 오금동</div>
+  </div>
+
+</div>
+
+<div class="wrap" id="previewWrap" hidden>
+  <div class="previewbox">
+    <div class="previewhead">인쇄 미리보기 <span>· 칸 경계선은 미리보기에만 보이고 실제 인쇄에는 나가지 않습니다</span></div>
+    <div class="previewctrl">
+      <button type="button" onclick="zoomBy(-0.1)">− 작게</button>
+      <button type="button" onclick="zoomBy(0.1)">＋ 크게</button>
+      <button type="button" onclick="zoomFit()">폭에 맞춤</button>
+      <span class="zl" id="zoomLabel">맞춤</span>
+    </div>
+    <div id="previewScale"><div id="printArea"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="qrcode.js"></script>
+<script>
+var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOEIzHITaz9xFJedXYVCCHr3ihshGlItVBWjJ4Y4zGj9RCDLHpCDUmfDiReFoLAkA-/exec";
+var KEY_STORE = 'yesarangAdminKey';
+
+// 헌금 종류 — 화면(종류 관리)에서 고칠 수 있고, 고친 내용은 이 기기의 localStorage 에 저장됩니다.
+// QR 에는 code 만 들어가므로 이름을 바꿔도 이미 인쇄한 라벨이 깨지지 않습니다.
+var KIND_STORE = 'yesarangKinds';
+var KIND_DEFAULT = [
+  { code: 'JU', name: '주일헌금', acct: '주일헌금' },
+  { code: 'SI', name: '십일조', acct: '십일조' },
+  { code: 'GA', name: '감사', acct: '감사' },
+  { code: 'SE', name: '선교', acct: '선교' },
+  { code: 'GE', name: '건축', acct: '건축' },
+  { code: 'AD', name: '아동부', acct: '아동부' },
+  { code: 'JH', name: '중고등부', acct: '중고등부' },
+  { code: 'CN', name: '청년부', acct: '청년부' },
+  { code: 'IL', name: '일천번제', acct: '일천번제' },
+  { code: 'SN', name: '신년', acct: '신년' },
+  { code: 'BH', name: '부활절', acct: '부활절' },
+  { code: 'MK', name: '맥추감사', acct: '맥추감사' },
+  { code: 'CS', name: '추수감사', acct: '추수감사' },
+  { code: 'SC', name: '성탄절', acct: '성탄절' },
+  { code: 'ET', name: '기타', acct: '기타' },
+  { code: 'EC', name: '어린이집', acct: '어린이집' }
+];
+
+var PER_SHEET = 65;      // A4 65칸
+var COLS = 5;            // 5열 × 13행
+
+var S = {
+  key: '', roster: [], kind: 'JU', zone: 'all',
+  sel: {}, showId: true, loading: false, count: 0, pages: 0, mode: 'normal',
+  mt: 4.7, ml: 4.6
+};
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function toast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function () { el.classList.remove('show'); }, 2600);
+}
+function readKey() {
+  var k = '';
+  try {
+    var m = (location.hash || '').match(/[#&]k=([^&]+)/);
+    if (m) k = decodeURIComponent(m[1]);
+  } catch (e) {}
+  if (!k) { try { k = localStorage.getItem(KEY_STORE) || ''; } catch (e) {} }
+  return k;
+}
+function apiGet(params) {
+  var qs = Object.keys(params).map(function (k) {
+    return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+  }).join('&');
+  var base = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf('?') >= 0 ? '&' : '?') + qs;
+  return new Promise(function (resolve, reject) {
+    var settled = false;
+    function done(j) { if (settled) return; settled = true; resolve(j); }
+    function failed() { if (settled) return; settled = true; reject(new Error('network')); }
+    var timer = setTimeout(function () { jsonpGet(base).then(done, failed); }, 20000);
+    fetch(base, { method: 'GET', cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(timer); done(j); })
+      .catch(function () { clearTimeout(timer); jsonpGet(base).then(done, failed); });
+  });
+}
+var seq = 0;
+function jsonpGet(base) {
+  return new Promise(function (resolve, reject) {
+    seq += 1;
+    var cb = 'ysLabelCb' + seq + '_' + Date.now();
+    var s = document.createElement('script');
+    var fin = false;
+    var timer = setTimeout(function () { ok(); reject(new Error('timeout')); }, 25000);
+    function ok() { clearTimeout(timer); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    window[cb] = function (d) { if (fin) return; fin = true; ok(); resolve(d); };
+    s.onerror = function () { if (fin) return; fin = true; ok(); reject(new Error('network')); };
+    s.src = base + '&callback=' + encodeURIComponent(cb);
+    document.body.appendChild(s);
+  });
+}
+
+function submitKey() {
+  var v = (document.getElementById('keyInput').value || '').trim();
+  if (!v) { keyMsg('접속 키를 입력해 주세요.'); return; }
+  S.key = v;
+  try { localStorage.setItem(KEY_STORE, v); } catch (e) {}
+  load();
+}
+function keyMsg(t) {
+  var el = document.getElementById('keyMsg');
+  el.textContent = t;
+  el.className = t ? 'msg show' : 'msg';
+}
+function load() {
+  if (!S.key) { showGate(''); return; }
+  if (S.loading) return;
+  S.loading = true;
+  apiGet({ action: 'admin_list', k: S.key, t: Date.now() })
+    .then(function (res) {
+      S.loading = false;
+      if (!res || !res.ok) {
+        if (res && res.error === 'bad_key') {
+          try { localStorage.removeItem(KEY_STORE); } catch (e) {}
+          S.key = '';
+          showGate('접속 키가 맞지 않습니다. 다시 확인해 주세요.');
+          return;
+        }
+        showGate('명단을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        return;
+      }
+      S.roster = res.roster || [];
+      document.getElementById('gate').hidden = true;
+      document.getElementById('main').hidden = false;
+      renderKinds();
+      renderKindManager();
+      renderZones();
+      renderMembers();
+    })
+    .catch(function () {
+      S.loading = false;
+      showGate('연결에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+    });
+}
+function showGate(msg) {
+  document.getElementById('main').hidden = true;
+  document.getElementById('gate').hidden = false;
+  keyMsg(msg || '');
+  setTimeout(function () { var i = document.getElementById('keyInput'); if (i) i.focus(); }, 60);
+}
+
+/* ---------- 헌금 종류 ---------- */
+function readKinds() {
+  var list = null;
+  try {
+    var raw = localStorage.getItem(KIND_STORE);
+    if (raw) list = JSON.parse(raw);
+  } catch (e) { list = null; }
+  if (!Array.isArray(list) || !list.length) {
+    list = KIND_DEFAULT.map(function (k) { return { code: k.code, name: k.name, acct: k.acct }; });
+  }
+  for (var i = 0; i < list.length; i++) {
+    if (!list[i] || typeof list[i] !== 'object') { list[i] = { code: 'K' + (i + 1), name: '', acct: '' }; continue; }
+    if (!list[i].code) list[i].code = 'K' + (i + 1);
+    if (typeof list[i].name !== 'string') list[i].name = '';
+    if (typeof list[i].acct !== 'string') list[i].acct = '';
+  }
+  return list;
+}
+function saveKinds(list) {
+  try { localStorage.setItem(KIND_STORE, JSON.stringify(list)); } catch (e) {}
+}
+function kindByCode(code) {
+  var l = readKinds(), c = String(code || '').trim().toUpperCase();
+  if (!c) return null;
+  for (var i = 0; i < l.length; i++) if (String(l[i].code).toUpperCase() === c) return l[i];
+  return null;
+}
+function newKindCode(list) {
+  var n = 1;
+  function taken(c) { for (var i = 0; i < list.length; i++) if (String(list[i].code).toUpperCase() === c) return true; return false; }
+  while (taken('K' + n)) n++;
+  return 'K' + n;
+}
+function currentKindObj() {
+  return kindByCode(S.kind) || readKinds()[0];
+}
+function renderKinds() {
+  var list = readKinds();
+  var h = '';
+  if (!list.length) h = '<div class="mempty">헌금 종류가 없습니다. 아래 종류 관리에서 추가해 주세요.</div>';
+  for (var i = 0; i < list.length; i++) {
+    h += '<button type="button" class="chip" aria-pressed="' + (S.kind === list[i].code ? 'true' : 'false') +
+      '" onclick="setKind(\'' + esc(list[i].code) + '\')">' + esc(list[i].name) + '</button>';
+  }
+  document.getElementById('kindChips').innerHTML = h;
+}
+function setKind(code) {
+  S.kind = code;
+  renderKinds();
+  if (S.count) build(S.mode);
+}
+function renderKindManager() {
+  var box = document.getElementById('kindList');
+  if (!box) return;
+  var list = readKinds();
+  var h = '';
+  for (var i = 0; i < list.length; i++) {
+    h += '<div class="kindrow">' +
+      '<span class="code">' + esc(list[i].code) + '</span>' +
+      '<input type="text" value="' + esc(list[i].name) + '" aria-label="헌금 종류 이름" onchange="editKind(' + i + ',\'name\',this.value)">' +
+      '<input type="text" value="' + esc(list[i].acct) + '" placeholder="수입 계정" aria-label="수입 계정" onchange="editKind(' + i + ',\'acct\',this.value)">' +
+      (KIND_DEFAULT.some(function (d) { return d.code === list[i].code; })
+        ? '<span class="del" style="border:0;background:transparent;color:#C9D2DE;cursor:default">·</span>'
+        : '<button type="button" class="del" onclick="removeKind(' + i + ')" aria-label="삭제">×</button>') +
+      '</div>';
+  }
+  box.innerHTML = h;
+}
+function editKind(i, field, value) {
+  var list = readKinds();
+  if (!list[i]) return;
+  list[i][field] = String(value || '').trim();
+  saveKinds(list);
+  renderKinds();
+  renderKindManager();
+  if (S.count) build(S.mode);
+  toast('저장했습니다.');
+}
+function addKind() {
+  var nameEl = document.getElementById('kindNewName');
+  var acctEl = document.getElementById('kindNewAcct');
+  var name = String(nameEl.value || '').trim();
+  if (!name) { toast('새 헌금 종류 이름을 입력해 주세요.'); nameEl.focus(); return; }
+  var list = readKinds();
+  for (var i = 0; i < list.length; i++) {
+    if (String(list[i].name).replace(/\s+/g, '') === name.replace(/\s+/g, '')) { toast('이미 있는 종류입니다.'); return; }
+  }
+  var code = newKindCode(list);
+  list.push({ code: code, name: name, acct: String(acctEl.value || '').trim() || name });
+  saveKinds(list);
+  nameEl.value = ''; acctEl.value = '';
+  S.kind = code;
+  renderKinds();
+  renderKindManager();
+  toast('‘' + name + '’ 종류를 추가했습니다. (코드 ' + code + ')');
+}
+
+/* ---------- 명단 선택 ---------- */
+var ZONE_DEPTS = ['아동부', '영유아유치', '중고등부', '청년부', '새신자'];
+function zoneList() {
+  var seen = {}, out = { gu: [], etc: [], none: false }, i, z;
+  for (i = 0; i < S.roster.length; i++) {
+    z = String(S.roster[i].zone || '').trim();
+    if (!z) { out.none = true; continue; }
+    if (seen[z]) continue;
+    seen[z] = 1;
+    if (/구역$/.test(z)) out.gu.push(z); else out.etc.push(z);
+  }
+  out.gu.sort(function (a, b) { return (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0); });
+  out.etc.sort(function (a, b) {
+    var ia = ZONE_DEPTS.indexOf(a), ib = ZONE_DEPTS.indexOf(b);
+    if (ia < 0) ia = 99; if (ib < 0) ib = 99;
+    return ia - ib;
+  });
+  return out;
+}
+function renderZones() {
+  var z = zoneList(), all = S.roster.length;
+  var h = '<button type="button" class="chip" aria-pressed="' + (S.zone === 'all' ? 'true' : 'false') +
+    '" onclick="setZone(\'all\')">전체<span class="n">' + all + '</span></button>';
+  function cnt(zz) {
+    return S.roster.filter(function (m) { return String(m.zone || '').trim() === zz; }).length;
+  }
+  var i;
+  for (i = 0; i < z.gu.length; i++) {
+    h += '<button type="button" class="chip" aria-pressed="' + (S.zone === z.gu[i] ? 'true' : 'false') +
+      '" onclick="setZone(\'' + esc(z.gu[i]) + '\')">' + esc(z.gu[i]) + '<span class="n">' + cnt(z.gu[i]) + '</span></button>';
+  }
+  for (i = 0; i < z.etc.length; i++) {
+    h += '<button type="button" class="chip" aria-pressed="' + (S.zone === z.etc[i] ? 'true' : 'false') +
+      '" onclick="setZone(\'' + esc(z.etc[i]) + '\')">' + esc(z.etc[i]) + '<span class="n">' + cnt(z.etc[i]) + '</span></button>';
+  }
+  if (z.none) {
+    h += '<button type="button" class="chip" aria-pressed="' + (S.zone === '__none' ? 'true' : 'false') +
+      '" onclick="setZone(\'__none\')">구역 없음<span class="n">' + cnt('') + '</span></button>';
+  }
+  document.getElementById('zoneChips').innerHTML = h;
+}
+function setZone(z) { S.zone = z; renderZones(); renderMembers(); }
+
+function mKey(m) { return m.id ? ('i' + m.id) : ('n' + m.name); }
+function filtered() {
+  var q = String(document.getElementById('mSearch').value || '').replace(/\s+/g, '');
+  return S.roster.filter(function (m) {
+    var z = String(m.zone || '').trim();
+    if (S.zone === '__none') { if (z) return false; }
+    else if (S.zone !== 'all') { if (z !== S.zone) return false; }
+    if (!q) return true;
+    return String(m.id) === q || String(m.id).indexOf(q) === 0 || (m.name || '').indexOf(q) >= 0;
+  });
+}
+function renderMembers() {
+  var list = filtered();
+  var h = '';
+  if (!list.length) {
+    h = '<div class="mempty">해당하는 성도님이 없습니다.</div>';
+  } else {
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i], k = mKey(m), on = !!S.sel[k];
+      h += '<label class="mrow' + (on ? ' on' : '') + '">' +
+        '<input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="toggleMember(\'' + esc(k) + '\',this.checked)">' +
+        '<span class="id">' + (m.id ? esc(m.id) : '—') + '</span>' +
+        '<span class="nm">' + esc(m.name) + '</span>' +
+        '<span class="zn">' + esc(m.zone || '') + '</span></label>';
+    }
+  }
+  document.getElementById('mList').innerHTML = h;
+  updateHint();
+}
+function toggleMember(k, on) {
+  if (on) S.sel[k] = 1; else delete S.sel[k];
+  var list = filtered();
+  var rows = document.querySelectorAll('#mList .mrow');
+  var boxes = document.querySelectorAll('#mList .mrow input');
+  for (var i = 0; i < list.length && i < rows.length; i++) {
+    var on2 = !!S.sel[mKey(list[i])];
+    boxes[i].checked = on2;
+    rows[i].className = 'mrow' + (on2 ? ' on' : '');
+  }
+  updateHint();
+}
+function selectAll(on) {
+  var list = filtered();
+  for (var i = 0; i < list.length; i++) {
+    if (on) S.sel[mKey(list[i])] = 1; else delete S.sel[mKey(list[i])];
+  }
+  renderMembers();
+}
+function updateHint() {
+  var n = selected().length;
+  document.getElementById('selHint').textContent = n + '명 선택 / 전체 ' + S.roster.length + '명';
+}
+function selected() {
+  var out = [];
+  for (var i = 0; i < S.roster.length; i++) {
+    if (S.sel[mKey(S.roster[i])]) out.push(S.roster[i]);
+  }
+  out.sort(function (a, b) {
+    var na = parseInt(a.id, 10), nb = parseInt(b.id, 10);
+    if (!isNaN(na) && !isNaN(nb) && na !== nb) return na - nb;
+    if (!isNaN(na) && isNaN(nb)) return -1;
+    if (isNaN(na) && !isNaN(nb)) return 1;
+    return (a.name < b.name) ? -1 : (a.name > b.name) ? 1 : 0;
+  });
+  return out;
+}
+
+/* ---------- QR ---------- */
+function qrPayload(m, kindObj) {
+  var who = m.id ? String(m.id) : ('N:' + String(m.name || '').replace(/\|/g, ''));
+  // 앞의 코드가 기준값이고, 뒤에 표시 이름을 함께 넣어 다른 기기에서도 이름으로 찾을 수 있게 합니다.
+  var code = kindObj ? String(kindObj.code || '') : '';
+  var nm = kindObj ? String(kindObj.name || '').replace(/\|/g, '') : '';
+  return 'YS|' + who + '|' + code + (nm ? '|' + nm : '');
+}
+function qrSvg(text) {
+  if (typeof qrcode !== 'function') return '';
+  try {
+    if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    }
+    var qr = qrcode(0, 'M');
+    qr.addData(text, 'Byte');
+    qr.make();
+    var n = qr.getModuleCount(), quiet = 4, size = n + quiet * 2, d = '', r, c;
+    for (r = 0; r < n; r++) {
+      for (c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) d += 'M' + (c + quiet) + ' ' + (r + quiet) + 'h1v1h-1z';
+      }
+    }
+    return '<svg viewBox="0 0 ' + size + ' ' + size + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">' +
+      '<rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  } catch (e) { return ''; }
+}
+function labelHtml(m, kindObj) {
+  var h = '<div class="qrbox">' + qrSvg(qrPayload(m, kindObj)) + '</div><div class="t">' +
+    '<div class="lnm">' + esc(m.name) + '</div>' +
+    '<div class="lkd">' + esc(kindObj ? kindObj.name : '') + '</div>';
+  if (S.showId && m.id) h += '<div class="lid">' + esc(m.id) + '</div>';
+  return h + '</div>';
+}
+
+/* ---------- 여백 미세 조정 ---------- */
+function applyMargins() {
+  var area = document.getElementById('printArea');
+  if (area) {
+    area.style.setProperty('--mt', S.mt.toFixed(1) + 'mm');
+    area.style.setProperty('--ml', S.ml.toFixed(1) + 'mm');
+  }
+  document.getElementById('mtInput').value = S.mt.toFixed(1);
+  document.getElementById('mlInput').value = S.ml.toFixed(1);
+}
+function setMargin(which, value) {
+  var v = parseFloat(String(value).replace(',', '.'));
+  if (isNaN(v)) { applyMargins(); return; }
+  v = Math.max(0, Math.min(30, Math.round(v * 10) / 10));
+  if (which === 'mt') S.mt = v; else S.ml = v;
+  applyMargins();
+}
+function nudge(which, delta) {
+  if (which === 'mt') S.mt = Math.max(0, Math.min(30, Math.round((S.mt + delta) * 10) / 10));
+  else S.ml = Math.max(0, Math.min(30, Math.round((S.ml + delta) * 10) / 10));
+  applyMargins();
+}
+
+/* ---------- 라벨 만들기 ---------- */
+function build(mode) {
+  mode = mode || 'normal';
+  S.mode = mode;
+  var list = selected();
+  var kinds = readKinds();
+  var showId = document.getElementById('optId').checked;
+  S.showId = showId;
+
+  if (mode !== 'normal' && !list.length) {
+    toast('테스트 라벨을 만들려면 성도님을 한 명 이상 선택해 주세요.');
+    return;
+  }
+  if (!list.length) {
+    S.count = 0;
+    document.getElementById('printBtn').disabled = true;
+    document.getElementById('previewWrap').hidden = true;
+    document.getElementById('printArea').innerHTML = '';
+    document.getElementById('result').innerHTML =
+      '<div class="note">라벨을 만들 성도님을 먼저 선택해 주세요. 구역을 고르고 <b>전체 선택</b>을 누르면 그 구역 전체가 선택됩니다.</div>';
+    return;
+  }
+
+  var jobs = [];
+  if (mode === 'same') {
+    var k0 = currentKindObj() || { code: '', name: '' };
+    for (var t = 0; t < PER_SHEET; t++) jobs.push({ m: list[t % list.length], k: k0 });
+  } else if (mode === 'mixed') {
+    for (var u = 0; u < PER_SHEET; u++) {
+      jobs.push({ m: list[u % list.length], k: kinds[u % kinds.length] });
+    }
+  } else {
+    var k = currentKindObj() || { code: '', name: '' };
+    for (var i = 0; i < list.length; i++) jobs.push({ m: list[i], k: k });
+  }
+
+  S.count = jobs.length;
+  var pages = Math.ceil(jobs.length / PER_SHEET);
+  S.pages = pages;
+  var h = '', idx = 0, p, c;
+  for (p = 0; p < pages; p++) {
+    h += '<div class="sheet">';
+    for (c = 0; c < PER_SHEET && idx < jobs.length; c++, idx++) {
+      h += '<div class="lbl">' + labelHtml(jobs[idx].m, jobs[idx].k) + '</div>';
+    }
+    h += '</div>';
+  }
+  document.getElementById('printArea').innerHTML = h;
+  document.getElementById('previewWrap').hidden = false;
+  applyMargins();
+  fitPreview();
+  document.getElementById('printBtn').disabled = false;
+  var kname = (currentKindObj() || {}).name || '';
+  var tag = mode === 'same' ? '테스트 · 같은 종류 65장' : (mode === 'mixed' ? '테스트 · 종류별로 골고루' : kname);
+  document.getElementById('result').innerHTML =
+    '<div class="sumline">' + esc(tag) + ' · ' + jobs.length + '장 <span>· A4 ' + pages + '장 · 65칸(5×13)</span></div>';
+}
+
+/** 미리보기를 화면 폭에 맞춰 줄입니다 (zoom 사용 — 인쇄에서는 1로 되돌립니다). */
+var PREVIEW_ZOOM = null;   // null = 폭에 맞춤
+function fitPreview() {
+  var area = document.getElementById('printArea');
+  var box = document.getElementById('previewWrap');
+  if (!area || !box) return;
+  var sc = document.getElementById('previewScale');
+  var avail = (sc ? sc.clientWidth : box.clientWidth) - 6;
+  var sheetPx = 210 * 96 / 25.4;
+  var fit = Math.min(1, Math.max(0.2, avail / sheetPx));
+  var z = PREVIEW_ZOOM == null ? fit : PREVIEW_ZOOM;
+  area.style.zoom = z;
+  var lab = document.getElementById('zoomLabel');
+  if (lab) lab.textContent = (Math.round(z * 100)) + '%' + (PREVIEW_ZOOM == null ? ' · 맞춤' : '');
+}
+function zoomBy(d) {
+  var cur = PREVIEW_ZOOM == null ? null : PREVIEW_ZOOM;
+  if (cur == null) {
+    var area = document.getElementById('printArea');
+    var sc = document.getElementById('previewScale');
+    var fit = Math.min(1, Math.max(0.2, (sc ? sc.clientWidth - 6 : 340) / (210 * 96 / 25.4)));
+    cur = fit;
+  }
+  PREVIEW_ZOOM = Math.max(0.3, Math.min(1.6, Math.round((cur + d) * 10) / 10));
+  fitPreview();
+}
+function zoomFit() { PREVIEW_ZOOM = null; fitPreview(); }
+function doPrint() {
+  if (!S.count) { toast('먼저 라벨을 만들어 주세요.'); return; }
+  window.print();
+}
+window.addEventListener('resize', function () { if (S.count) fitPreview(); });
+
+(function init() {
+  if (!kindByCode(S.kind)) S.kind = (readKinds()[0] || {}).code || '';
+  renderKinds();
+  renderKindManager();
+  applyMargins();
+  S.key = readKey();
+  if (S.key) load(); else showGate('');
+})();
+</script>
+</body>
+</html>

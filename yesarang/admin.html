@@ -193,6 +193,100 @@
   .qr-hit .nm{font-size:15.5px;font-weight:800;color:var(--navy)}
   .qr-hit .zn{font-size:12.5px;color:var(--muted);margin-left:auto;text-align:right;line-height:1.35}
   .qr-empty{font-size:13.5px;color:var(--muted);padding:10px 2px}
+  .qr-paste{display:flex;gap:8px;align-items:center}
+  .qr-paste .qr-search{flex:1 1 0;min-width:0}
+  .qr-paste button{flex:0 0 auto;min-height:48px;padding:0 16px;border:0;border-radius:11px;background:var(--blue);color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  .exlist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .exrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+  .exrow .exn{font-weight:800;color:var(--navy)}
+  .exb{margin-left:auto;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--line);background:#F4F6F9;color:#59616B;white-space:nowrap}
+  .exb.fam{background:#E9F7EE;border-color:#C6E7D2;color:#166B3A}
+  .exb.hit{background:#FFF6E6;border-color:#F5DFAF;color:#8A5B00}
+  .exb.me{background:var(--blue-soft);border-color:var(--blue-line);color:#23407C}
+  .exbtn{flex:0 0 auto;border:1px solid var(--blue);background:#fff;color:var(--blue-deep);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .note-inline{margin:9px 0 0;padding:9px 11px;border-radius:10px;background:#F7F9FC;border:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.5}
+  .note-inline b{color:#41597A}
+  .conflict{margin:12px 0 0;border:2px solid #1E4FD8;border-radius:14px;background:#EEF2FE;padding:13px 14px}
+  .conflict h4{margin:0 0 6px;font-size:16px;font-weight:900;color:#173B8F;display:flex;align-items:center;gap:6px}
+  .conflict p{margin:0;font-size:13.5px;font-weight:700;color:#27407A;line-height:1.5}
+  .conflict .who2{margin:9px 0 0;font-size:14px;font-weight:800;color:#173B8F}
+  .conflict .acts{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+  .conflict .acts button{min-height:48px;border-radius:11px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  .conflict .acts .take{border:0;background:var(--blue);color:#fff}
+  .conflict .acts .keep{border:1.5px solid #C7D4F7;background:#fff;color:#27407A}
+  .kindline{margin:10px 0 0}
+  .kindline .kd{display:inline-block;padding:5px 12px;border-radius:999px;background:#fff;color:var(--navy);font-size:14.5px;font-weight:900;letter-spacing:-.01em}
+  .kindline .lb{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);margin-right:6px}
+
+  .dupe{margin:12px 0 0;border:2px solid #E8B93B;border-radius:14px;background:#FFF8E7;padding:13px 14px}
+  .dupe h4{margin:0 0 6px;font-size:16px;font-weight:900;color:#8A3B00;display:flex;align-items:center;gap:6px}
+  .dupe p{margin:0;font-size:13.5px;font-weight:700;color:#6B4A00;line-height:1.5}
+  .dupe ul{margin:9px 0 0;padding:0 0 0 2px;list-style:none}
+  .dupe li{font-size:13.5px;color:#5A3E00;font-weight:700;padding:4px 0;border-top:1px dashed #EBD39B;font-variant-numeric:tabular-nums}
+  .dupe .acts{display:flex;gap:8px;margin:12px 0 0}
+  .dupe .acts button{flex:1 1 0;min-height:46px;border-radius:11px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+  .dupe .acts .go{border:0;background:#B45309;color:#fff}
+  .dupe .acts .no{border:1.5px solid #EBD39B;background:#fff;color:#6B4A00}
+  .dupmark{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#FDF0F5;border:1px solid #F3CADB;color:#9C2450;font-size:11px;font-weight:800}
+  .btn-label{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:10px;
+    border:1.5px dashed var(--blue-line);border-radius:13px;background:#F7F9FF;
+    color:var(--blue-deep);font:inherit;font-size:15.5px;font-weight:800;text-decoration:none;
+  }
+
+  /* ---------- 헌금 대조 ---------- */
+  .recon-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin:12px 0 0}
+  .recon-sub{margin:-4px 0 10px;font-size:12.5px;color:var(--muted)}
+  .recon-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:11px 12px;border-radius:12px;background:var(--blue-soft);border:1px solid var(--blue-line);margin:0 0 10px}
+  .recon-total .k{font-size:13px;font-weight:800;color:#23407C}
+  .recon-total .v{margin-left:auto;font-size:19px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
+  .recon-total .n{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .recon-row{border-top:1px solid var(--line);padding:10px 0 8px}
+  .recon-row:first-of-type{border-top:0}
+  .recon-row .rh{display:flex;align-items:center;gap:7px}
+  .recon-row .nm{font-size:15px;font-weight:800;color:var(--navy)}
+  .recon-row .cnt{font-size:12px;font-weight:800;color:var(--muted);background:#F1F4F8;border-radius:999px;padding:1px 7px}
+  .recon-row .scan{margin-left:auto;font-size:15px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+  .recon-row .miss{font-size:11.5px;font-weight:800;color:#9C2450;background:#FDF0F5;border:1px solid #F3CADB;border-radius:999px;padding:1px 7px}
+  .recon-row .ri{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .recon-row input{
+    flex:1 1 0;min-width:0;height:44px;padding:0 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;
+    font:inherit;font-size:16px;font-weight:800;text-align:right;color:var(--navy);font-variant-numeric:tabular-nums;outline:none;
+  }
+  .recon-row input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+  .recon-row .diff{flex:0 0 auto;min-width:96px;text-align:right;font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .recon-row .diff.ok{color:#166B3A}
+  .recon-row .diff.bad{color:#C0392B}
+  .recon-acts{display:flex;gap:7px;margin:12px 0 0}
+  .recon-acts button{flex:1 1 0;min-height:46px;border-radius:11px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;line-height:1.25;padding:6px 4px}
+  .recon-acts .p{border:0;background:var(--blue);color:#fff}
+  .recon-acts .s{border:1.5px solid var(--blue-line);background:#fff;color:var(--blue-deep)}
+  #reconPrint{display:none}
+  @media print{
+    body{background:#fff;padding:0}
+    .site-header,.wrap,.toast,.no-print{display:none!important}
+    #reconPrint{display:block!important;padding:10mm;color:#000}
+    #reconPrint h1{font-size:16pt;margin:0 0 4mm}
+    #reconPrint table{border-collapse:collapse;width:100%;font-size:10.5pt}
+    #reconPrint th,#reconPrint td{border:1px solid #999;padding:1.6mm 2mm;text-align:right}
+    #reconPrint th:first-child,#reconPrint td:first-child{text-align:left}
+    #reconPrint .sum td{font-weight:900}
+    @page{size:A4;margin:0}
+  }
+  .kindbox{margin:12px 0 0;border:1px solid var(--line);border-radius:12px;background:#FAFBFD;padding:0 12px}
+  .kindbox summary{cursor:pointer;padding:11px 0;font-size:13.5px;font-weight:800;color:#41597A;list-style:none}
+  .kindbox summary::-webkit-details-marker{display:none}
+  .kindbox summary::before{content:'＋';display:inline-block;margin-right:6px;color:var(--blue);font-weight:900}
+  .kindbox[open] summary::before{content:'－'}
+  .kindlist{display:flex;flex-direction:column;gap:6px;padding:0 0 10px}
+  .kindrow{display:flex;align-items:center;gap:5px}
+  .kindrow .code{flex:0 0 auto;min-width:34px;text-align:center;font-size:11px;font-weight:900;color:#23407C;background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:6px;padding:2px 4px}
+  .kindrow input{flex:1 1 0;min-width:0;height:38px;padding:0 8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13.5px;color:var(--ink);outline:none}
+  .kindrow input:focus{border-color:var(--blue)}
+  .kindrow .del{flex:0 0 auto;width:32px;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#B42318;font:inherit;font-size:15px;font-weight:800;cursor:pointer;line-height:1}
+  .kindadd{display:flex;gap:5px;align-items:center;padding:0 0 12px}
+  .kindadd input{flex:1 1 0;min-width:0;height:38px;padding:0 8px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:13.5px;outline:none}
+  .kindadd button{flex:0 0 auto;min-height:38px;padding:0 12px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
 
   .picked{position:relative;margin:12px 0 0;border-radius:18px;padding:18px 16px 16px;background:linear-gradient(160deg,#0B2C4D,#1E4FD8);color:#fff;box-shadow:0 6px 18px rgba(11,44,77,.18)}
   .picked .no{font-size:13px;font-weight:800;color:rgba(255,255,255,.82);letter-spacing:.06em}
@@ -379,7 +473,7 @@
           </div>
           <div class="field">
             <label for="qrKind">헌금종류</label>
-            <select id="qrKind"></select>
+            <select id="qrKind" onchange="onKindChange()"></select>
           </div>
         </div>
         <div class="field" style="margin-bottom:0;">
@@ -391,6 +485,16 @@
             <button type="button" onclick="addCounter()">추가</button>
           </div>
         </div>
+        <details class="kindbox" id="kindBox">
+          <summary>헌금 종류 관리 (이름·수입 계정 추가·수정)</summary>
+          <div class="kindlist" id="kindList"></div>
+          <div class="kindadd">
+            <input type="text" id="kindNewName" placeholder="새 헌금 종류 (예: 한마음)" autocomplete="off">
+            <input type="text" id="kindNewAcct" placeholder="수입 계정 (선택)" autocomplete="off">
+            <button type="button" onclick="addKind()">추가</button>
+          </div>
+          <div class="note-inline" style="margin-top:8px;">QR 라벨에는 <b>종류 코드</b>가 들어갑니다. 이름이나 수입 계정을 바꿔도 이미 인쇄한 라벨은 그대로 스캔됩니다.</div>
+        </details>
       </div>
 
       <div class="qr-card">
@@ -404,6 +508,19 @@
         <div class="qr-or">또는 교번·이름으로 찾기</div>
         <input type="text" class="qr-search" id="qrSearch" inputmode="text" placeholder="교번(예: 78) 또는 이름" autocomplete="off" oninput="renderSearch()">
         <div class="qr-results" id="qrResults"></div>
+        <div class="qr-or">QR 값 직접 입력 (카메라 없이)</div>
+        <div class="qr-paste">
+          <input type="text" class="qr-search" id="qrPaste" placeholder="예: YS|145|주일헌금" autocomplete="off" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();applyPaste();}">
+          <button type="button" onclick="applyPaste()">확인</button>
+        </div>
+        <div class="qr-or">봉투에 함께 적힌 이름 (선택)</div>
+        <input type="text" class="qr-search" id="qrExtra" placeholder="예: 김민수, 김민지 (자녀·가족 이름)" autocomplete="off" oninput="renderExtra()">
+        <div class="exlist" id="extraList"></div>
+        <div class="note-inline">
+          교적에 <b>없는</b> 이름(자녀·가족)은 이 봉투의 <b>대표 성도</b> 명의로 저장됩니다.
+          교적에 <b>있는</b> 성도 이름은 본인 헌금이므로 명의를 바꿀지 물어봅니다.
+          기부금영수증은 가족 합산 없이 <b>개인별 금액</b>으로만 발급됩니다.
+        </div>
       </div>
 
       <div class="picked" id="qrPicked" hidden>
@@ -411,6 +528,7 @@
         <div class="no" id="pkNo"></div>
         <div class="nm" id="pkName"></div>
         <div class="meta" id="pkMeta"></div>
+        <div class="kindline" id="pkKindLine" hidden><span class="lb">헌금종류</span><span class="kd" id="pkKind"></span></div>
       </div>
 
       <div class="qr-card" id="qrAmountCard" hidden>
@@ -427,6 +545,24 @@
           <button type="button" onclick="addAmount(200000)">+20만</button>
           <button type="button" onclick="clearAmount()">초기화</button>
         </div>
+        <div class="conflict" id="conflictBox" hidden>
+          <h4>👨‍👩‍👧 교적에 있는 이름입니다</h4>
+          <p id="conflictText"></p>
+          <div class="who2" id="conflictWho"></div>
+          <div class="acts">
+            <button type="button" class="take" id="conflictTake" onclick="takeConflict()">이 성도 명의로 바꾸기</button>
+            <button type="button" class="keep" onclick="keepRepAndSave()">대표 성도 명의로 저장</button>
+          </div>
+        </div>
+        <div class="dupe" id="dupeBox" hidden>
+          <h4>⚠️ 이미 입력됨</h4>
+          <p id="dupeText"></p>
+          <ul id="dupeList"></ul>
+          <div class="acts">
+            <button type="button" class="no" onclick="cancelDupe()">취소</button>
+            <button type="button" class="go" onclick="saveOffering(true)">그래도 저장</button>
+          </div>
+        </div>
         <button type="button" class="btn-save" id="saveBtn" onclick="saveOffering()">헌금 저장</button>
       </div>
 
@@ -438,7 +574,35 @@
         <div class="off-sub" id="offSub">0건</div>
         <button type="button" class="off-toggle" id="offToggle" onclick="toggleOfferScope()">전체 내역 보기</button>
         <div id="qrList"></div>
+        <div class="note-inline" style="margin-top:10px;">기부금영수증은 이 목록의 <b>개인별 금액</b>으로 발급됩니다. 봉투에 가족 이름이 함께 적혀 있어도 한 사람 명의로만 기록되고, 가족끼리 합산해 발급하지 않습니다.</div>
         <button type="button" class="btn-xlsx" id="xlsxBtn" onclick="downloadXlsx()">디모데 업로드용 엑셀(.xlsx) 받기</button>
+        <a class="btn-label" href="labels.html">QR 라벨 인쇄 (헌금 봉투에 붙이기)</a>
+      </div>
+
+      <!-- ============ 헌금 대조 ============ -->
+      <div class="recon-card" id="reconCard">
+        <div class="qr-title"><span class="step">4</span>헌금 대조 (스캔 합계 ↔ 실제 합계)</div>
+        <div class="recon-sub" id="reconSub">—</div>
+        <div class="recon-total">
+          <span class="k">전체</span>
+          <span class="n" id="reconTotalCnt">0봉투</span>
+          <b class="v" id="reconTotalScan">0원</b>
+        </div>
+        <div class="recon-row" style="border-top:1px solid var(--line)">
+          <div class="rh"><span class="nm">전체 실제 합계</span>
+            <span class="miss" id="reconMissAll" hidden></span></div>
+          <div class="ri">
+            <input type="tel" id="reconAllInput" inputmode="numeric" placeholder="실제 계수 총액" oninput="onReconInput('__all',this)">
+            <span class="diff" id="reconAllDiff">—</span>
+          </div>
+        </div>
+        <div id="reconRows"></div>
+        <div class="recon-acts">
+          <button type="button" class="p" onclick="printRecon()">대조 결과 인쇄</button>
+          <button type="button" class="s" onclick="copyRecon()">결과 복사</button>
+        </div>
+        <button type="button" class="btn-xlsx" id="reconXlsxBtn" onclick="downloadReconXlsx()">대조 결과 엑셀(.xlsx) 받기</button>
+        <div class="note-inline" id="reconNote">스캔 합계는 저장된 헌금 기록의 합계입니다. 실제 계수한 금액을 적으면 차액이 바로 보입니다.</div>
       </div>
 
       <div class="foot">예사랑교회 재정부 · 서울 송파구 오금동</div>
@@ -448,6 +612,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<div id="reconPrint"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -460,9 +625,83 @@ var BY_DEFAULTS = ['최미경', '박종미', '이지은', '남연우'];
 var state = { key: '', tab: 'members', filter: 'all', expFilter: 'all', data: null, loading: false, offerAll: false, adminUser: '', byTouched: false };
 var picked = null, saving = false, scanStream = null, scanRaf = 0;
 
-// 디모데 교회관리(2026년) 실제 수입 항목(헌금 종류) 16개
-var KIND_LIST = ['주일헌금', '십일조', '감사', '선교', '건축', '아동부', '중고등부', '청년부',
-  '일천번제', '신년', '부활절', '맥추감사', '추수감사', '성탄절', '기타', '어린이집'];
+// 디모데 교회관리(2026년) 실제 수입 항목(헌금 종류) 16개 — 처음 기본값.
+// 이 목록은 화면(종류 관리)에서 고칠 수 있고, 고친 내용은 이 기기의 localStorage 에 저장됩니다.
+// QR 에는 code 만 들어가므로 이름을 바꿔도 이미 인쇄한 라벨이 깨지지 않습니다.
+var KIND_STORE = 'yesarangKinds';
+var KIND_DEFAULT = [
+  { code: 'JU', name: '주일헌금', acct: '주일헌금' },
+  { code: 'SI', name: '십일조', acct: '십일조' },
+  { code: 'GA', name: '감사', acct: '감사' },
+  { code: 'SE', name: '선교', acct: '선교' },
+  { code: 'GE', name: '건축', acct: '건축' },
+  { code: 'AD', name: '아동부', acct: '아동부' },
+  { code: 'JH', name: '중고등부', acct: '중고등부' },
+  { code: 'CN', name: '청년부', acct: '청년부' },
+  { code: 'IL', name: '일천번제', acct: '일천번제' },
+  { code: 'SN', name: '신년', acct: '신년' },
+  { code: 'BH', name: '부활절', acct: '부활절' },
+  { code: 'MK', name: '맥추감사', acct: '맥추감사' },
+  { code: 'CS', name: '추수감사', acct: '추수감사' },
+  { code: 'SC', name: '성탄절', acct: '성탄절' },
+  { code: 'ET', name: '기타', acct: '기타' },
+  { code: 'EC', name: '어린이집', acct: '어린이집' }
+];
+var KIND_LIST = KIND_DEFAULT.map(function (k) { return k.name; });
+
+function readKinds() {
+  var list = null;
+  try {
+    var raw = localStorage.getItem(KIND_STORE);
+    if (raw) list = JSON.parse(raw);
+  } catch (e) { list = null; }
+  if (!Array.isArray(list) || !list.length) {
+    list = KIND_DEFAULT.map(function (k) { return { code: k.code, name: k.name, acct: k.acct }; });
+  }
+  for (var i = 0; i < list.length; i++) {
+    if (!list[i] || typeof list[i] !== 'object') { list[i] = { code: 'K' + (i + 1), name: '', acct: '' }; continue; }
+    if (!list[i].code) list[i].code = 'K' + (i + 1);
+    if (typeof list[i].name !== 'string') list[i].name = '';
+    if (typeof list[i].acct !== 'string') list[i].acct = '';
+  }
+  return list;
+}
+function saveKinds(list) {
+  try { localStorage.setItem(KIND_STORE, JSON.stringify(list)); } catch (e) {}
+}
+function kindByCode(code) {
+  var l = readKinds(), c = String(code || '').trim().toUpperCase();
+  if (!c) return null;
+  for (var i = 0; i < l.length; i++) if (String(l[i].code).toUpperCase() === c) return l[i];
+  return null;
+}
+function kindByName(name) {
+  var l = readKinds(), n = String(name || '').replace(/\s+/g, '');
+  if (!n) return null;
+  for (var i = 0; i < l.length; i++) if (String(l[i].name).replace(/\s+/g, '') === n) return l[i];
+  return null;
+}
+function newKindCode(list) {
+  var n = 1;
+  function taken(c) { for (var i = 0; i < list.length; i++) if (String(list[i].code).toUpperCase() === c) return true; return false; }
+  while (taken('K' + n)) n++;
+  return 'K' + n;
+}
+
+// 저장된 헌금 기록에만 있는 종류(예전 이름)도 화면에서 볼 수 있게 합쳐 줍니다.
+function kindsForUI() {
+  var list = readKinds().slice();
+  var seen = {};
+  for (var i = 0; i < list.length; i++) seen[String(list[i].name)] = 1;
+  var offs = (state.data && state.data.offerings) || [];
+  for (var j = 0; j < offs.length; j++) {
+    var nm = String(offs[j].kind || '');
+    if (!nm || seen[nm]) continue;
+    seen[nm] = 1;
+    list.push({ code: 'H' + j, name: nm, acct: '', history: true });
+  }
+  return list;
+}
 // 디모데 지출 업로드 엑셀(sample_iodetailOut_ins.xlsx)과 같은 열 순서
 var EXP_XLSX_HEADER = ['일자', '청구인 ID', '청구자', '은행', '과목1', '과목2', '과목3', '과목4', '금액', '수령인', '메모', '주'];
 // 디모데 헌금 업로드 엑셀(sample_iodetail_ins.xlsx)과 같은 열 순서
@@ -668,6 +907,9 @@ function render() {
   document.getElementById('list').hidden = qr || ex;
 
   if (qr) {
+    buildKindSelect(document.getElementById('qrKind').value);
+    updatePickedKind();
+    renderExtra();
     renderOfferings();
     return;
   }
@@ -812,16 +1054,103 @@ function applyAdminUser(name) {
 }
 
 function initQr() {
-  var sel = document.getElementById('qrKind');
-  var h = '';
-  for (var i = 0; i < KIND_LIST.length; i++) {
-    h += '<option value="' + esc(KIND_LIST[i]) + '">' + esc(KIND_LIST[i]) + '</option>';
-  }
-  sel.innerHTML = h;
+  buildKindSelect();
+  renderKindManager();
   document.getElementById('qrDate').value = todayStr();
   var saved = '';
   try { saved = localStorage.getItem(BY_STORE) || ''; } catch (e) {}
   buildByOptions(state.adminUser || saved);
+}
+
+/** 헌금종류 선택상자 — 코드를 값으로, 이름을 표시로 합니다. */
+function buildKindSelect(selectedCode) {
+  var sel = document.getElementById('qrKind');
+  if (!sel) return;
+  var cur = selectedCode || sel.value || '';
+  var list = kindsForUI();
+  var h = '';
+  for (var i = 0; i < list.length; i++) {
+    h += '<option value="' + esc(list[i].code) + '" data-name="' + esc(list[i].name) + '">' + esc(list[i].name) + '</option>';
+  }
+  sel.innerHTML = h;
+  if (cur) setQrKind(cur);
+}
+function kindNameOf(code) {
+  var sel = document.getElementById('qrKind');
+  if (sel) {
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === code) return sel.options[i].getAttribute('data-name') || sel.options[i].textContent;
+    }
+  }
+  var k = kindByCode(code);
+  return k ? k.name : (code || '');
+}
+function currentKind() {
+  var sel = document.getElementById('qrKind');
+  if (!sel) return { code: '', name: '' };
+  return { code: sel.value, name: kindNameOf(sel.value) };
+}
+
+/** 종류 관리 목록 — 이름·수입 계정 수정, 사용자 추가 종류 삭제 */
+function renderKindManager() {
+  var box = document.getElementById('kindList');
+  if (!box) return;
+  var list = readKinds();
+  var h = '';
+  for (var i = 0; i < list.length; i++) {
+    h += '<div class="kindrow">' +
+      '<span class="code">' + esc(list[i].code) + '</span>' +
+      '<input type="text" value="' + esc(list[i].name) + '" aria-label="헌금 종류 이름" onchange="editKind(' + i + ',\'name\',this.value)">' +
+      '<input type="text" value="' + esc(list[i].acct) + '" placeholder="수입 계정" aria-label="수입 계정" onchange="editKind(' + i + ',\'acct\',this.value)">' +
+      (KIND_DEFAULT.some(function (d) { return d.code === list[i].code; })
+        ? '<span class="del" style="border:0;background:transparent;color:#C9D2DE;cursor:default">·</span>'
+        : '<button type="button" class="del" onclick="removeKind(' + i + ')" aria-label="삭제">×</button>') +
+      '</div>';
+  }
+  box.innerHTML = h;
+}
+function editKind(i, field, value) {
+  var list = readKinds();
+  if (!list[i]) return;
+  list[i][field] = String(value || '').trim();
+  saveKinds(list);
+  var cur = currentKind().code;
+  buildKindSelect(cur);
+  renderKindManager();
+  toast('저장했습니다.');
+}
+function addKind() {
+  var nameEl = document.getElementById('kindNewName');
+  var acctEl = document.getElementById('kindNewAcct');
+  var name = String(nameEl.value || '').trim();
+  if (!name) { toast('새 헌금 종류 이름을 입력해 주세요.'); nameEl.focus(); return; }
+  var list = readKinds();
+  for (var i = 0; i < list.length; i++) {
+    if (String(list[i].name).replace(/\s+/g, '') === name.replace(/\s+/g, '')) {
+      toast('이미 있는 종류입니다.'); return;
+    }
+  }
+  var code = newKindCode(list);
+  list.push({ code: code, name: name, acct: String(acctEl.value || '').trim() || name });
+  saveKinds(list);
+  nameEl.value = ''; acctEl.value = '';
+  buildKindSelect(code);
+  renderKindManager();
+  updatePickedKind();
+  toast('‘' + name + '’ 종류를 추가했습니다. (코드 ' + code + ')');
+}
+function removeKind(i) {
+  var list = readKinds();
+  if (!list[i]) return;
+  var name = list[i].name;
+  var savedCount = ((state.data && state.data.offerings) || []).filter(function (o) { return o.kind === name; }).length;
+  if (savedCount) { toast('이미 저장된 내역이 있는 종류는 지울 수 없습니다. 이름만 고쳐 주세요.'); return; }
+  if (!confirm('‘' + name + '’ 종류를 목록에서 지울까요?')) return;
+  list.splice(i, 1);
+  saveKinds(list);
+  buildKindSelect();
+  renderKindManager();
+  toast('종류를 지웠습니다.');
 }
 
 function byCustoms() {
@@ -920,8 +1249,13 @@ function memberById(id) {
 function pickMember(id) {
   var m = memberById(id);
   if (!m) return;
+  pickMemberObj(m);
+}
+function pickMemberObj(m) {
+  if (!m) return;
   picked = m;
   stopScan();
+  hideDupe();
   document.getElementById('qrPicked').hidden = false;
   document.getElementById('qrAmountCard').hidden = false;
   document.getElementById('pkNo').textContent = m.id ? '교번 No.' + m.id : '교번 없음';
@@ -931,19 +1265,43 @@ function pickMember(id) {
   if (m.duty) meta.push(m.duty);
   if (m.head && m.head !== m.name) meta.push('세대주 ' + m.head);
   document.getElementById('pkMeta').textContent = meta.join(' · ');
+  updatePickedKind();
   document.getElementById('qrSearch').value = '';
   document.getElementById('qrResults').innerHTML = '';
+  document.getElementById('qrPaste').value = '';
   vibrate();
   try { document.getElementById('qrPicked').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
   setTimeout(function () { document.getElementById('qrAmt').focus(); }, 250);
 }
+
+/** 고른 성도 카드에 지금 선택된 헌금종류를 보여 줍니다. */
+function updatePickedKind() {
+  var line = document.getElementById('pkKindLine');
+  var kd = document.getElementById('pkKind');
+  if (!line || !kd) return;
+  var k = currentKind();
+  if (!k.name) { line.hidden = true; return; }
+  kd.textContent = k.name;
+  line.hidden = false;
+}
+function onKindChange() {
+  hideDupe();
+  updatePickedKind();
+  renderExtra();
+}
 function clearPicked() {
   picked = null;
+  hideDupe();
+  hideConflict();
   document.getElementById('qrPicked').hidden = true;
   document.getElementById('qrAmountCard').hidden = true;
   clearAmount();
   document.getElementById('qrSearch').value = '';
   document.getElementById('qrResults').innerHTML = '';
+  document.getElementById('qrPaste').value = '';
+  var ex = document.getElementById('qrExtra');
+  if (ex) ex.value = '';
+  renderExtra();
   stopScan();
 }
 
@@ -990,15 +1348,96 @@ function matchCode(text) {
   return null;
 }
 
-function onScanned(text) {
-  var m = matchCode(text);
-  if (m) {
-    pickMember(m.id);
-    toast(m.name + ' 님 · ' + (m.zone || '구역 미입력'));
-  } else {
-    toast('QR에서 성도를 찾지 못했습니다. 교번·이름으로 찾아 주세요.');
-    document.getElementById('qrSearch').focus();
+/**
+ * QR 내용 해석 — 라벨 규격은 YS|교번|종류코드 (예: YS|145|JU).
+ * 교번 없는 성도는 YS|N:이름|종류코드. 종류 코드를 모르면 이름으로도 찾아 봅니다.
+ * 그 밖에 교번만 적힌 QR, 이름만 적힌 QR, 예전 주소형 QR도 계속 받아 줍니다.
+ */
+function parseQr(text) {
+  var s = String(text || '').trim();
+  if (!s) return null;
+  var parts = s.split('|');
+  if (parts.length >= 3 && /^YS$/i.test(String(parts[0]).trim())) {
+    var who = String(parts[1] || '').trim();
+    var kindCode = String(parts[2] || '').trim();
+    var kindHint = parts.slice(3).join('|').trim();
+    var kk = kindByCode(kindCode) || (kindHint ? kindByName(kindHint) : null);
+    var kind = kk ? { code: kk.code, name: kk.name, auto: false }
+                 : { code: kindCode, name: kindHint || '', auto: true };
+    if (/^N:/i.test(who)) {
+      var nm = who.slice(2).replace(/\s+/g, '').trim();
+      var hits = roster().filter(function (x) { return (x.name || '') === nm; });
+      if (hits.length === 1) return { kind: kind, member: hits[0], name: nm };
+      if (hits.length > 1) return { kind: kind, member: null, name: nm, ambiguous: hits };
+      return { kind: kind, member: null, name: nm };
+    }
+    return { kind: kind, member: memberById(who), name: '' };
   }
+  return { kind: { code: '', name: '', auto: false }, member: matchCode(s), name: '' };
+}
+
+/**
+ * 스캔한 QR의 종류를 선택상자에 반영합니다.
+ * 이 기기 목록에 없는 종류(다른 기기에서 추가한 종류)는 이름을 알고 있으면 그 자리에서 추가합니다.
+ */
+function applyScannedKind(kind) {
+  if (!kind || !kind.code) return '';
+  if (!kind.auto) {
+    return setQrKind(kind.code) ? kind.name : '';
+  }
+  if (kind.name) {
+    var list = readKinds();
+    var nm = String(kind.name).replace(/\s+/g, '');
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].name).replace(/\s+/g, '') === nm) {
+        return setQrKind(list[i].code) ? list[i].name : '';
+      }
+    }
+    list.push({ code: kind.code, name: kind.name, acct: kind.name });
+    saveKinds(list);
+    buildKindSelect(kind.code);
+    if (document.getElementById('kindBox')) document.getElementById('kindBox').open = true;
+    renderKindManager();
+    toast('라벨의 ‘' + kind.name + '’ 종류를 이 기기에 추가했습니다. (코드 ' + kind.code + ')');
+    return kind.name;
+  }
+  toast('라벨의 헌금종류 코드 ‘' + kind.code + '’를 알 수 없습니다. 종류 관리에서 추가해 주세요.');
+  return '';
+}
+
+function setQrKind(code) {
+  var sel = document.getElementById('qrKind');
+  for (var i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].value === code) { sel.value = code; return true; }
+  }
+  return false;
+}
+
+function onScanned(text) {
+  var r = parseQr(text);
+  if (!r) { toast('QR을 읽지 못했습니다. 다시 찍어 주세요.'); return; }
+  var applied = applyScannedKind(r.kind);
+  if (r.member) {
+    pickMemberObj(r.member);
+    toast(r.member.name + ' 님 · ' + (applied || currentKind().name));
+    return;
+  }
+  if (r.ambiguous && r.ambiguous.length) {
+    document.getElementById('qrSearch').value = r.name;
+    renderSearch();
+    toast('같은 이름이 ' + r.ambiguous.length + '명입니다. 아래 목록에서 골라 주세요.');
+    return;
+  }
+  if (r.name) toast('‘' + r.name + '’ 님을 명단에서 찾지 못했습니다. 명단을 확인해 주세요.');
+  else toast('QR에서 성도를 찾지 못했습니다. 교번·이름으로 찾아 주세요.');
+  document.getElementById('qrSearch').focus();
+}
+
+function applyPaste() {
+  var el = document.getElementById('qrPaste');
+  var v = String(el.value || '').trim();
+  if (!v) { toast('QR 값을 입력해 주세요. 예: YS|145|주일헌금'); el.focus(); return; }
+  onScanned(v);
 }
 
 function toggleScan() {
@@ -1094,12 +1533,20 @@ function renderOfferings() {
   if (!rows.length) {
     list.innerHTML = '<div class="qr-empty">아직 저장된 헌금이 없습니다. 위에서 성도님 QR을 찍고 금액을 입력해 주세요.</div>';
   } else {
+    // 같은 성도·같은 종류·같은 날짜에 여러 건이면 목록에도 표시합니다.
+    var seen = {};
+    for (var s = 0; s < rows.length; s++) {
+      var kk = rows[s].date + '|' + (rows[s].id ? ('i' + rows[s].id) : ('n' + rows[s].name)) + '|' + rows[s].kind;
+      seen[kk] = (seen[kk] || 0) + 1;
+    }
     var h = '';
     for (var j = rows.length - 1; j >= 0; j--) {
       var o = rows[j];
+      var kk2 = o.date + '|' + (o.id ? ('i' + o.id) : ('n' + o.name)) + '|' + o.kind;
       h += '<div class="off-row">' +
         (o.id ? '<span class="id">' + esc(o.id) + '</span>' : '') +
         '<span class="nm">' + esc(o.name) + '</span>' +
+        (seen[kk2] > 1 ? '<span class="dupmark">중복</span>' : '') +
         '<span class="kd">' + esc(o.kind) + (o.by ? ' · ' + esc(o.by) : '') + '</span>' +
         '<span class="am">' + money(o.amount) + '원</span></div>';
     }
@@ -1107,13 +1554,247 @@ function renderOfferings() {
   }
   var xb = document.getElementById('xlsxBtn');
   xb.disabled = rows.length === 0;
+  renderRecon();
 }
 function toggleOfferScope() {
   state.offerAll = !state.offerAll;
   renderOfferings();
 }
 
-function saveOffering() {
+/* ======================= 헌금 대조 ======================= */
+var RECON_STORE = 'yesarangRecon';
+
+function reconActuals() {
+  try {
+    var a = JSON.parse(localStorage.getItem(RECON_STORE) || '{}');
+    return (a && typeof a === 'object') ? a : {};
+  } catch (e) { return {}; }
+}
+function reconActual(date, key) {
+  var d = reconActuals()[date] || {};
+  return d[key];
+}
+function setReconActual(date, key, val) {
+  var all = reconActuals();
+  var d = all[date] || {};
+  if (val === null || val === '') delete d[key]; else d[key] = val;
+  all[date] = d;
+  try { localStorage.setItem(RECON_STORE, JSON.stringify(all)); } catch (e) {}
+}
+function numOfInput(el) {
+  var v = Number(String(el.value || '').replace(/[^0-9]/g, ''));
+  return v > 0 ? v : 0;
+}
+function diffText(diff) {
+  if (diff === 0) return { text: '0원 통과', cls: 'ok' };
+  return { text: (diff > 0 ? '+' : '−') + money(Math.abs(diff)) + '원', cls: 'bad' };
+}
+
+/** 날짜 범위 안의 헌금을 종류별로 묶어 봉투 수·스캔 합계·금액 미입력 건수를 냅니다. */
+function reconStats() {
+  var rows = offeringsForScope();
+  var map = {}, order = [];
+  for (var i = 0; i < rows.length; i++) {
+    var o = rows[i];
+    var k = String(o.kind || '(종류 없음)');
+    if (!map[k]) { map[k] = { kind: k, count: 0, sum: 0, miss: 0 }; order.push(k); }
+    var r = map[k];
+    r.count += 1;
+    var a = Number(o.amount || 0);
+    r.sum += a;
+    if (!(a > 0)) r.miss += 1;
+  }
+  order.sort(function (a, b) { return map[b].sum - map[a].sum; });
+  var list = [];
+  var total = { kind: '전체', count: 0, sum: 0, miss: 0 };
+  for (var j = 0; j < order.length; j++) {
+    list.push(map[order[j]]);
+    total.count += map[order[j]].count;
+    total.sum += map[order[j]].sum;
+    total.miss += map[order[j]].miss;
+  }
+  return { rows: list, total: total };
+}
+
+function renderRecon() {
+  var box = document.getElementById('reconRows');
+  if (!box) return;
+  var date = offeringDate();
+  var st = reconStats();
+  document.getElementById('reconSub').textContent =
+    (state.offerAll ? '전체 기간' : date) + ' · ' + st.rows.length + '종류 · ' + st.total.count + '봉투' +
+    (st.total.miss ? ' (금액 미입력 ' + st.total.miss + '건)' : '');
+  document.getElementById('reconTotalCnt').textContent = st.total.count + '봉투';
+  document.getElementById('reconTotalScan').textContent = money(st.total.sum) + '원';
+  var missAll = document.getElementById('reconMissAll');
+  if (st.total.miss) { missAll.hidden = false; missAll.textContent = '금액 미입력 ' + st.total.miss + '건'; }
+  else missAll.hidden = true;
+
+  if (!st.rows.length) {
+    box.innerHTML = '<div class="qr-empty">이 날짜에 저장된 헌금이 없습니다. 스캔해서 넣으면 여기에 종류별로 모입니다.</div>';
+  } else {
+    var h = '';
+    for (var i = 0; i < st.rows.length; i++) {
+      var r = st.rows[i];
+      var act = reconActual(date, r.kind);
+      var diff = (act == null || act === '') ? null : (Number(act) - r.sum);
+      var dts = diff === null ? { text: '—', cls: '' } : diffText(diff);
+      h += '<div class="recon-row">' +
+        '<div class="rh"><span class="nm">' + esc(r.kind) + '</span>' +
+        '<span class="cnt">' + r.count + '봉투</span>' +
+        (r.miss ? '<span class="miss">미입력 ' + r.miss + '</span>' : '') +
+        '<span class="scan">' + money(r.sum) + '원</span></div>' +
+        '<div class="ri"><input type="tel" inputmode="numeric" data-kind="' + esc(r.kind) + '" placeholder="실제 합계" value="' +
+        (act == null || act === '' ? '' : money(act)) + '" oninput="onReconInput(this.dataset.kind,this)">' +
+        '<span class="diff ' + dts.cls + '" data-diff="' + esc(r.kind) + '">' + dts.text + '</span></div>' +
+        '</div>';
+    }
+    box.innerHTML = h;
+  }
+
+  // 전체 실제 합계
+  var allAct = reconActual(date, '__all');
+  var allInput = document.getElementById('reconAllInput');
+  if (allInput && document.activeElement !== allInput) allInput.value = (allAct == null || allAct === '') ? '' : money(allAct);
+  var allDiff = document.getElementById('reconAllDiff');
+  if (allDiff) {
+    if (allAct == null || allAct === '') { allDiff.textContent = '—'; allDiff.className = 'diff'; }
+    else {
+      var d2 = diffText(Number(allAct) - st.total.sum);
+      allDiff.textContent = d2.text;
+      allDiff.className = 'diff ' + d2.cls;
+    }
+  }
+}
+
+function onReconInput(key, el) {
+  var v = numOfInput(el);
+  var raw = String(el.value || '').replace(/[^0-9]/g, '');
+  el.value = raw ? money(Number(raw)) : '';
+  setReconActual(offeringDate(), key, raw ? Number(raw) : '');
+  var st = reconStats();
+  if (key === '__all') {
+    var d = raw ? diffText(Number(raw) - st.total.sum) : { text: '—', cls: '' };
+    var el2 = document.getElementById('reconAllDiff');
+    el2.textContent = d.text;
+    el2.className = 'diff ' + d.cls;
+    return;
+  }
+  var row = null;
+  for (var i = 0; i < st.rows.length; i++) if (st.rows[i].kind === key) row = st.rows[i];
+  if (!row) return;
+  var cell = document.querySelector('[data-diff="' + key.replace(/"/g, '') + '"]');
+  if (cell) {
+    var dd = raw ? diffText(Number(raw) - row.sum) : { text: '—', cls: '' };
+    cell.textContent = dd.text;
+    cell.className = 'diff ' + dd.cls;
+  }
+}
+
+function reconData() {
+  var date = offeringDate();
+  var st = reconStats();
+  var out = [];
+  for (var i = 0; i < st.rows.length; i++) {
+    var r = st.rows[i];
+    var act = reconActual(date, r.kind);
+    var hasAct = !(act == null || act === '');
+    out.push({
+      kind: r.kind, count: r.count, scan: r.sum, miss: r.miss,
+      actual: hasAct ? Number(act) : null,
+      diff: hasAct ? Number(act) - r.sum : null
+    });
+  }
+  var allAct = reconActual(date, '__all');
+  var hasAll = !(allAct == null || allAct === '');
+  return {
+    date: state.offerAll ? '전체 기간' : date,
+    rows: out,
+    total: { kind: '전체', count: st.total.count, scan: st.total.sum, miss: st.total.miss,
+      actual: hasAll ? Number(allAct) : null,
+      diff: hasAll ? Number(allAct) - st.total.sum : null },
+    at: nowText(),
+    by: state.adminUser || ''
+  };
+}
+
+function reconText() {
+  var d = reconData();
+  var lines = [];
+  lines.push('예사랑교회 헌금 대조 — ' + d.date);
+  for (var i = 0; i < d.rows.length; i++) {
+    var r = d.rows[i];
+    lines.push(r.kind + ' · ' + r.count + '봉투 · 스캔 ' + money(r.scan) + '원 · 실제 ' +
+      (r.actual == null ? '미입력' : money(r.actual) + '원') + ' · 차액 ' +
+      (r.diff == null ? '—' : (r.diff === 0 ? '0원(통과)' : (r.diff > 0 ? '+' : '−') + money(Math.abs(r.diff)) + '원')) +
+      (r.miss ? ' · 금액미입력 ' + r.miss + '건' : ''));
+  }
+  var t = d.total;
+  lines.push('전체 · ' + t.count + '봉투 · 스캔 ' + money(t.scan) + '원 · 실제 ' +
+    (t.actual == null ? '미입력' : money(t.actual) + '원') + ' · 차액 ' +
+    (t.diff == null ? '—' : (t.diff === 0 ? '0원(통과)' : (t.diff > 0 ? '+' : '−') + money(Math.abs(t.diff)) + '원')));
+  if (t.miss) lines.push('금액 미입력 ' + t.miss + '건');
+  lines.push('확인 ' + d.at + (d.by ? ' · ' + d.by : ''));
+  return lines.join('\n');
+}
+
+function reconTableHtml(d) {
+  var h = '<table><tr><th>헌금종류</th><th>봉투 수</th><th>스캔 합계</th><th>실제 합계</th><th>차액</th></tr>';
+  function cellDiff(v) {
+    if (v == null) return '—';
+    return v === 0 ? '0 (통과)' : (v > 0 ? '+' : '−') + money(Math.abs(v)) + '원';
+  }
+  for (var i = 0; i < d.rows.length; i++) {
+    var r = d.rows[i];
+    h += '<tr><td>' + esc(r.kind) + (r.miss ? ' (미입력 ' + r.miss + ')' : '') + '</td><td>' + r.count + '</td><td>' +
+      money(r.scan) + '</td><td>' + (r.actual == null ? '—' : money(r.actual)) + '</td><td>' + cellDiff(r.diff) + '</td></tr>';
+  }
+  var t = d.total;
+  h += '<tr class="sum"><td>전체</td><td>' + t.count + '</td><td>' + money(t.scan) + '</td><td>' +
+    (t.actual == null ? '—' : money(t.actual)) + '</td><td>' + cellDiff(t.diff) + '</td></tr></table>';
+  return h;
+}
+
+function printRecon() {
+  var d = reconData();
+  if (!d.rows.length) { toast('대조할 헌금 기록이 없습니다.'); return; }
+  document.getElementById('reconPrint').innerHTML =
+    '<h1>예사랑교회 헌금 대조</h1>' +
+    '<p>헌금일자: <b>' + esc(d.date) + '</b> · 확인시각: ' + esc(d.at) + (d.by ? ' · 확인자: ' + esc(d.by) : '') +
+    (d.total.miss ? ' · 금액 미입력 ' + d.total.miss + '건' : '') + '</p>' +
+    reconTableHtml(d);
+  window.print();
+}
+
+function copyRecon() {
+  var txt = reconText();
+  function done() { toast('대조 결과를 복사했습니다. 카톡·장부에 붙여 넣으세요.'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(function () { legacyCopy(txt, done); });
+  } else legacyCopy(txt, done);
+}
+
+function downloadReconXlsx() {
+  if (typeof XLSX === 'undefined') { toast('엑셀 기능을 불러오지 못했습니다.'); return; }
+  var d = reconData();
+  if (!d.rows.length) { toast('대조할 헌금 기록이 없습니다.'); return; }
+  var aoa = [['헌금일자', '헌금종류', '봉투 수', '금액 미입력', '스캔 합계', '실제 합계', '차액', '확인시각', '확인자']];
+  for (var i = 0; i < d.rows.length; i++) {
+    var r = d.rows[i];
+    aoa.push([d.date, r.kind, r.count, r.miss, r.scan, r.actual == null ? '' : r.actual, r.diff == null ? '' : r.diff, d.at, d.by]);
+  }
+  var t = d.total;
+  aoa.push([d.date, '전체', t.count, t.miss, t.scan, t.actual == null ? '' : t.actual, t.diff == null ? '' : t.diff, d.at, d.by]);
+  var ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [{ wch: 12 }, { wch: 12 }, { wch: 8 }, { wch: 9 }, { wch: 12 }, { wch: 12 }, { wch: 11 }, { wch: 19 }, { wch: 8 }];
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, '헌금대조');
+  var name = '헌금대조_' + (state.offerAll ? '전체' : offeringDate()) + '.xlsx';
+  XLSX.writeFile(wb, name);
+  toast(name + ' 저장했습니다.');
+}
+
+function saveOffering(force, allowRep) {
   if (saving) return;
   if (!picked) { toast('성도님을 먼저 선택해 주세요.'); return; }
   saveBy();
@@ -1124,13 +1805,32 @@ function saveOffering() {
     return;
   }
   var date = offeringDate();
-  var kind = document.getElementById('qrKind').value || '주정헌금';
+  var k = currentKind();
+  var kind = k.name;
+  if (!kind) { toast('헌금종류를 골라 주세요.'); return; }
   var amount = currentAmount();
   if (!(amount > 0)) {
     toast('금액을 입력해 주세요.');
     document.getElementById('qrAmt').focus();
     return;
   }
+
+  // 봉투에 적힌 이름 중 교적에 있는 성도가 있으면 본인 명의인지 먼저 물어봅니다.
+  var clash = extraRegistered();
+  if (clash.length && !allowRep) {
+    showConflict(clash);
+    return;
+  }
+  hideConflict();
+
+  // 같은 날짜·같은 성도·같은 헌금종류가 이미 있으면 저장 전에 크게 알립니다.
+  var dupes = offeringDupes(date, kind, picked);
+  if (dupes.length && !force) {
+    showDupe(dupes, date, kind);
+    return;
+  }
+  hideDupe();
+
   var before = ((state.data && state.data.offerings) || []).filter(function (o) {
     return o.date === date && String(o.id) === String(picked.id) && Number(o.amount) === amount && o.by === by;
   }).length;
@@ -1139,17 +1839,168 @@ function saveOffering() {
   var btn = document.getElementById('saveBtn');
   btn.disabled = true;
   btn.textContent = '저장 중…';
-  var sent = { date: date, kind: kind, id: String(picked.id || ''), name: picked.name, zone: picked.zone || '', amount: amount, by: by };
+  var extraNames = extraList();
+  var sent = {
+    date: date, kind: kind, kindCode: k.code, id: String(picked.id || ''), name: picked.name,
+    zone: picked.zone || '', amount: amount, by: by,
+    extra: extraNames.join(', ')
+  };
 
+  // extra(봉투에 함께 적힌 이름)는 서버가 받으면 '메모' 열에 저장합니다(지금 서버는 무시).
   postJSON({
     action: 'add_offering', k: state.key,
-    date: sent.date, kind: sent.kind, id: sent.id, name: sent.name, zone: sent.zone, amount: sent.amount, by: sent.by
+    date: sent.date, kind: sent.kind, kindCode: sent.kindCode, id: sent.id, name: sent.name,
+    zone: sent.zone, amount: sent.amount, by: sent.by, extra: sent.extra, memo: sent.extra
   }).then(function () {
     verifyOffering(sent, before);
   }).catch(function () {
     finishSave(false);
     toast('전송에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
   });
+}
+
+/* ---------- 봉투에 함께 적힌 이름 ---------- */
+function extraList() {
+  var el = document.getElementById('qrExtra');
+  if (!el) return [];
+  var raw = String(el.value || '');
+  var parts = raw.split(/[,，、\/\n]+|\s{2,}/);
+  var out = [], seen = {};
+  for (var i = 0; i < parts.length; i++) {
+    var nm = parts[i].replace(/\s+/g, ' ').trim();
+    if (!nm) continue;
+    var key = nm.replace(/\s+/g, '');
+    if (seen[key]) continue;
+    seen[key] = 1;
+    out.push(nm);
+  }
+  return out;
+}
+function extraHits(name) {
+  var flat = String(name || '').replace(/\s+/g, '');
+  return roster().filter(function (m) { return (m.name || '') === flat; });
+}
+/** 적힌 이름 중 교적에 있는 성도(대표 성도 본인은 제외) */
+function extraRegistered() {
+  var out = [];
+  var names = extraList();
+  for (var i = 0; i < names.length; i++) {
+    var hits = extraHits(names[i]);
+    if (!hits.length) continue;
+    if (picked && hits.length === 1 && String(hits[0].id) === String(picked.id)) continue;
+    out.push({ input: names[i], hits: hits });
+  }
+  return out;
+}
+function renderExtra() {
+  var box = document.getElementById('extraList');
+  if (!box) return;
+  var names = extraList();
+  if (!names.length) { box.innerHTML = ''; return; }
+  var h = '';
+  for (var i = 0; i < names.length; i++) {
+    var hits = extraHits(names[i]);
+    var badge, action = '';
+    if (!hits.length) {
+      badge = '<span class="exb fam">자녀·가족 → 대표 명의</span>';
+    } else if (hits.length > 1) {
+      badge = '<span class="exb hit">동명이인 ' + hits.length + '명</span>';
+    } else if (picked && String(hits[0].id) === String(picked.id)) {
+      badge = '<span class="exb me">대표 성도 본인</span>';
+    } else {
+      badge = '<span class="exb hit">교적 성도 · No.' + esc(hits[0].id) + '</span>';
+      action = '<button type="button" class="exbtn" onclick="switchOwner(\'' + esc(hits[0].id) + '\')">이 성도 명의로</button>';
+    }
+    h += '<div class="exrow"><span class="exn">' + esc(names[i]) + '</span>' + badge + action + '</div>';
+  }
+  box.innerHTML = h;
+}
+function switchOwner(id) {
+  var m = memberById(id);
+  if (!m) return;
+  pickMemberObj(m);
+  renderExtra();
+  hideConflict();
+  toast(m.name + ' 님 명의로 바꿨습니다. 금액을 확인해 주세요.');
+}
+
+function showConflict(clash) {
+  var box = document.getElementById('conflictBox');
+  if (!box) return;
+  var top = clash[0];
+  var m = top.hits.length === 1 ? top.hits[0] : null;
+  document.getElementById('conflictText').textContent =
+    top.hits.length > 1
+      ? '봉투에 적힌 ‘' + top.input + '’ 이름이 교적에 ' + top.hits.length + '명 있습니다. 본인 헌금이면 아래 목록에서 골라 주세요.'
+      : '봉투에 적힌 ‘' + top.input + '’ 님은 교적에 있는 성도입니다. 이 봉투가 그 분 본인 헌금이면 명의를 바꿔 주세요.';
+  document.getElementById('conflictWho').textContent = m ? (top.input + ' · 교번 No.' + m.id + (m.zone ? ' · ' + m.zone : '')) : '';
+  var take = document.getElementById('conflictTake');
+  take.hidden = !m;
+  take.setAttribute('onclick', m ? ('switchOwner(\'' + esc(m.id) + '\')') : '');
+  box.hidden = false;
+  var sb = document.getElementById('saveBtn');
+  if (sb) sb.hidden = true;
+  vibrate();
+  try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+}
+function hideConflict() {
+  var box = document.getElementById('conflictBox');
+  if (box) box.hidden = true;
+  var sb = document.getElementById('saveBtn');
+  if (sb) sb.hidden = false;
+}
+function takeConflict() {
+  var clash = extraRegistered();
+  if (clash.length && clash[0].hits.length === 1) switchOwner(clash[0].hits[0].id);
+}
+function keepRepAndSave() {
+  hideConflict();
+  saveOffering(false, true);
+}
+
+/** 같은 날짜에 같은 성도의 같은 헌금종류 기록을 찾습니다(교번 우선, 교번 없으면 성명). */
+function offeringDupes(date, kind, m) {
+  var all = (state.data && state.data.offerings) || [];
+  if (!m) return [];
+  return all.filter(function (o) {
+    if (o.date !== date) return false;
+    if (String(o.kind || '') !== String(kind || '')) return false;
+    if (m.id && String(o.id) === String(m.id)) return true;
+    if (!o.id && o.name === m.name) return true;
+    return false;
+  });
+}
+
+function showDupe(dupes, date, kind) {
+  var box = document.getElementById('dupeBox');
+  if (!box) return;
+  document.getElementById('dupeText').textContent =
+    picked.name + ' 님의 ' + date + ' ' + kind + ' 기록이 이미 ' + dupes.length + '건 있습니다. 똑같은 봉투를 두 번 찍었는지 확인해 주세요.';
+  var h = '';
+  for (var i = 0; i < dupes.length; i++) {
+    var o = dupes[i];
+    var when = String(o.at || '').replace(/^\d{4}-\d{2}-\d{2}[ T]/, '').slice(0, 5);
+    h += '<li>' + esc(when || '시간 미상') + ' · ' + money(o.amount) + '원' + (o.by ? ' · ' + esc(o.by) : '') + '</li>';
+  }
+  document.getElementById('dupeList').innerHTML = h;
+  box.hidden = false;
+  var sb = document.getElementById('saveBtn');
+  if (sb) sb.hidden = true;
+  vibrate();
+  try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+}
+
+function hideDupe() {
+  var box = document.getElementById('dupeBox');
+  if (box) box.hidden = true;
+  var sb = document.getElementById('saveBtn');
+  if (sb) sb.hidden = false;
+}
+
+function cancelDupe() {
+  hideDupe();
+  clearAmount();
+  toast('저장하지 않았습니다. 봉투를 다시 확인해 주세요.');
 }
 
 function verifyOffering(sent, before) {
@@ -1189,11 +2040,16 @@ function finishSave(ok) {
   if (ok) {
     var name = picked ? picked.name : '';
     var amt = currentAmount();
-    toast(name + ' 님 ' + money(amt) + '원 저장되었습니다');
+    var ex = extraList();
+    toast(name + ' 님 ' + money(amt) + '원 저장되었습니다' + (ex.length ? ' (함께 적힌 ' + ex.length + '명 포함)' : ''));
     picked = null;
+    hideDupe();
+    hideConflict();
     document.getElementById('qrPicked').hidden = true;
     document.getElementById('qrAmountCard').hidden = true;
     clearAmount();
+    document.getElementById('qrExtra').value = '';
+    renderExtra();
     document.getElementById('tabNOffer').textContent = ((state.data && state.data.offerings) || []).filter(function (o) { return o.date === offeringDate(); }).length;
     renderOfferings();
   } else {
