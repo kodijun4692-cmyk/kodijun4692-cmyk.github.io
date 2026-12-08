@@ -683,7 +683,7 @@ h1 .em{color:var(--green)}
 .apply-note{margin-top:16px;max-width:430px;font-size:12.5px;line-height:1.7;color:var(--muted)}
 .af-calc{display:flex;align-items:center;gap:10px;max-width:560px;margin-bottom:14px;padding:13px 16px;text-decoration:none;border:1px solid rgba(47,122,79,.24);border-left:3px solid #2F7A4F;background:#F4F8F4;border-radius:2px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
 .af-calc strong{font-weight:700;color:#2F7A4F}
-.af-calc-i{flex:none;width:21px;height:21px;color:#2F7A4F}
+.af-calc-i{flex:none;display:block;width:20px;height:20px;min-width:20px;color:#2F7A4F}
 .af-calc:hover{border-color:#2F7A4F;background:#ECF4EC}
 
 .af-card{max-width:560px;background:#fff;border:1px solid var(--line);border-top:2px solid var(--green);padding:32px 34px 28px}
