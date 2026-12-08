@@ -1570,6 +1570,10 @@ function reconActuals() {
     return (a && typeof a === 'object') ? a : {};
   } catch (e) { return {}; }
 }
+/** 대조 값을 저장할 때 쓰는 열쇠 — 날짜별, '전체 내역 보기'일 때는 기간 전체로 따로 둡니다. */
+function reconKey() {
+  return state.offerAll ? 'ALL' : offeringDate();
+}
 function reconActual(date, key) {
   var d = reconActuals()[date] || {};
   return d[key];
@@ -1619,7 +1623,7 @@ function reconStats() {
 function renderRecon() {
   var box = document.getElementById('reconRows');
   if (!box) return;
-  var date = offeringDate();
+  var date = reconKey();
   var st = reconStats();
   document.getElementById('reconSub').textContent =
     (state.offerAll ? '전체 기간' : date) + ' · ' + st.rows.length + '종류 · ' + st.total.count + '봉투' +
@@ -1672,7 +1676,7 @@ function onReconInput(key, el) {
   var v = numOfInput(el);
   var raw = String(el.value || '').replace(/[^0-9]/g, '');
   el.value = raw ? money(Number(raw)) : '';
-  setReconActual(offeringDate(), key, raw ? Number(raw) : '');
+  setReconActual(reconKey(), key, raw ? Number(raw) : '');
   var st = reconStats();
   if (key === '__all') {
     var d = raw ? diffText(Number(raw) - st.total.sum) : { text: '—', cls: '' };
@@ -1693,7 +1697,7 @@ function onReconInput(key, el) {
 }
 
 function reconData() {
-  var date = offeringDate();
+  var date = reconKey();
   var st = reconStats();
   var out = [];
   for (var i = 0; i < st.rows.length; i++) {
