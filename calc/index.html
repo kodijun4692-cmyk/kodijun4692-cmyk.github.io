@@ -1379,10 +1379,11 @@
       var v = Math.min(rMax, Math.max(rMin, api.value));
       if (rangeEl.value !== String(v)) rangeEl.value = String(v);
     }
-    function afterChange() {
+    function afterChange(urgent) {
       paintHint();
       paintNote();
-      renderAll();
+      if (urgent) scheduleRefresh(0);   // 슬라이더·금액 버튼은 바로 반응
+      else renderAll();                 // 글자 입력은 90ms 묶어서
     }
 
     function fromInput() {
@@ -1397,7 +1398,7 @@
       if (v === api.value && numEl.value === text) return;  // 이미 반영된 값
       api.value = v;
       if (numEl.value !== text) numEl.value = text;
-      afterChange();
+      afterChange(true);
     }
 
     numEl.addEventListener('input', function () { formatTyping(numEl); fromInput(); });
@@ -1449,7 +1450,7 @@
       api.value = Math.max(0, Math.round(Number(v) || 0));
       numEl.value = formatAmount(api.value);
       moveThumb();
-      afterChange();
+      afterChange(true);
     };
     // 화면을 처음 그릴 때도 금액 힌트와 범위 안내가 바로 보이도록
     paintHint();

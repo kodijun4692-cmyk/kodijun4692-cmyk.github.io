@@ -41,38 +41,58 @@ var CalcAPI = (function () {
     setTimeout(function () { box.parentNode && box.parentNode.removeChild(box); errorShown = false; }, 6000);
   }
 
-  /* getParams: 지금 화면 상태로 요청 본문을 만드는 함수 (호출 시점 값 사용)
+  /* getParams: 지금 화면 상태로 요청 본문을 만드는 함수 (보내는 시점의 값 사용)
      draw: 결과 data 로 화면을 그리는 함수
-     늦게 도착한 이전 응답은 버리고, 실패하면 한 번만 다시 시도한다. */
-  function bind(type, draw) {
-    var timer = null, ticket = 0, retried = false;
 
-    function send(getParams) {
+     - delay 를 주면 그만큼 입력이 멈추기를 기다린다(글자 입력용).
+     - delay 없이 부르면 바로 보내되, 앞 요청이 아직 오가는 중이면 마지막 값만 남겨 두었다가
+       끝나는 대로 보낸다(슬라이더를 끄는 동안에도 숫자가 따라오게).
+     - 늦게 도착한 이전 응답은 버리고, 실패하면 한 번만 다시 시도한다. */
+  function bind(type, draw) {
+    var timer = null, ticket = 0, retried = false, inFlight = false, waiting = null;
+
+    function run(getParams) {
       var mine = ++ticket;
+      inFlight = true;
       request(type, getParams()).then(function (data) {
-        if (mine !== ticket) return;
-        retried = false;
-        draw(data);
+        inFlight = false;
+        if (mine === ticket) {
+          retried = false;
+          draw(data);
+        }
+        flush();
       }, function () {
-        if (mine !== ticket) return;
+        inFlight = false;
+        if (mine !== ticket) { flush(); return; }
         if (!retried) {
           retried = true;
-          setTimeout(function () { if (mine === ticket) send(getParams); }, 700);
+          setTimeout(function () {
+            if (mine === ticket) { inFlight = true; run(getParams); }
+          }, 700);
         } else {
           showError();
+          flush();
         }
       });
     }
 
+    function flush() {
+      if (!waiting) return;
+      var g = waiting;
+      waiting = null;
+      run(g);
+    }
+
     return {
-      /* delay(ms) 뒤에 한 번만 보낸다. delay 0/생략이면 바로. */
       request: function (getParams, delay) {
-        if (timer) { clearTimeout(timer); timer = null; }
         if (delay) {
-          timer = setTimeout(function () { timer = null; send(getParams); }, delay);
-        } else {
-          send(getParams);
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(function () { timer = null; run(getParams); }, delay);
+          return;
         }
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (inFlight) { waiting = getParams; return; }
+        run(getParams);
       }
     };
   }
