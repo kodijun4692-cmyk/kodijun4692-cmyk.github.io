@@ -239,6 +239,12 @@
   .foot{text-align:center;margin:22px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
   .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:88vw;background:rgba(11,44,77,.96);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:opacity .18s;text-align:center}
   .toast.show{opacity:1}
+  .dept-suggest{margin-top:6px;border:1px solid #cfd8e3;border-radius:12px;background:#fff;max-height:216px;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 6px 18px rgba(11,44,77,.10)}
+  .dept-suggest[hidden]{display:none}
+  .dept-suggest button{display:block;width:100%;margin:0;padding:12px 14px;border:0;border-bottom:1px solid #eef2f7;background:#fff;color:#12324f;font-family:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .dept-suggest button:last-child{border-bottom:0}
+  .dept-suggest button:active{background:#e9f1fb}
+  .dept-suggest .hit{font-weight:800;color:#0b5cab}
 </style>
 </head>
 <body>
@@ -282,23 +288,9 @@
     <div style="margin-top:14px;">
       <div class="field" id="deptField">
         <label class="lbl" for="dept">소속 / 부서 <span class="req">*</span></label>
-        <select id="dept">
-          <option value="">부서를 선택해 주세요</option>
-          <option>아동부</option>
-          <option>중고등부</option>
-          <option>청년부</option>
-          <option>영유아유치</option>
-          <option>남전도회</option>
-          <option>여전도회</option>
-          <option>찬양대</option>
-          <option>예배부</option>
-          <option>교육부</option>
-          <option>선교부</option>
-          <option>봉사부</option>
-          <option>관리/운영</option>
-          <option>교역자</option>
-          <option>기타</option>
-        </select>
+        <input type="text" id="dept" placeholder="부서 입력 또는 아래에서 선택 (예: 아동부)" autocomplete="off" maxlength="30" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="deptSuggest" enterkeyhint="done" onfocus="showDeptSuggest()" oninput="onDeptInput()" onkeydown="onDeptKey(event)" onblur="blurDeptSuggest()">
+        <div class="dept-suggest" id="deptSuggest" role="listbox" aria-label="부서 추천" hidden></div>
+        <p class="up-note" style="margin:6px 0 0;">첫 글자를 치면 부서가 뜹니다. 목록에 없는 부서도 그대로 적으면 됩니다. (예: 1남전도회, 권사회)</p>
       </div>
 
       <div class="field" id="serveReqField" hidden>
@@ -718,6 +710,89 @@ function applyAccount(acct, saved) {
   if (!saved) document.getElementById('savedAcctText').textContent = '계좌를 입력해 주세요.';
 }
 
+/* ---------------- 부서 입력·추천 ---------------- */
+var DEPT_LIST = ['아동부', '중고등부', '청년부', '영유아유치', '남전도회', '여전도회', '중창단', '찬양팀', '예배부', '교육부', '선교부', '봉사부', '재정부', '관리/운영', '교역자'];
+var deptPickLock = false;
+var deptPrevVal = null;
+
+function deptInput() { return document.getElementById('dept'); }
+function currentDept() {
+  if (state.mode === 'serve') return '봉사부';
+  return String(deptInput().value || '').replace(/\s+/g, ' ').trim();
+}
+function normDept(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+function filterDepts(q) {
+  q = normDept(q);
+  if (!q) return DEPT_LIST.slice();
+  var starts = [], contains = [];
+  for (var i = 0; i < DEPT_LIST.length; i++) {
+    var at = DEPT_LIST[i].indexOf(q);
+    if (at === 0) starts.push(DEPT_LIST[i]);
+    else if (at > 0) contains.push(DEPT_LIST[i]);
+  }
+  return starts.concat(contains);
+}
+function setDeptExpanded(on) {
+  try { deptInput().setAttribute('aria-expanded', on ? 'true' : 'false'); } catch (e) {}
+}
+function renderDeptSuggest(q) {
+  var box = document.getElementById('deptSuggest');
+  if (!box) return;
+  var key = normDept(q);
+  var list = filterDepts(key);
+  var h = '';
+  for (var i = 0; i < list.length; i++) {
+    var d = list[i], label = esc(d), at = key ? d.indexOf(key) : -1;
+    if (at >= 0) {
+      label = esc(d.slice(0, at)) + '<b class="hit">' + esc(d.slice(at, at + key.length)) + '</b>' + esc(d.slice(at + key.length));
+    }
+    h += '<button type="button" role="option" aria-selected="false" onpointerdown="event.preventDefault()" onclick="pickDept(\'' + esc(d) + '\')">' + label + '</button>';
+  }
+  if (!h) { box.hidden = true; box.innerHTML = ''; setDeptExpanded(false); return; }
+  box.innerHTML = h;
+  box.hidden = false;
+  setDeptExpanded(true);
+}
+function showDeptSuggest() {
+  if (state.mode === 'serve') return;
+  deptPickLock = false;
+  renderDeptSuggest(deptInput().value);
+}
+function hideDeptSuggest() {
+  var box = document.getElementById('deptSuggest');
+  if (!box) return;
+  box.hidden = true;
+  box.innerHTML = '';
+  setDeptExpanded(false);
+}
+function onDeptInput() {
+  deptPickLock = false;
+  renderDeptSuggest(deptInput().value);
+}
+function onDeptKey(ev) {
+  if (ev.key === 'Escape') { hideDeptSuggest(); return; }
+  if (ev.key === 'Enter') {
+    ev.preventDefault();
+    var box = document.getElementById('deptSuggest');
+    var first = box && !box.hidden ? box.querySelector('button') : null;
+    if (first) pickDept(first.textContent);
+    else hideDeptSuggest();
+  }
+}
+function pickDept(d) {
+  deptPickLock = true;
+  deptInput().value = d;
+  hideDeptSuggest();
+  vibrate();
+  try { deptInput().blur(); } catch (e) {}
+}
+function blurDeptSuggest() {
+  setTimeout(function () {
+    if (!deptPickLock) hideDeptSuggest();
+    deptPickLock = false;
+  }, 120);
+}
+
 /* ---------------- 모드 ---------------- */
 function setMode(mode) {
   state.mode = mode;
@@ -725,6 +800,7 @@ function setMode(mode) {
   document.getElementById('modeGeneral').setAttribute('aria-pressed', serve ? 'false' : 'true');
   document.getElementById('modeServe').setAttribute('aria-pressed', serve ? 'true' : 'false');
   document.getElementById('deptField').hidden = serve;
+  if (serve) hideDeptSuggest();
   document.getElementById('itemField').hidden = serve;
   document.getElementById('serveItemField').hidden = !serve;
   document.getElementById('amountNote').hidden = !serve;
@@ -732,6 +808,7 @@ function setMode(mode) {
   document.getElementById('memo').placeholder = serve ? '예: 주일 식자재 장보기' : '예: 주일 아동부 간식 구매';
   if (serve) {
     // 간편 청구는 부서가 봉사부로 고정되고 항목도 5개 중에서만 고릅니다.
+    if (normDept(document.getElementById('dept').value) !== '봉사부') deptPrevVal = document.getElementById('dept').value;
     document.getElementById('dept').value = '봉사부';
     if (SERVE_ITEMS.indexOf(state.item) < 0) state.item = '';
     renderServeItems();
@@ -742,6 +819,8 @@ function setMode(mode) {
     var carry = state.requester && state.requester.name ? state.requester.name : (ln && ln.value ? ln.value : '');
     if (sn && !sn.value && carry) { sn.value = carry; syncServeName(sn); }
   } else {
+    // 간편 청구로 덮어쓴 부서는 일반 청구로 돌아오면 원래 값으로 되돌립니다.
+    if (deptPrevVal !== null) { document.getElementById('dept').value = deptPrevVal; deptPrevVal = null; }
     if (EXPENSE_ITEMS.indexOf(state.item) < 0) state.item = '';
     renderItemLabel();
     var sn2 = document.getElementById('serveReqName');
@@ -1123,8 +1202,11 @@ function validate() {
   var req = effectiveRequester();
   if (!req) return state.mode === 'serve' ? '청구인 성함을 적어 주세요.' : '먼저 [청구인 조회]에서 청구인을 조회해 주세요.';
   if (!req.name) return state.mode === 'serve' ? '청구인 성함을 적어 주세요.' : '청구인 성명이 없습니다. 다시 조회해 주세요.';
-  var dept = state.mode === 'serve' ? '봉사부' : document.getElementById('dept').value;
-  if (!dept) return '소속/부서를 선택해 주세요.';
+  var dept = currentDept();
+  if (!dept) {
+    try { deptInput().focus(); showDeptSuggest(); } catch (e) {}
+    return '소속 부서를 입력하거나 아래에서 선택해 주세요.';
+  }
   if (!state.item) return state.mode === 'serve' ? '지출항목을 하나 선택해 주세요.' : '지출항목을 선택해 주세요.';
   if (!document.getElementById('expDate').value) return '지출일자를 선택해 주세요.';
   if (!document.getElementById('memo').value.trim()) return '내역(적요)을 적어 주세요.';
@@ -1145,7 +1227,7 @@ function submitExpense() {
   var err = validate();
   if (err) { toast(err); return; }
 
-  var dept = state.mode === 'serve' ? '봉사부' : document.getElementById('dept').value;
+  var dept = currentDept();
   var memo = document.getElementById('memo').value.trim();
   var amount = amountValue();
   var date = document.getElementById('expDate').value;
@@ -1214,7 +1296,7 @@ function finishSubmit(ok, info, pending) {
   var rq = effectiveRequester();
   var p = {
     name: rq ? rq.name : '',
-    dept: state.mode === 'serve' ? '봉사부' : document.getElementById('dept').value,
+    dept: currentDept(),
     item: state.item,
     amount: amountValue(),
     date: document.getElementById('expDate').value,
@@ -1246,6 +1328,7 @@ function finishSubmit(ok, info, pending) {
 function newExpense() {
   state.receipts = [];
   state.item = '';
+  hideDeptSuggest();
   document.getElementById('noReceipt').checked = false;
   document.getElementById('fileInput').disabled = false;
   document.getElementById('memo').value = '';
