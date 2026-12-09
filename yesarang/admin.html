@@ -11,6 +11,9 @@
 <title>예사랑재정부</title>
 <link rel="apple-touch-icon" sizes="180x180" href="admin-icon-180.png?v=1">
 <link rel="icon" type="image/png" href="admin-icon-180.png?v=1">
+<!-- PC 크롬·엣지에서 '앱으로 설치'할 때 쓰는 설정 파일 -->
+<link rel="manifest" href="manifest-admin.json">
+<meta name="theme-color" content="#1e3a8a">
 <style>
   :root{
     --navy:#0B2C4D;
@@ -210,6 +213,21 @@
     background:#fff;color:var(--ink);font:inherit;font-size:16px;outline:none;
   }
   .qr-search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+  /* 무명 / 교회수입 — 교적 성도 없이 교회 수입을 바로 등록 */
+  .btn-anon{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;margin-top:8px;
+    border:1.5px dashed var(--blue-line);border-radius:11px;background:var(--blue-soft);color:var(--blue-deep);
+    font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;
+  }
+  .btn-anon .s{font-size:12px;font-weight:700;color:#4A5B7A}
+  .btn-anon:active{background:#E1E8FD}
+  .anonchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .anonchips .ac{
+    border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.13);color:#fff;border-radius:999px;
+    padding:5px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  }
+  .anonchips .ac[aria-pressed="true"]{background:#fff;color:#0B2C4D;border-color:#fff}
+  .anonnote{margin-top:7px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.82);line-height:1.45}
   .qr-results{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:300px;overflow:auto}
   .qr-hit{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;
@@ -633,6 +651,7 @@
         </div>
         <div class="qr-or">또는 교번·이름으로 찾기</div>
         <input type="text" class="qr-search" id="qrSearch" inputmode="text" placeholder="교번(예: 78) 또는 이름" autocomplete="off" oninput="renderSearch()">
+        <button type="button" class="btn-anon" id="anonBtn" onclick="pickAnon()">무명 / 교회수입 <span class="s">개인 영수증 제외</span></button>
         <div class="qr-results" id="qrResults"></div>
         <div class="qr-or">QR 값 직접 입력 (카메라 없이)</div>
         <div class="qr-paste">
@@ -654,6 +673,13 @@
         <div class="no" id="pkNo"></div>
         <div class="nm" id="pkName"></div>
         <div class="meta" id="pkMeta"></div>
+        <div class="anonchips" id="anonChips" hidden>
+          <button type="button" class="ac" data-kind="JU" aria-pressed="false" onclick="pickAnonKind('JU')">주일헌금</button>
+          <button type="button" class="ac" data-kind="GA" aria-pressed="false" onclick="pickAnonKind('GA')">감사</button>
+          <button type="button" class="ac" data-kind="SE" aria-pressed="false" onclick="pickAnonKind('SE')">선교</button>
+          <button type="button" class="ac" data-kind="ET" aria-pressed="false" onclick="pickAnonKind('ET')">기타</button>
+          <div class="anonnote" id="anonNote" style="flex:1 1 100%;">예금이자·잡수입은 위 <b>헌금 종류 관리</b>에서 종류를 추가해 고르면 됩니다.</div>
+        </div>
         <div class="kindline" id="pkKindLine" hidden><span class="lb">헌금종류</span><span class="kd" id="pkKind"></span></div>
         <div class="kindline" id="pkPayLine" hidden><span class="lb">입금 구분</span><span class="kd" id="pkPay"></span></div>
       </div>
@@ -1541,6 +1567,7 @@ function pickMemberObj(m, fromQr) {
   if (m.duty) meta.push(m.duty);
   if (m.head && m.head !== m.name) meta.push('세대주 ' + m.head);
   document.getElementById('pkMeta').textContent = meta.join(' · ');
+  renderAnonChips();
   updatePickedKind();
   setPayKind(state.payKind, true);
   document.getElementById('qrSearch').value = '';
@@ -1549,6 +1576,77 @@ function pickMemberObj(m, fromQr) {
   vibrate();
   try { document.getElementById('qrPicked').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
   setTimeout(function () { document.getElementById('qrAmt').focus(); }, 250);
+}
+
+/* ---------- 무명 / 교회수입 (교적 성도가 아닌 교회 수입) ---------- */
+var ANON_ZONE = '교회수입', ANON_NAME = '무명';
+/**
+ * 무명헌금·예금이자·잡수입처럼 교적 성도가 아닌 수입을 성도 선택 없이 등록합니다.
+ * 교번이 비어 있고 이름이 '무명'이라 개인 기부금 영수증에는 섞이지 않습니다.
+ */
+function pickAnon() {
+  // 기본 헌금종류는 '주일(주정)헌금'. 사용자가 다른 종류로 바꿀 수 있습니다.
+  var sel = document.getElementById('qrKind');
+  var found = '';
+  if (sel) {
+    var want = ['주일헌금', '주일', '주정헌금'];
+    for (var i = 0; i < want.length && !found; i++) {
+      for (var j = 0; j < sel.options.length; j++) {
+        var nm = String(sel.options[j].getAttribute('data-name') || sel.options[j].textContent || '').replace(/\s+/g, '');
+        if (nm === want[i]) { found = sel.options[j].value; break; }
+      }
+    }
+    if (!found) {
+      for (var k = 0; k < sel.options.length; k++) {
+        if (String(sel.options[k].textContent || '').indexOf('주일') >= 0) { found = sel.options[k].value; break; }
+      }
+    }
+    if (found) setQrKind(found);
+  }
+  applyAnon(ANON_NAME, false);
+  onKindChange();
+  toast('무명 · 교회수입 — 헌금종류 ‘' + currentKind().name + '’. 다른 종류는 카드 안 버튼으로 바꿀 수 있습니다.');
+}
+/** 무명 카드의 종류 버튼(주일·감사·선교·기타) — 헌금종류를 바꿉니다. */
+function pickAnonKind(code) {
+  if (!picked || !picked.anon) return;
+  if (!setQrKind(code)) { toast('이 종류를 찾지 못했습니다. 위 헌금종류에서 골라 주세요.'); return; }
+  onKindChange();
+  vibrate();
+}
+/** 무명 카드·배지를 성도 없이 채우고, 카드 안에 교회수입용 종류 버튼을 보여 줍니다. */
+function applyAnon(name, soft) {
+  var nm = String(name || ANON_NAME).trim() || ANON_NAME;
+  picked = { id: '', name: nm, zone: ANON_ZONE, anon: true };
+  stopScan();
+  hideDupe();
+  hideConflict();
+  document.getElementById('qrPicked').hidden = false;
+  document.getElementById('qrAmountCard').hidden = false;
+  document.getElementById('pkNo').textContent = ANON_ZONE;
+  document.getElementById('pkName').textContent = nm;
+  document.getElementById('pkMeta').textContent = '개인 영수증 제외 · 교적 성도 아님';
+  renderAnonChips();
+  updatePickedKind();
+  setPayKind(state.payKind, true);
+  document.getElementById('qrSearch').value = '';
+  document.getElementById('qrResults').innerHTML = '';
+  document.getElementById('qrPaste').value = '';
+  vibrate();
+  try { document.getElementById('qrPicked').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+  if (!soft) setTimeout(function () { document.getElementById('qrAmt').focus(); }, 250);
+}
+/** 무명 카드 안의 종류 버튼을 지금 선택에 맞춰 칠합니다. */
+function renderAnonChips() {
+  var box = document.getElementById('anonChips');
+  if (!box) return;
+  var on = !!(picked && picked.anon);
+  box.hidden = !on;
+  var cur = currentKind().code;
+  var btns = box.querySelectorAll('.ac');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].setAttribute('aria-pressed', on && btns[i].getAttribute('data-kind') === cur ? 'true' : 'false');
+  }
 }
 
 /** 고른 성도 카드에 지금 선택된 헌금종류를 보여 줍니다. */
@@ -1560,6 +1658,7 @@ function updatePickedKind() {
   if (!k.name) { line.hidden = true; return; }
   kd.textContent = k.name;
   line.hidden = false;
+  renderAnonChips();
 }
 function onKindChange() {
   hideDupe();
@@ -1570,6 +1669,7 @@ function clearPicked() {
   picked = null;
   hideDupe();
   hideConflict();
+  renderAnonChips();
   document.getElementById('qrPicked').hidden = true;
   document.getElementById('qrAmountCard').hidden = true;
   clearAmount();
@@ -2182,7 +2282,8 @@ function saveOffering(force, allowRep) {
   hideConflict();
 
   // 같은 날짜·같은 성도·같은 헌금종류가 이미 있으면 저장 전에 크게 알립니다.
-  var dupes = offeringDupes(date, kind, picked);
+  // 무명·교회수입은 같은 날 여러 봉투(무명 주일헌금)가 정상이라 중복 안내를 건너뜁니다.
+  var dupes = picked.anon ? [] : offeringDupes(date, kind, picked);
   if (dupes.length && !force) {
     showDupe(dupes, date, kind);
     return;
@@ -2397,10 +2498,11 @@ function finishSave(ok) {
   btn.disabled = false;
   btn.textContent = '헌금 저장';
   if (ok) {
+    var anon = !!(picked && picked.anon);
     var name = picked ? picked.name : '';
     var amt = currentAmount();
     var ex = extraList();
-    toast(name + ' 님 ' + money(amt) + '원 · ' + payKindOf(state.payKind).label + ' 저장되었습니다' +
+    toast((anon ? name + ' · 교회수입' : name + ' 님') + ' ' + money(amt) + '원 · ' + payKindOf(state.payKind).label + ' 저장되었습니다' +
       (ex.length ? ' (함께 적힌 ' + ex.length + '명 포함)' : ''));
     picked = null;
     hideDupe();
