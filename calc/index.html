@@ -807,7 +807,7 @@
     <p class="hello">안녕하세요.</p>
     <h1>간편계산기<svg class="calc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="2" width="17" height="20" rx="3"/><rect x="6.5" y="5" width="11" height="3.5" rx="1"/><path d="M7.5 12.5h.01M12 12.5h.01M16.5 12.5h.01M7.5 15.75h.01M12 15.75h.01M16.5 15.75h.01M7.5 19h.01M12 19h.01M16.5 19h.01"/></svg></h1>
     <p class="hello-sub">소득세부터 법인 설립 비용까지, 한 번에 비교해 드릴게요.</p>
-    <p class="meta"><span class="meta-date">2026년 세법 기준</span><br><span class="meta-note">입력한 금액은 서버로 전송되지 않고 <span class="meta-keep">이 화면 안에서만 계산됩니다.</span></span></p>
+    <p class="meta"><span class="meta-date">2026년 세법 기준</span><br><span class="meta-note">입력한 금액은 저장하지 않고 <span class="meta-keep">계산을 위해서만 서버로 보내 계산합니다.</span></span></p>
   </section>
   </div>
 </header>
@@ -1135,377 +1135,8 @@
   </section>
 
 
-<!-- ================= 계산 로직 (순수 함수) ================= -->
-<script id="calc-core">
-/* CALC_CORE_START */
-var CALC = (function () {
-  'use strict';
-
-  var RATE = {
-    health: 0.0719,          // 2026년 건강보험료율
-    ltcToHealth: 0.1314,     // 장기요양보험료 / 건강보험료 (0.9448 / 7.19)
-    localIncomeTax: 0.10,    // 지방소득세 = 소득세의 10%
-    dividend: 0.154,         // 배당소득세(지방소득세 포함) 가정
-    basicDeduction: 1500000, // 1인당 기본공제
-    regionalMinMonthly: 20160
-  };
-
-  // 종합소득세 기본세율(2026년)
-  var INCOME_BRACKETS = [
-    { upTo: 14000000,    rate: 0.06, ded: 0 },
-    { upTo: 50000000,    rate: 0.15, ded: 1260000 },
-    { upTo: 88000000,    rate: 0.24, ded: 5760000 },
-    { upTo: 150000000,   rate: 0.35, ded: 15440000 },
-    { upTo: 300000000,   rate: 0.38, ded: 19940000 },
-    { upTo: 500000000,   rate: 0.40, ded: 25940000 },
-    { upTo: 1000000000,  rate: 0.42, ded: 35940000 },
-    { upTo: Infinity,    rate: 0.45, ded: 65940000 }
-  ];
-
-  var REG = {
-    rate: 0.004,
-    rateOverpop: 0.012,
-    minTax: 112500,
-    minTaxOverpop: 337500,
-    eduRate: 0.20,
-    feeEForm: 28000,
-    feeElectronic: 20000,
-    feeVisit: 35000
-    // 설립등기 자체에는 인지세가 없습니다(인지세법 제3조①9호는 실물 주권 1통당 400원만 규정,
-    // 같은 법 시행령 제6조의2는 전자등록주식·불소지 주권을 과세 대상에서 제외).
-    // 따라서 합계에 인지세를 더하지 않고 '0원'으로 표시합니다.
-  };
-
-  function safe(n) {
-    n = Number(n);
-    return isFinite(n) && n > 0 ? n : 0;
-  }
-
-  function progressiveTax(base) {
-    base = safe(base);
-    if (base <= 0) return 0;
-    for (var i = 0; i < INCOME_BRACKETS.length; i++) {
-      var b = INCOME_BRACKETS[i];
-      if (base <= b.upTo) return Math.max(0, base * b.rate - b.ded);
-    }
-    return 0;
-  }
-
-  function corporateTax(base) {
-    base = safe(base);
-    if (base <= 0) return 0;
-    return base <= 200000000 ? base * 0.10 : base * 0.20 - 20000000;
-  }
-
-  function laborIncomeDeduction(gross) {
-    gross = safe(gross);
-    var d;
-    if (gross <= 0) return 0;
-    if (gross <= 5000000) d = gross * 0.70;
-    else if (gross <= 15000000) d = 3500000 + (gross - 5000000) * 0.40;
-    else if (gross <= 45000000) d = 7500000 + (gross - 15000000) * 0.15;
-    else if (gross <= 100000000) d = 12000000 + (gross - 45000000) * 0.05;
-    else d = 14750000 + (gross - 100000000) * 0.02;
-    return Math.min(d, 20000000, gross);
-  }
-
-  function laborTaxCreditLimit(gross) {
-    gross = safe(gross);
-    if (gross <= 33000000) return 740000;
-    if (gross <= 70000000) return Math.max(660000, 740000 - (gross - 33000000) * 0.008);
-    if (gross <= 120000000) return Math.max(500000, 660000 - (gross - 70000000) * 0.5);
-    return Math.max(200000, 500000 - (gross - 120000000) * 0.5);
-  }
-
-  function laborTaxCredit(calcTax, gross) {
-    calcTax = safe(calcTax);
-    if (calcTax <= 0) return 0;
-    var credit = calcTax <= 1300000 ? calcTax * 0.55 : 715000 + (calcTax - 1300000) * 0.30;
-    return Math.min(credit, laborTaxCreditLimit(gross));
-  }
-
-  function floor10(n) { return Math.floor(n / 10) * 10; }
-
-  // 직장가입자: 보수월액 기준, 본인·회사 각 50%
-  function healthEmployee(monthlyPay) {
-    monthlyPay = safe(monthlyPay);
-    // 건강보험공단 방식: 본인·회사가 각각 절반을 10원 단위로 절사해 부담한다.
-    var empHealth = floor10(monthlyPay * RATE.health / 2);
-    var empLtc = floor10(empHealth * RATE.ltcToHealth);
-    var employee = empHealth + empLtc;
-    return {
-      healthTotal: empHealth * 2,
-      ltcTotal: empLtc * 2,
-      total: employee * 2,
-      employee: employee,
-      employer: employee
-    };
-  }
-
-  // 지역가입자: 소득분만(재산분 제외)
-  function healthRegional(annualIncome) {
-    annualIncome = safe(annualIncome);
-    var monthlyIncome = annualIncome / 12;
-    var monthlyHealth = Math.max(RATE.regionalMinMonthly, floor10(monthlyIncome * RATE.health));
-    var monthlyLtc = floor10(monthlyHealth * RATE.ltcToHealth);
-    var monthly = monthlyHealth + monthlyLtc;
-    return {
-      monthlyHealth: monthlyHealth,
-      monthlyLtc: monthlyLtc,
-      monthly: monthly,
-      annual: monthly * 12
-    };
-  }
-
-  /* ====================================================================
-     지역가입자 건강보험료 — 소득분 + 재산분(전월세 포함) 참고 계산
-     적용 기준: 2026년 1월 1일 시행분. 화면에는 '참고용 추정'으로만 표시한다.
-
-     근거(2026-12-05 확인)
-     [1] 건강보험료율 7.19%
-         「국민건강보험법 시행령」 제44조①(1만분의 719, 2025.12.23 개정·2026.1.1 시행)
-         https://www.nhis.or.kr/lm/lmxsrv/law/joHistoryContent.do?DATE_START=20260219&DATE_END=20250916&SEQ=28&SEQ_CONTENTS=22362987
-         국민건강보험공단 「2026년도 보험료율 인상 안내」
-         https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do
-         보건복지부 보도자료 「2026년 건강보험료율 7.19%로 결정」(2025-08-28)
-         https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1487279&mid=a10503000000
-     [2] 재산보험료부과점수당 금액 211.5원 — 같은 영 제44조②
-     [3] 장기요양보험료 = 건강보험료 × (0.9448% ÷ 7.19%)
-         노인장기요양보험법 제9조·같은 법 시행령 제4조, 2026년 장기요양보험료율 0.9448%
-         https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do
-     [4] 재산 기본공제 1억원, 재산등급별 점수 60등급
-         「국민건강보험법 시행령」 별표 4(2024.2.13 개정)
-         https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=139783837
-         https://www.nhis.or.kr/nhis/policy/wbhada07910p01.do
-     [5] 전월세 평가 = (보증금 + 월세×40) × 30%
-         「국민건강보험법 시행규칙」 제45조·별표 8
-         https://www.law.go.kr/LSW/flDownload.do?flSeq=169566269
-     [6] 월별 보험료 상한 4,591,740원 · 하한 20,160원
-         보건복지부고시 제2025-222호(2026.1.1 시행)
-         https://www.law.go.kr/LSW/admRulLsInfoR.do?admRulSeq=2100000270472
-     [7] 소득월액 28만원(연 336만원) 이하 세대는 소득분 대신 하한액
-         국민건강보험공단 「지역가입자 부과체계」
-         https://www.nhis.or.kr/nhis/policy/wbhada07900m01.do
-     [8] 자동차: 시행령 2024.2.13 개정으로 지역가입자 자동차 보험료 폐지 → 계산에 넣지 않음.
-
-     ※ 재산은 '재산세 과세표준'(공시가격 아님) 기준이다.
-     ※ 경감(노인·장애인·한부모 등)·대출공제·전월세 갱신 특례는 반영하지 않는다.
-     ==================================================================== */
-  var RH = {
-    healthRate: 0.0719,        // 2026년 건강보험료율
-    pointValue: 211.5,         // 2026년 재산보험료부과점수당 금액(원)
-    propertyDeduction: 100000000,  // 재산 기본공제 1억원
-    minMonthly: 20160,         // 지역가입자 월별 보험료 하한
-    maxMonthly: 4591740,       // 지역가입자 월별 보험료 상한
-    ltcRate: 0.9448,           // 장기요양보험료율
-    ltcBase: 7.19,             // 장기요양보험료 = 건강보험료 × ltcRate / ltcBase
-    rentFactor: 40,            // 월세 × 40
-    rentRatio: 0.30,           // 평가비율 30%
-    minIncomeBase: 3360000     // 소득월액 28만원 이하 = 연 336만원 이하
-  };
-
-  /* 시행령 별표 4 재산등급별 점수 — 구간 상한(원)과 점수 */
-  var PROP_GRADES = [
-    4500000, 9000000, 13500000, 18000000, 22500000, 27000000, 31500000, 36000000,
-    40500000, 45000000, 50200000, 55900000, 62200000, 69300000, 77100000, 85900000,
-    95700000, 107000000, 119000000, 133000000, 148000000, 164000000, 183000000, 204000000,
-    227000000, 253000000, 281000000, 313000000, 349000000, 388000000, 432000000, 481000000,
-    536000000, 597000000, 665000000, 740000000, 824000000, 918000000, 1030000000, 1140000000,
-    1270000000, 1420000000, 1580000000, 1760000000, 1960000000, 2180000000, 2420000000, 2700000000,
-    3000000000, 3300000000, 3630000000, 3993000000, 4392300000, 4831530000, 5314680000, 5846150000,
-    6430770000, 7073850000, 7781240000
-  ];
-  var PROP_POINTS = [
-    22, 44, 66, 97, 122, 146, 171, 195, 219, 244, 268, 294, 320, 344, 365, 386,
-    412, 439, 465, 490, 516, 535, 559, 586, 611, 637, 659, 681, 706, 731, 757, 785,
-    812, 841, 881, 921, 961, 1001, 1041, 1091, 1141, 1191, 1241, 1291, 1341, 1391, 1451, 1511,
-    1571, 1641, 1711, 1781, 1851, 1921, 1991, 2061, 2131, 2201, 2271, 2341
-  ];
-
-  function propertyGrade(base) {
-    base = safe(base);
-    if (base <= 0) return { grade: 0, points: 0 };
-    for (var i = 0; i < PROP_GRADES.length; i++) {
-      if (base <= PROP_GRADES[i]) return { grade: i + 1, points: PROP_POINTS[i] };
-    }
-    return { grade: PROP_GRADES.length, points: PROP_POINTS[PROP_POINTS.length - 1] };
-  }
-
-  /* opts: { income, property, deposit, rent } — 모두 원 단위 */
-  function regionalPremium(opts) {
-    opts = opts || {};
-    var income = safe(opts.income);
-    var property = safe(opts.property);
-    var deposit = safe(opts.deposit);
-    var rent = safe(opts.rent);
-
-    var rentValue = Math.floor((deposit + rent * RH.rentFactor) * RH.rentRatio);
-    var propertyTotal = property + rentValue;
-    var propertyBase = Math.max(0, propertyTotal - RH.propertyDeduction);
-    var g = propertyGrade(propertyBase);
-
-    var incomeMonthly = income / 12;
-    var minIncomeApplied = income <= RH.minIncomeBase;
-    var incomePart = minIncomeApplied
-      ? RH.minMonthly
-      : floor10(incomeMonthly * RH.healthRate);
-    var propertyPart = floor10(g.points * RH.pointValue);
-
-    var raw = incomePart + propertyPart;
-    var capApplied = raw > RH.maxMonthly;
-    var health = Math.min(RH.maxMonthly, Math.max(RH.minMonthly, raw));
-    var ltc = floor10(health * RH.ltcRate / RH.ltcBase);
-    var monthly = health + ltc;
-
-    return {
-      income: income,
-      incomeMonthly: incomeMonthly,
-      incomePart: incomePart,
-      minIncomeApplied: minIncomeApplied,
-      property: property,
-      deposit: deposit,
-      rent: rent,
-      rentValue: rentValue,
-      propertyTotal: propertyTotal,
-      propertyBase: propertyBase,
-      grade: g.grade,
-      points: g.points,
-      propertyPart: propertyPart,
-      healthRaw: raw,
-      capApplied: capApplied,
-      health: health,
-      ltc: ltc,
-      monthly: monthly,
-      annual: monthly * 12,
-      annualPropertyPart: propertyPart * 12
-    };
-  }
-
-  function calcIndividual(netProfit, dependents) {
-    netProfit = safe(netProfit);
-    dependents = Math.max(1, Math.round(safe(dependents) || 1));
-    var basic = RATE.basicDeduction * dependents;
-    var taxBase = Math.max(0, netProfit - basic);
-    var incomeTax = progressiveTax(taxBase);
-    var localTax = incomeTax * RATE.localIncomeTax;
-    var health = healthRegional(netProfit);
-    return {
-      netProfit: netProfit,
-      basic: basic,
-      taxBase: taxBase,
-      incomeTax: incomeTax,
-      localTax: localTax,
-      health: health,
-      total: incomeTax + localTax + health.annual
-    };
-  }
-
-  function calcCorporation(netProfit, monthlyPay, dependents, withdrawal) {
-    netProfit = safe(netProfit);
-    dependents = Math.max(1, Math.round(safe(dependents) || 1));
-    var annualPay = safe(monthlyPay) * 12;
-    var payAdjusted = false;
-    if (annualPay > netProfit) {
-      annualPay = netProfit;
-      payAdjusted = true;
-    }
-
-    var emp = healthEmployee(annualPay / 12);
-    var employerHealthYear = emp.employer * 12;
-
-    var corpBase = Math.max(0, netProfit - annualPay - employerHealthYear);
-    var corpTax = corporateTax(corpBase);
-    var corpLocal = corpTax * RATE.localIncomeTax;
-    var retained = Math.max(0, corpBase - corpTax - corpLocal);
-
-    var gross = annualPay;
-    var laborIncome = Math.max(0, gross - laborIncomeDeduction(gross));
-    var employeeHealthYear = emp.employee * 12;
-    var laborDeduction = RATE.basicDeduction * dependents + employeeHealthYear;
-    var laborBase = Math.max(0, laborIncome - laborDeduction);
-    var laborCalcTax = progressiveTax(laborBase);
-    var credit = laborTaxCredit(laborCalcTax, gross);
-    var laborTax = Math.max(0, laborCalcTax - credit);
-    var laborLocal = laborTax * RATE.localIncomeTax;
-
-    var dividendTax = (withdrawal === 'dividend') ? retained * RATE.dividend : 0;
-    var healthYear = emp.total * 12;
-
-    return {
-      netProfit: netProfit,
-      annualPay: annualPay,
-      payAdjusted: payAdjusted,
-      emp: emp,
-      employerHealthYear: employerHealthYear,
-      employeeHealthYear: employeeHealthYear,
-      corpBase: corpBase,
-      corpTax: corpTax,
-      corpLocal: corpLocal,
-      retained: retained,
-      gross: gross,
-      laborIncome: laborIncome,
-      laborDeduction: laborDeduction,
-      laborBase: laborBase,
-      laborCalcTax: laborCalcTax,
-      credit: credit,
-      laborTax: laborTax,
-      laborLocal: laborLocal,
-      dividendTax: dividendTax,
-      healthYear: healthYear,
-      total: corpTax + corpLocal + laborTax + laborLocal + healthYear + dividendTax
-    };
-  }
-
-  function calcRegistration(capital, opts) {
-    opts = opts || {};
-    capital = safe(capital);
-    var overpop = !!opts.overpop && !opts.excludedIndustry;
-    var multiplier = overpop ? 3 : 1;
-    var rate = overpop ? REG.rateOverpop : REG.rate;
-    var minTax = overpop ? REG.minTaxOverpop : REG.minTax;
-
-    var taxRate = Math.floor(capital * rate);
-    var regTax = Math.max(minTax, taxRate);
-    var eduTax = Math.floor(regTax * REG.eduRate);
-    var fee = opts.eForm ? REG.feeEForm : (opts.eFiling === false ? REG.feeVisit : REG.feeElectronic);
-
-    return {
-      capital: capital,
-      overpop: overpop,
-      multiplier: multiplier,
-      rate: rate,
-      minTax: minTax,
-      regTax: regTax,
-      eduTax: eduTax,
-      fee: fee,
-      stamp: 0,   // 설립등기 비과세(실물 주권 발행 시에만 1통당 400원)
-      total: regTax + eduTax + fee,
-      minApplied: taxRate < minTax
-    };
-  }
-
-  return {
-    RATE: RATE,
-    REG: REG,
-    progressiveTax: progressiveTax,
-    corporateTax: corporateTax,
-    laborIncomeDeduction: laborIncomeDeduction,
-    laborTaxCreditLimit: laborTaxCreditLimit,
-    laborTaxCredit: laborTaxCredit,
-    healthEmployee: healthEmployee,
-    healthRegional: healthRegional,
-    RH: RH,
-    PROP_GRADES: PROP_GRADES,
-    PROP_POINTS: PROP_POINTS,
-    propertyGrade: propertyGrade,
-    regionalPremium: regionalPremium,
-    calcIndividual: calcIndividual,
-    calcCorporation: calcCorporation,
-    calcRegistration: calcRegistration
-  };
-})();
-/* CALC_CORE_END */
-</script>
+<!-- ================= 계산 서버 호출 (계산식은 서버에만 있음) ================= -->
+<script src="calc-api.js"></script>
 
 <!-- ================= 화면 연결 ================= -->
 <script>
@@ -1542,6 +1173,38 @@ var CALC = (function () {
     return items.map(function (r) {
       return '<div class="row' + (r.cls ? ' ' + r.cls : '') + '"><span>' + r.k + '</span><b>' + r.v + '</b></div>';
     }).join('');
+  }
+
+  /* ---------------- 계산 서버(Cloudflare Worker) ----------------
+     세율표·생계비표·산식은 이 화면에 없습니다. 입력값만 보내고 결과 숫자를 받아 그립니다. */
+  var IND = CalcAPI.bind('index', function (d) {
+    drawTab1(d);
+    drawRegional(d.regional);
+  });
+  function indexParams() {
+    var net = Number(profitField ? profitField.value : 0) || 0;
+    return {
+      net: net,
+      pay: Number(payField ? payField.value : 0) || 0,
+      family: parseInt(familySelect ? familySelect.value : '1', 10) || 1,
+      withdrawal: withdrawalValue(),
+      capital: Number(capitalField ? capitalField.value : 0) || 0,
+      overpop: regionValue() === 'over',
+      excludedIndustry: !!(excludeCheck && excludeCheck.checked),
+      rg: {
+        income: (rgIncomeDirty && rgIncome) ? rgNum(rgIncome) : net,
+        property: rgNum(rgProperty),
+        deposit: rgNum(rgDeposit),
+        rent: rgNum(rgRent)
+      }
+    };
+  }
+  /* 입력이 이어지는 동안에는 90ms 묶어 한 번만 묻는다 */
+  function scheduleRefresh(delay) {
+    IND.request(indexParams, delay == null ? 90 : delay);
+  }
+  function syncExcludeWrap() {
+    if (excludeWrap) excludeWrap.style.display = (regionValue() === 'over') ? '' : 'none';
   }
 
   /* ---------------- 계산기 패널 (탭 줄 없이 ?tab=1|2 로 전환) ---------------- */
@@ -1808,10 +1471,10 @@ var CALC = (function () {
 
   function bindRgNumber(el) {
     if (!el) return;
-    el.addEventListener('input', function () { formatTyping(el); renderRegional(); });
+    el.addEventListener('input', function () { formatTyping(el); scheduleRefresh(90); });
     el.addEventListener('blur', function () {
       el.value = digitsOf(el.value) ? formatAmount(digitsOf(el.value)) : '';
-      renderRegional();
+      scheduleRefresh(90);
     });
   }
   [rgProperty, rgDeposit, rgRent].forEach(bindRgNumber);
@@ -1826,31 +1489,24 @@ var CALC = (function () {
     rgIncome.addEventListener('input', function () {
       rgIncomeDirty = true;
       formatTyping(rgIncome);
-      renderRegional();
+      scheduleRefresh(90);
     });
     rgIncome.addEventListener('blur', function () {
       rgIncome.value = digitsOf(rgIncome.value) ? formatAmount(digitsOf(rgIncome.value)) : '';
-      renderRegional();
+      scheduleRefresh(90);
     });
   }
   if (rgIncomeSync) {
     rgIncomeSync.addEventListener('click', function () {
       rgIncomeDirty = false;
       syncRgIncome(profitField.value);
-      renderRegional();
+      scheduleRefresh(0);
     });
   }
 
-  function renderRegional() {
-    if (!rgResult || !rgIncome) return;
+  function drawRegional(r) {
+    if (!rgResult || !rgIncome || !r) return;
     if (rgSyncRow) rgSyncRow.hidden = !rgIncomeDirty;
-
-    var r = CALC.regionalPremium({
-      income: rgNum(rgIncome),
-      property: rgNum(rgProperty),
-      deposit: rgNum(rgDeposit),
-      rent: rgNum(rgRent)
-    });
 
     var tag = '';
     if (r.minIncomeApplied) tag = ' · 소득월액 28만 원 이하라 소득분은 하한액';
@@ -1920,14 +1576,14 @@ var CALC = (function () {
       '</ul></details>';
   }
 
-  function renderTab1() {
+  function drawTab1(d) {
+    var ind = d.individual;
+    var corp = d.corporation;
     var net = profitField.value;   // 원 단위
     var pay = payField.value;      // 원 단위
     var family = parseInt(familySelect.value, 10) || 1;
     var withdrawal = withdrawalValue();
-
-    var ind = CALC.calcIndividual(net, family);
-    var corp = CALC.calcCorporation(net, pay, family, withdrawal);
+    syncRgIncome(net);             // 소득칸을 직접 고치지 않았으면 순이익을 그대로 비춘다
 
     // 개인사업자 카드
     cardIndividual.innerHTML =
@@ -1985,7 +1641,7 @@ var CALC = (function () {
 
     if (withdrawal === 'retain') {
       if (corp.retained > 0) {
-        var corpIfDiv = corp.total + corp.retained * CALC.RATE.dividend;
+        var corpIfDiv = corp.total + corp.retained * d.dividendRate;
         var diffIfDiv = ind.total - corpIfDiv;
         note += ' 법인에 남는 이익 ' + won(corp.retained) + '은 세금을 낸 뒤 법인 통장에 남는 돈이며, 이를 배당으로 전액 꺼내면 배당소득세가 더해집니다.';
         if (diffIfDiv > 0) {
@@ -2004,7 +1660,7 @@ var CALC = (function () {
 
     var extraSplit = '';
     if (withdrawal === 'retain' && corp.retained > 0) {
-      var corpIfDividend = corp.total + corp.retained * CALC.RATE.dividend;
+      var corpIfDividend = corp.total + corp.retained * d.dividendRate;
       extraSplit = '<span>배당으로 인출 시 법인 <b>' + won(corpIfDividend) + '</b></span>';
     }
 
@@ -2028,10 +1684,8 @@ var CALC = (function () {
       ' / 부양가족 ' + family + '명 / 예상 차이 ' + diffLabel +
       ' (' + (withdrawal === 'dividend' ? '배당 인출' : '법인 유보') + ' 기준)');
 
-    /* 지역가입자 건강보험료(참고): 순이익을 소득칸에 자동 반영하고 다시 그린다 */
+    /* 지역가입자 건강보험료(참고) 카드가 쓸 개인사업자 결과를 기억해 둔다 */
     lastInd = ind;
-    syncRgIncome(net);
-    renderRegional();
   }
 
   /* 사업 형태에 따라 입력 칸 이름을 바꾼다 */
@@ -2082,20 +1736,15 @@ var CALC = (function () {
     return el ? el.value : 'over';
   }
 
-  function renderTab2() {
+  function drawTab2(d) {
     var capital = capitalField.value;   // 원 단위
     var region = regionValue();
     var overpop = region === 'over';
     var excluded = excludeCheck.checked;
 
-    excludeWrap.style.display = overpop ? '' : 'none';
     if (!overpop) excludeCheck.checked = false;
 
-    var r = CALC.calcRegistration(capital, {
-      overpop: overpop,
-      excludedIndustry: excluded,
-      eForm: true
-    });
+    var r = d.registration;
 
     var regionLabel = r.overpop ? '과밀억제권역 · 3배 중과' : (overpop ? '과밀억제권역 · 중과 제외 업종' : '과밀억제권역 외');
     var rowsHtml = [
@@ -2117,7 +1766,7 @@ var CALC = (function () {
       note = '등록면허세는 자본금 ' + compact(capital) + '의 ' + (r.multiplier === 3 ? '1.2%' : '0.4%') + '로 계산되었습니다.';
     }
 
-    var alt = CALC.calcRegistration(capital, { overpop: !overpop, excludedIndustry: false, eForm: true });
+    var alt = d.registrationAlt;
     var diffText = '';
     if (overpop && !excluded) {
       diffText = '<span>과밀억제권역 외 설립 시 <b>' + won(alt.total) + '</b></span><span>차액 <b>' + won(r.total - alt.total) + '</b></span>';
@@ -2149,109 +1798,40 @@ var CALC = (function () {
   var regionAddr = $('#regionAddr');
   var regionAddrHint = $('#regionAddrHint');
 
-  function classifyRegion(raw) {
-    var s = (raw || '').replace(/\s+/g, '');
-    if (!s) return null;
 
-    // 1. 인천광역시: 강화·옹진·서구 8개동(검단 등)·인천경제자유구역(해제포함)·남동국가산업단지 제외
-    var incheonExcluded = [
-      '강화','옹진','대곡동','불로동','마전동','금곡동','오류동','왕길동','당하동','원당동',
-      '대곡','불로','마전','금곡','오류','왕길','당하','원당','검단',
-      '송도','청라','영종','운남','운서','중산','남북','덕교','을왕','무의',
-      '경제자유구역','남동공단','남동국가산단','남동산단'
-    ];
-    if (s.indexOf('인천') !== -1) {
-      for (var a = 0; a < incheonExcluded.length; a++) {
-        if (s.indexOf(incheonExcluded[a]) !== -1) {
-          return { mode: 'normal', msg: '인천 내 과밀억제권역 제외 지역(' + incheonExcluded[a] + ')에 해당해 일반 세율(0.4%)로 선택되었어요. (지번 최종 확인 권장)' };
-        }
-      }
-      return { mode: 'over', msg: '인천 과밀억제권역(3배 중과)으로 선택되었어요. ※ 단, 강화·옹진·서구 일부(검단)·경제자유구역(송도·청라·영종)·남동국가산단은 제외되니 동 이름까지 입력해 확인하세요.' };
+  /* 주소는 입력이 멈춘 뒤 서버에 판별을 맡긴다(과밀억제권역 목록도 서버에만 있음) */
+  var regionCall = CalcAPI.bind('region', function (data) {
+    if (!regionAddrHint) return;
+    var res = data && data.region;
+    if (!res) {
+      regionAddrHint.className = 'addr-hint';
+      regionAddrHint.textContent = '시·구·동 이름을 입력하면 과밀억제권역 여부를 바로 확인해 선택해 드립니다.';
+      return;
     }
-
-    // 2. 남양주시: 호평·평내·금곡·일패·이패·삼패·가운·수석·지금·도농동만 과밀억제권역
-    var namyangjuOver = ['호평','평내','금곡','일패','이패','삼패','가운','수석','지금','도농'];
-    var namyangjuOverUnique = ['호평','평내','일패','이패','삼패','가운','수석','지금','도농'];
-    if (s.indexOf('남양주') !== -1) {
-      for (var b = 0; b < namyangjuOver.length; b++) {
-        if (s.indexOf(namyangjuOver[b]) !== -1) {
-          return { mode: 'over', msg: '남양주시 과밀억제권역(' + namyangjuOver[b] + '동, 3배 중과 1.2%)으로 선택되었어요.' };
-        }
+    if (res.mode === 'over' || res.mode === 'normal') {
+      var target = document.querySelector('input[name="region"][value="' + res.mode + '"]');
+      if (target && !target.checked) {
+        target.checked = true;
+        syncExcludeWrap();
+        scheduleRefresh(0);
       }
-      if (/(동|읍|면)$/.test(s) || s.indexOf('별내') !== -1 || s.indexOf('다산') !== -1 || s.indexOf('퇴계원') !== -1 || s.indexOf('진접') !== -1 || s.indexOf('화도') !== -1 || s.indexOf('오남') !== -1 || s.indexOf('와부') !== -1) {
-        return { mode: 'normal', msg: '남양주시 내 과밀억제권역(호평·평내·금곡·일패·이패·삼패·가운·수석·지금·도농동) 외 지역으로 일반 세율(0.4%)로 선택되었어요. (다산동 일부 옛 지금/도농동 지번은 확인 필요)' };
-      }
-      return { mode: null, msg: '남양주시는 동에 따라 다릅니다! 동 이름(예: 남양주 도농동 / 남양주 별내동)까지 입력해 주세요.' };
+      regionAddrHint.className = 'addr-hint ' + res.mode;
+      regionAddrHint.textContent = res.msg;
+    } else {
+      regionAddrHint.className = 'addr-hint';
+      regionAddrHint.textContent = res.msg;
     }
-    for (var b2 = 0; b2 < namyangjuOverUnique.length; b2++) {
-      if (s.indexOf(namyangjuOverUnique[b2]) !== -1) {
-        return { mode: 'over', msg: '남양주시 과밀억제권역(' + namyangjuOverUnique[b2] + '동, 3배 중과 1.2%)으로 자동 선택되었어요.' };
-      }
-    }
-
-    // 3. 시흥시: 반월특수지역(해제지역 포함) 제외
-    if (s.indexOf('시흥') !== -1) {
-      if (s.indexOf('반월') !== -1 || s.indexOf('정왕') !== -1 || s.indexOf('배곧') !== -1 || s.indexOf('시화') !== -1) {
-        return { mode: 'normal', msg: '시흥시 반월특수지역(해제지역 포함) 해당 시 과밀억제권역 제외(일반 세율 0.4%) 대상일 수 있어요. 지번 확인을 권장합니다.' };
-      }
-      return { mode: 'over', msg: '시흥시 과밀억제권역(3배 중과)으로 선택되었어요. (반월특수지역 및 해제지역은 제외되니 동/지번 확인 필요)' };
-    }
-
-    // 4. 비과밀 지역 (경기 비과밀 시군 + 지방 전역)
-    var nonOverKeywords = [
-      '강화','옹진','송도','청라','영종','남동국가산단','남동공단',
-      '용인','화성','동탄','파주','김포','평택','안성','오산','이천','여주','양주','포천','동두천','가평','연천','안산',
-      '부산','대구','대전','광주광역시','울산','세종','제주','천안','아산','청주','전주','창원','포항','구미','원주','춘천','강릉',
-      '강원','충북','충남','전북','전남','경북','경남'
-    ];
-    for (var i = 0; i < nonOverKeywords.length; i++) {
-      if (s.indexOf(nonOverKeywords[i]) !== -1) {
-        return { mode: 'normal', msg: '입력하신 "' + raw.trim() + '"은 과밀억제권역 외 지역(일반 세율 0.4%)으로 선택되었어요.' };
-      }
-    }
-
-    // 5. 서울 전역 및 경기 과밀억제권역 시 전역
-    var overKeywords = [
-      '서울','의정부','구리','하남','고양','일산','수원','성남','분당','판교','안양','부천','광명','과천','의왕','군포',
-      '종로','중구','용산','성동','광진','동대문','중랑','성북','강북','도봉','노원','은평','서대문','마포','양천','강서','구로','금천','영등포','동작','관악','서초','강남','송파','강동'
-    ];
-    for (var j = 0; j < overKeywords.length; j++) {
-      if (s.indexOf(overKeywords[j]) !== -1) {
-        return { mode: 'over', msg: '입력하신 "' + raw.trim() + '"은 수도권 과밀억제권역(3배 중과 1.2%)으로 자동 선택되었어요.' };
-      }
-    }
-    if (s.indexOf('광주') !== -1) {
-      return { mode: 'normal', msg: '입력하신 "' + raw.trim() + '"은 과밀억제권역 외 지역(일반 세율 0.4%)으로 선택되었어요.' };
-    }
-    return { mode: null, msg: '시·군·구와 동 이름(예: 서울 성동구, 남양주 호평동, 용인 수지구)까지 입력하시면 정확히 판별됩니다.' };
-  }
-
+  });
   if (regionAddr) {
     regionAddr.addEventListener('input', function () {
-      var res = classifyRegion(regionAddr.value);
-      if (!res) {
-        regionAddrHint.className = 'addr-hint';
-        regionAddrHint.textContent = '시·구·동 이름을 입력하면 과밀억제권역 여부를 바로 확인해 선택해 드립니다.';
-        return;
-      }
-      if (res.mode === 'over' || res.mode === 'normal') {
-        var target = document.querySelector('input[name="region"][value="' + res.mode + '"]');
-        if (target && !target.checked) {
-          target.checked = true;
-          renderTab2();
-        }
-        regionAddrHint.className = 'addr-hint ' + res.mode;
-        regionAddrHint.textContent = res.msg;
-      } else {
-        regionAddrHint.className = 'addr-hint';
-        regionAddrHint.textContent = res.msg;
-      }
+      regionCall.request(function () { return { addr: regionAddr.value }; }, 200);
     });
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('input[name="region"]'), function (el) {
     el.addEventListener('change', function () {
       if (regionValue() !== 'over') excludeCheck.checked = false;
+      syncExcludeWrap();
       renderAll();
     });
   });
@@ -2263,15 +1843,15 @@ var CALC = (function () {
   });
 
   function renderAll() {
-    renderTab1();
-    renderTab2();
+    scheduleRefresh(90);
   }
 
   var startTab = tabFromUrl();
   if (TAB_PAGES[startTab]) {
     location.replace(TAB_PAGES[startTab]);   // 3·4·5번 계산기는 각 페이지로
   } else {
-    renderAll();
+    syncExcludeWrap();
+    scheduleRefresh(0);                      // 첫 화면 계산은 바로
     selectTab(startTab, false);              // 기본은 1번(?tab=1 · #tab1과 같음)
     /* 주소에 tab·해시가 있었으면 표준형(?tab=1|2)으로 조용히 정리 — 잘못된 값도 1번으로 */
     if (/[?&]tab=/i.test(location.search) || location.hash) syncTabUrl(startTab);

@@ -786,7 +786,7 @@
     <p class="hello">안녕하세요.</p>
     <h1>프리랜서 3.3% 계산기<svg class="calc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="2" width="17" height="20" rx="3"/><rect x="6.5" y="5" width="11" height="3.5" rx="1"/><path d="M7.5 12.5h.01M12 12.5h.01M16.5 12.5h.01M7.5 15.75h.01M12 15.75h.01M16.5 15.75h.01M7.5 19h.01M12 19h.01M16.5 19h.01"/></svg></h1>
     <p class="hello-sub">프리랜서·사업소득 3.3% 원천징수, 낼 세금과 실수령액을 바로 계산해 드릴게요.</p>
-    <p class="meta"><span class="meta-date">2026년 세법 기준</span><br><span class="meta-note">입력한 금액은 서버로 전송되지 않고 <span class="meta-keep">이 화면 안에서만 계산됩니다.</span></span></p>
+    <p class="meta"><span class="meta-date">2026년 세법 기준</span><br><span class="meta-note">입력한 금액은 저장하지 않고 <span class="meta-keep">계산을 위해서만 서버로 보내 계산합니다.</span></span></p>
   </section>
   </div>
 </header>
@@ -928,68 +928,8 @@
   </section>
 
 
-<!-- ================= 계산 로직 ================= -->
-<script id="calc-core">
-/* CALC_CORE_START */
-var CALC33 = (function () {
-  'use strict';
-
-  var RATE = { income: 0.03, local: 0.10, smallLimit: 1000 };
-
-  function cut10(n) { n = Math.floor(Number(n) || 0); return Math.floor(n / 10) * 10; }
-
-  /* 정방향: 지급총액 → 원천징수세액·실지급액
-     exempt = true(일시적 인적용역)일 때만 1,000원 미만 소액부징수 적용 */
-  function calc(gross, exempt) {
-    gross = Math.max(0, Math.floor(Number(gross) || 0));
-    var raw = Math.floor(gross * 3 / 100);       // 사업소득세 3% (원 단위)
-    var income = cut10(raw);                     // 10원 미만 절사
-    var exempted = false;
-    var small = false;
-    if (income > 0 && income < RATE.smallLimit) {
-      small = true;
-      if (exempt) { exempted = true; income = 0; }
-    }
-    var local = exempted ? 0 : cut10(income / 10);   // 지방소득세 = 소득세의 10%
-    var total = income + local;
-    return {
-      gross: gross, rawIncome: raw, income: income, local: local,
-      total: total, net: gross - total, exempted: exempted, small: small
-    };
-  }
-
-  /* 역산: 실지급액 → 10원 절사 후 정산이 정확히 일치하는 지급총액 */
-  function solve(target, exempt) {
-    target = Math.max(0, Math.floor(Number(target) || 0));
-    if (target === 0) return 0;
-    if (calc(target, exempt).net === target) return target;   // 세액이 0인 구간
-    var base = Math.round(target / 0.967);
-    var hits = [];
-    for (var d = 0; d <= 400; d++) {
-      var cand = [base - d, base + d];
-      for (var i = 0; i < cand.length; i++) {
-        var g = cand[i];
-        if (g < 0) continue;
-        if (calc(g, exempt).net === target && hits.indexOf(g) < 0) hits.push(g);
-      }
-      if (hits.length) break;
-    }
-    if (hits.length) return Math.min.apply(null, hits);
-    // 정확히 맞는 금액이 없을 때: 차이가 가장 작은 금액
-    var bestG = base, bestD = Infinity;
-    for (var k = -400; k <= 400; k++) {
-      var gg = base + k;
-      if (gg < 0) continue;
-      var dd = Math.abs(calc(gg, exempt).net - target);
-      if (dd < bestD) { bestD = dd; bestG = gg; }
-    }
-    return bestG;
-  }
-
-  return { calc: calc, solve: solve, cut10: cut10 };
-})();
-/* CALC_CORE_END */
-</script>
+<!-- ================= 계산 서버 호출 (계산식은 서버에만 있음) ================= -->
+<script src="calc-api.js"></script>
 
 <script id="page-wiring">
 (function () {
@@ -1104,18 +1044,19 @@ var CALC33 = (function () {
     }).join('');
   }
 
-  function render() {
-    var exempt = state.person === 'temp';
-    var res, target = null;
+  /* 계산은 서버(Cloudflare Worker)가 합니다 — 3.3% 산식·역산은 이 화면에 없습니다. */
+  var CALL = CalcAPI.bind('tax33', function (d) { draw(d); });
+  function render(delay) {
+    CALL.request(function () {
+      return { amount: state.amount, mode: state.mode, exempt: state.person === 'temp' };
+    }, delay == null ? 90 : delay);
+  }
 
-    if (state.mode === 'fwd') {
-      res = CALC33.calc(state.amount, exempt);
-    } else {
-      target = state.amount;
-      var g = CALC33.solve(target, exempt);
-      res = CALC33.calc(g, exempt);
-    }
-    state.last = { res: res, target: target, exempt: exempt, mode: state.mode };
+  function draw(d) {
+    var exempt = d.exempt;
+    var res = d.res;
+    var target = d.target;
+    state.last = { res: res, target: target, exempt: exempt, mode: d.mode, naive: d.naive };
 
     /* 입력 라벨 */
     if (state.mode === 'fwd') {
@@ -1190,9 +1131,9 @@ var CALC33 = (function () {
 
     var verify = '';
     if (state.mode === 'rev') {
-      var naive = Math.round(target / 0.967);
-      var naiveNet = CALC33.calc(naive, exempt).net;
-      var gap = naiveNet - target;
+      var naive = d.naive.gross;
+      var naiveNet = d.naive.net;
+      var gap = d.naive.gap;
       var ok = res.net === target;
       verify =
         '<div class="verify-line' + (ok ? '' : ' bad') + '"><span class="mark" aria-hidden="true">' + (ok ? '✓' : '!') + '</span>' +
@@ -1300,7 +1241,7 @@ var CALC33 = (function () {
     }
   }
 
-  render();
+  render(0);
 })();
 </script>
 
