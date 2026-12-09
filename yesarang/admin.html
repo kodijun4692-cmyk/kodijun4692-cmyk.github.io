@@ -457,6 +457,44 @@
   .by-add{display:flex;gap:7px;margin:7px 0 0}
   .by-add input{flex:1;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font:inherit;font-size:16px;outline:none}
   .by-add button{flex:0 0 auto;min-height:46px;padding:0 16px;border:0;border-radius:11px;background:var(--blue);color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+
+  /* ---------- 헌금 줄: 두 줄 배치 + 수정 버튼 (모바일 390px) ---------- */
+  .off-row{display:block;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .off-row:last-child{border-bottom:0}
+  .off-l1{display:flex;align-items:center;gap:8px;min-width:0}
+  .off-l1 .am{margin-left:auto}
+  .off-l2{display:flex;align-items:center;gap:6px;margin-top:3px;min-width:0}
+  .off-l2 .kd{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .off-edit{flex:0 0 auto;min-height:30px;padding:4px 11px;border:1px solid var(--blue-line);border-radius:8px;background:var(--blue-soft);color:var(--blue-deep);font:inherit;font-size:12px;font-weight:800;cursor:pointer;line-height:1.3}
+  .off-edit:active{transform:translateY(1px)}
+  .btn-edit{border:1.5px solid var(--blue);background:#fff;color:var(--blue-deep)}
+
+  /* ---------- 저장된 기록 수정 모달 ---------- */
+  .modal{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+  .modal[hidden]{display:none}
+  .modal-back{position:absolute;inset:0;background:rgba(8,26,46,.45)}
+  .modal-sheet{position:relative;width:100%;max-width:540px;max-height:90vh;display:flex;flex-direction:column;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(8,26,46,.28)}
+  .modal-head{display:flex;align-items:center;gap:8px;padding:14px 16px 10px;border-bottom:1px solid var(--line);flex:0 0 auto}
+  .modal-head h3{margin:0;font-size:17px;color:var(--navy);letter-spacing:-.02em}
+  .modal-x{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#41597A;font:inherit;font-size:15px;font-weight:800;cursor:pointer;line-height:1}
+  .modal-body{padding:12px 16px 2px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto}
+  .modal-foot{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;flex:0 0 auto}
+  .modal-foot button{flex:1 1 0;min-height:50px;border-radius:12px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+  .modal-cancel{border:1.5px solid var(--line);background:#fff;color:#41597A}
+  .modal-save{border:0;background:var(--blue);color:#fff}
+  .modal-save[disabled]{opacity:.6;cursor:default}
+  .modal-note{margin:2px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .mf{margin:0 0 11px}
+  .mf label{display:block;margin:0 0 5px;font-size:12.5px;font-weight:800;color:#41597A}
+  .mf input,.mf select{width:100%;height:48px;padding:0 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font:inherit;font-size:16px;color:var(--ink);outline:none}
+  .mf input:focus,.mf select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+  .mf input.bad{border-color:#D92D20;box-shadow:0 0 0 3px rgba(217,45,32,.1)}
+  .mf .amt-in{text-align:right;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy)}
+  .mf2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .seg.two{grid-template-columns:1fr 1fr}
+  .seg button{min-height:46px;padding:4px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:#41597A;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 </style>
 </head>
 <body>
@@ -714,6 +752,22 @@
 <div class="toast" id="toast"></div>
 <div id="reconPrint"></div>
 
+<!-- 저장된 헌금·지출결의서 한 건 수정 (모달) -->
+<div class="modal" id="editModal" hidden role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <div class="modal-back" onclick="closeEdit()"></div>
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 id="editTitle">수정</h3>
+      <button type="button" class="modal-x" onclick="closeEdit()" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="editBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="modal-cancel" onclick="closeEdit()">취소</button>
+      <button type="button" class="modal-save" id="editSaveBtn" onclick="saveEdit()">저장</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
@@ -758,6 +812,18 @@ var KIND_DEFAULT = [
   { code: 'EC', name: '어린이집', acct: '어린이집' }
 ];
 var KIND_LIST = KIND_DEFAULT.map(function (k) { return k.name; });
+
+/* 지출결의서 수정 모달 — expense.html 과 같은 목록을 씁니다. */
+var EXPENSE_ITEMS = [
+  '상회비', '외부강사', '행사비', '행정소모품', '급량비', '접대비', '선물비', '교역자연수비',
+  '경조비', '목사님사례비', '사택관리비', '차량유지비', '자녀교육비', '총회연금',
+  '부교역자-김찬일', '부교역자-노현호', '반주자', '반주자2 (박솔외)', '성찬비', '주보비',
+  '강단미화', '성가대', '홍보비', '대외선교비', '전도비', '구제비', '중식비', '김장비',
+  '친교비', '장학비', '양육비', '아동부', '중고등부', '청년부', '체육선교부', '건물관리비',
+  '제세공과금', '비품비', '차량운영비', '건축적금', '건축기금', '예비비', '특별사업비'
+];
+var DEPT_LIST = ['아동부', '중고등부', '청년부', '영유아유치', '남전도회', '여전도회', '중창단', '찬양팀', '예배부', '교육부', '선교부', '봉사부', '재정부', '관리/운영', '교역자'];
+var BANK_LIST = ['농협', '국민', '신한', '우리', '하나', '기업', '카카오뱅크', '토스뱅크', '새마을금고', '우체국', 'SC제일', '부산', '대구', '경남', '광주', '전북', '제주', '수협', '기타'];
 
 function readKinds() {
   var list = null;
@@ -1805,12 +1871,18 @@ function renderOfferings() {
       var b = splitBy(o.by);
       var kk2 = o.date + '|' + (o.id ? ('i' + o.id) : ('n' + o.name)) + '|' + o.kind;
       h += '<div class="off-row">' +
-        (o.id ? '<span class="id">' + esc(o.id) + '</span>' : '') +
-        '<span class="nm">' + esc(o.name) + '</span>' +
-        '<span class="offb ' + b.kind.toLowerCase() + (b.tagged ? '' : ' imp') + '">' + esc(b.label) + '</span>' +
-        (seen[kk2] > 1 ? '<span class="dupmark">중복</span>' : '') +
-        '<span class="kd">' + esc(o.kind) + (b.name ? ' · ' + esc(b.name) : '') + '</span>' +
-        '<span class="am">' + money(o.amount) + '원</span></div>';
+        '<div class="off-l1">' +
+          (o.id ? '<span class="id">' + esc(o.id) + '</span>' : '') +
+          '<span class="nm">' + esc(o.name) + '</span>' +
+          '<span class="offb ' + b.kind.toLowerCase() + (b.tagged ? '' : ' imp') + '">' + esc(b.label) + '</span>' +
+          (seen[kk2] > 1 ? '<span class="dupmark">중복</span>' : '') +
+          '<span class="am">' + money(o.amount) + '원</span>' +
+        '</div>' +
+        '<div class="off-l2">' +
+          '<span class="kd">' + esc(o.kind) + (b.name ? ' · ' + esc(b.name) : '') + '</span>' +
+          '<button type="button" class="off-edit" onclick="openOfferingEdit(' + Number(o.row) + ')" aria-label="' + esc(o.name + ' ' + money(o.amount) + '원 헌금 수정') + '">수정</button>' +
+        '</div>' +
+      '</div>';
     }
     list.innerHTML = h;
   }
@@ -2483,6 +2555,7 @@ function renderExpenses() {
         (e.status === '지급완료'
           ? '<button type="button" class="btn-undo" onclick="updateExpense(' + e.row + ',\'대기중\',this)">대기 되돌리기</button>'
           : '<button type="button" class="btn-done" onclick="updateExpense(' + e.row + ',\'지급완료\',this)">지급·처리완료</button>') +
+        '<button type="button" class="btn-edit" onclick="openExpenseEdit(' + Number(e.row) + ')">수정</button>' +
       '</div>' +
       '</article>';
   }
@@ -2544,6 +2617,306 @@ function updateExpense(row, status, btn) {
   });
 }
 
+/* ======================= 저장된 기록 수정 (헌금·지출결의서) ======================= */
+var editState = null;   // { type: 'offering' | 'expense', row: 행번호, item: 원래 값 }
+
+/** 모달 안의 선택 버튼(입금 구분·결제구분) — 화면 위쪽 .payseg 와 섞이지 않게 따로 그립니다. */
+function segButtons(defs, cur) {
+  var h = '';
+  for (var i = 0; i < defs.length; i++) {
+    h += '<button type="button" data-v="' + esc(defs[i][0]) + '" aria-pressed="' + (defs[i][0] === cur ? 'true' : 'false') + '" onclick="pickSeg(this)">' + esc(defs[i][1]) + '</button>';
+  }
+  return h;
+}
+function pickSeg(btn) {
+  var box = btn.parentNode;
+  var btns = box.querySelectorAll('button');
+  for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i] === btn ? 'true' : 'false');
+  vibrate();
+  onEditPayChange();
+}
+function segValue(id) {
+  var box = document.getElementById(id);
+  if (!box) return '';
+  var on = box.querySelector('button[aria-pressed="true"]');
+  return on ? on.getAttribute('data-v') : '';
+}
+function onEditPayChange() {
+  var box = document.getElementById('edExpAcct');
+  if (!box) return;
+  box.hidden = segValue('edExpPay') !== 'transfer';
+}
+
+function showEdit(title, html) {
+  document.getElementById('editTitle').textContent = title;
+  document.getElementById('editBody').innerHTML = html;
+  var btn = document.getElementById('editSaveBtn');
+  btn.disabled = false;
+  btn.textContent = '저장';
+  document.getElementById('editModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('editBody').scrollTop = 0;
+}
+function closeEdit() {
+  var m = document.getElementById('editModal');
+  if (!m || m.hidden) return;
+  m.hidden = true;
+  document.getElementById('editBody').innerHTML = '';
+  document.body.style.overflow = '';
+  editState = null;
+}
+function findRow(type, row) {
+  var list = (state.data && (type === 'offering' ? state.data.offerings : state.data.expenses)) || [];
+  for (var i = 0; i < list.length; i++) if (Number(list[i].row) === Number(row)) return list[i];
+  return null;
+}
+
+/* ---------- 헌금 기록 수정 ---------- */
+/** 서버(Apps Script)가 수정 기능을 갖춘 버전인지 — admin_list 의 features 로 확인합니다. */
+function canEdit(type) {
+  var f = (state.data && state.data.features) || [];
+  var need = type === 'offering' ? 'update_offering' : 'update_expense';
+  for (var i = 0; i < f.length; i++) if (f[i] === need) return true;
+  return false;
+}
+function editNotReady() {
+  toast('서버(Apps Script) 새 버전 배포 후 바로 사용할 수 있어요.');
+}
+function openOfferingEdit(row) {
+  if (!canEdit('offering')) { editNotReady(); return; }
+  var item = findRow('offering', row);
+  if (!item) { toast('수정할 헌금 기록을 찾지 못했습니다. 새로고침한 뒤 다시 해 주세요.'); return; }
+  editState = { type: 'offering', row: Number(row), item: item };
+  var b = splitBy(item.by);
+
+  var names = [], seen = {};
+  var kinds = kindsForUI();
+  for (var i = 0; i < kinds.length; i++) {
+    var nm = kinds[i].name;
+    if (nm && !seen[nm]) { seen[nm] = 1; names.push(nm); }
+  }
+  if (item.kind && !seen[item.kind]) names.unshift(item.kind);
+  var opts = '';
+  for (var j = 0; j < names.length; j++) {
+    opts += '<option value="' + esc(names[j]) + '"' + (names[j] === item.kind ? ' selected' : '') + '>' + esc(names[j]) + '</option>';
+  }
+
+  var h = '';
+  h += '<div class="mf"><label for="edOffDate">헌금일자</label><input type="date" id="edOffDate" value="' + esc(item.date || todayStr()) + '"></div>';
+  h += '<div class="mf"><label for="edOffKind">헌금종류</label><select id="edOffKind">' + opts + '</select></div>';
+  h += '<div class="mf"><label for="edOffAmt">금액</label><input type="tel" inputmode="numeric" class="amt-in" id="edOffAmt" value="' + (Number(item.amount || 0) ? money(item.amount) : '') + '" placeholder="0" oninput="fmtAmount(this)"></div>';
+  h += '<div class="mf"><label>입금 구분</label><div class="seg" id="edOffPay">' +
+    segButtons([['QR', 'QR봉투'], ['CASH', '현금'], ['ONLINE', '온라인이체']], b.kind) + '</div></div>';
+  h += '<div class="mf"><label for="edOffName">성명</label><input type="text" id="edOffName" value="' + esc(item.name) + '" autocomplete="name" oninput="offEditNote()"></div>';
+  h += '<div class="modal-note" id="edOffNote"></div>';
+  showEdit('헌금 기록 수정', h);
+  offEditNote();
+}
+
+/** 모달 아래 안내문 — 지금 성명이 교적과 맞으면 구역까지 함께 맞춘다고 알려 줍니다. */
+function offEditNote() {
+  if (!editState || editState.type !== 'offering') return;
+  var box = document.getElementById('edOffNote');
+  if (!box) return;
+  var it = editState.item;
+  var nm = String((document.getElementById('edOffName') || {}).value || '').replace(/\s+/g, '');
+  var hits = roster().filter(function (m) { return String(m.name || '').replace(/\s+/g, '') === nm && nm; });
+  var line;
+  if (hits.length === 1) {
+    line = '교적 일치: 교번 ' + hits[0].id + (hits[0].zone ? ' · ' + hits[0].zone : '') + ' — 저장하면 구역도 맞춥니다.';
+  } else if (!nm) {
+    line = '성명을 비우면 원래 이름(' + esc(it.name) + ')으로 저장합니다.';
+  } else {
+    line = '교적에서 찾지 못한 이름입니다. 교번 ' + (it.id || '—') + (it.zone ? ' · ' + it.zone : '') + ' 그대로 둡니다.';
+  }
+  box.innerHTML = line + '<br>' + esc('입력자 ' + splitBy(it.by).name + ' · ' + fmtAt(it.at) + ' 접수');
+}
+function offeringEditPayload() {
+  var it = editState.item;
+  var dateEl = document.getElementById('edOffDate');
+  var kindEl = document.getElementById('edOffKind');
+  var amtEl = document.getElementById('edOffAmt');
+  var nameEl = document.getElementById('edOffName');
+  var date = String((dateEl || {}).value || '');
+  var amount = Number(String((amtEl || {}).value || '').replace(/[^0-9]/g, '')) || 0;
+  amtEl.classList.remove('bad');
+  dateEl.classList.remove('bad');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { dateEl.classList.add('bad'); dateEl.focus(); toast('헌금일자를 골라 주세요.'); return null; }
+  if (!(amount > 0)) { amtEl.classList.add('bad'); amtEl.focus(); toast('금액을 입력해 주세요.'); return null; }
+  var name = String(nameEl.value || '').replace(/\s+/g, ' ').trim();
+  var hits = roster().filter(function (m) { return String(m.name || '').replace(/\s+/g, '') === name.replace(/\s+/g, '') && name; });
+  return {
+    action: 'update_offering', k: state.key, row: editState.row,
+    date: date, kind: String(kindEl.value || ''), amount: amount, name: name,
+    payMethod: segValue('edOffPay'),
+    zone: hits.length === 1 ? (hits[0].zone || '') : ''
+  };
+}
+
+/* ---------- 지출결의서 수정 ---------- */
+function openExpenseEdit(row) {
+  if (!canEdit('expense')) { editNotReady(); return; }
+  var item = findRow('expense', row);
+  if (!item) { toast('수정할 지출결의서를 찾지 못했습니다. 새로고침한 뒤 다시 해 주세요.'); return; }
+  editState = { type: 'expense', row: Number(row), item: item };
+  var transfer = item.payType !== '교회 체크카드';
+
+  var items = EXPENSE_ITEMS.slice();
+  if (item.item && items.indexOf(item.item) < 0) items.unshift(item.item);
+  var iopts = '';
+  for (var i = 0; i < items.length; i++) {
+    iopts += '<option value="' + esc(items[i]) + '"' + (items[i] === item.item ? ' selected' : '') + '>' + esc(items[i]) + '</option>';
+  }
+  var dopts = '';
+  var depts = DEPT_LIST.slice();
+  if (item.dept && depts.indexOf(item.dept) < 0) depts.unshift(item.dept);
+  for (var d = 0; d < depts.length; d++) dopts += '<option value="' + esc(depts[d]) + '"></option>';
+  var banks = BANK_LIST.slice();
+  if (item.bank && banks.indexOf(item.bank) < 0) banks.unshift(item.bank);
+  var bopts = '';
+  for (var k = 0; k < banks.length; k++) {
+    bopts += '<option value="' + esc(banks[k]) + '"' + (banks[k] === item.bank ? ' selected' : '') + '>' + esc(banks[k]) + '</option>';
+  }
+
+  var h = '';
+  h += '<div class="mf2">' +
+    '<div class="mf"><label for="edExpDate">지출일자</label><input type="date" id="edExpDate" value="' + esc(item.date || todayStr()) + '"></div>' +
+    '<div class="mf"><label for="edExpDept">소속부서</label><input type="text" id="edExpDept" list="edDeptList" value="' + esc(item.dept || '') + '" autocomplete="off" maxlength="30"><datalist id="edDeptList">' + dopts + '</datalist></div>' +
+    '</div>';
+  h += '<div class="mf"><label for="edExpItem">지출항목</label><select id="edExpItem">' + iopts + '</select></div>';
+  h += '<div class="mf"><label for="edExpMemo">적요</label><input type="text" id="edExpMemo" value="' + esc(item.memo || '') + '" placeholder="예: 주일 식자재 장보기" maxlength="80"></div>';
+  h += '<div class="mf"><label for="edExpAmt">금액</label><input type="tel" inputmode="numeric" class="amt-in" id="edExpAmt" value="' + (Number(item.amount || 0) ? money(item.amount) : '') + '" placeholder="0" oninput="fmtAmount(this)"></div>';
+  h += '<div class="mf"><label>결제구분</label><div class="seg two" id="edExpPay">' +
+    segButtons([['transfer', '계좌이체'], ['card', '교회 체크카드']], transfer ? 'transfer' : 'card') + '</div></div>';
+  h += '<div id="edExpAcct">' +
+    '<div class="mf"><label for="edExpBank">은행</label><select id="edExpBank">' + bopts + '</select></div>' +
+    '<div class="mf"><label for="edExpAccount">계좌번호</label><input type="tel" inputmode="numeric" id="edExpAccount" value="' + esc(item.account || '') + '" placeholder="숫자만 (- 없이)" maxlength="24"></div>' +
+    '<div class="mf"><label for="edExpHolder">예금주</label><input type="text" id="edExpHolder" value="' + esc(item.holder || '') + '" placeholder="예: 홍길동" autocomplete="name" maxlength="20"></div>' +
+    '</div>';
+  h += '<div class="modal-note">청구인 ' + esc(item.name) + (item.id ? ' · 교번 ' + esc(item.id) : '') + ' · ' + esc(fmtAt(item.at)) + ' 접수' +
+    ((item.links || []).length ? ' · 영수증 ' + item.links.length + '장' : '') + '<br>접수일시·청구인·교번·영수증·처리상태는 그대로 두고 내용만 고칩니다.</div>';
+
+  showEdit('지출결의서 수정', h);
+  onEditPayChange();
+}
+
+function expenseEditPayload() {
+  var dateEl = document.getElementById('edExpDate');
+  var deptEl = document.getElementById('edExpDept');
+  var itemEl = document.getElementById('edExpItem');
+  var memoEl = document.getElementById('edExpMemo');
+  var amtEl = document.getElementById('edExpAmt');
+  var pay = segValue('edExpPay');
+  var date = String(dateEl.value || '');
+  var dept = String(deptEl.value || '').replace(/\s+/g, ' ').trim();
+  var amount = Number(String(amtEl.value || '').replace(/[^0-9]/g, '')) || 0;
+  var marks = [dateEl, deptEl, amtEl];
+  for (var i = 0; i < marks.length; i++) marks[i].classList.remove('bad');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { dateEl.classList.add('bad'); dateEl.focus(); toast('지출일자를 골라 주세요.'); return null; }
+  if (!dept) { deptEl.classList.add('bad'); deptEl.focus(); toast('소속부서를 입력해 주세요.'); return null; }
+  if (!(amount > 0)) { amtEl.classList.add('bad'); amtEl.focus(); toast('금액을 입력해 주세요.'); return null; }
+
+  var payload = {
+    action: 'update_expense', k: state.key, row: editState.row,
+    date: date, dept: dept, item: String(itemEl.value || ''), memo: String(memoEl.value || '').replace(/\s+/g, ' ').trim(),
+    amount: amount, payType: pay === 'card' ? '교회 체크카드' : '계좌이체',
+    bank: '', account: '', holder: ''
+  };
+  if (payload.payType === '계좌이체') {
+    var bankEl = document.getElementById('edExpBank');
+    var accEl = document.getElementById('edExpAccount');
+    var holderEl = document.getElementById('edExpHolder');
+    payload.bank = String(bankEl.value || '');
+    payload.account = String(accEl.value || '').replace(/[^0-9-]/g, '').trim();
+    payload.holder = String(holderEl.value || '').replace(/\s+/g, ' ').trim();
+    var bad = [];
+    if (!payload.bank) bad.push([bankEl, '은행을 골라 주세요.']);
+    if (!payload.account.replace(/[^0-9]/g, '')) bad.push([accEl, '계좌번호를 입력해 주세요.']);
+    if (!payload.holder) bad.push([holderEl, '예금주를 입력해 주세요.']);
+    if (bad.length) {
+      for (var b = 0; b < bad.length; b++) bad[b][0].classList.add('bad');
+      bad[0][0].focus();
+      toast(bad[0][1]);
+      return null;
+    }
+  }
+  return payload;
+}
+
+/* ---------- 저장 → 서버 반영 확인 ---------- */
+function saveEdit() {
+  if (!editState) return;
+  var btn = document.getElementById('editSaveBtn');
+  if (!btn || btn.disabled) return;
+  var payload = editState.type === 'offering' ? offeringEditPayload() : expenseEditPayload();
+  if (!payload) return;
+  var before = editState.item;
+  var type = editState.type;
+  btn.disabled = true;
+  btn.textContent = '저장 중…';
+  postJSON(payload).then(function () {
+    // no-cors 로 보냅니다(응답을 읽을 수 없음) — 목록을 다시 받아 실제로 바뀌었는지 확인합니다.
+    apiGet({ action: 'admin_list', k: state.key, t: Date.now() }).then(function (res) {
+      if (!res || !res.ok) { restoreSaveBtn(); toast('저장 결과를 확인하지 못했습니다. 잠시 후 목록에서 확인해 주세요.'); return; }
+      state.data = res;
+      var hit = findRow(type, payload.row);
+      var ok = hit ? editMatches(type, hit, payload) : false;
+      var same = hit ? editMatches(type, hit, beforeSnapshot(type, before)) : false;
+      render();
+      if (ok) {
+        closeEdit();
+        toast(type === 'offering' ? '헌금 기록을 고쳤습니다.' : '지출결의서를 고쳤습니다.');
+      } else if (same) {
+        restoreSaveBtn();
+        toast('서버(Apps Script) 새 버전 배포 후 바로 사용할 수 있어요.');
+      } else {
+        restoreSaveBtn();
+        toast('저장이 확인되지 않았습니다. 새로고침한 뒤 다시 확인해 주세요.');
+      }
+    }).catch(function () {
+      restoreSaveBtn();
+      toast('저장 결과를 확인하지 못했습니다. 잠시 후 목록에서 확인해 주세요.');
+    });
+  }).catch(function () {
+    restoreSaveBtn();
+    toast('전송에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+  });
+}
+function restoreSaveBtn() {
+  var btn = document.getElementById('editSaveBtn');
+  if (btn) { btn.disabled = false; btn.textContent = '저장'; }
+}
+/** 저장 전 값을 페이로드와 같은 모양으로 맞춥니다(바뀌었는지 비교용). */
+function beforeSnapshot(type, item) {
+  if (type === 'offering') {
+    var b = splitBy(item.by);
+    return { date: item.date, kind: item.kind, amount: item.amount, name: item.name, payMethod: b.kind };
+  }
+  return {
+    date: item.date, dept: item.dept, item: item.item, memo: item.memo || '', amount: item.amount,
+    payType: item.payType, bank: item.bank || '', account: item.account || '', holder: item.holder || ''
+  };
+}
+function editMatches(type, row, p) {
+  if (type === 'offering') {
+    var b = splitBy(row.by);
+    return String(row.date) === String(p.date) && String(row.kind) === String(p.kind) &&
+      Number(row.amount) === Number(p.amount) &&
+      String(row.name || '').replace(/\s+/g, '') === String(p.name || '').replace(/\s+/g, '') &&
+      b.kind === p.payMethod;
+  }
+  var pay = String(p.payType || '') === '체크카드' ? '교회 체크카드' : String(p.payType || '');
+  return String(row.date) === String(p.date) && String(row.dept) === String(p.dept) &&
+    String(row.item) === String(p.item) && String(row.memo || '').replace(/\s+/g, ' ') === String(p.memo || '').replace(/\s+/g, ' ') &&
+    Number(row.amount) === Number(p.amount) && String(row.payType) === pay &&
+    String(row.bank || '') === String(p.bank || '') && String(row.account || '') === String(p.account || '') &&
+    String(row.holder || '') === String(p.holder || '');
+}
+
+document.addEventListener('keydown', function (ev) {
+  if (ev.key === 'Escape' && editState) closeEdit();
+});
+
 function nowText() {
   var d = new Date();
   var p = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -2596,6 +2969,7 @@ function autoIdle() {
   if (scanStream) return false;                                     // 카메라 스캔 중
   var dupe = document.getElementById('dupeBox');
   if (dupe && !dupe.hidden) return false;                           // 중복 경고창
+  if (editState) return false;                                      // 헌금·지출 수정 모달이 열려 있음
   var conflict = document.getElementById('conflictBox');
   if (conflict && !conflict.hidden) return false;                   // 명의 확인창
   // 금액을 치는 중에는 건너뜁니다(이미 친 값은 맞춤을 해도 그대로 유지됩니다).
