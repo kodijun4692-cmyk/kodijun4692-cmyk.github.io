@@ -360,6 +360,46 @@
   }
   .btn-save[disabled]{opacity:.6;cursor:default}
 
+  /* ---------- 목록에 추가 · 저장 대기 목록(한꺼번에 저장) ---------- */
+  .btn-queue-add{
+    width:100%;min-height:58px;margin-top:12px;border:0;border-radius:14px;background:var(--blue);color:#fff;
+    font:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px rgba(30,79,216,.24);
+    display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  }
+  .btn-queue-add .s{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.88)}
+  .btn-queue-add[disabled]{opacity:.6;cursor:default}
+  .btn-save-mini{
+    width:100%;min-height:46px;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    color:#41597A;font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  }
+  .btn-save-mini[disabled]{opacity:.6;cursor:default}
+  .queue-card{border-color:#C9D8F8;box-shadow:0 2px 10px rgba(30,79,216,.06)}
+  .q-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
+  .q-head h3{margin:0;font-size:16px;color:var(--navy);letter-spacing:-.02em}
+  .q-head .q-cnt{font-size:13.5px;font-weight:900;color:var(--blue-deep);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .q-list{margin:6px 0 0}
+  .q-item{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .q-item:last-child{border-bottom:0}
+  .q-main{flex:1 1 auto;min-width:0}
+  .q-top{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .q-nm{font-weight:800;color:var(--navy);font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .q-am{margin-left:auto;font-weight:900;color:var(--navy);font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto}
+  .q-meta{margin-top:1px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .q-meta b{color:#B45309}
+  .q-del{flex:0 0 auto;min-height:40px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#B42318;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .q-del:active{background:#FEF3F2}
+  .btn-queue-save{
+    width:100%;min-height:56px;margin-top:12px;border:0;border-radius:14px;background:#0F7A3D;color:#fff;
+    font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px rgba(15,122,61,.22);
+  }
+  .btn-queue-save[disabled]{opacity:.65;cursor:default}
+  .btn-queue-clear{
+    width:100%;min-height:44px;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    color:var(--muted);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  }
+  .btn-queue-clear[disabled]{opacity:.6;cursor:default}
+  .btn-queue-clear:active{background:var(--bg)}
+
   .off-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 4px}
   .off-head h3{margin:0;font-size:16px;color:var(--navy);letter-spacing:-.02em}
   .off-head .sum{font-size:19px;font-weight:900;color:var(--blue-deep);font-variant-numeric:tabular-nums}
@@ -642,26 +682,27 @@
       </div>
 
       <div class="qr-card">
-        <div class="qr-title"><span class="step">2</span>성도님 QR 스캔</div>
+        <div class="qr-title"><span class="step">2</span><span id="qrPickTitle">성도님 QR 스캔</span></div>
+        <div class="note-inline" id="qrCashNote" hidden>현금·온라인 이체는 <b>교번·이름</b>으로 찾거나 <b>무명 / 교회수입</b>으로 등록합니다.</div>
         <button type="button" class="btn-scan" id="scanBtn" onclick="toggleScan()">카메라로 QR 스캔</button>
         <div class="scan-wrap" id="scanWrap" hidden>
           <video id="scanVideo" playsinline muted autoplay></video>
           <div class="scan-frame"></div>
           <div class="scan-tip">QR을 네모 안에 맞춰 주세요</div>
         </div>
-        <div class="qr-or">또는 교번·이름으로 찾기</div>
+        <div class="qr-or" id="qrOrFind">또는 교번·이름으로 찾기</div>
         <input type="text" class="qr-search" id="qrSearch" inputmode="text" placeholder="교번(예: 78) 또는 이름" autocomplete="off" oninput="renderSearch()">
         <button type="button" class="btn-anon" id="anonBtn" onclick="pickAnon()">무명 / 교회수입 <span class="s">개인 영수증 제외</span></button>
         <div class="qr-results" id="qrResults"></div>
-        <div class="qr-or">QR 값 직접 입력 (카메라 없이)</div>
-        <div class="qr-paste">
+        <div class="qr-or" id="qrOrPaste">QR 값 직접 입력 (카메라 없이)</div>
+        <div class="qr-paste" id="qrPasteBox">
           <input type="text" class="qr-search" id="qrPaste" placeholder="예: YS|145|주일헌금" autocomplete="off" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();applyPaste();}">
           <button type="button" onclick="applyPaste()">확인</button>
         </div>
-        <div class="qr-or">봉투에 함께 적힌 이름 (선택)</div>
+        <div class="qr-or" id="qrOrExtra">봉투에 함께 적힌 이름 (선택)</div>
         <input type="text" class="qr-search" id="qrExtra" placeholder="예: 김민수, 김민지 (자녀·가족 이름)" autocomplete="off" oninput="renderExtra()">
         <div class="exlist" id="extraList"></div>
-        <div class="note-inline">
+        <div class="note-inline" id="qrExtraNote">
           교적에 <b>없는</b> 이름(자녀·가족)은 이 봉투의 <b>대표 성도</b> 명의로 저장됩니다.
           교적에 <b>있는</b> 성도 이름은 본인 헌금이므로 명의를 바꿀지 물어봅니다.
           기부금영수증은 가족 합산 없이 <b>개인별 금액</b>으로만 발급됩니다.
@@ -717,14 +758,26 @@
           <ul id="dupeList"></ul>
           <div class="acts">
             <button type="button" class="no" onclick="cancelDupe()">취소</button>
-            <button type="button" class="go" onclick="saveOffering(true)">그래도 저장</button>
+            <button type="button" class="go" id="dupeGoBtn" onclick="dupeGo()">그래도 저장</button>
           </div>
         </div>
         <div class="field" style="margin:12px 0 0;">
           <label>입금 구분</label>
           <div class="payseg compact" id="paySegAmt" role="group" aria-label="입금 구분"></div>
         </div>
-        <button type="button" class="btn-save" id="saveBtn" onclick="saveOffering()">헌금 저장</button>
+        <button type="button" class="btn-queue-add" id="queueAddBtn" onclick="addToQueue()">+ 목록에 추가 <span class="s">(다음 입력)</span></button>
+        <button type="button" class="btn-save-mini" id="saveBtn" onclick="saveOffering()">이 1건만 바로 저장</button>
+      </div>
+
+      <div class="qr-card queue-card" id="queueCard" hidden>
+        <div class="q-head">
+          <h3>저장 대기 목록</h3>
+          <div class="q-cnt" id="queueHead">0건 · 합계 0원</div>
+        </div>
+        <div class="q-list" id="queueList"></div>
+        <button type="button" class="btn-queue-save" id="queueSaveBtn" onclick="saveQueueAll()">한꺼번에 저장 (0건)</button>
+        <button type="button" class="btn-queue-clear" id="queueClearBtn" onclick="clearQueue()">모두 비우기</button>
+        <div class="note-inline" style="margin-top:9px;">담아 둔 항목은 한꺼번에 저장할 때까지 이 기기에 남습니다. 헌금일자·입력자·입금 구분은 그대로 이어집니다.</div>
       </div>
 
       <div class="qr-card">
@@ -804,6 +857,9 @@ var BY_CUSTOM_STORE = 'yesarangOfferingByCustom';
 var BY_DEFAULTS = ['최미경', '박종미', '이지은', '남연우'];
 var state = { key: '', tab: 'members', filter: 'all', expFilter: 'all', data: null, loading: false, offerAll: false, offerFilter: 'all', payKind: 'QR', adminUser: '', byTouched: false };
 var picked = null, saving = false, scanStream = null, scanRaf = 0;
+/* 저장 대기 목록(한꺼번에 저장) — 서버로 바로 보내지 않고 이 기기에 담아 둡니다. */
+var QUEUE_STORE = 'yesarangQueueV1';
+var queue = [], queueSaving = false, pendingIntent = 'save';
 
 /* 입금 구분 — 저장할 때 'by'(입력자) 뒤에 태그를 붙입니다: 홍길동 [QR] / 홍길동 [현금] / 홍길동 [온라인]
    기존 기록에는 태그가 없으므로 그 경우 QR봉투로 보여 줍니다(하위 호환). */
@@ -1124,6 +1180,7 @@ function render() {
     buildKindSelect(document.getElementById('qrKind').value);
     updatePickedKind();
     renderExtra();
+    renderQueue();
     renderOfferings();
     return;
   }
@@ -1284,6 +1341,9 @@ function initQr() {
   var saved = '';
   try { saved = localStorage.getItem(BY_STORE) || ''; } catch (e) {}
   buildByOptions(state.adminUser || saved);
+  loadQueue();
+  renderQueue();
+  applyPayKindLayout();
 }
 
 /* ---------------- 입금 구분(QR봉투·현금·온라인이체) ---------------- */
@@ -1322,7 +1382,22 @@ function setPayKind(code, silent) {
     var line = document.getElementById('pkPayLine');
     if (line) line.hidden = !picked;
   }
+  applyPayKindLayout();
   if (!silent) vibrate();
+}
+/** 입금 구분이 QR봉투가 아니면 QR 전용 칸(카메라·QR 값·봉투 이름)을 감추고 성도 검색만 남깁니다. */
+function applyPayKindLayout() {
+  var isQr = payKindOf(state.payKind).code === 'QR';
+  var ids = ['scanBtn', 'scanWrap', 'qrOrFind', 'qrOrPaste', 'qrPasteBox', 'qrOrExtra', 'qrExtra', 'extraList', 'qrExtraNote'];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) el.hidden = !isQr;
+  }
+  var t = document.getElementById('qrPickTitle');
+  if (t) t.textContent = isQr ? '성도님 QR 스캔' : '성도님 선택';
+  var cn = document.getElementById('qrCashNote');
+  if (cn) cn.hidden = isQr;
+  if (!isQr) stopScan();
 }
 /** 'by' 문자열에서 구분 태그를 떼어 냅니다. 태그가 없는 예전 기록은 QR봉투로 봅니다. */
 function splitBy(raw) {
@@ -2250,6 +2325,7 @@ function downloadReconXlsx() {
 
 function saveOffering(force, allowRep) {
   if (saving) return;
+  pendingIntent = 'save';
   if (!picked) { toast('성도님을 먼저 선택해 주세요.'); return; }
   saveBy();
   var byRaw = byName();
@@ -2397,16 +2473,14 @@ function showConflict(clash) {
   take.hidden = !m;
   take.setAttribute('onclick', m ? ('switchOwner(\'' + esc(m.id) + '\')') : '');
   box.hidden = false;
-  var sb = document.getElementById('saveBtn');
-  if (sb) sb.hidden = true;
+  setActionButtons(true);
   vibrate();
   try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
 }
 function hideConflict() {
   var box = document.getElementById('conflictBox');
   if (box) box.hidden = true;
-  var sb = document.getElementById('saveBtn');
-  if (sb) sb.hidden = false;
+  setActionButtons(false);
 }
 function takeConflict() {
   var clash = extraRegistered();
@@ -2414,7 +2488,15 @@ function takeConflict() {
 }
 function keepRepAndSave() {
   hideConflict();
-  saveOffering(false, true);
+  if (pendingIntent === 'queue') addToQueue(false, true);
+  else saveOffering(false, true);
+}
+/** 저장 / 목록에 추가 버튼을 경고창을 띄우는 동안 같이 감춥니다. */
+function setActionButtons(hide) {
+  var s = document.getElementById('saveBtn');
+  if (s) s.hidden = hide;
+  var a = document.getElementById('queueAddBtn');
+  if (a) a.hidden = hide;
 }
 
 /** 같은 날짜에 같은 성도의 같은 헌금종류 기록을 찾습니다(교번 우선, 교번 없으면 성명). */
@@ -2433,19 +2515,26 @@ function offeringDupes(date, kind, m) {
 function showDupe(dupes, date, kind) {
   var box = document.getElementById('dupeBox');
   if (!box) return;
-  document.getElementById('dupeText').textContent =
-    picked.name + ' 님의 ' + date + ' ' + kind + ' 기록이 이미 ' + dupes.length + '건 있습니다. 똑같은 봉투를 두 번 찍었는지 확인해 주세요.';
+  var qn = 0;
+  for (var q = 0; q < dupes.length; q++) if (dupes[q].queued || dupes[q].added) qn++;
+  var txt = picked.name + ' 님 · ' + date + ' ' + kind + ' — ';
+  if (qn && qn === dupes.length) txt += '대기 목록에 이미 ' + dupes.length + '건 있습니다.';
+  else if (qn) txt += '저장된 기록 ' + (dupes.length - qn) + '건, 대기 목록 ' + qn + '건이 있습니다.';
+  else txt += '저장된 기록이 이미 ' + dupes.length + '건 있습니다.';
+  document.getElementById('dupeText').textContent = txt + ' 똑같은 봉투를 두 번 찍었는지 확인해 주세요.';
   var h = '';
   for (var i = 0; i < dupes.length; i++) {
     var o = dupes[i];
     var when = String(o.at || '').replace(/^\d{4}-\d{2}-\d{2}[ T]/, '').slice(0, 5);
-    h += '<li>' + esc(when || '시간 미상') + ' · ' + money(o.amount) + '원' +
+    var isQ = !!(o.queued || o.added);
+    h += '<li>' + (isQ ? '대기 중' : esc(when || '시간 미상')) + ' · ' + money(o.amount) + '원' +
       (o.by ? ' · ' + esc(splitBy(o.by).name) + ' (' + esc(splitBy(o.by).label) + ')' : '') + '</li>';
   }
   document.getElementById('dupeList').innerHTML = h;
   box.hidden = false;
-  var sb = document.getElementById('saveBtn');
-  if (sb) sb.hidden = true;
+  var go = document.getElementById('dupeGoBtn');
+  if (go) go.textContent = pendingIntent === 'queue' ? '그래도 목록에 추가' : '그래도 저장';
+  setActionButtons(true);
   vibrate();
   try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
 }
@@ -2453,8 +2542,14 @@ function showDupe(dupes, date, kind) {
 function hideDupe() {
   var box = document.getElementById('dupeBox');
   if (box) box.hidden = true;
-  var sb = document.getElementById('saveBtn');
-  if (sb) sb.hidden = false;
+  setActionButtons(false);
+}
+
+function dupeGo() {
+  var it = pendingIntent;
+  hideDupe();
+  if (it === 'queue') addToQueue(true);
+  else saveOffering(true);
 }
 
 function cancelDupe() {
@@ -2496,15 +2591,14 @@ function finishSave(ok) {
   saving = false;
   var btn = document.getElementById('saveBtn');
   btn.disabled = false;
-  btn.textContent = '헌금 저장';
+  btn.textContent = '이 1건만 바로 저장';
   if (ok) {
     var anon = !!(picked && picked.anon);
     var name = picked ? picked.name : '';
     var amt = currentAmount();
     var ex = extraList();
     toast((anon ? name + ' · 교회수입' : name + ' 님') + ' ' + money(amt) + '원 · ' + payKindOf(state.payKind).label + ' 저장되었습니다' +
-      (ex.length ? ' (함께 적힌 ' + ex.length + '명 포함)' : ''));
-    picked = null;
+      (ex.length ? ' (함께 적힌 ' + ex.length + '명 포함)' : ''));    picked = null;
     hideDupe();
     hideConflict();
     document.getElementById('qrPicked').hidden = true;
@@ -2517,6 +2611,260 @@ function finishSave(ok) {
   } else {
     toast('저장 확인이 늦어지고 있습니다. 잠시 뒤 새로고침해서 내역을 확인해 주세요.');
   }
+}
+
+/* ================= 저장 대기 목록 · 한꺼번에 저장 ================= */
+function loadQueue() {
+  var raw = '';
+  try { raw = localStorage.getItem(QUEUE_STORE) || ''; } catch (e) {}
+  queue = [];
+  if (!raw) return;
+  try {
+    var arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return;
+    for (var i = 0; i < (arr || []).length; i++) {
+      var it = arr[i];
+      if (!it || typeof it !== 'object') continue;
+      if (!it.name || !(Number(it.amount) > 0)) continue;
+      queue.push(it);
+    }
+  } catch (e) { queue = []; }
+}
+function saveQueueStore() {
+  try { localStorage.setItem(QUEUE_STORE, JSON.stringify(queue)); } catch (e) {}
+}
+function queueTotal() {
+  var s = 0;
+  for (var i = 0; i < queue.length; i++) s += Number(queue[i].amount) || 0;
+  return s;
+}
+function renderQueue() {
+  var card = document.getElementById('queueCard');
+  if (!card) return;
+  var n = queue.length;
+  if (!n) { card.hidden = true; return; }
+  card.hidden = false;
+  document.getElementById('queueHead').textContent = n + '건 · 합계 ' + money(queueTotal()) + '원';
+  var today = document.getElementById('qrDate').value || '';
+  var h = '';
+  for (var j = 0; j < n; j++) {
+    var it = queue[j];
+    var nm = String(it.name || '') + (it.id ? ' (' + String(it.id) + ')' : '');
+    var meta = [it.kind, payKindOf(it.payKind).label];
+    if (it.date && it.date !== today) meta.push(it.date);
+    if (it.unverified) meta.push('<b>확인 필요</b>');
+    h += '<div class="q-item">' +
+      '<div class="q-main">' +
+        '<div class="q-top"><span class="q-nm">' + esc(nm) + '</span>' +
+          '<span class="q-am">' + money(it.amount) + '원</span></div>' +
+        '<div class="q-meta">' + meta.join(' · ') + '</div>' +
+      '</div>' +
+      '<button type="button" class="q-del" onclick="removeQueueItem(' + j + ')" aria-label="' + esc(nm) + ' 삭제">삭제</button>' +
+    '</div>';
+  }
+  document.getElementById('queueList').innerHTML = h;
+  var btn = document.getElementById('queueSaveBtn');
+  if (btn) {
+    btn.disabled = !!queueSaving;
+    if (!queueSaving) btn.textContent = '한꺼번에 저장 (' + n + '건)';
+  }
+  var clr = document.getElementById('queueClearBtn');
+  if (clr) clr.disabled = !!queueSaving;
+}
+function removeQueueItem(i) {
+  if (queueSaving) return;
+  if (i < 0 || i >= queue.length) return;
+  queue.splice(i, 1);
+  saveQueueStore();
+  renderQueue();
+  toast('대기 목록에서 뺐습니다 (총 ' + queue.length + '건).');
+}
+function clearQueue() {
+  if (queueSaving || !queue.length) return;
+  var msg = '저장 대기 목록 ' + queue.length + '건을 모두 지울까요?\n아직 저장하지 않은 금액이라 사라지면 되살릴 수 없습니다.';
+  var ok = true;
+  try { ok = window.confirm(msg); } catch (e) { ok = true; }
+  if (!ok) return;
+  queue = [];
+  saveQueueStore();
+  renderQueue();
+  toast('대기 목록을 비웠습니다.');
+}
+/** 지금 골라 둔 성도·금액을 대기 목록에 담습니다. 서버로는 보내지 않습니다. */
+function addToQueue(force, allowRep) {
+  pendingIntent = 'queue';
+  if (saving) { toast('저장 중입니다. 잠시만 기다려 주세요.'); return; }
+  if (!picked) { toast('성도님을 먼저 선택해 주세요.'); return; }
+  saveBy();
+  var byRaw = byName();
+  if (!byRaw) {
+    toast('입력자(계수자) 이름을 골라 주세요.');
+    document.getElementById('qrBy').focus();
+    return;
+  }
+  var payKind = payKindOf(state.payKind);
+  var by = byRaw + payKind.tag;
+  var date = offeringDate();
+  var k = currentKind();
+  var kind = k.name;
+  if (!kind) { toast('헌금종류를 골라 주세요.'); return; }
+  var amount = currentAmount();
+  if (!(amount > 0)) {
+    toast('금액을 입력해 주세요.');
+    document.getElementById('qrAmt').focus();
+    return;
+  }
+
+  var clash = extraRegistered();
+  if (clash.length && !allowRep) { showConflict(clash); return; }
+  hideConflict();
+
+  // 같은 날짜·같은 성도·같은 헌금종류가 이미 있거나 대기 중이면 한 번 확인합니다.
+  var dupes = picked.anon ? [] : offeringDupes(date, kind, picked).concat(queueDupes(date, kind, picked));
+  if (dupes.length && !force) { showDupe(dupes, date, kind); return; }
+  hideDupe();
+
+  var extraNames = extraList();
+  queue.push({
+    date: date, kind: kind, kindCode: k.code, id: String(picked.id || ''), name: picked.name,
+    zone: picked.zone || '', amount: amount, by: by, payKind: payKind.code,
+    extra: extraNames.join(', '), anon: !!picked.anon, added: Date.now(), unverified: false
+  });
+  saveQueueStore();
+  resetAfterAdd();
+  vibrate();
+  toast('대기 목록에 담겼습니다 (총 ' + queue.length + '건)');
+}
+/** 담은 뒤 다음 입력을 바로 할 수 있게 성도 선택·금액·경고만 지웁니다. (일자·입력자·입금 구분은 유지) */
+function resetAfterAdd() {
+  picked = null;
+  hideDupe();
+  hideConflict();
+  renderAnonChips();
+  document.getElementById('qrPicked').hidden = true;
+  document.getElementById('qrAmountCard').hidden = true;
+  clearAmount();
+  document.getElementById('qrSearch').value = '';
+  document.getElementById('qrResults').innerHTML = '';
+  document.getElementById('qrPaste').value = '';
+  var ex = document.getElementById('qrExtra');
+  if (ex) ex.value = '';
+  renderExtra();
+  stopScan();
+  renderQueue();
+  if (state.payKind !== 'QR') {
+    setTimeout(function () { try { document.getElementById('qrSearch').focus(); } catch (e) {} }, 120);
+  }
+}
+function queueDupes(date, kind, m) {
+  if (!m) return [];
+  var out = [];
+  for (var i = 0; i < queue.length; i++) {
+    var q = queue[i];
+    if (q.date !== date) continue;
+    if (String(q.kind || '') !== String(kind || '')) continue;
+    if (m.id ? String(q.id) === String(m.id) : q.name === m.name) out.push(q);
+  }
+  return out;
+}
+function offerKeyOf(o) {
+  var b = splitBy(o && o.by);
+  return [String((o && o.date) || ''), String((o && o.id) || ''), String((o && o.name) || ''),
+    String((o && o.kind) || ''), Number((o && o.amount) || 0), b.kind, b.name.replace(/\s+/g, '')].join('|');
+}
+/** 대기 목록을 기존 add_offering API로 차례대로 보내고, 서버 목록과 맞춰 성공한 건을 뺍니다. */
+function saveQueueAll() {
+  if (saving || queueSaving || !queue.length) return;
+  saving = true;
+  queueSaving = true;
+  var items = queue.slice();
+  var total = items.length;
+  var btn = document.getElementById('queueSaveBtn');
+  var clr = document.getElementById('queueClearBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '저장 중 1/' + total + '…'; }
+  if (clr) clr.disabled = true;
+  var failedReq = {};
+  var idx = 0;
+  function next() {
+    if (idx >= total) { setTimeout(function () { verifyQueue(items, failedReq); }, 400); return; }
+    var i = idx;
+    var it = items[i];
+    if (btn) btn.textContent = '저장 중 ' + (i + 1) + '/' + total + '…';
+    var p;
+    try {
+      p = postJSON({
+        action: 'add_offering', k: state.key,
+        date: it.date, kind: it.kind, kindCode: it.kindCode, id: it.id, name: it.name,
+        zone: it.zone, amount: it.amount, by: it.by, extra: it.extra, memo: it.extra
+      });
+    } catch (e) { p = Promise.reject(e); }
+    p.then(function () { idx++; setTimeout(next, 220); })
+      .catch(function () { failedReq[i] = true; idx++; setTimeout(next, 320); });
+  }
+  next();
+}
+function verifyQueue(items, failedReq) {
+  var btn = document.getElementById('queueSaveBtn');
+  if (btn) btn.textContent = '저장 확인 중…';
+  var before = {};
+  var list0 = (state.data && state.data.offerings) || [];
+  for (var i = 0; i < list0.length; i++) {
+    var k0 = offerKeyOf(list0[i]);
+    before[k0] = (before[k0] || 0) + 1;
+  }
+  var tries = 0;
+  function attempt() {
+    apiGet({ action: 'admin_list', k: state.key, t: Date.now() })
+      .then(function (res) {
+        if (res && res.ok) { state.data = res; finish(res.offerings || []); }
+        else again();
+      })
+      .catch(again);
+  }
+  function again() {
+    tries++;
+    if (tries < 4) setTimeout(attempt, 1200);
+    else finish(null);
+  }
+  function finish(after) {
+    queueSaving = false;
+    saving = false;
+    var b2 = document.getElementById('queueSaveBtn');
+    if (b2) b2.disabled = false;
+    var c2 = document.getElementById('queueClearBtn');
+    if (c2) c2.disabled = false;
+    if (!after) {
+      // 서버 목록을 못 받아 성공 여부를 모를 때는 대기 목록을 지우지 않습니다(두 번 저장 방지).
+      for (var z = 0; z < queue.length; z++) queue[z].unverified = true;
+      saveQueueStore();
+      renderQueue();
+      toast('저장 요청은 보냈지만 확인하지 못했습니다. 잠시 뒤 ‘오늘 헌금’을 확인해 주세요.');
+      return;
+    }
+    var avail = {};
+    for (var j = 0; j < after.length; j++) {
+      var ka = offerKeyOf(after[j]);
+      avail[ka] = (avail[ka] || 0) + 1;
+    }
+    var remain = [];
+    for (var q = 0; q < items.length; q++) {
+      var kq = offerKeyOf(items[q]);
+      var ok = !failedReq[q] && avail[kq] > (before[kq] || 0);
+      if (ok) avail[kq] = avail[kq] - 1;
+      else remain.push(items[q]);
+    }
+    queue = remain;
+    saveQueueStore();
+    renderQueue();
+    render();
+    if (!remain.length) {
+      toast(items.length + '건 모두 저장되었습니다.');
+      renderOfferings();
+    } else {
+      toast(remain.length + '건은 저장하지 못했습니다. 대기 목록에 남겨 두었습니다.');
+    }
+  }
+  setTimeout(attempt, 600);
 }
 
 function buildXlsxRows() {
