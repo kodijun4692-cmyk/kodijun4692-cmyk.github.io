@@ -244,6 +244,13 @@
     font-weight: 700;
     cursor: pointer;
   }
+  .confirm-hint {
+    margin: 7px 0 0;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
   .btn-text {
     display: block;
     width: 100%;
@@ -849,7 +856,7 @@
           </div>
           <div class="issue-note" id="qIssueNote" style="display:none;">
             <label class="issue-lbl" for="qFamilyNames">함께 합산할 가족 이름</label>
-            <input type="text" id="qFamilyNames" placeholder="예: 홍길동, 홍영희" autocomplete="off">
+            <input type="text" id="qFamilyNames" placeholder="예: 홍길동, 홍영희" autocomplete="off" oninput="updateConfirmBtnLabel()">
             <div class="issue-sub">※ 쉼표로 구분해 적어 주세요. 비워 두시면 세대 내 가족 전체를 확인해 합산합니다. 배우자·부모·자녀 등 기본공제 대상 가족만 가능합니다.</div>
             <div class="issue-sub" id="qFamilyHint" style="display:none;"></div>
           </div>
@@ -866,8 +873,9 @@
       <span><strong>[필수]</strong> 위 정보 확인 및 교적부 정리 목적의 개인정보 수집·이용에 동의합니다.</span>
     </label>
 
-    <button type="button" class="btn-primary-lg" id="confirmBtn" onclick="submitConfirm()">맞습니다 · 수정 없이 확인</button>
-    <button type="button" class="btn-outline-lg" onclick="startEdit()">바뀐 내용 수정하기</button>
+    <button type="button" class="btn-primary-lg" id="confirmBtn" onclick="submitConfirm()">맞습니다 · 확인 저장</button>
+    <p class="confirm-hint" id="confirmBtnHint">바뀐 내용이 없으시면 이 버튼만 눌러 주세요.</p>
+    <button type="button" class="btn-outline-lg" onclick="startEdit()">주소·연락처 등 교적 수정하기</button>
     <button type="button" class="btn-text" onclick="resetAll()">다른 사람으로 다시 조회</button>
   </div>
 
@@ -1215,6 +1223,7 @@ function toggleIssue(ctx) {
   }
   if (on) fillFamilyHint(key);
   paintRadioGroup(key + 'IssueMode');
+  if (key === 'q') updateConfirmBtnLabel();
 }
 // 교적에 저장된 세대주·관계를 화면에 맞춰 놓습니다.
 function fillHead(ownName, headName, relation) {
@@ -1467,6 +1476,9 @@ function renderResult(res) {
 
   document.getElementById('lookupCard').style.display = 'none';
   document.getElementById('resultCard').style.display = 'block';
+  var cBtn = document.getElementById('confirmBtn');
+  if (cBtn) cBtn.disabled = false;
+  updateConfirmBtnLabel();
   hideMsg('confirmMsg');
   try { document.getElementById('resultCard').scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
 }
@@ -1493,6 +1505,9 @@ function resetAll() {
   setRadio('qIssueMode', '');
   toggleIssue('f');
   toggleIssue('q');
+  var confirmBtnEl = document.getElementById('confirmBtn');
+  if (confirmBtnEl) confirmBtnEl.disabled = false;
+  updateConfirmBtnLabel();
   document.getElementById('agreeBasic').checked = false;
   document.getElementById('agreeConfirm').checked = false;
   document.getElementById('famExisting').style.display = 'none';
@@ -1663,6 +1678,31 @@ function toggleQuickReceipt() {
   } else {
     body.classList.remove('open');
   }
+  updateConfirmBtnLabel();
+}
+/* 확인 버튼 문구 ------------------------------------------------------------
+   기부금 영수증을 새로 신청했거나(체크·발급 방식·합산 가족 이름) 손댔으면
+   '확인 및 저장', 아무 것도 바꾸지 않은 기본 상태면 '맞습니다 · 확인 저장'. */
+var CONFIRM_LABEL_DEFAULT = '맞습니다 · 확인 저장';
+var CONFIRM_LABEL_RECEIPT = '확인 및 저장';
+var CONFIRM_HINT_DEFAULT = '바뀐 내용이 없으시면 이 버튼만 눌러 주세요.';
+var CONFIRM_HINT_RECEIPT = '기부금 영수증 신청 내용까지 함께 저장됩니다.';
+
+function confirmHasReceiptChange_() {
+  // 영수증 체크를 끄면 교적 확인만 남으므로 기본 문구로 돌아갑니다.
+  var cb = document.getElementById('qNeedReceipt');
+  if (!cb || !cb.checked) return false;
+  // 체크한 상태에서는 발급 방식(본인·가족 합산)이나 합산 가족 이름을
+  // 고르는 중이므로 언제나 '확인 및 저장'으로 안내합니다.
+  return true;
+}
+function updateConfirmBtnLabel() {
+  var btn = document.getElementById('confirmBtn');
+  if (!btn || btn.disabled) return; // 제출 중에는 문구를 건드리지 않습니다.
+  var changed = confirmHasReceiptChange_();
+  btn.textContent = changed ? CONFIRM_LABEL_RECEIPT : CONFIRM_LABEL_DEFAULT;
+  var hint = document.getElementById('confirmBtnHint');
+  if (hint) hint.textContent = changed ? CONFIRM_HINT_RECEIPT : CONFIRM_HINT_DEFAULT;
 }
 /* 생년월일(YYYYMMDD 또는 YYMMDD) → 주민등록번호 앞 6자리 */
 function birth6_(v) {
@@ -1984,7 +2024,7 @@ function submitConfirm() {
     verifyAndShowDone(payload, '수정없음');
   }).catch(function () {
     btn.disabled = false;
-    btn.textContent = '맞습니다 · 수정 없이 확인';
+    updateConfirmBtnLabel();
     showMsg('confirmMsg', '전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
   });
 }
