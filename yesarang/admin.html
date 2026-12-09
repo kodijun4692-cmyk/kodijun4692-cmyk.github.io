@@ -399,6 +399,9 @@
   .exp-export .row{display:flex;align-items:center;gap:8px;margin:0 0 9px}
   .exp-export .row label{font-size:13px;font-weight:800;color:var(--muted);flex:0 0 auto}
   .exp-export select{flex:1;height:42px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14.5px;color:var(--ink);outline:none}
+  .btn-new-exp{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:54px;margin:14px 0 0;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;cursor:pointer;box-shadow:0 3px 10px rgba(30,79,216,.22)}
+  .btn-new-exp .plus{font-size:21px;font-weight:900;line-height:1;margin-top:-2px}
+  .btn-new-exp:active{background:var(--blue-deep);transform:translateY(1px)}
   .btn-xlsx-exp{width:100%;min-height:52px;border:1.5px solid var(--blue);border-radius:13px;background:var(--blue-soft);color:var(--blue-deep);font:inherit;font-size:15.5px;font-weight:800;cursor:pointer}
   .btn-xlsx-exp[disabled]{opacity:.5;cursor:default}
   .by-add{display:flex;gap:7px;margin:7px 0 0}
@@ -475,6 +478,7 @@
 
     <!-- ============ 지출 결의서 ============ -->
     <div id="expPane" hidden>
+      <a class="btn-new-exp" href="expense.html?from=admin"><span class="plus" aria-hidden="true">+</span> 지출결의서 새로 입력</a>
       <div class="filters" id="expFilters"></div>
       <div class="list" id="expList"></div>
       <div class="exp-export">
@@ -995,6 +999,15 @@ function setTab(t) {
   state.tab = t;
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+/* 주소에 ?tab=expenses 처럼 탭이 붙어 오면 그 탭으로 바로 열립니다. (지출결의서 화면에서 돌아올 때) */
+function tabFromUrl() {
+  var t = '';
+  try {
+    var m = String(location.search || '').match(/[?&]tab=([^&]+)/);
+    if (m) t = decodeURIComponent(m[1]);
+  } catch (e) {}
+  return /^(members|receipts|offerings|expenses)$/.test(t) ? t : '';
 }
 function setFilter(f) {
   state.filter = f;
@@ -2389,6 +2402,8 @@ function updateTabsStuck() {
 /* 시작 */
 (function init() {
   initQr();
+  var t0 = tabFromUrl();
+  if (t0) state.tab = t0;
   state.key = readKey();
   if (state.key) load(false);
   else showGate('');

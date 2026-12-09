@@ -41,9 +41,12 @@
     color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 20px;
   }
   .site-header .inner{max-width:480px;margin:0 auto}
-  .brand{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .brand{display:flex;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap;row-gap:6px}
   .brand .dot{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:0 0 auto}
-  .brand .name{font-size:14px;font-weight:700;color:rgba(255,255,255,.92)}
+  .brand .name{font-size:14px;font-weight:700;color:rgba(255,255,255,.92);flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 재정부 앱에서 넘어왔을 때만 보이는 돌아가기 버튼 */
+  .back-admin{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+  .back-admin:active{background:rgba(255,255,255,.3)}
   .site-header h1{margin:0;font-size:23px;line-height:1.3;letter-spacing:-.02em;font-weight:800}
   .site-header .sub{margin:6px 0 0;font-size:14.5px;color:rgba(255,255,255,.86)}
 
@@ -186,6 +189,7 @@
   .done .box .r:last-child{border-bottom:0}
   .done .box .r b{color:var(--navy);font-variant-numeric:tabular-nums}
   .done .btn-primary{margin:18px 0 0}
+  .done .btn-ghost{margin:9px 0 0;min-height:48px;font-size:14.5px}
 
   /* 항목 선택 시트 */
   .sheet-mask{position:fixed;inset:0;background:rgba(10,22,40,.45);z-index:60;display:flex;align-items:flex-end}
@@ -213,7 +217,7 @@
 
 <header class="site-header">
   <div class="inner">
-    <div class="brand"><span class="dot">예</span><span class="name">예사랑교회 재정부</span></div>
+    <div class="brand"><span class="dot">예</span><span class="name">예사랑교회 재정부</span><a class="back-admin" id="backAdmin" href="admin.html?tab=expenses" hidden>← 예사랑재정부로 돌아가기</a></div>
     <h1>지출결의서</h1>
     <p class="sub">부서 지출을 폰으로 간편하게 올려 주세요</p>
   </div>
@@ -420,6 +424,7 @@
     <p>재정부에서 확인한 뒤 <b>지급·처리완료</b>로 바꿔 드립니다.</p>
     <div class="box" id="doneInfo"></div>
     <button type="button" class="btn-primary" onclick="newExpense()">새 지출결의서 작성</button>
+    <button type="button" class="btn-ghost" onclick="location.href='admin.html?tab=expenses'">예사랑재정부 목록 보기</button>
   </div>
 </div>
 
@@ -1000,6 +1005,8 @@ function newExpense() {
   renderServeItems();
   updateSum();
   setPay('transfer');
+  // 재정부 앱(admin.html)에서 넘어왔을 때만 '돌아가기' 버튼을 보여 줍니다.
+  try { if (/(^|[?&])from=admin(&|$)/.test(String(location.search || ''))) document.getElementById('backAdmin').hidden = false; } catch (e) {}
   document.getElementById('lkName').focus();
 })();
 </script>
