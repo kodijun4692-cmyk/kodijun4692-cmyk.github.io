@@ -118,6 +118,34 @@
   .picker .val.ph{color:#98A2B3;font-weight:600}
   .picker .tag{margin-left:auto;font-size:12px;font-weight:800;color:var(--blue-deep);background:var(--blue-soft);border-radius:999px;padding:3px 9px}
 
+  /* 지출항목 QR 스캔 */
+  .qr-first{margin:0 0 14px;padding:12px;border:1px solid var(--blue-line);border-radius:15px;background:#FAFBFF}
+  .btn-qr{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:52px;
+    border:0;border-radius:12px;background:var(--blue);color:#fff;
+    font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(30,79,216,.2);
+  }
+  .btn-qr .ic{font-size:17px;line-height:1}
+  .btn-qr.stop{background:#B42318;box-shadow:none}
+  .qr-direct{
+    display:block;width:100%;height:46px;margin:8px 0 0;padding:0 12px;
+    border:1.5px dashed var(--blue-line);border-radius:12px;background:#fff;color:var(--text);
+    font:inherit;font-size:15px;outline:none;
+  }
+  .qr-direct:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+  .qr-first-note{margin:8px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.45}
+  .scan-wrap{
+    position:relative;margin-top:10px;border-radius:12px;overflow:hidden;background:#000;
+    width:100%;height:clamp(210px,48vh,360px);
+  }
+  .scan-wrap video{
+    position:absolute;inset:0;display:block;width:100%;height:100%;
+    max-width:none;max-height:none;object-fit:cover;object-position:center;
+  }
+  .scan-frame{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .scan-frame::before{content:"";width:min(64%,220px);aspect-ratio:1/1;border:3px solid rgba(255,255,255,.92);border-radius:15px;box-shadow:0 0 0 2000px rgba(0,0,0,.3)}
+  .scan-tip{position:absolute;left:0;right:0;bottom:9px;text-align:center;color:#fff;font-size:12.5px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
   .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
   .chip-big{
     min-height:56px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);
@@ -225,39 +253,20 @@
 
 <div class="wrap">
 
-  <!-- 1. 청구인 조회 -->
-  <div class="card" id="lookupCard">
-    <h2 class="sec-title"><span class="stepnum">1</span>청구인 조회</h2>
-    <div class="field">
-      <label class="lbl" for="lkName">성명 <span class="req">*</span></label>
-      <input type="text" id="lkName" placeholder="예: 최미경" autocomplete="name">
-    </div>
-    <div class="field">
-      <label class="lbl" for="lkKey">생년월일 6자리 <span class="or">또는</span> 휴대폰 뒷 4자리 <span class="req">*</span></label>
-      <input type="tel" id="lkKey" inputmode="numeric" maxlength="8" placeholder="예: 710907 또는 6376" oninput="onlyDigits(this)">
-    </div>
-    <button type="button" class="btn-primary" id="lookupBtn" onclick="doLookup()">청구인 조회</button>
-    <button type="button" class="linkbtn" id="skipBtn" onclick="skipLookup()">교적 조회 없이 이름만으로 작성하기</button>
-    <div class="msg" id="lookupMsg"></div>
-  </div>
-
-  <div class="card" id="reqCard" hidden>
-    <div class="req-picked">
-      <button type="button" class="again" onclick="resetLookup()">다시 조회</button>
-      <div class="no" id="reqNo"></div>
-      <div class="nm" id="reqName"></div>
-      <div class="meta" id="reqMeta"></div>
-    </div>
-    <div class="saved-acct" id="savedAcct" hidden>
-      <span class="ic">계좌</span>
-      <span id="savedAcctText"></span>
-    </div>
-    <div class="msg info show" id="unregMsg" hidden style="margin-top:10px;">교적에 없는 이름이라도 그대로 청구하실 수 있습니다.</div>
-  </div>
-
-  <!-- 2. 청구 내용 -->
+  <!-- 1. 청구 내용 — 지출항목 QR을 먼저 찍고 바로 적을 수 있습니다 -->
   <div class="card" id="formCard">
-    <h2 class="sec-title"><span class="stepnum">2</span>청구 내용</h2>
+    <h2 class="sec-title"><span class="stepnum">1</span>청구 내용 <span class="hint">QR 먼저 찍어도 됩니다</span></h2>
+
+    <div class="qr-first" id="qrFirst">
+      <button type="button" class="btn-qr" id="expScanBtn" onclick="toggleExpScan()"><span class="ic" aria-hidden="true">📷</span> 지출항목 QR 스캔</button>
+      <input type="text" class="qr-direct" id="expQrInput" placeholder="QR 직접 입력 (USB 스캐너용)" autocomplete="off" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();applyExpenseQR(this.value);}">
+      <div class="scan-wrap" id="expScanWrap" hidden>
+        <video id="expScanVideo" playsinline muted autoplay></video>
+        <div class="scan-frame"></div>
+        <div class="scan-tip">지출항목 QR을 네모 안에 맞춰 주세요</div>
+      </div>
+      <p class="qr-first-note">스티커 QR을 찍으면 지출항목이 바로 선택되고 <b>내역 칸</b>으로 넘어갑니다. QR이 없으면 아래에서 골라도 됩니다.</p>
+    </div>
 
     <div class="mode-switch" role="group" aria-label="청구 방식">
       <button type="button" class="mode-btn" id="modeGeneral" aria-pressed="true" onclick="setMode('general')">
@@ -333,6 +342,36 @@
         <p class="up-note" id="amountNote" hidden>봉사부는 영수증 여러 장의 <b>합계 금액</b>을 적어 주세요.</p>
       </div>
     </div>
+  </div>
+
+  <!-- 2. 청구인 조회 -->
+  <div class="card" id="lookupCard">
+    <h2 class="sec-title"><span class="stepnum">2</span>청구인 조회</h2>
+    <div class="field">
+      <label class="lbl" for="lkName">성명 <span class="req">*</span></label>
+      <input type="text" id="lkName" placeholder="예: 최미경" autocomplete="name">
+    </div>
+    <div class="field">
+      <label class="lbl" for="lkKey">생년월일 6자리 <span class="or">또는</span> 휴대폰 뒷 4자리 <span class="req">*</span></label>
+      <input type="tel" id="lkKey" inputmode="numeric" maxlength="8" placeholder="예: 710907 또는 6376" oninput="onlyDigits(this)">
+    </div>
+    <button type="button" class="btn-primary" id="lookupBtn" onclick="doLookup()">청구인 조회</button>
+    <button type="button" class="linkbtn" id="skipBtn" onclick="skipLookup()">교적 조회 없이 이름만으로 작성하기</button>
+    <div class="msg" id="lookupMsg"></div>
+  </div>
+
+  <div class="card" id="reqCard" hidden>
+    <div class="req-picked">
+      <button type="button" class="again" onclick="resetLookup()">다시 조회</button>
+      <div class="no" id="reqNo"></div>
+      <div class="nm" id="reqName"></div>
+      <div class="meta" id="reqMeta"></div>
+    </div>
+    <div class="saved-acct" id="savedAcct" hidden>
+      <span class="ic">계좌</span>
+      <span id="savedAcctText"></span>
+    </div>
+    <div class="msg info show" id="unregMsg" hidden style="margin-top:10px;">교적에 없는 이름이라도 그대로 청구하실 수 있습니다.</div>
   </div>
 
   <!-- 3. 영수증 -->
@@ -440,6 +479,7 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOEIzHITaz9xFJedXYVCCHr3ihshGlItVBWjJ4Y4zGj9RCDLHpCDUmfDiReFoLAkA-/exec";
 
@@ -717,12 +757,175 @@ function renderItemLabel() {
   if (state.item) {
     el.textContent = state.item;
     el.classList.remove('ph');
+    var n = itemNoOf(state.item);
+    tag.textContent = n ? ('No.' + (n < 10 ? '0' + n : String(n))) : '선택';
     tag.hidden = false;
   } else {
     el.textContent = '디모데 지출항목 43개 중 선택';
     el.classList.add('ph');
+    tag.textContent = '선택';
     tag.hidden = true;
   }
+}
+function itemNoOf(name) {
+  var i = EXPENSE_ITEMS.indexOf(name);
+  return i >= 0 ? i + 1 : 0;
+}
+
+/* ---------------- 지출항목 QR 스캔 ---------------- */
+var itmScanStream = null, itmScanRaf = 0, itmScanCanvas = null, itmScanCtx = null;
+var itmScanBusy = false, itmDetectorTried = false, itmDetector = null;
+
+function nfc(s) { try { return String(s).normalize('NFC'); } catch (e) { return String(s); } }
+
+/** QR 문자열(YSEXP|27|중식비), 번호(27·03), 항목명(중식비)을 모두 받아 지출항목 하나를 찾습니다. */
+function findExpenseItem(raw) {
+  var s = nfc(raw).replace(/^\uFEFF/, '').trim();
+  if (!s) return null;
+  var no = 0, nm = '', i;
+  var m = s.match(/^YSEXP\s*\|\s*([0-9]{1,2})\s*\|([\s\S]*)$/i);
+  if (m) { no = parseInt(m[1], 10); nm = String(m[2] || '').trim(); }
+  if (nm) {
+    var flatName = nm.replace(/\s+/g, '');
+    for (i = 0; i < EXPENSE_ITEMS.length; i++) {
+      if (nfc(EXPENSE_ITEMS[i]).replace(/\s+/g, '') === flatName) return EXPENSE_ITEMS[i];
+    }
+  }
+  if (no >= 1 && no <= EXPENSE_ITEMS.length) return EXPENSE_ITEMS[no - 1];
+  if (!m) {
+    var t = s.replace(/\s+/g, '');
+    if (/^[0-9]{1,2}$/.test(t)) {
+      var n = parseInt(t, 10);
+      return (n >= 1 && n <= EXPENSE_ITEMS.length) ? EXPENSE_ITEMS[n - 1] : null;
+    }
+    for (i = 0; i < EXPENSE_ITEMS.length; i++) {
+      if (nfc(EXPENSE_ITEMS[i]).replace(/\s+/g, '') === t) return EXPENSE_ITEMS[i];
+    }
+  }
+  return null;
+}
+
+/** QR을 읽었을 때: 항목 선택 → 배지(No.27) 갱신 → 카메라 끄기 → 토스트 → 내역(#memo) 칸으로 이동 */
+function applyExpenseQR(raw) {
+  var s = String(raw == null ? '' : raw).trim();
+  if (!s) { toast('QR 내용이 비어 있습니다. 스티커의 QR을 다시 찍어 주세요.'); return false; }
+  var item = findExpenseItem(s);
+  if (!item) {
+    stopExpScan();
+    toast('이 QR은 지출항목 QR이 아닙니다. (읽은 값: ' + (s.length > 16 ? s.slice(0, 16) + '…' : s) + ')');
+    return false;
+  }
+  state.item = item;
+  if (state.mode === 'serve') {
+    if (SERVE_ITEMS.indexOf(item) >= 0) { renderServeItems(); renderItemLabel(); }
+    else setMode('general');
+  } else {
+    renderItemLabel();
+  }
+  closeSheet();
+  stopExpScan();
+  var qin = document.getElementById('expQrInput');
+  if (qin) qin.value = '';
+  vibrate();
+  toast('지출항목 ‘' + item + '’ 선택됨');
+  var memo = document.getElementById('memo');
+  if (memo) { try { memo.focus({ preventScroll: false }); } catch (e) { try { memo.focus(); } catch (e2) {} } }
+  return true;
+}
+
+function setExpScanBtn(on) {
+  var btn = document.getElementById('expScanBtn');
+  if (!btn) return;
+  btn.classList.toggle('stop', !!on);
+  btn.innerHTML = on
+    ? '<span class="ic" aria-hidden="true">⏹</span> 스캔 끄기'
+    : '<span class="ic" aria-hidden="true">📷</span> 지출항목 QR 스캔';
+}
+function expDetector() {
+  if (itmDetectorTried) return itmDetector;
+  itmDetectorTried = true;
+  try {
+    if (typeof BarcodeDetector !== 'undefined') itmDetector = new BarcodeDetector({ formats: ['qr_code'] });
+  } catch (e) { itmDetector = null; }
+  return itmDetector;
+}
+function toggleExpScan() { if (itmScanStream) stopExpScan(); else startExpScan(); }
+function startExpScan() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    toast('이 브라우저에서는 카메라를 쓸 수 없습니다. 아래 입력칸에 QR 번호를 적어 주세요.');
+    return;
+  }
+  if (typeof jsQR !== 'function' && !expDetector()) {
+    toast('스캔 기능을 불러오지 못했습니다. QR 번호(예: 27)를 직접 적어 주세요.');
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
+    .then(function (stream) {
+      itmScanStream = stream;
+      var v = document.getElementById('expScanVideo');
+      v.srcObject = stream;
+      v.setAttribute('playsinline', '');
+      v.muted = true;
+      document.getElementById('expScanWrap').hidden = false;
+      setExpScanBtn(true);
+      var go = function () { v.play().catch(function () {}); tickExpScan(); };
+      if (v.readyState >= 2) go(); else { v.onloadedmetadata = go; go(); }
+    })
+    .catch(function (err) {
+      var name = (err && err.name) || '';
+      var msg = '카메라를 열지 못했습니다.';
+      if (/NotAllowed|Permission|Security/i.test(name)) msg = '카메라 권한이 꺼져 있습니다. 브라우저 설정에서 카메라를 허용해 주세요.';
+      else if (/NotFound|Overconstrained/i.test(name)) msg = '카메라를 찾지 못했습니다.';
+      toast(msg + ' 아래 입력칸에 QR 번호를 적어 주세요.');
+      stopExpScan();
+    });
+}
+function tickExpScan() {
+  if (!itmScanStream) return;
+  var v = document.getElementById('expScanVideo');
+  if (v && v.readyState >= 2 && v.videoWidth) {
+    if (typeof jsQR === 'function') {
+      if (!itmScanCanvas) { itmScanCanvas = document.createElement('canvas'); itmScanCtx = itmScanCanvas.getContext('2d'); }
+      if (itmScanCanvas.width !== v.videoWidth || itmScanCanvas.height !== v.videoHeight) {
+        itmScanCanvas.width = v.videoWidth;
+        itmScanCanvas.height = v.videoHeight;
+      }
+      itmScanCtx.drawImage(v, 0, 0, itmScanCanvas.width, itmScanCanvas.height);
+      try {
+        var img = itmScanCtx.getImageData(0, 0, itmScanCanvas.width, itmScanCanvas.height);
+        var code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+        if (code && code.data) { applyExpenseQR(code.data); return; }
+      } catch (e) {}
+    } else if (expDetector()) {
+      // jsQR을 못 불러온 브라우저(일부 안드로이드)는 BarcodeDetector로 읽습니다.
+      if (!itmScanBusy) {
+        itmScanBusy = true;
+        itmDetector.detect(v).then(function (codes) {
+          itmScanBusy = false;
+          if (codes && codes.length && codes[0] && codes[0].rawValue) { applyExpenseQR(codes[0].rawValue); return; }
+          if (itmScanStream) itmScanRaf = requestAnimationFrame(tickExpScan);
+        }).catch(function () {
+          itmScanBusy = false;
+          if (itmScanStream) itmScanRaf = requestAnimationFrame(tickExpScan);
+        });
+        return;
+      }
+    }
+  }
+  itmScanRaf = requestAnimationFrame(tickExpScan);
+}
+function stopExpScan() {
+  if (itmScanRaf) { cancelAnimationFrame(itmScanRaf); itmScanRaf = 0; }
+  if (itmScanStream) {
+    try { itmScanStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    itmScanStream = null;
+  }
+  var v = document.getElementById('expScanVideo');
+  if (v) { try { v.pause(); } catch (e) {} v.srcObject = null; }
+  var wrap = document.getElementById('expScanWrap');
+  if (wrap) wrap.hidden = true;
+  itmScanBusy = false;
+  setExpScanBtn(false);
 }
 
 /* ---------------- 금액 ---------------- */
@@ -860,7 +1063,7 @@ function postData(payload) {
 }
 
 function validate() {
-  if (!state.requester) return '먼저 위에서 청구인을 조회해 주세요.';
+  if (!state.requester) return '먼저 [청구인 조회]에서 청구인을 조회해 주세요.';
   if (!state.requester.name) return '청구인 성명이 없습니다. 다시 조회해 주세요.';
   var dept = state.mode === 'serve' ? '봉사부' : document.getElementById('dept').value;
   if (!dept) return '소속/부서를 선택해 주세요.';
@@ -1007,7 +1210,6 @@ function newExpense() {
   setPay('transfer');
   // 재정부 앱(admin.html)에서 넘어왔을 때만 '돌아가기' 버튼을 보여 줍니다.
   try { if (/(^|[?&])from=admin(&|$)/.test(String(location.search || ''))) document.getElementById('backAdmin').hidden = false; } catch (e) {}
-  document.getElementById('lkName').focus();
 })();
 </script>
 </body>
