@@ -840,7 +840,7 @@
           <div class="radio-cards">
             <label class="radio-card">
               <input type="radio" name="qIssueMode" value="본인 개별" onchange="toggleIssue('q')">
-              <span><span class="rc-t">각자 개별 발급</span><span class="rc-s">본인 이름으로만 발급</span></span>
+              <span><span class="rc-t">본인 발급</span><span class="rc-s">본인 이름으로만 발급</span></span>
             </label>
             <label class="radio-card">
               <input type="radio" name="qIssueMode" value="세대주 합산" onchange="toggleIssue('q')">
@@ -1017,7 +1017,7 @@
           <div class="radio-cards">
             <label class="radio-card">
               <input type="radio" name="fIssueMode" value="본인 개별" onchange="toggleIssue('f')">
-              <span><span class="rc-t">각자 개별 발급</span><span class="rc-s">본인 이름으로만 발급</span></span>
+              <span><span class="rc-t">본인 발급</span><span class="rc-s">본인 이름으로만 발급</span></span>
             </label>
             <label class="radio-card">
               <input type="radio" name="fIssueMode" value="세대주 합산" onchange="toggleIssue('f')">
@@ -1933,7 +1933,7 @@ function submitConfirm() {
   var qIssueMode = '';
   if (needReceipt) {
     // 기존 교인은 교적에 등록된 본인 정보로 발급하므로 주민등록번호를 다시 받지 않고,
-    // 발급 방식(각자 개별 / 가족 합산)만 확인합니다.
+    // 발급 방식(본인 발급 / 가족 합산)만 확인합니다.
     var r = collectReceipt('q');
     if (r.error) {
       showMsg('confirmMsg', r.error);
