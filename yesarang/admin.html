@@ -781,7 +781,11 @@ function readKey() {
   try {
     var h = location.hash || '';
     var m = h.match(/[#&]k=([^&]+)/);
-    if (m) k = decodeURIComponent(m[1]);
+    if (m) {
+      k = decodeURIComponent(m[1]);
+      // 링크(?/#k=...)로 들어온 키도 이 기기에 저장해, 지출결의서 화면에서 돌아올 때 다시 묻지 않습니다.
+      try { localStorage.setItem(KEY_STORE, k); } catch (e) {}
+    }
   } catch (e) {}
   if (!k) {
     try { k = localStorage.getItem(KEY_STORE) || ''; } catch (e) {}
