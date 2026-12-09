@@ -45,7 +45,7 @@
   .brand .dot{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:0 0 auto}
   .brand .name{font-size:14px;font-weight:700;color:rgba(255,255,255,.92);flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* 재정부 앱에서 넘어왔을 때만 보이는 돌아가기 버튼 */
-  .back-admin{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+  .back-admin{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer}
   .back-admin:active{background:rgba(255,255,255,.3)}
   .site-header h1{margin:0;font-size:23px;line-height:1.3;letter-spacing:-.02em;font-weight:800}
   .site-header .sub{margin:6px 0 0;font-size:14.5px;color:rgba(255,255,255,.86)}
@@ -245,7 +245,7 @@
 
 <header class="site-header">
   <div class="inner">
-    <div class="brand"><span class="dot">예</span><span class="name">예사랑교회 재정부</span><a class="back-admin" id="backAdmin" href="admin.html?tab=expenses" hidden>← 예사랑재정부로 돌아가기</a></div>
+    <div class="brand"><span class="dot">예</span><span class="name">예사랑교회 재정부</span><button type="button" class="back-admin" id="backAdmin" onclick="location.href='admin.html?tab=expenses'" hidden>← 예사랑재정부로 돌아가기</button></div>
     <h1>지출결의서</h1>
     <p class="sub">부서 지출을 폰으로 간편하게 올려 주세요</p>
   </div>
@@ -301,9 +301,10 @@
         </select>
       </div>
 
-      <div class="field" id="serveDeptField" hidden>
-        <label class="lbl">소속 / 부서</label>
-        <input type="text" id="serveDept" value="봉사부" readonly>
+      <div class="field" id="serveReqField" hidden>
+        <label class="lbl" for="serveReqName">청구인 성함 <span class="req">*</span></label>
+        <input type="text" id="serveReqName" placeholder="예: 홍길동" autocomplete="name" oninput="syncServeName(this)">
+        <p class="up-note" style="margin:6px 0 0;">봉사부 간편 청구는 성함만 적으면 됩니다. (부서는 봉사부로 자동)</p>
       </div>
 
       <div class="field">
@@ -346,18 +347,20 @@
 
   <!-- 2. 청구인 조회 -->
   <div class="card" id="lookupCard">
-    <h2 class="sec-title"><span class="stepnum">2</span>청구인 조회</h2>
-    <div class="field">
-      <label class="lbl" for="lkName">성명 <span class="req">*</span></label>
-      <input type="text" id="lkName" placeholder="예: 최미경" autocomplete="name">
+    <h2 class="sec-title"><span class="stepnum">2</span><span id="lookupTitleText">청구인 조회</span></h2>
+    <div id="lookupFull">
+      <div class="field">
+        <label class="lbl" for="lkName">성명 <span class="req">*</span></label>
+        <input type="text" id="lkName" placeholder="예: 홍길동" autocomplete="name">
+      </div>
+      <div class="field">
+        <label class="lbl" for="lkKey">생년월일 6자리 <span class="or">또는</span> 휴대폰 뒷 4자리 <span class="req">*</span></label>
+        <input type="tel" id="lkKey" inputmode="numeric" maxlength="8" placeholder="예: 800101 또는 1234" oninput="onlyDigits(this)">
+      </div>
+      <button type="button" class="btn-primary" id="lookupBtn" onclick="doLookup()">청구인 조회</button>
+      <button type="button" class="linkbtn" id="skipBtn" onclick="skipLookup()">교적 조회 없이 이름만으로 작성하기</button>
+      <div class="msg" id="lookupMsg"></div>
     </div>
-    <div class="field">
-      <label class="lbl" for="lkKey">생년월일 6자리 <span class="or">또는</span> 휴대폰 뒷 4자리 <span class="req">*</span></label>
-      <input type="tel" id="lkKey" inputmode="numeric" maxlength="8" placeholder="예: 710907 또는 6376" oninput="onlyDigits(this)">
-    </div>
-    <button type="button" class="btn-primary" id="lookupBtn" onclick="doLookup()">청구인 조회</button>
-    <button type="button" class="linkbtn" id="skipBtn" onclick="skipLookup()">교적 조회 없이 이름만으로 작성하기</button>
-    <div class="msg" id="lookupMsg"></div>
   </div>
 
   <div class="card" id="reqCard" hidden>
@@ -376,7 +379,7 @@
 
   <!-- 3. 영수증 -->
   <div class="card" id="receiptCard">
-    <h2 class="sec-title"><span class="stepnum">3</span>영수증 사진 <span class="hint">여러 장 한 번에</span></h2>
+    <h2 class="sec-title"><span class="stepnum" id="stepReceipt">3</span>영수증 사진 <span class="hint">여러 장 한 번에</span></h2>
     <label class="up-label" for="fileInput">
       <span class="ic">📷</span><span id="upLabel">영수증 사진 찍기 · 올리기</span>
     </label>
@@ -392,7 +395,7 @@
 
   <!-- 4. 결제 방법 -->
   <div class="card" id="payCard">
-    <h2 class="sec-title"><span class="stepnum">4</span>결제 구분</h2>
+    <h2 class="sec-title"><span class="stepnum" id="stepPay">4</span>결제 구분</h2>
     <div class="pay-grid" role="group" aria-label="결제 구분">
       <button type="button" class="pay-btn" id="payTransfer" aria-pressed="true" onclick="setPay('transfer')">
         <span class="ic">🏦</span>
@@ -439,7 +442,7 @@
       </div>
       <div class="field">
         <label class="lbl" for="holder">예금주</label>
-        <input type="text" id="holder" placeholder="예: 최미경" autocomplete="name">
+        <input type="text" id="holder" placeholder="예: 홍길동" autocomplete="name">
       </div>
       <p class="acct-note">한 번 입력하시면 다음 청구 때 자동으로 불러옵니다.</p>
     </div>
@@ -583,6 +586,45 @@ function jsonpGet(base) {
   });
 }
 
+/* ---------------- 청구인 ------------- */
+/** 봉사부 간편 청구에서 성함만 적었을 때 쓰는 이름 */
+function serveName() {
+  var el = document.getElementById('serveReqName');
+  return el ? String(el.value || '').replace(/\s+/g, '') : '';
+}
+/** 이 청구의 청구인 — 교적 조회·이름만 작성으로 정해진 값이 있으면 그것, 없으면 봉사부 간편 청구의 성함 */
+function effectiveRequester() {
+  if (state.mode === 'serve') {
+    var nm = serveName();
+    if (nm) return { name: nm, id: '', key: '', account: null, meta: '', unregistered: true };
+    return state.requester;
+  }
+  return state.requester;
+}
+/** 간편 청구 성함을 입력하면 예금주가 비어 있을 때만 따라 채웁니다. */
+var serveHolderAuto = '';
+function syncServeName(el) {
+  var nm = String((el && el.value) || '').replace(/\s+/g, '');
+  var h = document.getElementById('holder');
+  if (!h) return;
+  if (!h.value || h.value === serveHolderAuto) { h.value = nm; serveHolderAuto = nm; }
+}
+/** 모드에 따라 청구인 카드·성함 칸을 맞춥니다. 간편 청구에서는 1번 카드의 '청구인 성함' 하나만 남깁니다. */
+function syncLookupMode() {
+  var serve = state.mode === 'serve';
+  var picked = !!state.requester;
+  var reqField = document.getElementById('serveReqField');
+  var lookupCard = document.getElementById('lookupCard');
+  var reqCard = document.getElementById('reqCard');
+  var stepReceipt = document.getElementById('stepReceipt');
+  var stepPay = document.getElementById('stepPay');
+  if (reqField) reqField.hidden = !serve;
+  if (lookupCard) lookupCard.hidden = serve || picked;
+  if (reqCard) reqCard.hidden = serve || !picked;
+  if (stepReceipt) stepReceipt.textContent = serve ? '2' : '3';
+  if (stepPay) stepPay.textContent = serve ? '3' : '4';
+}
+
 function doLookup() {
   hideMsg('lookupMsg');
   var name = document.getElementById('lkName').value.replace(/\s+/g, '');
@@ -623,6 +665,10 @@ function doLookup() {
 
 function skipLookup() {
   var name = document.getElementById('lkName').value.replace(/\s+/g, '');
+  if (!name) {
+    // 봉사부 간편 청구에서는 성함 한 칸만 있으므로 그 값을 그대로 씁니다.
+    if (state.mode === 'serve' && serveName()) { name = serveName(); }
+  }
   if (!name) { showMsg('lookupMsg', '성명을 먼저 입력해 주세요.'); document.getElementById('lkName').focus(); return; }
   var key = document.getElementById('lkKey').value.replace(/[^0-9]/g, '');
   state.requester = { name: name, id: '', key: key, account: null, meta: '', unregistered: true };
@@ -639,6 +685,7 @@ function renderRequester() {
   document.getElementById('unregMsg').hidden = !r.unregistered;
   document.getElementById('reqCard').hidden = false;
   document.getElementById('lookupCard').hidden = true;
+  syncLookupMode();
   if (!document.getElementById('holder').value) document.getElementById('holder').value = r.name;
   try { document.getElementById('reqCard').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
 }
@@ -647,8 +694,10 @@ function resetLookup() {
   state.requester = null;
   document.getElementById('reqCard').hidden = true;
   document.getElementById('lookupCard').hidden = false;
+  syncLookupMode();
   hideMsg('lookupMsg');
-  document.getElementById('lkName').focus();
+  if (state.mode === 'serve') { try { document.getElementById('serveReqName').focus(); } catch (e) {} }
+  else document.getElementById('lkName').focus();
 }
 
 function applyAccount(acct, saved) {
@@ -676,7 +725,6 @@ function setMode(mode) {
   document.getElementById('modeGeneral').setAttribute('aria-pressed', serve ? 'false' : 'true');
   document.getElementById('modeServe').setAttribute('aria-pressed', serve ? 'true' : 'false');
   document.getElementById('deptField').hidden = serve;
-  document.getElementById('serveDeptField').hidden = !serve;
   document.getElementById('itemField').hidden = serve;
   document.getElementById('serveItemField').hidden = !serve;
   document.getElementById('amountNote').hidden = !serve;
@@ -688,10 +736,19 @@ function setMode(mode) {
     if (SERVE_ITEMS.indexOf(state.item) < 0) state.item = '';
     renderServeItems();
     if (!document.getElementById('memo').value) document.getElementById('memo').value = '주일 식자재 장보기';
+    // 일반 청구에서 적어 둔 성함·고른 청구인이 있으면 간편 청구 칸으로 옮겨 둡니다.
+    var sn = document.getElementById('serveReqName');
+    var ln = document.getElementById('lkName');
+    var carry = state.requester && state.requester.name ? state.requester.name : (ln && ln.value ? ln.value : '');
+    if (sn && !sn.value && carry) { sn.value = carry; syncServeName(sn); }
   } else {
     if (EXPENSE_ITEMS.indexOf(state.item) < 0) state.item = '';
     renderItemLabel();
+    var sn2 = document.getElementById('serveReqName');
+    var ln2 = document.getElementById('lkName');
+    if (sn2 && ln2 && !ln2.value && sn2.value) ln2.value = sn2.value;
   }
+  syncLookupMode();
   vibrate();
 }
 
@@ -1063,8 +1120,9 @@ function postData(payload) {
 }
 
 function validate() {
-  if (!state.requester) return '먼저 [청구인 조회]에서 청구인을 조회해 주세요.';
-  if (!state.requester.name) return '청구인 성명이 없습니다. 다시 조회해 주세요.';
+  var req = effectiveRequester();
+  if (!req) return state.mode === 'serve' ? '청구인 성함을 적어 주세요.' : '먼저 [청구인 조회]에서 청구인을 조회해 주세요.';
+  if (!req.name) return state.mode === 'serve' ? '청구인 성함을 적어 주세요.' : '청구인 성명이 없습니다. 다시 조회해 주세요.';
   var dept = state.mode === 'serve' ? '봉사부' : document.getElementById('dept').value;
   if (!dept) return '소속/부서를 선택해 주세요.';
   if (!state.item) return state.mode === 'serve' ? '지출항목을 하나 선택해 주세요.' : '지출항목을 선택해 주세요.';
@@ -1091,10 +1149,11 @@ function submitExpense() {
   var memo = document.getElementById('memo').value.trim();
   var amount = amountValue();
   var date = document.getElementById('expDate').value;
+  var req = effectiveRequester();
   var payload = {
     action: 'submit_expense',
-    name: state.requester.name,
-    memberId: state.requester.id || '',
+    name: req.name,
+    memberId: req.id || '',
     dept: dept,
     date: date,
     item: state.item,
@@ -1121,14 +1180,15 @@ function submitExpense() {
 }
 
 function verifySubmit(payload) {
-  if (!state.requester || !state.requester.key) { finishSubmit(true); return; }
+  var req = effectiveRequester();
+  if (!req || !req.key) { finishSubmit(true); return; }
   var tries = 0;
   function attempt() {
     tries += 1;
     apiGet({
       action: 'expense_check',
       name: payload.name,
-      key: state.requester.key,
+      key: req.key,
       amount: payload.amount,
       date: payload.date,
       t: Date.now()
@@ -1151,8 +1211,9 @@ function finishSubmit(ok, info, pending) {
   btn.textContent = '지출결의서 제출';
   if (!ok) { toast('전송에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'); return; }
 
+  var rq = effectiveRequester();
   var p = {
-    name: state.requester ? state.requester.name : '',
+    name: rq ? rq.name : '',
     dept: state.mode === 'serve' ? '봉사부' : document.getElementById('dept').value,
     item: state.item,
     amount: amountValue(),
@@ -1160,7 +1221,7 @@ function finishSubmit(ok, info, pending) {
     pay: state.pay === 'transfer' ? '계좌이체' : '교회 체크카드'
   };
   var rows = [
-    ['청구인', esc(p.name) + (state.requester && state.requester.id ? ' (교번 ' + esc(state.requester.id) + ')' : '')],
+    ['청구인', esc(p.name) + (rq && rq.id ? ' (교번 ' + esc(rq.id) + ')' : '')],
     ['소속·항목', esc(p.dept) + ' · ' + esc(p.item)],
     ['지출일자', esc(p.date)],
     ['금액', '<b>' + money(p.amount) + '원</b>'],

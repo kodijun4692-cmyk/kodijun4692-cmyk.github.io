@@ -528,7 +528,7 @@
 
     <!-- ============ 지출 결의서 ============ -->
     <div id="expPane" hidden>
-      <a class="btn-new-exp" href="expense.html?from=admin"><span class="plus" aria-hidden="true">+</span> 지출결의서 새로 입력</a>
+      <button type="button" class="btn-new-exp" onclick="location.href='expense.html?from=admin'"><span class="plus" aria-hidden="true">+</span> 지출결의서 새로 입력</button>
       <div class="filters" id="expFilters"></div>
       <div class="list" id="expList"></div>
       <div class="exp-export">
@@ -675,7 +675,7 @@
         <div id="qrList"></div>
         <div class="note-inline" style="margin-top:10px;">기부금영수증은 이 목록의 <b>개인별 금액</b>으로 발급됩니다. 봉투에 가족 이름이 함께 적혀 있어도 한 사람 명의로만 기록되고, 가족끼리 합산해 발급하지 않습니다.</div>
         <button type="button" class="btn-xlsx" id="xlsxBtn" onclick="downloadXlsx()">디모데 업로드용 엑셀(.xlsx) 받기</button>
-        <a class="btn-label" href="labels.html">QR 라벨 인쇄 (헌금 봉투에 붙이기)</a>
+        <button type="button" class="btn-label" onclick="location.href='labels.html'">QR 라벨 인쇄 (헌금 봉투에 붙이기)</button>
       </div>
 
       <!-- ============ 헌금 대조 ============ -->
@@ -725,7 +725,7 @@ var BY_DEFAULTS = ['최미경', '박종미', '이지은', '남연우'];
 var state = { key: '', tab: 'members', filter: 'all', expFilter: 'all', data: null, loading: false, offerAll: false, offerFilter: 'all', payKind: 'QR', adminUser: '', byTouched: false };
 var picked = null, saving = false, scanStream = null, scanRaf = 0;
 
-/* 입금 구분 — 저장할 때 'by'(입력자) 뒤에 태그를 붙입니다: 최미경 [QR] / 최미경 [현금] / 최미경 [온라인]
+/* 입금 구분 — 저장할 때 'by'(입력자) 뒤에 태그를 붙입니다: 홍길동 [QR] / 홍길동 [현금] / 홍길동 [온라인]
    기존 기록에는 태그가 없으므로 그 경우 QR봉투로 보여 줍니다(하위 호환). */
 var PAY_KINDS = [
   { code: 'QR', tag: '[QR]', label: 'QR봉투', btn: 'QR봉투', color: '#1E4FD8' },
@@ -2086,7 +2086,7 @@ function saveOffering(force, allowRep) {
     document.getElementById('qrBy').focus();
     return;
   }
-  // 입금 구분을 by 뒤에 태그로 붙여 보냅니다(예: 최미경[현금]). 서버·시트 구조는 그대로입니다.
+  // 입금 구분을 by 뒤에 태그로 붙여 보냅니다(예: 홍길동[현금]). 서버·시트 구조는 그대로입니다.
   // 서버가 by의 공백을 지우므로 띄어쓰기 없이 붙여 보냅니다(저장 뒤 확인할 때 그대로 비교되도록).
   var payKind = payKindOf(state.payKind);
   var by = byRaw + payKind.tag;
