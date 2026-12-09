@@ -744,6 +744,35 @@
     font-size: 13px;
     color: var(--muted);
   }
+  /* ===== 기부금 영수증 신청 — 발급 명의자 한 칸 ===== */
+  .rcpt-block {
+    background: #FBFCFE;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 14px 2px;
+    margin-bottom: 16px;
+  }
+  .rcpt-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .rcpt-auto {
+    background: var(--primary-light);
+    color: #33549E;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .rcpt-block .field { margin-bottom: 12px; }
+  input.autofill { background: #F1F4FA; }
+
 </style>
 </head>
 <body>
@@ -806,27 +835,42 @@
         <div class="notice">
           소득세법 제160조의3에 따라 <strong>기부금 영수증 발급 및 국세청 연말정산 간소화 등록</strong> 목적 외에는 사용하지 않으며 안전하게 보관·관리됩니다.
         </div>
-        <div id="qDonorItems"></div>
-        <button type="button" class="btn-add-fam" onclick="addDonor('q')">+ 기부금 영수증 대상자 추가</button>
+        <div class="rcpt-block">
+          <div class="rcpt-head">영수증 발급 명의자 <span class="rcpt-auto">교적 정보로 자동 입력</span></div>
+          <div class="field">
+            <label class="lbl" for="qRcptName">성명</label>
+            <input type="text" id="qRcptName" class="autofill" placeholder="예: 홍길동" autocomplete="off" oninput="rcptTouched('q','name')">
+          </div>
+          <div class="field">
+            <label class="lbl" for="qRcptRrn1">주민등록번호 <span class="req">*</span></label>
+            <div class="rrn-row">
+              <input type="tel" id="qRcptRrn1" class="autofill" inputmode="numeric" placeholder="앞 6자리" maxlength="6" oninput="onlyDigits(this);rcptTouched('q','rrn1')">
+              <span class="rrn-dash">-</span>
+              <input type="password" id="qRcptRrn2" inputmode="numeric" placeholder="뒤 7자리" maxlength="7" oninput="onlyDigits(this)">
+              <button type="button" class="btn-eye" onclick="toggleRrn('qRcptRrn2')">보기</button>
+            </div>
+            <div class="hint">앞 6자리는 조회된 생년월일로 채워집니다. <strong>뒤 7자리만</strong> 입력해 주세요.</div>
+          </div>
+        </div>
+
         <div class="field" style="margin-bottom:12px;">
           <label class="lbl">기부금 영수증 발급 방식 <span class="req">*</span></label>
           <div class="radio-cards">
             <label class="radio-card">
-              <input type="radio" name="qIssueMode" value="세대주 합산" onchange="toggleIssue('q')">
-              <span><span class="rc-t">가족 합산 발급</span><span class="rc-s">배우자·부모·자녀(기본공제 대상)만<br>공제받는 한 분 앞으로 몰아서</span></span>
+              <input type="radio" name="qIssueMode" value="본인 개별" onchange="toggleIssue('q')">
+              <span><span class="rc-t">각자 개별 발급</span><span class="rc-s">본인 이름으로만 발급</span></span>
             </label>
             <label class="radio-card">
-              <input type="radio" name="qIssueMode" value="본인 개별" onchange="toggleIssue('q')">
-              <span><span class="rc-t">각자 개별 발급</span><span class="rc-s">대상자 각자 이름으로 따로<br>(맞벌이·직장인용)</span></span>
+              <input type="radio" name="qIssueMode" value="세대주 합산" onchange="toggleIssue('q')">
+              <span><span class="rc-t">가족 합산 발급</span><span class="rc-s">배우자·부모·자녀 헌금을<br>본인 앞으로 합산</span></span>
             </label>
           </div>
           <div class="issue-note" id="qIssueNote" style="display:none;">
-            <div class="issue-cond"><div class="cond-head"><span class="tag">조건</span>기본공제 대상 가족만 합산 가능</div><div class="cond-sub">배우자·부모·자녀 중 소득·나이 요건 충족 시<br>(주거형편상 따로 사는 부모님 포함)</div></div>
-            <label class="issue-lbl" for="qIssueHead">합산 받으실 분 성함 <span class="req">*</span></label>
-            <input type="text" id="qIssueHead" placeholder="예: 홍길동 (연말정산 공제받는 분)" autocomplete="off">
-            <div class="issue-sub">※ 합산 받으실 분 앞으로 몰아 발급되며, 다른 가족은 중복 발급되지 않습니다. 일부 가족만 따로 받으셔야 하면 따로 신청해 주세요.</div>
+            <label class="issue-lbl" for="qFamilyNames">함께 합산할 가족 이름</label>
+            <input type="text" id="qFamilyNames" placeholder="예: 홍길동, 홍영희" autocomplete="off">
+            <div class="issue-sub">※ 쉼표로 구분해 적어 주세요. 비워 두시면 세대 내 가족 전체를 확인해 합산합니다. 배우자·부모·자녀 등 기본공제 대상 가족만 가능합니다.</div>
+            <div class="issue-sub" id="qFamilyHint" style="display:none;"></div>
           </div>
-          <div class="hint">맞벌이나 소득 있는 성인 자녀는 각자 개별, 부양가족 공제를 받는 가족은 공제받는 분 앞으로 합산해 주세요.</div>
         </div>
         <div class="hint" style="margin-bottom:12px;">입력하신 주민등록번호는 재정부 담당자만 확인하며, 기부금 영수증 발급 목적 외에는 사용하지 않습니다.</div>
         <label class="check-box">
@@ -862,7 +906,7 @@
 
       <div class="field">
         <label class="lbl" for="name">성명 <span class="req">*</span></label>
-        <input type="text" id="name" placeholder="예: 홍길동" autocomplete="name" required>
+        <input type="text" id="name" placeholder="예: 홍길동" autocomplete="name" oninput="syncReceiptApplicant('f')" required>
       </div>
 
       <div class="field">
@@ -872,7 +916,7 @@
 
       <div class="field">
         <label class="lbl" for="birth">생년월일 6자리 <span class="req">*</span></label>
-        <input type="tel" id="birth" inputmode="numeric" placeholder="예: 800101 (동명이인 구분용)" maxlength="6" oninput="onlyDigits(this)" required>
+        <input type="tel" id="birth" inputmode="numeric" placeholder="예: 800101 (동명이인 구분용)" maxlength="6" oninput="onlyDigits(this);syncReceiptApplicant('f')" required>
       </div>
 
       <div class="field">
@@ -965,7 +1009,7 @@
         <input type="checkbox" id="needReceipt" onchange="toggleReceipt()">
         <span>연말정산 기부금 영수증 신청 (선택)</span>
       </label>
-      <p class="opt-desc">영수증이 필요하신 분만 체크해 주세요. 교적부 성함과 발급받으실 분 성함이 달라도 신청 가능합니다.</p>
+      <p class="opt-desc">체크하시면 이름과 주민등록번호 앞 6자리가 자동으로 채워집니다. 뒤 7자리만 입력해 주세요.</p>
 
       <div class="opt-body" id="receiptBody">
         <div class="notice">
@@ -973,30 +1017,43 @@
           <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #EBD39B;font-weight:700;color:#1F2937;">※ 기부금 영수증을 원하시는 성도님은 헌금 시 성함을 꼭 기재해 주시고, 기본공제 대상 가족(배우자·부모·자녀)은 연말정산 기부금 영수증 발급이 가능합니다. 기부금 대상자가 불분명한 경우는 다시 확인 요청드리겠습니다.</div>
         </div>
 
-        <div id="donorItems"></div>
-        <button type="button" class="btn-add-fam" onclick="addDonor('f')">+ 기부금 영수증 대상자 추가</button>
+        <div class="rcpt-block">
+          <div class="rcpt-head">영수증 발급 명의자 <span class="rcpt-auto">기본 정보에서 자동 입력</span></div>
+          <div class="field">
+            <label class="lbl" for="fRcptName">성명</label>
+            <input type="text" id="fRcptName" class="autofill" placeholder="예: 홍길동" autocomplete="off" oninput="rcptTouched('f','name')">
+          </div>
+          <div class="field">
+            <label class="lbl" for="fRcptRrn1">주민등록번호 <span class="req">*</span></label>
+            <div class="rrn-row">
+              <input type="tel" id="fRcptRrn1" class="autofill" inputmode="numeric" placeholder="앞 6자리" maxlength="6" oninput="onlyDigits(this);rcptTouched('f','rrn1')">
+              <span class="rrn-dash">-</span>
+              <input type="password" id="fRcptRrn2" inputmode="numeric" placeholder="뒤 7자리" maxlength="7" oninput="onlyDigits(this)">
+              <button type="button" class="btn-eye" onclick="toggleRrn('fRcptRrn2')">보기</button>
+            </div>
+            <div class="hint">앞 6자리는 위 생년월일로 채워집니다. <strong>뒤 7자리만</strong> 입력해 주세요.</div>
+          </div>
+        </div>
 
         <div class="field" style="margin-bottom:12px;">
           <label class="lbl">기부금 영수증 발급 방식 <span class="req">*</span></label>
           <div class="radio-cards">
             <label class="radio-card">
-              <input type="radio" name="fIssueMode" value="세대주 합산" onchange="toggleIssue('f')">
-              <span><span class="rc-t">가족 합산 발급</span><span class="rc-s">배우자·부모·자녀(기본공제 대상)만<br>공제받는 한 분 앞으로 몰아서</span></span>
+              <input type="radio" name="fIssueMode" value="본인 개별" onchange="toggleIssue('f')">
+              <span><span class="rc-t">각자 개별 발급</span><span class="rc-s">본인 이름으로만 발급</span></span>
             </label>
             <label class="radio-card">
-              <input type="radio" name="fIssueMode" value="본인 개별" onchange="toggleIssue('f')">
-              <span><span class="rc-t">각자 개별 발급</span><span class="rc-s">대상자 각자 이름으로 따로<br>(맞벌이·직장인용)</span></span>
+              <input type="radio" name="fIssueMode" value="세대주 합산" onchange="toggleIssue('f')">
+              <span><span class="rc-t">가족 합산 발급</span><span class="rc-s">배우자·부모·자녀 헌금을<br>본인 앞으로 합산</span></span>
             </label>
           </div>
           <div class="issue-note" id="fIssueNote" style="display:none;">
-            <div class="issue-cond"><div class="cond-head"><span class="tag">조건</span>기본공제 대상 가족만 합산 가능</div><div class="cond-sub">배우자·부모·자녀 중 소득·나이 요건 충족 시<br>(주거형편상 따로 사는 부모님 포함)</div></div>
-            <label class="issue-lbl" for="fIssueHead">합산 받으실 분 성함 <span class="req">*</span></label>
-            <input type="text" id="fIssueHead" placeholder="예: 홍길동 (연말정산 공제받는 분)" autocomplete="off">
-            <div class="issue-sub">※ 합산 받으실 분 앞으로 몰아 발급되며, 다른 가족은 중복 발급되지 않습니다. 일부 가족만 따로 받으셔야 하면 따로 신청해 주세요.</div>
+            <label class="issue-lbl" for="fFamilyNames">함께 합산할 가족 이름</label>
+            <input type="text" id="fFamilyNames" placeholder="예: 홍길동, 홍영희" autocomplete="off">
+            <div class="issue-sub">※ 쉼표로 구분해 적어 주세요. 비워 두시면 세대 내 가족 전체를 확인해 합산합니다. 배우자·부모·자녀 등 기본공제 대상 가족만 가능합니다.</div>
+            <div class="issue-sub" id="fFamilyHint" style="display:none;"></div>
           </div>
-          <div class="hint">맞벌이나 소득 있는 성인 자녀는 각자 개별, 부양가족 공제를 받는 가족은 공제받는 분 앞으로 합산해 주세요.</div>
         </div>
-
         <div class="hint" style="margin-bottom:12px;">입력하신 주민등록번호는 재정부 담당자만 확인하며, 기부금 영수증 발급 목적 외에는 사용하지 않습니다.</div>
 
         <div class="field">
@@ -1179,6 +1236,7 @@ function toggleIssue(ctx) {
     note.classList.remove('anim');
     if (on) { void note.offsetWidth; note.classList.add('anim'); }
   }
+  if (on) fillFamilyHint(key);
   paintRadioGroup(key + 'IssueMode');
 }
 // 교적에 저장된 세대주·관계를 화면에 맞춰 놓습니다.
@@ -1443,9 +1501,8 @@ function resetAll() {
   document.getElementById('lookupCard').style.display = 'block';
   document.getElementById('doneBox').style.display = 'none';
   document.getElementById('dirFamItems').innerHTML = '';
-  document.getElementById('donorItems').innerHTML = '';
-  document.getElementById('qDonorItems').innerHTML = '';
-  donorSeq.f = 0; donorSeq.q = 0; dirFamSeq = 0;
+  dirFamSeq = 0;
+  resetReceiptInputs_();
   document.getElementById('hasDirFamily').checked = false;
   document.getElementById('dirFamList').classList.remove('open');
   var famAgree = document.getElementById('agreeFamRrn');
@@ -1457,8 +1514,6 @@ function resetAll() {
   document.getElementById('qReceiptBody').classList.remove('open');
   setRadio('fIssueMode', '');
   setRadio('qIssueMode', '');
-  var qh = document.getElementById('qIssueHead'); if (qh) qh.value = '';
-  var fh = document.getElementById('fIssueHead'); if (fh) fh.value = '';
   toggleIssue('f');
   toggleIssue('q');
   document.getElementById('agreeBasic').checked = false;
@@ -1516,6 +1571,7 @@ function startEdit() {
     document.getElementById('famExisting').style.display = 'none';
   }
 
+  syncReceiptApplicant('f');
   document.getElementById('lookupCard').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
   document.getElementById('churchForm').style.display = 'block';
@@ -1548,6 +1604,7 @@ function startNew() {
   document.getElementById('addrCurrent').style.display = 'none';
   showAddrComment(ADDR_COMMENT_NEW);
 
+  syncReceiptApplicant('f');
   document.getElementById('lookupCard').style.display = 'none';
   document.getElementById('resultCard').style.display = 'none';
   document.getElementById('churchForm').style.display = 'block';
@@ -1604,14 +1661,18 @@ function addDirFamily() {
   document.getElementById('dirFamItems').appendChild(div);
 }
 
-/* ---------------- 기부금 영수증 대상자 (메인/빠른확인 공용) ---------------- */
-var donorSeq = { f: 0, q: 0 };
+/* ---------------- 기부금 영수증 신청 (메인/빠른확인 공용) ----------------
+   성명과 주민등록번호 앞 6자리는 교적(신규 등록은 위 기본 정보 칸)에서 자동으로 채우고,
+   성도님은 주민등록번호 뒤 7자리만 입력합니다.
+   대상자를 여러 명 추가하던 칸과 '본인과 같음' 체크는 없앴습니다. */
+var rcptEdited = { q: { name: false, rrn1: false }, f: { name: false, rrn1: false } };
+
 function toggleReceipt() {
   var cb = document.getElementById('needReceipt');
   var body = document.getElementById('receiptBody');
   if (cb.checked) {
     body.classList.add('open');
-    if (document.getElementById('donorItems').children.length === 0) addDonor('f');
+    syncReceiptApplicant('f');
   } else {
     body.classList.remove('open');
   }
@@ -1621,59 +1682,103 @@ function toggleQuickReceipt() {
   var body = document.getElementById('qReceiptBody');
   if (cb.checked) {
     body.classList.add('open');
-    if (document.getElementById('qDonorItems').children.length === 0) addDonor('q');
+    syncReceiptApplicant('q');
   } else {
     body.classList.remove('open');
   }
 }
-function addDonor(ctx) {
-  ctx = ctx === 'q' ? 'q' : 'f';
-  donorSeq[ctx] += 1;
-  var idx = donorSeq[ctx];
-  var containerId = ctx === 'q' ? 'qDonorItems' : 'donorItems';
-  var divId = 'donor_' + ctx + '_' + idx;
-  var nameId = 'dn_name_' + ctx + '_' + idx;
-  var relId = 'dn_rel_' + ctx + '_' + idx;
-  var rrn2Id = 'dn_rrn_' + ctx + '_' + idx;
-
-  var div = document.createElement('div');
-  div.className = 'fam-item';
-  div.id = divId;
-  div.innerHTML =
-    '<div class="fam-head"><span>기부금 영수증 대상자 ' + idx + '</span>' +
-    (idx > 1 ? '<button type="button" class="btn-del" onclick="removeEl(\'' + divId + '\')">삭제</button>' : '') +
-    '</div>' +
-    (idx === 1
-      ? '<label class="same-btn"><input type="checkbox" id="sameApp_' + ctx + '_' + idx + '" onchange="toggleSameApp(\'' + ctx + '\',' + idx + ')" style="width:16px;height:16px;margin:0;accent-color:var(--primary);"> 기본 정보 작성자 본인과 같음</label>'
-      : '') +
-    '<div class="fam-grid">' +
-    '<input type="text" class="dn-name" id="' + nameId + '" placeholder="대상자 성명">' +
-    '<input type="text" class="dn-rel" id="' + relId + '" placeholder="관계 (본인·아들 등)">' +
-    '</div>' +
-    '<div class="rrn-row">' +
-    '<input type="tel" class="dn-rrn1" inputmode="numeric" placeholder="앞 6자리" maxlength="6" oninput="onlyDigits(this)">' +
-    '<span class="rrn-dash">-</span>' +
-    '<input type="password" class="dn-rrn2" id="' + rrn2Id + '" inputmode="numeric" placeholder="뒤 7자리" maxlength="7" oninput="onlyDigits(this)">' +
-    '<button type="button" class="btn-eye" onclick="toggleRrn(\'' + rrn2Id + '\')">보기</button>' +
-    '</div>';
-  document.getElementById(containerId).appendChild(div);
+/* 생년월일(YYYYMMDD 또는 YYMMDD) → 주민등록번호 앞 6자리 */
+function birth6_(v) {
+  var d = String(v || '').replace(/[^0-9]/g, '');
+  if (d.length === 8) return d.slice(2, 8);
+  if (d.length === 6) return d;
+  return '';
 }
-function toggleSameApp(ctx, idx) {
-  var cb = document.getElementById('sameApp_' + ctx + '_' + idx);
-  var nm = document.getElementById('dn_name_' + ctx + '_' + idx);
-  var rl = document.getElementById('dn_rel_' + ctx + '_' + idx);
-  if (!cb || !nm || !rl) return;
-  if (cb.checked) {
-    var appName = ctx === 'q'
-      ? (state.member ? state.member.name : '')
-      : document.getElementById('name').value.trim();
-    if (appName) nm.value = appName;
-    rl.value = '본인';
+/* 자동으로 채울 값 — 이미 조회한 교인은 교적, 신규 등록은 기본 정보 칸 */
+function receiptApplicantSource_(ctx) {
+  if (ctx === 'q') {
+    var m = state.member || {};
+    return { name: m.name || '', key: birth6_(m.birth) };
+  }
+  var nm = document.getElementById('name');
+  var bt = document.getElementById('birth');
+  return {
+    name: nm ? nm.value.trim() : '',
+    key: bt ? birth6_(bt.value) : ''
+  };
+}
+function syncReceiptApplicant(ctx) {
+  ctx = (ctx === 'q') ? 'q' : 'f';
+  var src = receiptApplicantSource_(ctx);
+  var ed = rcptEdited[ctx] || { name: false, rrn1: false };
+  var nm = document.getElementById(ctx + 'RcptName');
+  var r1 = document.getElementById(ctx + 'RcptRrn1');
+  if (nm && !ed.name) nm.value = src.name;
+  if (r1 && !ed.rrn1) r1.value = src.key;
+}
+/* 성도님이 직접 고친 칸은 자동 입력으로 덮어쓰지 않습니다. */
+function rcptTouched(ctx, field) {
+  ctx = (ctx === 'q') ? 'q' : 'f';
+  if (!rcptEdited[ctx]) rcptEdited[ctx] = { name: false, rrn1: false };
+  rcptEdited[ctx][field] = true;
+}
+/* 가족 합산일 때, 교적에 함께 등록된 가족 이름을 참고로 보여 줍니다. */
+function fillFamilyHint(ctx) {
+  var el = document.getElementById(ctx + 'FamilyHint');
+  if (!el) return;
+  var names = (state.lastFamily || []).filter(function (n) { return !!n; });
+  if (names.length) {
+    el.innerHTML = '교적에 함께 등록된 가족: <strong>' + esc(names.join(', ')) + '</strong>';
+    el.style.display = 'block';
   } else {
-    nm.value = '';
-    rl.value = '';
+    el.innerHTML = '';
+    el.style.display = 'none';
   }
 }
+/* 영수증 신청 칸 → 기존 서버(apps_script.gs)가 받는 donors 형식으로 만듭니다.
+   서버는 각 대상자의 issue 값을 그대로 시트 '발급방식' 칸에 적으므로,
+   가족 합산이면 '세대주 합산 (가족 이름들)'을 issue에 실어 보냅니다. */
+function collectReceipt(ctx) {
+  ctx = (ctx === 'q') ? 'q' : 'f';
+  var nmEl = document.getElementById(ctx + 'RcptName');
+  var r1El = document.getElementById(ctx + 'RcptRrn1');
+  var r2El = document.getElementById(ctx + 'RcptRrn2');
+  var famEl = document.getElementById(ctx + 'FamilyNames');
+  var name = nmEl ? nmEl.value.trim() : '';
+  var d1 = r1El ? r1El.value.replace(/[^0-9]/g, '') : '';
+  var d2 = r2El ? r2El.value.replace(/[^0-9]/g, '') : '';
+  var mode = radioValue(ctx + 'IssueMode');
+  var family = famEl ? famEl.value.trim() : '';
+  if (!name) return { error: '영수증 발급 명의자 성명을 입력해 주세요.', focus: nmEl };
+  if (d1.length !== 6) return { error: '주민등록번호 앞 6자리를 확인해 주세요. (교적 생년월일로 자동 입력됩니다)', focus: r1El };
+  if (d2.length !== 7) return { error: '주민등록번호 뒤 7자리를 입력해 주세요.', focus: r2El };
+  if (!mode) return { error: '기부금 영수증 발급 방식을 선택해 주세요.' };
+  var issue = '';
+  if (mode === '세대주 합산') issue = family ? ('세대주 합산 (' + family + ')') : '세대주 합산';
+  return {
+    donors: [{ name: name, rel: '본인', rrn: d1 + '-' + d2, issue: issue }],
+    mode: mode,
+    issue: issue,
+    family: family
+  };
+}
+
+/* 영수증 칸을 처음 상태로 되돌립니다. */
+function resetReceiptInputs_() {
+  rcptEdited = { q: { name: false, rrn1: false }, f: { name: false, rrn1: false } };
+  var keys = ['q', 'f'];
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    var ids = ['RcptName', 'RcptRrn1', 'RcptRrn2', 'FamilyNames'];
+    for (var j = 0; j < ids.length; j++) {
+      var el = document.getElementById(k + ids[j]);
+      if (el) { el.value = ''; if (ids[j] === 'RcptRrn2') el.type = 'password'; }
+    }
+    var hint = document.getElementById(k + 'FamilyHint');
+    if (hint) { hint.innerHTML = ''; hint.style.display = 'none'; }
+  }
+}
+
 function removeEl(id) {
   var el = document.getElementById(id);
   if (el) el.remove();
@@ -1710,35 +1815,6 @@ function donorDupe_(list, name, rrn) {
     if (String(it.rrn || '').replace(/[^0-9]/g, '') === d) return true;
   }
   return false;
-}
-
-/* 기부금 영수증 발급 방식 — 합산이면 각 대상자의 '발급방식' 칸에 '세대주 합산 (성함)'을 함께 적습니다.
-   서버는 각 대상자의 issue 값을 그대로 시트에 적으므로(재배포 없이 동작), 여기서 값을 실어 보냅니다. */
-function applyIssueToDonors_(list, mode, headName) {
-  var arr = list || [];
-  var label = (mode === '세대주 합산') ? ('세대주 합산 (' + String(headName || '').trim() + ')') : '';
-  if (!label) return arr;
-  for (var i = 0; i < arr.length; i++) {
-    if (arr[i]) arr[i].issue = label;
-  }
-  return arr;
-}
-
-function collectDonors(ctx) {
-  var container = document.getElementById(ctx === 'q' ? 'qDonorItems' : 'donorItems');
-  var items = container.querySelectorAll('.fam-item');
-  var donors = [];
-  for (var i = 0; i < items.length; i++) {
-    var dn = items[i].querySelector('.dn-name').value.trim();
-    var dr = items[i].querySelector('.dn-rel').value.trim();
-    var d1 = items[i].querySelector('.dn-rrn1').value.trim();
-    var d2 = items[i].querySelector('.dn-rrn2').value.trim();
-    if (!dn && !d1 && !d2) continue;
-    if (!dn) return { error: '기부금 영수증 대상자의 성명을 입력해 주세요.' };
-    if (d1.length !== 6 || d2.length !== 7) return { error: '기부금 영수증 대상자의 주민등록번호 13자리를 모두 입력해 주세요.' };
-    donors.push({ name: dn, rel: dr, rrn: d1 + '-' + d2 });
-  }
-  return { donors: donors };
 }
 
 /* ---------------- 제출 ---------------- */
@@ -1856,27 +1932,19 @@ function submitConfirm() {
   var needReceipt = document.getElementById('qNeedReceipt').checked;
   var donors = [];
   var qIssueMode = '';
-  var qIssueHead = '';
   if (needReceipt) {
     if (!document.getElementById('qAgreeRrn').checked) {
       showMsg('confirmMsg', '기부금 영수증 발급을 위한 고유식별정보 동의에 체크해 주세요.');
       return;
     }
-    var r = collectDonors('q');
-    if (r.error) { showMsg('confirmMsg', r.error); return; }
-    if (!r.donors.length) { showMsg('confirmMsg', '기부금 영수증 대상자를 1명 이상 입력해 주세요.'); return; }
-    if (!radioValue('qIssueMode')) { showMsg('confirmMsg', '기부금 영수증 발급 방식을 선택해 주세요.'); return; }
-    qIssueMode = radioValue('qIssueMode');
-    if (qIssueMode === '세대주 합산') {
-      var qHeadEl = document.getElementById('qIssueHead');
-      qIssueHead = qHeadEl ? qHeadEl.value.trim() : '';
-      if (!qIssueHead) {
-        showMsg('confirmMsg', '합산 받으실 분 성함을 입력해 주세요.');
-        if (qHeadEl) qHeadEl.focus();
-        return;
-      }
+    var r = collectReceipt('q');
+    if (r.error) {
+      showMsg('confirmMsg', r.error);
+      if (r.focus) r.focus.focus();
+      return;
     }
-    donors = applyIssueToDonors_(r.donors, qIssueMode, qIssueHead);
+    qIssueMode = r.mode;
+    donors = r.donors;
   }
 
   if (!APPS_SCRIPT_URL) {
@@ -2001,28 +2069,20 @@ function handleSubmit(e) {
   var needReceipt = document.getElementById('needReceipt').checked;
   var donors = [];
   var fIssueMode = '';
-  var fIssueHead = '';
   if (needReceipt) {
     if (!document.getElementById('agreeRrn').checked) {
       alert('기부금 영수증 발급을 위한 고유식별정보 동의에 체크해 주세요.');
       return false;
     }
-    var r = collectDonors('f');
-    if (r.error) { alert(r.error); return false; }
-    if (!r.donors.length) { alert('기부금 영수증 대상자를 1명 이상 입력해 주세요.'); return false; }
-    fIssueMode = radioValue('fIssueMode');
-    if (!fIssueMode) { alert('기부금 영수증 발급 방식을 선택해 주세요.'); return false; }
-    if (fIssueMode === '세대주 합산') {
-      var fHeadEl = document.getElementById('fIssueHead');
-      fIssueHead = fHeadEl ? fHeadEl.value.trim() : '';
-      if (!fIssueHead) {
-        alert('합산 받으실 분 성함을 입력해 주세요.');
-        if (fHeadEl) fHeadEl.focus();
-        return false;
-      }
+    var r = collectReceipt('f');
+    if (r.error) {
+      alert(r.error);
+      if (r.focus) r.focus.focus();
+      return false;
     }
+    fIssueMode = r.mode;
     donors = r.donors;
-    // 합산 발급이면, 같이 사는 가족 중 기부금 영수증이 필요한 분도 같은 대상자 목록에 담습니다.
+    // 합산 발급이면, 교적부에 함께 적은 가족 중 기부금 영수증이 필요한 분도 같은 대상자 목록에 담습니다.
     // (가족 등록줄은 서버가 '본인 개별'로 먼저 적기 때문에, 그 표시를 비우고 실어 보낸
     //  대상자 목록에서 한 번만 적게 합니다. 개별 발급일 때는 예전처럼 가족줄에서 따로 적힙니다.)
     if (fIssueMode === '세대주 합산') {
@@ -2030,13 +2090,12 @@ function handleSubmit(e) {
         var famD = dirFamily[k];
         if (!famD.needReceipt || !famD.rrn) continue;
         if (!donorDupe_(donors, famD.name, famD.rrn)) {
-          donors.push({ name: famD.name, rel: famD.rel, rrn: famD.rrn, from: '가족' });
+          donors.push({ name: famD.name, rel: famD.rel, rrn: famD.rrn, from: '가족', issue: r.issue });
         }
         famD.needReceipt = false;
         famD.rrn = '';
       }
     }
-    donors = applyIssueToDonors_(donors, fIssueMode, fIssueHead);
   }
 
   if (!APPS_SCRIPT_URL) {
