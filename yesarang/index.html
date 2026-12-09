@@ -2022,16 +2022,19 @@ function handleSubmit(e) {
       }
     }
     donors = r.donors;
-    // 같이 사는 가족 중 기부금 영수증이 필요한 분도 같은 대상자 목록에 담습니다.
-    // (가족 등록줄은 서버가 '본인 개별'로 먼저 적기 때문에, 합산일 때는 그 표시를 비우고
-    //  여기서 실어 보낸 대상자 목록으로 한 번만 적게 합니다.)
-    for (var k = 0; k < dirFamily.length; k++) {
-      var famD = dirFamily[k];
-      if (!famD.needReceipt || !famD.rrn) continue;
-      if (!donorDupe_(donors, famD.name, famD.rrn)) {
-        donors.push({ name: famD.name, rel: famD.rel, rrn: famD.rrn, from: '가족' });
+    // 합산 발급이면, 같이 사는 가족 중 기부금 영수증이 필요한 분도 같은 대상자 목록에 담습니다.
+    // (가족 등록줄은 서버가 '본인 개별'로 먼저 적기 때문에, 그 표시를 비우고 실어 보낸
+    //  대상자 목록에서 한 번만 적게 합니다. 개별 발급일 때는 예전처럼 가족줄에서 따로 적힙니다.)
+    if (fIssueMode === '세대주 합산') {
+      for (var k = 0; k < dirFamily.length; k++) {
+        var famD = dirFamily[k];
+        if (!famD.needReceipt || !famD.rrn) continue;
+        if (!donorDupe_(donors, famD.name, famD.rrn)) {
+          donors.push({ name: famD.name, rel: famD.rel, rrn: famD.rrn, from: '가족' });
+        }
+        famD.needReceipt = false;
+        famD.rrn = '';
       }
-      if (fIssueMode === '세대주 합산') { famD.needReceipt = false; famD.rrn = ''; }
     }
     donors = applyIssueToDonors_(donors, fIssueMode, fIssueHead);
   }
