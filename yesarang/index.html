@@ -136,7 +136,8 @@
   }
   input[type="text"],
   input[type="tel"],
-  input[type="password"] {
+  input[type="password"],
+  input[type="email"] {
     width: 100%;
     height: 48px;
     padding: 0 14px;
@@ -861,6 +862,11 @@
             <div class="issue-sub" id="qFamilyHint" style="display:none;"></div>
           </div>
         </div>
+        <div class="field" style="margin-bottom:0;">
+          <label class="lbl" for="qReceiptEmail">영수증 받으실 이메일 <span class="or">(선택)</span></label>
+          <input type="email" id="qReceiptEmail" inputmode="email" autocomplete="email" placeholder="예: name@example.com (비워 두시면 카톡이나 주일로 전달)" oninput="updateConfirmBtnLabel()">
+          <div class="hint">※ 이메일을 적어 두시면 1월 발급 시 PDF로 먼저 보내 드립니다.</div>
+        </div>
       </div>
     </div>
 
@@ -1038,6 +1044,11 @@
             <div class="issue-sub">※ 쉼표로 구분해 적어 주세요. 비워 두시면 세대 내 가족 전체를 확인해 합산합니다. 배우자·부모·자녀 등 기본공제 대상 가족만 가능합니다.</div>
             <div class="issue-sub" id="fFamilyHint" style="display:none;"></div>
           </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label class="lbl" for="fReceiptEmail">영수증 받으실 이메일 <span class="or">(선택)</span></label>
+          <input type="email" id="fReceiptEmail" inputmode="email" autocomplete="email" placeholder="예: name@example.com (비워 두시면 카톡이나 주일로 전달)" oninput="this.setCustomValidity('')" oninvalid="this.setCustomValidity('영수증 받으실 이메일 주소를 확인해 주세요. (예: name@example.com)')">
+          <div class="hint">※ 이메일을 적어 두시면 1월 발급 시 PDF로 먼저 보내 드립니다.</div>
         </div>
         <div class="hint" style="margin-bottom:12px;">입력하신 주민등록번호는 재정부 담당자만 확인하며, 기부금 영수증 발급 목적 외에는 사용하지 않습니다.</div>
 
@@ -1766,9 +1777,11 @@ function fillFamilyHint(ctx) {
 function collectReceipt(ctx) {
   ctx = (ctx === 'q') ? 'q' : 'f';
   var famEl = document.getElementById(ctx + 'FamilyNames');
+  var emailEl = document.getElementById(ctx + 'ReceiptEmail');
   var rrn = '';
   var mode = radioValue(ctx + 'IssueMode');
   var family = famEl ? famEl.value.trim() : '';
+  var email = emailEl ? String(emailEl.value || '').trim() : '';
   var name = '';
   if (ctx === 'q') {
     // 기존 교인: 교적에 등록된 본인 성명으로 발급하고 주민등록번호는 받지 않습니다.
@@ -1787,8 +1800,15 @@ function collectReceipt(ctx) {
     if (d2.length !== 7) return { error: '주민등록번호 뒤 7자리를 입력해 주세요.', focus: r2El };
   }
   if (!mode) return { error: '기부금 영수증 발급 방식을 선택해 주세요.' };
+  // 이메일은 선택 입력이라 비워 두어도 됩니다. 적어 주셨을 때만 형식을 봅니다.
+  if (email && !/^[^\s@]+@[^\s@]+$/.test(email)) {
+    return { error: '영수증 받으실 이메일 주소를 확인해 주세요. (예: name@example.com)', focus: emailEl };
+  }
   var issue = '';
   if (mode === '세대주 합산') issue = family ? ('세대주 합산 (' + family + ')') : '세대주 합산';
+  // 서버(apps_script.gs)는 d.issue를 그대로 '발급방식' 칸에 적으므로, 이메일은 issue 뒤에 덧붙여 보냅니다.
+  // 비워 두면 예전과 똑같은 값('' 또는 '세대주 합산 (...)' )이 그대로 나갑니다.
+  if (email) issue = (issue || '본인 개별') + ' | 이메일: ' + email;
   return {
     donors: [{ name: name, rel: '본인', rrn: rrn, issue: issue }],
     mode: mode,
@@ -1803,7 +1823,7 @@ function resetReceiptInputs_() {
   var keys = ['q', 'f'];
   for (var i = 0; i < keys.length; i++) {
     var k = keys[i];
-    var ids = ['RcptName', 'RcptRrn1', 'RcptRrn2', 'FamilyNames'];
+    var ids = ['RcptName', 'RcptRrn1', 'RcptRrn2', 'FamilyNames', 'ReceiptEmail'];
     for (var j = 0; j < ids.length; j++) {
       var el = document.getElementById(k + ids[j]);
       if (el) { el.value = ''; if (ids[j] === 'RcptRrn2') el.type = 'password'; }
