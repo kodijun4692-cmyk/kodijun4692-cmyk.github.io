@@ -2235,7 +2235,7 @@ function renderExpenses() {
   var box = document.getElementById('expList');
   if (!rows.length) {
     box.innerHTML = '<div class="empty">' +
-      (exps.length ? '해당하는 지출결의서가 없습니다.' : '아직 올라온 지출결의서가 없습니다.<br>부서원께 지출결의서 주소(yesarang/expense.html)를 보내 주세요.') +
+      (exps.length ? '해당하는 지출결의서가 없습니다.' : '아직 올라온 지출결의서가 없습니다.<br>위의 <b>+ 지출결의서 새로 입력</b>으로 바로 올리시거나,<br>부서원께 지출결의서 주소(yesarang/expense.html)를 보내 주세요.') +
       '</div>';
     document.getElementById('expXlsxBtn').disabled = exps.length === 0;
     return;
