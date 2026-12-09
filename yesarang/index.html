@@ -997,6 +997,12 @@ function listHas(groups, value) {
 function optionsHtml(groups, placeholder, value) {
   var h = '<option value="">' + esc(placeholder) + '</option>';
   for (var i = 0; i < groups.length; i++) {
+    // 값이 하나뿐이고 그룹 이름과 같은 항목('모름')은 묶음 제목 없이 한 줄로 내려 둡니다.
+    if (groups[i][1].length === 1 && groups[i][1][0] === groups[i][0]) {
+      var single = groups[i][1][0];
+      h += '<option value="' + esc(single) + '"' + (single === value ? ' selected' : '') + '>' + esc(single) + '</option>';
+      continue;
+    }
     h += '<optgroup label="' + esc(groups[i][0]) + '">';
     for (var j = 0; j < groups[i][1].length; j++) {
       var v = groups[i][1][j];
