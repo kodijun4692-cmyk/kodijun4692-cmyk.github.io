@@ -1446,7 +1446,8 @@ function fillQuickReceipt_(rc) {
   var mine = !!(rc && rc.self !== false);
   if (mine) {
     setRadio('qIssueMode', rc.mode === '세대주 합산' ? '세대주 합산' : '본인 개별');
-    if (famEl) famEl.value = fmtFamilyNames_(rc.familyNames);
+    // 시트에 저장된 문자열 그대로 채워 둡니다(그대로 저장하면 값이 바뀌지 않게).
+    if (famEl) famEl.value = rc.familyNames || '';
     if (emailEl) emailEl.value = rc.email || '';
     if (label) label.innerHTML = Q_RECEIPT_LABEL_APPLIED;
     if (cb) cb.checked = true;
