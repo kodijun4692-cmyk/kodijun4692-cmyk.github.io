@@ -1,8 +1,8 @@
 {
-  "name": "드림 개인회생 탕감 계산기",
-  "short_name": "드림 탕감",
+  "name": "드림 개인회생 계산기",
+  "short_name": "드림 회생",
   "description": "드림종합법률세무사무소 개인회생 예상 탕감액·월 변제금 계산기",
-  "start_url": "./tangam.html",
+  "start_url": "./rehab",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#0F2A52",
