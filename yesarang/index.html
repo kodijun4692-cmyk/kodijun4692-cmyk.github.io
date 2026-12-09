@@ -881,7 +881,7 @@
 
     <button type="button" class="btn-primary-lg" id="confirmBtn" onclick="submitConfirm()">맞습니다 · 확인 저장</button>
     <p class="confirm-hint" id="confirmBtnHint">바뀐 내용이 없으시면 이 버튼만 눌러 주세요.</p>
-    <button type="button" class="btn-outline-lg" onclick="startEdit()">주소·연락처 등 교적 수정하기</button>
+    <button type="button" class="btn-outline-lg" id="editChurchBtn" onclick="startEdit()">주소·연락처 등 교적 수정하기</button>
     <button type="button" class="btn-text" onclick="resetAll()">다른 사람으로 다시 조회</button>
   </div>
 
@@ -1714,6 +1714,10 @@ function updateConfirmBtnLabel() {
   btn.textContent = changed ? CONFIRM_LABEL_RECEIPT : CONFIRM_LABEL_DEFAULT;
   var hint = document.getElementById('confirmBtnHint');
   if (hint) hint.textContent = changed ? CONFIRM_HINT_RECEIPT : CONFIRM_HINT_DEFAULT;
+  // 기부금 영수증을 신청하시는 중에는 확인·저장과 다시 조회만 남기고
+  // '주소·연락처 등 교적 수정하기' 버튼은 숨깁니다. 체크를 끄면 다시 보입니다.
+  var editBtn = document.getElementById('editChurchBtn');
+  if (editBtn) editBtn.style.display = changed ? 'none' : '';
 }
 /* 생년월일(YYYYMMDD 또는 YYMMDD) → 주민등록번호 앞 6자리 */
 function birth6_(v) {
