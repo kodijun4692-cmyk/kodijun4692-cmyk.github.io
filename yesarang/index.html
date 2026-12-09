@@ -335,11 +335,12 @@
   }
   .info-row:last-child { border-bottom: none; }
   .info-row dt {
-    width: 74px;
+    width: 84px;
     flex-shrink: 0;
     color: var(--muted);
     font-weight: 600;
     font-size: 14px;
+    white-space: nowrap;
   }
   .info-row dd {
     margin: 0;
@@ -837,7 +838,7 @@
     <div class="quick-receipt">
       <label class="check-box" style="margin-top:14px;">
         <input type="checkbox" id="qNeedReceipt" onchange="toggleQuickReceipt()">
-        <span><strong>연말정산 기부금 영수증</strong>도 함께 신청합니다 (선택)</span>
+        <span id="qNeedReceiptLabel"><strong>연말정산 기부금 영수증</strong>도 함께 신청합니다 (선택)</span>
       </label>
       <div class="opt-body" id="qReceiptBody">
         <div class="notice">
@@ -1083,7 +1084,7 @@
 // 구글 시트 웹앱 연결 주소 (Apps Script 배포 후 .../exec 주소를 여기에 입력합니다)
 var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOEIzHITaz9xFJedXYVCCHr3ihshGlItVBWjJ4Y4zGj9RCDLHpCDUmfDiReFoLAkA-/exec";
 
-var state = { mode: null, member: null, original: null, lastFamily: [], submittedCount: 0 };
+var state = { mode: null, member: null, original: null, lastFamily: [], submittedCount: 0, receipt: null };
 
 /* ---------------- 공통 유틸 ---------------- */
 function onlyDigits(el) {
@@ -1403,6 +1404,64 @@ function doLookup() {
     });
 }
 
+/* ---------------- 기부금 영수증 신청 내역 표시 ---------------- */
+var Q_RECEIPT_LABEL_DEFAULT = '<strong>연말정산 기부금 영수증</strong>도 함께 신청합니다 (선택)';
+var Q_RECEIPT_LABEL_APPLIED = '<strong>연말정산 기부금 영수증</strong> 신청 내용 확인·수정';
+
+/* 가족 이름은 '김재환, 김재섭'처럼 쉼표 뒤에 한 칸을 두어 읽기 좋게 만듭니다. */
+function fmtFamilyNames_(v) {
+  return String(v || '').split(',').map(function (n) { return n.trim(); })
+    .filter(function (n) { return !!n; }).join(', ');
+}
+
+/* 교적 요약 카드에 쓸 한 줄 — 예) '신청함 · 가족 합산 (김재환, 김재섭) · abc@naver.com'
+   본인이 아닌 가족 명의로 신청된 건이면 앞에 '이은지 명의 ·'를 붙여 구분합니다. */
+function receiptLine_(r, memberName) {
+  var modeLabel;
+  if (r && r.mode === '세대주 합산') {
+    var fam = fmtFamilyNames_(r.familyNames);
+    modeLabel = '가족 합산' + (fam ? ' (' + fam + ')' : '');
+  } else {
+    modeLabel = '본인 발급';
+  }
+  var who = '';
+  var notMine = (r && r.self === false) ||
+    !!(r && r.holder && memberName && r.holder !== memberName);
+  if (notMine) who = (r.holder || '가족') + ' 명의 · ';
+  var line = '신청함 · ' + who + modeLabel;
+  if (r && r.email) line += ' · ' + r.email;
+  return line;
+}
+
+/* 기존 신청 내역이 있으면 체크를 켜고 발급 방식·합산 가족·이메일을 미리 채워 둡니다.
+   없으면 예전처럼 비운 상태(미체크)로 둡니다. */
+function fillQuickReceipt_(rc) {
+  var cb = document.getElementById('qNeedReceipt');
+  var body = document.getElementById('qReceiptBody');
+  var famEl = document.getElementById('qFamilyNames');
+  var emailEl = document.getElementById('qReceiptEmail');
+  var label = document.getElementById('qNeedReceiptLabel');
+  // 가족 명의로 대표가 신청한 건(receipt.self = false)은 내 신청이 아니므로
+  // 위 카드에만 보여 주고, 신청 칸은 비운 채로 둡니다.
+  var mine = !!(rc && rc.self !== false);
+  if (mine) {
+    setRadio('qIssueMode', rc.mode === '세대주 합산' ? '세대주 합산' : '본인 개별');
+    if (famEl) famEl.value = fmtFamilyNames_(rc.familyNames);
+    if (emailEl) emailEl.value = rc.email || '';
+    if (label) label.innerHTML = Q_RECEIPT_LABEL_APPLIED;
+    if (cb) cb.checked = true;
+    if (body) body.classList.add('open');
+  } else {
+    setRadio('qIssueMode', '');
+    if (famEl) famEl.value = '';
+    if (emailEl) emailEl.value = '';
+    if (label) label.innerHTML = Q_RECEIPT_LABEL_DEFAULT;
+    if (cb) cb.checked = false;
+    if (body) body.classList.remove('open');
+  }
+  toggleIssue('q');
+}
+
 function renderResult(res) {
   var m = res.member;
   var zoneVal = zoneOf(m);
@@ -1440,6 +1499,10 @@ function renderResult(res) {
     ['주소', m.address || ''],
     ['세대주', (m.head || '') + (m.relation ? ' (' + m.relation + ')' : '')]
   ];
+  // 기부금 영수증 신청 내역 — 다시 조회한 성도님이 자기 신청 상태를 한눈에 보게 합니다.
+  var rc = (res.receipt && res.receipt.applied) ? res.receipt : null;
+  state.receipt = rc;
+  rows.push(['기부금 영수증', rc ? receiptLine_(rc, m.name) : '미신청']);
   var html = '';
   for (var i = 0; i < rows.length; i++) {
     if (!rows[i][1]) continue;
@@ -1487,6 +1550,11 @@ function renderResult(res) {
 
   document.getElementById('lookupCard').style.display = 'none';
   document.getElementById('resultCard').style.display = 'block';
+
+  // 이미 신청한 기부금 영수증 내역이 있으면 체크를 켜 두고 기존 값(발급 방식·합산 가족·이메일)을
+  // 그대로 채워 둡니다. 성도님이 조회하자마자 자기 신청 내용을 보고, 다르면 바로 고쳐 저장할 수 있습니다.
+  fillQuickReceipt_(rc);
+
   var cBtn = document.getElementById('confirmBtn');
   if (cBtn) cBtn.disabled = false;
   updateConfirmBtnLabel();
@@ -1512,6 +1580,8 @@ function resetAll() {
   document.getElementById('receiptBody').classList.remove('open');
   document.getElementById('qNeedReceipt').checked = false;
   document.getElementById('qReceiptBody').classList.remove('open');
+  var qLabelEl = document.getElementById('qNeedReceiptLabel');
+  if (qLabelEl) qLabelEl.innerHTML = Q_RECEIPT_LABEL_DEFAULT;
   setRadio('fIssueMode', '');
   setRadio('qIssueMode', '');
   toggleIssue('f');
@@ -1530,7 +1600,7 @@ function resetAll() {
   fillSelect('duty', DUTY_GROUPS, '선택해 주세요', '');
   fillSelect('headRel', HEAD_REL_GROUPS, '세대주와의 관계 선택', '');
   fillHead('', '', '');
-  state = { mode: null, member: null, original: null, lastFamily: [], submittedCount: 0 };
+  state = { mode: null, member: null, original: null, lastFamily: [], submittedCount: 0, receipt: null };
   var snEl = document.getElementById('rsSubmitted');
   if (snEl) { snEl.style.display = 'none'; snEl.innerHTML = ''; }
   hideMsg('lookupMsg');
