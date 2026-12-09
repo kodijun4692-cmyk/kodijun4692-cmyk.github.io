@@ -1066,11 +1066,11 @@ function render() {
   var d = state.data;
   var offs = d.offerings || [];
   var exps = d.expenses || [];
-  var waitN = exps.filter(function (e) { return e.status !== '지급완료'; }).length;
+  var waitN = exps.filter(function (e) { return !isExpDone(e.status); }).length;
   document.getElementById('stIn').textContent = money(d.offeringTotal || 0);
   document.getElementById('stOut').textContent = money(d.expenseTotal || 0);
   document.getElementById('stInN').textContent = offs.length + '건';
-  document.getElementById('stOutN').textContent = exps.length + '건' + (waitN ? ' · 대기 ' + waitN : '');
+  document.getElementById('stOutN').textContent = exps.length + '건' + (waitN ? ' · 승인대기 ' + waitN : '');
   document.getElementById('stMembers').innerHTML = d.total + '<span class="u">건</span>';
   document.getElementById('stReceipts').innerHTML = d.receiptTotal + '<span class="u">건</span>';
   document.getElementById('stExpWait').innerHTML = waitN + '<span class="u">건</span>';
@@ -2466,10 +2466,15 @@ function downloadXlsx() {
 
 /* ======================= 지출 결의서 ======================= */
 
+/** 승인 상태 — 시트에는 예전 값('대기중'·'지급완료')이, 새 화면에서는 '승인대기'·'승인완료'가 쓰일 수 있어 둘 다 알아둡니다. */
+function isExpDone(status) {
+  var s0 = String(status == null ? '' : status).trim();
+  return s0 === '지급완료' || s0 === '지급·처리완료' || s0 === '승인완료';
+}
 function expStatusBadge(status) {
-  return status === '지급완료'
-    ? '<span class="badge done">완료</span>'
-    : '<span class="badge wait">대기중</span>';
+  return isExpDone(status)
+    ? '<span class="badge done">승인완료</span>'
+    : '<span class="badge wait">승인대기</span>';
 }
 
 function driveThumb_(link, id) {
@@ -2485,15 +2490,15 @@ function renderExpenses() {
   var exps = (state.data.expenses || []).slice();
   var counts = {
     all: exps.length,
-    wait: exps.filter(function (e) { return e.status !== '지급완료'; }).length,
-    done: exps.filter(function (e) { return e.status === '지급완료'; }).length,
+    wait: exps.filter(function (e) { return !isExpDone(e.status); }).length,
+    done: exps.filter(function (e) { return isExpDone(e.status); }).length,
     transfer: exps.filter(function (e) { return e.payType !== '교회 체크카드'; }).length,
     card: exps.filter(function (e) { return e.payType === '교회 체크카드'; }).length
   };
   var defs = [
     ['all', '전체', counts.all],
-    ['wait', '대기중', counts.wait],
-    ['done', '지급·처리완료', counts.done],
+    ['wait', '승인대기', counts.wait],
+    ['done', '승인완료', counts.done],
     ['transfer', '계좌이체', counts.transfer],
     ['card', '체크카드', counts.card]
   ];
@@ -2506,8 +2511,8 @@ function renderExpenses() {
   document.getElementById('expFilters').innerHTML = fh;
 
   var rows = exps.filter(function (e) {
-    if (state.expFilter === 'wait') return e.status !== '지급완료';
-    if (state.expFilter === 'done') return e.status === '지급완료';
+    if (state.expFilter === 'wait') return !isExpDone(e.status);
+    if (state.expFilter === 'done') return isExpDone(e.status);
     if (state.expFilter === 'transfer') return e.payType !== '교회 체크카드';
     if (state.expFilter === 'card') return e.payType === '교회 체크카드';
     return true;
@@ -2552,9 +2557,9 @@ function renderExpenses() {
         : '') +
       (rh ? '<div class="rcpts">' + rh + '</div>' : '') +
       '<div class="exp-acts">' +
-        (e.status === '지급완료'
-          ? '<button type="button" class="btn-undo" onclick="updateExpense(' + e.row + ',\'대기중\',this)">대기 되돌리기</button>'
-          : '<button type="button" class="btn-done" onclick="updateExpense(' + e.row + ',\'지급완료\',this)">지급·처리완료</button>') +
+        (isExpDone(e.status)
+          ? '<button type="button" class="btn-undo" onclick="updateExpense(' + e.row + ',\'대기중\',this)">승인취소</button>'
+          : '<button type="button" class="btn-done" onclick="updateExpense(' + e.row + ',\'지급완료\',this)">승인</button>') +
         '<button type="button" class="btn-edit" onclick="openExpenseEdit(' + Number(e.row) + ')">수정</button>' +
       '</div>' +
       '</article>';
@@ -2608,7 +2613,7 @@ function updateExpense(row, status, btn) {
       }
     }
     render();
-    toast(status === '지급완료' ? '지급·처리완료로 바꿨습니다.' : '대기중으로 되돌렸습니다.');
+    toast(status === '지급완료' ? '승인완료로 바꿨습니다.' : '승인대기로 되돌렸습니다.');
     setTimeout(function () { load(false); }, 1600);
   }).catch(function () {
     if (btn) { btn.disabled = false; }
@@ -2723,7 +2728,7 @@ function offEditNote() {
   var hits = roster().filter(function (m) { return String(m.name || '').replace(/\s+/g, '') === nm && nm; });
   var line;
   if (hits.length === 1) {
-    line = '교적 일치: 교번 ' + hits[0].id + (hits[0].zone ? ' · ' + hits[0].zone : '') + ' — 저장하면 구역도 맞춥니다.';
+    line = '교적 일치: 교번 ' + hits[0].id + (hits[0].zone ? ' · ' + hits[0].zone : '') + ' — 저장하면 교번·구역도 맞춥니다.';
   } else if (!nm) {
     line = '성명을 비우면 원래 이름(' + esc(it.name) + ')으로 저장합니다.';
   } else {
@@ -2749,6 +2754,7 @@ function offeringEditPayload() {
     action: 'update_offering', k: state.key, row: editState.row,
     date: date, kind: String(kindEl.value || ''), amount: amount, name: name,
     payMethod: segValue('edOffPay'),
+    id: hits.length === 1 ? String(hits[0].id || '') : '',
     zone: hits.length === 1 ? (hits[0].zone || '') : ''
   };
 }
@@ -2890,7 +2896,7 @@ function restoreSaveBtn() {
 function beforeSnapshot(type, item) {
   if (type === 'offering') {
     var b = splitBy(item.by);
-    return { date: item.date, kind: item.kind, amount: item.amount, name: item.name, payMethod: b.kind };
+    return { date: item.date, kind: item.kind, amount: item.amount, name: item.name, payMethod: b.kind, id: String(item.id || '') };
   }
   return {
     date: item.date, dept: item.dept, item: item.item, memo: item.memo || '', amount: item.amount,
@@ -2903,7 +2909,7 @@ function editMatches(type, row, p) {
     return String(row.date) === String(p.date) && String(row.kind) === String(p.kind) &&
       Number(row.amount) === Number(p.amount) &&
       String(row.name || '').replace(/\s+/g, '') === String(p.name || '').replace(/\s+/g, '') &&
-      b.kind === p.payMethod;
+      b.kind === p.payMethod && (!p.id || String(row.id || '') === String(p.id));
   }
   var pay = String(p.payType || '') === '체크카드' ? '교회 체크카드' : String(p.payType || '');
   return String(row.date) === String(p.date) && String(row.dept) === String(p.dept) &&
