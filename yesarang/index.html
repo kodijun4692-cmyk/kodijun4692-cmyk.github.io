@@ -833,26 +833,8 @@
       </label>
       <div class="opt-body" id="qReceiptBody">
         <div class="notice">
-          소득세법 제160조의3에 따라 <strong>기부금 영수증 발급 및 국세청 연말정산 간소화 등록</strong> 목적 외에는 사용하지 않으며 안전하게 보관·관리됩니다.
+          이미 교적부에 등록된 본인 정보로 발급되므로 <strong>별도 주민등록번호 입력 없이</strong> 발급 방식만 선택하시면 됩니다.
         </div>
-        <div class="rcpt-block">
-          <div class="rcpt-head">영수증 발급 명의자 <span class="rcpt-auto">교적 정보로 자동 입력</span></div>
-          <div class="field">
-            <label class="lbl" for="qRcptName">성명</label>
-            <input type="text" id="qRcptName" class="autofill" placeholder="예: 홍길동" autocomplete="off" oninput="rcptTouched('q','name')">
-          </div>
-          <div class="field">
-            <label class="lbl" for="qRcptRrn1">주민등록번호 <span class="req">*</span></label>
-            <div class="rrn-row">
-              <input type="tel" id="qRcptRrn1" class="autofill" inputmode="numeric" placeholder="앞 6자리" maxlength="6" oninput="onlyDigits(this);rcptTouched('q','rrn1')">
-              <span class="rrn-dash">-</span>
-              <input type="password" id="qRcptRrn2" inputmode="numeric" placeholder="뒤 7자리" maxlength="7" oninput="onlyDigits(this)">
-              <button type="button" class="btn-eye" onclick="toggleRrn('qRcptRrn2')">보기</button>
-            </div>
-            <div class="hint" id="qRcptHint">앞 6자리는 조회된 생년월일로 채워졌습니다. <strong>뒤 7자리만</strong> 입력해 주세요.</div>
-          </div>
-        </div>
-
         <div class="field" style="margin-bottom:12px;">
           <label class="lbl">기부금 영수증 발급 방식 <span class="req">*</span></label>
           <div class="radio-cards">
@@ -872,11 +854,6 @@
             <div class="issue-sub" id="qFamilyHint" style="display:none;"></div>
           </div>
         </div>
-        <div class="hint" style="margin-bottom:12px;">입력하신 주민등록번호는 재정부 담당자만 확인하며, 기부금 영수증 발급 목적 외에는 사용하지 않습니다.</div>
-        <label class="check-box">
-          <input type="checkbox" id="qAgreeRrn">
-          <span><strong>[필수]</strong> 기부금 영수증 발급을 위한 고유식별정보(주민등록번호) 수집·이용에 동의합니다.</span>
-        </label>
       </div>
     </div>
 
@@ -1748,23 +1725,32 @@ function fillFamilyHint(ctx) {
    가족 합산이면 '세대주 합산 (가족 이름들)'을 issue에 실어 보냅니다. */
 function collectReceipt(ctx) {
   ctx = (ctx === 'q') ? 'q' : 'f';
-  var nmEl = document.getElementById(ctx + 'RcptName');
-  var r1El = document.getElementById(ctx + 'RcptRrn1');
-  var r2El = document.getElementById(ctx + 'RcptRrn2');
   var famEl = document.getElementById(ctx + 'FamilyNames');
-  var name = nmEl ? nmEl.value.trim() : '';
-  var d1 = r1El ? r1El.value.replace(/[^0-9]/g, '') : '';
-  var d2 = r2El ? r2El.value.replace(/[^0-9]/g, '') : '';
+  var rrn = '';
   var mode = radioValue(ctx + 'IssueMode');
   var family = famEl ? famEl.value.trim() : '';
-  if (!name) return { error: '영수증 발급 명의자 성명을 입력해 주세요.', focus: nmEl };
-  if (d1.length !== 6) return { error: '주민등록번호 앞 6자리를 확인해 주세요. (교적 생년월일로 자동 입력됩니다)', focus: r1El };
-  if (d2.length !== 7) return { error: '주민등록번호 뒤 7자리를 입력해 주세요.', focus: r2El };
+  var name = '';
+  if (ctx === 'q') {
+    // 기존 교인: 교적에 등록된 본인 성명으로 발급하고 주민등록번호는 받지 않습니다.
+    name = (state.member && state.member.name) ? String(state.member.name).trim() : '';
+    if (!name) return { error: '교적에서 성명을 확인하지 못했습니다. 처음 화면에서 다시 조회해 주세요.' };
+  } else {
+    var nmEl = document.getElementById(ctx + 'RcptName');
+    var r1El = document.getElementById(ctx + 'RcptRrn1');
+    var r2El = document.getElementById(ctx + 'RcptRrn2');
+    name = nmEl ? nmEl.value.trim() : '';
+    var d1 = r1El ? r1El.value.replace(/[^0-9]/g, '') : '';
+    var d2 = r2El ? r2El.value.replace(/[^0-9]/g, '') : '';
+    rrn = d1 + '-' + d2;
+    if (!name) return { error: '영수증 발급 명의자 성명을 입력해 주세요.', focus: nmEl };
+    if (d1.length !== 6) return { error: '주민등록번호 앞 6자리를 확인해 주세요. (교적 생년월일로 자동 입력됩니다)', focus: r1El };
+    if (d2.length !== 7) return { error: '주민등록번호 뒤 7자리를 입력해 주세요.', focus: r2El };
+  }
   if (!mode) return { error: '기부금 영수증 발급 방식을 선택해 주세요.' };
   var issue = '';
   if (mode === '세대주 합산') issue = family ? ('세대주 합산 (' + family + ')') : '세대주 합산';
   return {
-    donors: [{ name: name, rel: '본인', rrn: d1 + '-' + d2, issue: issue }],
+    donors: [{ name: name, rel: '본인', rrn: rrn, issue: issue }],
     mode: mode,
     issue: issue,
     family: family
@@ -1946,10 +1932,8 @@ function submitConfirm() {
   var donors = [];
   var qIssueMode = '';
   if (needReceipt) {
-    if (!document.getElementById('qAgreeRrn').checked) {
-      showMsg('confirmMsg', '기부금 영수증 발급을 위한 고유식별정보 동의에 체크해 주세요.');
-      return;
-    }
+    // 기존 교인은 교적에 등록된 본인 정보로 발급하므로 주민등록번호를 다시 받지 않고,
+    // 발급 방식(각자 개별 / 가족 합산)만 확인합니다.
     var r = collectReceipt('q');
     if (r.error) {
       showMsg('confirmMsg', r.error);
