@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유입 통계 · 드림 · 어센트플랜</title>
+<meta name="description" content="드림 종합법률세무사무소와 어센트플랜 홈페이지 유입 통계 요약 화면">
+<meta name="theme-color" content="#1A6271">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="유입 통계">
+<style>
+@font-face{font-family:'NotoKR';src:url('../NotoSansKR-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'NotoKR';src:url('../NotoSansKR-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'NotoKR';src:url('../NotoSansKR-Bold700.ttf') format('truetype');font-weight:700;font-display:swap}
+
+:root{
+  --ink:#14313A;
+  --ink-2:#33525C;
+  --muted:#6B8390;
+  --line:#DDE8EC;
+  --bg:#F5F9FA;
+  --card:#FFFFFF;
+  --teal:#1A6271;
+  --teal-2:#20899F;
+  --teal-3:#8FC6D1;
+  --gold:#C2A664;
+  --gold-soft:#EFE3C6;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'NotoKR',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  font-size:14px;
+  line-height:1.5;
+}
+.wrap{max-width:430px;margin:0 auto;padding:0 18px 34px}
+
+/* ── header ─────────────────────────── */
+header{padding:26px 0 14px}
+.brandline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:11.5px;font-weight:500;letter-spacing:.1em;color:var(--teal);text-transform:none}
+.pill{
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#8A6E2F;
+  background:var(--gold-soft);border-radius:999px;padding:4px 9px;white-space:nowrap;
+}
+h1{font-size:27px;font-weight:700;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.2}
+.lede{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55;max-width:310px}
+
+/* ── site tabs ──────────────────────── */
+.sites{
+  position:sticky;top:0;z-index:10;
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;
+  background:rgba(245,249,250,.94);
+  backdrop-filter:blur(8px);
+  padding:10px 0 10px;margin:12px 0 4px;
+  border-bottom:1px solid var(--line);
+}
+.sites button{
+  appearance:none;border:1px solid transparent;background:transparent;
+  font-family:inherit;font-size:15px;font-weight:500;color:var(--muted);
+  padding:13px 0 12px;border-radius:12px;cursor:pointer;letter-spacing:-.01em;
+  transition:background .15s,color .15s;
+}
+.sites button.is-on{
+  background:var(--card);color:var(--teal);font-weight:700;
+  border-color:var(--line);box-shadow:0 1px 2px rgba(20,49,58,.05);
+}
+.sites button:not(.is-on):active{background:#EBF2F4}
+
+/* ── period tabs ────────────────────── */
+.periods{display:flex;align-items:center;gap:8px;margin:14px 0 12px}
+.seg{display:inline-flex;background:#E8F0F2;border-radius:999px;padding:3px}
+.seg button{
+  appearance:none;border:0;background:transparent;font-family:inherit;
+  font-size:12.5px;font-weight:500;color:#55707B;padding:7px 15px;border-radius:999px;cursor:pointer;
+}
+.seg button.is-on{background:var(--card);color:var(--teal);font-weight:700;box-shadow:0 1px 2px rgba(20,49,58,.08)}
+.range{font-size:11.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* ── cards ──────────────────────────── */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 16px;margin-bottom:12px;
+}
+.hero{padding:20px 18px 16px}
+.hero .k{font-size:12px;font-weight:500;color:var(--muted)}
+.num{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:6px 0 2px;color:var(--ink)}
+.num small{font-size:17px;font-weight:500;margin-left:4px;letter-spacing:0;color:var(--ink-2)}
+.cmp{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.cmp b{font-weight:700;color:var(--teal)}
+.cmp .hint{color:var(--muted)}
+
+.spark{display:flex;align-items:flex-end;gap:5px;height:64px;margin:16px 0 6px}
+.spark .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.spark .b i{display:block;background:var(--teal-3);border-radius:3px 3px 2px 2px;min-height:2px}
+.spark .b.tall i{background:var(--teal-2)}
+.spark-x{display:flex;gap:5px;margin-bottom:2px}
+.spark-x span{flex:1;text-align:center;font-size:9.5px;color:var(--muted)}
+.spark-note{font-size:10.5px;color:var(--muted);line-height:1.45}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 13px}
+.mini .k{font-size:11.5px;color:var(--muted);font-weight:500}
+.mini .v{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
+.mini .v small{font-size:12px;font-weight:500;margin-left:2px;color:var(--ink-2)}
+.mini .n{font-size:10.5px;color:var(--muted);margin-top:3px}
+
+h2{font-size:14.5px;font-weight:700;margin:0 0 2px;letter-spacing:-.01em}
+.sub{font-size:11.5px;color:var(--muted);margin:0 0 14px}
+
+/* channel stack */
+.stack{display:flex;height:8px;border-radius:999px;overflow:hidden;background:#EDF3F5;margin-bottom:14px}
+.stack i{display:block;height:100%}
+.ch{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid #F0F5F7}
+.ch:first-of-type{border-top:0}
+.ch .dot{width:8px;height:8px;border-radius:2px;flex:0 0 8px}
+.ch .nm{font-size:13px;font-weight:500;flex:1;letter-spacing:-.01em}
+.ch .vv{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.ch .vv span{font-size:10.5px;font-weight:400;color:var(--muted);margin-left:4px}
+.ch.zero{opacity:.55}
+
+/* pages */
+.pg{display:flex;align-items:center;gap:10px;padding:9px 0 10px;border-top:1px solid #F0F5F7}
+.pg:first-of-type{border-top:0}
+.pg .rk{font-size:10.5px;font-weight:700;color:var(--teal-2);width:14px;flex:0 0 14px;font-variant-numeric:tabular-nums}
+.pg .mid{flex:1;min-width:0}
+.pg .nm{font-size:13px;font-weight:500;letter-spacing:-.01em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg .track{display:block;height:5px;border-radius:3px;background:#E9F1F3;margin-top:6px;overflow:hidden}
+.pg .track i{display:block;height:100%;background:var(--teal-2);border-radius:3px;opacity:.75}
+.pg .vv{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pg .vv span{font-size:10px;font-weight:400;color:var(--muted);margin-left:2px}
+
+/* note card */
+.notes{background:#FBFDFD;border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px}
+.notes h3{font-size:11.5px;font-weight:700;color:var(--teal);margin:0 0 8px;letter-spacing:.02em}
+.notes ul{margin:0;padding:0 0 0 13px}
+.notes li{font-size:11px;line-height:1.62;color:#5B7480;margin-bottom:5px}
+.notes li:last-child{margin-bottom:0}
+
+/* empty state */
+.empty{text-align:center;padding:38px 20px 34px}
+.empty .ic{width:56px;height:56px;border-radius:16px;background:#EAF2F4;margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
+.empty h2{font-size:16px;margin:0 0 8px}
+.empty p{font-size:12.5px;color:var(--muted);line-height:1.65;margin:0 auto;max-width:290px}
+.empty dl{margin:20px 0 0;text-align:left;border-top:1px solid #EEF4F6}
+.empty dl div{padding:11px 0;border-bottom:1px solid #EEF4F6;display:flex;gap:12px}
+.empty dt{font-size:11px;color:var(--muted);flex:0 0 74px;padding-top:1px}
+.empty dd{margin:0;font-size:11.5px;color:var(--ink-2);line-height:1.55;flex:1}
+
+footer{text-align:center;padding:22px 6px 0;color:#93A7AF;font-size:10.5px;line-height:1.7}
+.panel{display:none}
+.panel.is-on{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brandline">
+      <span class="brand">드림 · 어센트플랜</span>
+      <span class="pill">시제품 화면</span>
+    </div>
+    <h1>유입 통계</h1>
+    <p class="lede">내 홈페이지에 누가, 어디서 와서 무엇을 봤는지 구글 애널리틱스(GA4) 자료를 그대로 모아 보여 드립니다.</p>
+  </header>
+
+  <div class="sites" role="tablist" aria-label="사이트 선택">
+    <button id="tabDream" class="is-on" role="tab" aria-selected="true" data-panel="dream">드림</button>
+    <button id="tabAscent" role="tab" aria-selected="false" data-panel="ascent">어센트플랜</button>
+  </div>
+
+  <!-- ══════════ 드림 ══════════ -->
+  <div class="panel is-on" id="panel-dream" role="tabpanel">
+
+    <div class="periods">
+      <div class="seg" role="tablist" aria-label="기간">
+        <button class="pd is-on" data-period="dec">이번 달</button>
+        <button class="pd" data-period="nov">지난달</button>
+      </div>
+      <span class="range" id="rangeLabel">12월 1일 ~ 10일</span>
+    </div>
+
+    <!-- 이번 달 -->
+    <div class="pbody" id="p-dec">
+      <section class="card hero">
+        <div class="k">방문자</div>
+        <div class="num">284<small>명</small></div>
+        <div class="cmp">지난달 <b>26명</b> <span class="hint">· 11월 22일부터 집계</span></div>
+
+        <div class="spark" aria-hidden="true">
+          <div class="b"><i style="height:2%"></i></div>
+          <div class="b"><i style="height:2%"></i></div>
+          <div class="b"><i style="height:2%"></i></div>
+          <div class="b"><i style="height:2%"></i></div>
+          <div class="b"><i style="height:19%"></i></div>
+          <div class="b"><i style="height:35%"></i></div>
+          <div class="b tall"><i style="height:100%"></i></div>
+          <div class="b"><i style="height:26%"></i></div>
+          <div class="b"><i style="height:17%"></i></div>
+          <div class="b"><i style="height:12%"></i></div>
+        </div>
+        <div class="spark-x"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+        <p class="spark-note">12월 1~10일 날짜별 방문자. 같은 사람이 여러 날 오면 날마다 한 번씩 셉니다.<br>7일 145명은 해외 검색 로봇·자동 점검 접속이 몰린 날입니다.</p>
+      </section>
+
+      <div class="grid2">
+        <div class="mini">
+          <div class="k">상담 신청</div>
+          <div class="v">3<small>건</small></div>
+          <div class="n">신청한 사람 2명</div>
+        </div>
+        <div class="mini">
+          <div class="k">페이지 조회</div>
+          <div class="v">1,108<small>회</small></div>
+          <div class="n">지난달 219회</div>
+        </div>
+      </div>
+
+      <div class="mini" style="margin-bottom:12px">
+        <div class="k">국내 방문</div>
+        <div class="v">65<small>명</small></div>
+        <div class="n">지난달 16명 · 조회 850회로 전체 조회의 77%를 차지합니다</div>
+      </div>
+
+      <section class="card">
+        <h2>어디서 왔나요</h2>
+        <p class="sub">방문자 기준 · GA4 기본 채널 그룹</p>
+        <div class="stack">
+          <i style="width:91.7%;background:#1A6271"></i>
+          <i style="width:3.1%;background:#20899F"></i>
+          <i style="width:2.8%;background:#5FA9B7"></i>
+          <i style="width:1.7%;background:#8FC6D1"></i>
+          <i style="width:.35%;background:#C2A664"></i>
+          <i style="width:.35%;background:#D8DFE2"></i>
+        </div>
+        <div class="ch"><span class="dot" style="background:#1A6271"></span><span class="nm">직접 방문</span><span class="vv">265<span>명 · 939회</span></span></div>
+        <div class="ch"><span class="dot" style="background:#20899F"></span><span class="nm">검색(자연)</span><span class="vv">9<span>명 · 55회</span></span></div>
+        <div class="ch"><span class="dot" style="background:#5FA9B7"></span><span class="nm">추천(링크)</span><span class="vv">8<span>명 · 102회</span></span></div>
+        <div class="ch"><span class="dot" style="background:#8FC6D1"></span><span class="nm">SNS</span><span class="vv">5<span>명 · 10회</span></span></div>
+        <div class="ch"><span class="dot" style="background:#C2A664"></span><span class="nm">동영상</span><span class="vv">1<span>명 · 2회</span></span></div>
+        <div class="ch"><span class="dot" style="background:#D8DFE2"></span><span class="nm">미분류</span><span class="vv">1<span>명 · 0회</span></span></div>
+      </section>
+
+      <section class="card">
+        <h2>많이 본 페이지</h2>
+        <p class="sub">조회수 상위 5개 · 12월 1~10일</p>
+        <div class="pg"><span class="rk">1</span><span class="mid"><span class="nm">홈 화면</span><span class="track"><i style="width:100%"></i></span></span><span class="vv">405<span>회</span></span></div>
+        <div class="pg"><span class="rk">2</span><span class="mid"><span class="nm">오시는 길</span><span class="track"><i style="width:13.1%"></i></span></span><span class="vv">53<span>회</span></span></div>
+        <div class="pg"><span class="rk">3</span><span class="mid"><span class="nm">민·형사</span><span class="track"><i style="width:11.4%"></i></span></span><span class="vv">46<span>회</span></span></div>
+        <div class="pg"><span class="rk">4</span><span class="mid"><span class="nm">등기</span><span class="track"><i style="width:9.4%"></i></span></span><span class="vv">38<span>회</span></span></div>
+        <div class="pg"><span class="rk">5</span><span class="mid"><span class="nm">세무</span><span class="track"><i style="width:9.1%"></i></span></span><span class="vv">37<span>회</span></span></div>
+      </section>
+    </div>
+
+    <!-- 지난달 -->
+    <div class="pbody" id="p-nov" style="display:none">
+      <section class="card hero">
+        <div class="k">방문자</div>
+        <div class="num">26<small>명</small></div>
+        <div class="cmp">11월 22일에 집계를 시작했습니다 <span class="hint">· 11월 1~10일은 0명</span></div>
+        <p class="spark-note" style="margin-top:14px">집계 기간이 나흘 남짓이라 이번 달과 나란히 비교하기는 어렵습니다. 12월 숫자가 커 보이는 데에는 새 사이트를 찾아온 검색 로봇·해외 접속이 섞여 있습니다.</p>
+      </section>
+
+      <div class="grid2">
+        <div class="mini">
+          <div class="k">상담 신청</div>
+          <div class="v">0<small>건</small></div>
+          <div class="n">접수된 신청 없음</div>
+        </div>
+        <div class="mini">
+          <div class="k">페이지 조회</div>
+          <div class="v">219<small>회</small></div>
+          <div class="n">방문자 1명당 8.4회</div>
+        </div>
+      </div>
+
+      <div class="mini" style="margin-bottom:12px">
+        <div class="k">국내 방문</div>
+        <div class="v">16<small>명</small></div>
+        <div class="n">조회 209회 · 미국 9명은 조회 9회</div>
+      </div>
+
+      <section class="card">
+        <h2>어디서 왔나요</h2>
+        <p class="sub">방문자 기준 · GA4 기본 채널 그룹</p>
+        <div class="stack">
+          <i style="width:46.4%;background:#1A6271"></i>
+          <i style="width:28.6%;background:#8FC6D1"></i>
+          <i style="width:14.3%;background:#C2A664"></i>
+          <i style="width:7.1%;background:#5FA9B7"></i>
+          <i style="width:3.6%;background:#D8DFE2"></i>
+        </div>
+        <div class="ch"><span class="dot" style="background:#1A6271"></span><span class="nm">직접 방문</span><span class="vv">13<span>명 · 44회</span></span></div>
+        <div class="ch"><span class="dot" style="background:#8FC6D1"></span><span class="nm">SNS</span><span class="vv">8<span>명 · 113회</span></span></div>
+        <div class="ch"><span class="dot" style="background:#C2A664"></span><span class="nm">동영상</span><span class="vv">4<span>명 · 10회</span></span></div>
+        <div class="ch"><span class="dot" style="background:#5FA9B7"></span><span class="nm">추천(링크)</span><span class="vv">2<span>명 · 50회</span></span></div>
+        <div class="ch"><span class="dot" style="background:#D8DFE2"></span><span class="nm">미분류</span><span class="vv">1<span>명 · 2회</span></span></div>
+      </section>
+
+      <section class="card">
+        <h2>많이 본 페이지</h2>
+        <p class="sub">조회수 상위 5개 · 11월 1~30일</p>
+        <div class="pg"><span class="rk">1</span><span class="mid"><span class="nm">계산기 · 법인설립 공과금</span><span class="track"><i style="width:100%"></i></span></span><span class="vv">60<span>회</span></span></div>
+        <div class="pg"><span class="rk">2</span><span class="mid"><span class="nm">계산기 · 개인회생</span><span class="track"><i style="width:85%"></i></span></span><span class="vv">51<span>회</span></span></div>
+        <div class="pg"><span class="rk">3</span><span class="mid"><span class="nm">홈 화면</span><span class="track"><i style="width:35%"></i></span></span><span class="vv">21<span>회</span></span></div>
+        <div class="pg"><span class="rk">4</span><span class="mid"><span class="nm">계산기 · 프리랜서 3.3%</span><span class="track"><i style="width:31.7%"></i></span></span><span class="vv">19<span>회</span></span></div>
+        <div class="pg"><span class="rk">5</span><span class="mid"><span class="nm">계산기 · 개인·법인 소득세</span><span class="track"><i style="width:23.3%"></i></span></span><span class="vv">14<span>회</span></span></div>
+      </section>
+    </div>
+
+    <section class="notes">
+      <h3>숫자를 읽는 법</h3>
+      <ul>
+        <li>구글 애널리틱스(GA4) ‘드림 세무 계산기’ 속성에 쌓인 값을 그대로 옮겼습니다. 2026-12-11 03:20에 조회했습니다.</li>
+        <li>방문자는 GA4의 ‘활성 사용자’입니다. 한 사람이 채널을 여러 번 거치면 채널별 합(289명)이 방문자 수(284명)보다 조금 많을 수 있습니다.</li>
+        <li>12월 미국 165명은 1인당 조회가 1.2회뿐이라 검색 로봇·자동 점검 서버로 보입니다. 실제로 사이트를 읽은 쪽은 국내 65명입니다.</li>
+        <li>‘직접 방문’에는 네이버 앱·카카오톡처럼 출처가 가려진 링크 클릭이 함께 잡힙니다.</li>
+        <li>12월 상담 신청 3건은 드림 사이트와 계산기의 신청서 제출 기록입니다.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ══════════ 어센트플랜 ══════════ -->
+  <div class="panel" id="panel-ascent" role="tabpanel" style="display:none">
+    <div class="periods">
+      <span class="range" style="margin-left:0">이번 달 · 지난달 모두 집계 자료가 없습니다</span>
+    </div>
+
+    <section class="card empty">
+      <div class="ic">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A6271" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+        </svg>
+      </div>
+      <h2>아직 셀 숫자가 없습니다</h2>
+      <p>ascentplan.co.kr에는 구글 애널리틱스 측정 코드가 아직 붙어 있지 않아, 지금까지의 방문이 기록되지 않았습니다.</p>
+      <dl>
+        <div><dt>사이트</dt><dd>ascentplan.co.kr — 2026-12-06 공개</dd></div>
+        <div><dt>측정 코드</dt><dd>없음 · 드림 사이트와 계산기에만 붙어 있습니다</dd></div>
+        <div><dt>그래서</dt><dd>코드를 넣고 사이트를 다시 올리면, 드림 탭과 같은 형식으로 방문자·채널·페이지가 채워집니다.</dd></div>
+      </dl>
+    </section>
+
+    <section class="notes">
+      <h3>이 화면에 대하여</h3>
+      <ul>
+        <li>비어 있는 칸을 그럴듯한 예시 숫자로 채우지 않았습니다. 집계되지 않은 것은 ‘없음’으로 두었습니다.</li>
+        <li>어센트플랜 방문자 수를 보시려면 측정 코드 설치가 먼저 필요합니다.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    이 화면은 구글 애널리틱스(GA4) 요약 화면입니다. 세부 설정·보고서는 애널리틱스에서 보시면 됩니다.<br>
+    드림 종합법률세무사무소 · 어센트플랜 · 시제품(배포 전)
+  </footer>
+</div>
+
+<script>
+(function(){
+  var sites = document.querySelectorAll('.sites button');
+  var panels = { dream: document.getElementById('panel-dream'), ascent: document.getElementById('panel-ascent') };
+  sites.forEach(function(b){
+    b.addEventListener('click', function(){
+      sites.forEach(function(x){ x.classList.remove('is-on'); x.setAttribute('aria-selected','false'); });
+      b.classList.add('is-on'); b.setAttribute('aria-selected','true');
+      Object.keys(panels).forEach(function(k){ panels[k].classList.toggle('is-on', k === b.dataset.panel);
+        panels[k].style.display = (k === b.dataset.panel) ? 'block' : 'none'; });
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  var pds = document.querySelectorAll('#panel-dream .pd');
+  var bodies = { dec: document.getElementById('p-dec'), nov: document.getElementById('p-nov') };
+  var range = document.getElementById('rangeLabel');
+  pds.forEach(function(b){
+    b.addEventListener('click', function(){
+      pds.forEach(function(x){ x.classList.remove('is-on'); });
+      b.classList.add('is-on');
+      Object.keys(bodies).forEach(function(k){ bodies[k].style.display = (k === b.dataset.period) ? 'block' : 'none'; });
+      range.textContent = (b.dataset.period === 'dec') ? '12월 1일 ~ 10일' : '11월 1일 ~ 30일';
+    });
+  });
+})();
+</script>
+</body>
+</html>
