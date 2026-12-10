@@ -205,6 +205,7 @@
   .lbl .t{flex:1 1 auto;min-width:0;overflow:hidden}
   .lbl .lnm{font-size:7.8pt;font-weight:900;color:#000;letter-spacing:-.02em;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lbl .lkd{font-size:6.6pt;font-weight:800;color:#111;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.3mm}
+  .lbl .lkid{font-size:7.0pt;font-weight:900;color:#111;line-height:1.12;margin-top:.3mm;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lbl .lid{font-size:6.2pt;font-weight:900;color:#222;line-height:1.1;margin-top:.3mm;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   /* 화면 미리보기에서만 칸 경계선을 보여 줍니다 (실제 인쇄에는 나가지 않음) */
@@ -717,12 +718,13 @@ function qrSvg(text) {
 }
 function labelHtml(m, kindObj) {
   var h = '<div class="qrbox">' + qrSvg(qrPayload(m, kindObj)) + '</div><div class="t">' +
-    '<div class="lnm">' + esc(m.name) + '</div>' +
-    '<div class="lkd">' + esc(kindObj ? kindObj.name : '') + '</div>';
+    '<div class="lnm">' + esc(m.name) + '</div>';
   if (S.showId && m.id) {
-    var kname = kindObj && kindObj.name ? String(kindObj.name).replace(/\s*헌금$/, '') : '';
-    var cid = (kname || (kindObj && kindObj.code) || '') + '-' + m.id;
-    h += '<div class="lid">' + esc(cid) + '</div>';
+    // 종류 줄과 합쳐 두 줄로: 이름 / 주일-145
+    var kname = kindObj && kindObj.name ? String(kindObj.name).replace(/\s*헌금$/, '') : (kindObj ? kindObj.code : '');
+    h += '<div class="lkid">' + esc((kname ? kname + '-' : '') + m.id) + '</div>';
+  } else {
+    h += '<div class="lkd">' + esc(kindObj ? kindObj.name : '') + '</div>';
   }
   return h + '</div>';
 }
