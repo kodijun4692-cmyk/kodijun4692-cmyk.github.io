@@ -297,7 +297,7 @@
       </div>
       <div class="note" style="margin-top:10px;">라벨지를 처음 쓸 때는 <b>빈 종이에 한 장 시험 인쇄</b>해 보고, 칸이 조금씩 어긋나면 위·왼쪽 여백을 조정하세요. −/＋ 버튼은 0.5mm씩, 숫자칸에 <b>0.1mm 단위로 직접 입력</b>할 수도 있습니다. 브랜드마다 여백이 조금씩 다릅니다.</div>
       <label class="opt"><input type="checkbox" id="optId" checked onchange="build()">
-        <span>종류·교번 표시<small>헌금 종류와 교번을 함께 인쇄합니다 (예: 주일-145)</small></span></label>
+        <span>교번 표시<small>헌금 종류 아래에 교번(예: 145)을 함께 인쇄합니다</small></span></label>
     </div>
 
     <button type="button" class="btn-make" id="makeBtn" onclick="build('normal')">라벨 만들기</button>
@@ -719,13 +719,8 @@ function qrSvg(text) {
 function labelHtml(m, kindObj) {
   var h = '<div class="qrbox">' + qrSvg(qrPayload(m, kindObj)) + '</div><div class="t">' +
     '<div class="lnm">' + esc(m.name) + '</div>';
-  if (S.showId && m.id) {
-    // 종류 줄과 합쳐 두 줄로: 이름 / 주일-145
-    var kname = kindObj && kindObj.name ? String(kindObj.name).replace(/\s*헌금$/, '') : (kindObj ? kindObj.code : '');
-    h += '<div class="lkid">' + esc((kname ? kname + '-' : '') + m.id) + '</div>';
-  } else {
-    h += '<div class="lkd">' + esc(kindObj ? kindObj.name : '') + '</div>';
-  }
+  h += '<div class="lkd">' + esc(kindObj ? kindObj.name : '') + '</div>';
+  if (S.showId && m.id) h += '<div class="lid">' + esc(m.id) + '</div>';
   return h + '</div>';
 }
 
