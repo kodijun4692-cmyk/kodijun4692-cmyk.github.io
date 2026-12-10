@@ -205,7 +205,7 @@
   .lbl .t{flex:1 1 auto;min-width:0;overflow:hidden}
   .lbl .lnm{font-size:7.8pt;font-weight:900;color:#000;letter-spacing:-.02em;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lbl .lkd{font-size:6.6pt;font-weight:800;color:#111;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.3mm}
-  .lbl .lid{font-size:5.6pt;font-weight:700;color:#555;line-height:1.1;margin-top:.2mm;font-variant-numeric:tabular-nums}
+  .lbl .lid{font-size:6.2pt;font-weight:900;color:#222;line-height:1.1;margin-top:.3mm;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   /* 화면 미리보기에서만 칸 경계선을 보여 줍니다 (실제 인쇄에는 나가지 않음) */
   @media screen{
@@ -296,7 +296,7 @@
       </div>
       <div class="note" style="margin-top:10px;">라벨지를 처음 쓸 때는 <b>빈 종이에 한 장 시험 인쇄</b>해 보고, 칸이 조금씩 어긋나면 위·왼쪽 여백을 조정하세요. −/＋ 버튼은 0.5mm씩, 숫자칸에 <b>0.1mm 단위로 직접 입력</b>할 수도 있습니다. 브랜드마다 여백이 조금씩 다릅니다.</div>
       <label class="opt"><input type="checkbox" id="optId" checked onchange="build()">
-        <span>교번 표시<small>교적ID 짧은 숫자(예: 145)를 라벨에 작게 함께 인쇄합니다</small></span></label>
+        <span>코드·교번 표시<small>종류 코드와 교번을 함께 인쇄합니다 (예: JU-145)</small></span></label>
     </div>
 
     <button type="button" class="btn-make" id="makeBtn" onclick="build('normal')">라벨 만들기</button>
@@ -719,7 +719,10 @@ function labelHtml(m, kindObj) {
   var h = '<div class="qrbox">' + qrSvg(qrPayload(m, kindObj)) + '</div><div class="t">' +
     '<div class="lnm">' + esc(m.name) + '</div>' +
     '<div class="lkd">' + esc(kindObj ? kindObj.name : '') + '</div>';
-  if (S.showId && m.id) h += '<div class="lid">' + esc(m.id) + '</div>';
+  if (S.showId && m.id) {
+    var cid = (kindObj && kindObj.code ? kindObj.code + '-' : '') + m.id;
+    h += '<div class="lid">' + esc(cid) + '</div>';
+  }
   return h + '</div>';
 }
 
