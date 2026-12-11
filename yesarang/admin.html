@@ -1395,11 +1395,14 @@ function setPayKind(code, silent) {
 /** 입금 구분이 QR봉투가 아니면 QR 전용 칸(카메라·QR 값·봉투 이름)을 감추고 성도 검색만 남깁니다. */
 function applyPayKindLayout() {
   var isQr = payKindOf(state.payKind).code === 'QR';
-  var ids = ['scanBtn', 'scanWrap', 'qrOrFind', 'qrOrPaste', 'qrPasteBox', 'qrOrExtra', 'qrExtra', 'extraList', 'qrExtraNote'];
+  var ids = ['scanBtn', 'qrOrFind', 'qrOrPaste', 'qrPasteBox', 'qrOrExtra', 'qrExtra', 'extraList', 'qrExtraNote'];
   for (var i = 0; i < ids.length; i++) {
     var el = document.getElementById(ids[i]);
     if (el) el.hidden = !isQr;
   }
+  // 카메라 상자(검은 영역)는 '카메라로 QR 스캔'을 눌러 카메라가 실제로 켜질 때만 엽니다.
+  var wrap = document.getElementById('scanWrap');
+  if (wrap && !scanStream) wrap.hidden = true;
   var t = document.getElementById('qrPickTitle');
   if (t) t.textContent = isQr ? '성도님 QR 스캔' : '성도님 선택';
   var cn = document.getElementById('qrCashNote');
