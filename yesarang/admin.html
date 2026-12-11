@@ -419,8 +419,8 @@
   }
   .btn-xlsx[disabled]{opacity:.5;cursor:default}
 
-  /* ---------- 헌금 입금 구분(QR봉투·현금·온라인이체) ---------- */
-  .payseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  /* ---------- 헌금 입금 구분(QR봉투·현금·온라인이체·현물기부) ---------- */
+  .payseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .payseg-btn{
     min-height:48px;padding:6px 4px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:#41597A;
     font:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;
@@ -433,6 +433,7 @@
   .payseg-btn[aria-pressed="true"].qr{background:#1E4FD8;border-color:#1E4FD8}
   .payseg-btn[aria-pressed="true"].cash{background:#B45309;border-color:#B45309;box-shadow:0 2px 8px rgba(180,83,9,.18)}
   .payseg-btn[aria-pressed="true"].online{background:#6D28D9;border-color:#6D28D9;box-shadow:0 2px 8px rgba(109,40,217,.18)}
+  .payseg-btn[aria-pressed="true"].hyeonmul{background:#0F766E;border-color:#0F766E;box-shadow:0 2px 8px rgba(15,118,110,.18)}
   .payseg.compact .payseg-btn{min-height:40px;font-size:12.5px}
   .payseg.compact .payseg-btn .s{font-size:10px}
 
@@ -440,10 +441,11 @@
   .offb.qr{background:var(--blue-soft);border-color:#D3DDFB;color:#23407C}
   .offb.cash{background:#FFF6E6;border-color:#F5DFAF;color:#8A5B00}
   .offb.online{background:#F3EEFE;border-color:#DCCEFB;color:#5B21B6}
+  .offb.hyeonmul{background:#E7F6F3;border-color:#BFE7DF;color:#0F5F58}
   .offb.imp{background:#fff;border-style:dashed;border-color:#D8DFE9;color:#7A8493}
 
   .off-split{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0 9px;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0 9px;
   }
   .off-split .os{
     min-width:0;padding:7px 6px;border:1px solid var(--line);border-radius:10px;background:#FAFBFD;
@@ -456,6 +458,7 @@
   .off-split .os.qr{border-color:var(--blue-line);background:var(--blue-soft)}
   .off-split .os.cash{border-color:#F2E2B6;background:#FFFCF3}
   .off-split .os.online{border-color:#DCCEFB;background:#FAF7FF}
+  .off-split .os.hyeonmul{border-color:#BFE7DF;background:#F4FBFA}
   .off-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
   .off-chips .chip{min-height:34px;padding:5px 11px;font-size:12.5px}
 
@@ -467,6 +470,8 @@
   .recon-split .rs .n{font-size:11px;font-weight:700;color:var(--muted)}
   .recon-split .rs.field{border-color:var(--blue-line);background:var(--blue-soft)}
   .recon-split .rs.online{border-color:#DCCEFB;background:#F7F3FE}
+  /* 현물기부는 계수 합계와 섞이지 않게 아래에 따로 한 줄로 둡니다. */
+  .recon-split .rs.hyeonmul{grid-column:1 / -1;border-color:#BFE7DF;background:#F4FBFA}
 
   .toast{
     position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);
@@ -549,7 +554,7 @@
   .mf input.bad{border-color:#D92D20;box-shadow:0 0 0 3px rgba(217,45,32,.1)}
   .mf .amt-in{text-align:right;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy)}
   .mf2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .seg.two{grid-template-columns:1fr 1fr}
   .seg button{min-height:46px;padding:4px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:#41597A;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
   .seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -683,7 +688,7 @@
 
       <div class="qr-card">
         <div class="qr-title"><span class="step">2</span><span id="qrPickTitle">성도님 QR 스캔</span></div>
-        <div class="note-inline" id="qrCashNote" hidden>현금·온라인 이체는 <b>교번·이름</b>으로 찾거나 <b>무명 / 교회수입</b>으로 등록합니다.</div>
+        <div class="note-inline" id="qrCashNote" hidden>현금·온라인 이체·현물기부는 <b>교번·이름</b>으로 찾거나 <b>무명 / 교회수입</b>으로 등록합니다.</div>
         <button type="button" class="btn-scan" id="scanBtn" onclick="toggleScan()">카메라로 QR 스캔</button>
         <div class="scan-wrap" id="scanWrap" hidden>
           <video id="scanVideo" playsinline muted autoplay></video>
@@ -861,12 +866,14 @@ var picked = null, saving = false, scanStream = null, scanRaf = 0;
 var QUEUE_STORE = 'yesarangQueueV1';
 var queue = [], queueSaving = false, pendingIntent = 'save';
 
-/* 입금 구분 — 저장할 때 'by'(입력자) 뒤에 태그를 붙입니다: 홍길동 [QR] / 홍길동 [현금] / 홍길동 [온라인]
-   기존 기록에는 태그가 없으므로 그 경우 QR봉투로 보여 줍니다(하위 호환). */
+/* 입금 구분 — 저장할 때 'by'(입력자) 뒤에 태그를 붙입니다: 홍길동 [QR] / 홍길동 [현금] / 홍길동 [온라인] / 홍길동 [현물]
+   기존 기록에는 태그가 없으므로 그 경우 QR봉투로 보여 줍니다(하위 호환).
+   현물기부(쌀·비품 등 물품)는 계좌 입금이 아니므로 현장 계수·온라인 합계와 따로 셉니다. */
 var PAY_KINDS = [
   { code: 'QR', tag: '[QR]', label: 'QR봉투', btn: 'QR봉투', color: '#1E4FD8' },
   { code: 'CASH', tag: '[현금]', label: '현금', btn: '현금', color: '#B45309' },
-  { code: 'ONLINE', tag: '[온라인]', label: '온라인', btn: '온라인이체', color: '#6D28D9' }
+  { code: 'ONLINE', tag: '[온라인]', label: '온라인', btn: '온라인이체', color: '#6D28D9' },
+  { code: 'HYEONMUL', tag: '[현물]', label: '현물기부', btn: '현물기부', color: '#0F766E' }
 ];
 // 헌금 스캔 화면을 열어 둔 동안 목록을 조용히 맞추는 주기(15초)
 var AUTO_MS = 15000;
@@ -1346,7 +1353,7 @@ function initQr() {
   applyPayKindLayout();
 }
 
-/* ---------------- 입금 구분(QR봉투·현금·온라인이체) ---------------- */
+/* ---------------- 입금 구분(QR봉투·현금·온라인이체·현물기부) ---------------- */
 function payKindOf(code) {
   var c = String(code || '').toUpperCase();
   for (var i = 0; i < PAY_KINDS.length; i++) if (PAY_KINDS[i].code === c) return PAY_KINDS[i];
@@ -1402,12 +1409,12 @@ function applyPayKindLayout() {
 /** 'by' 문자열에서 구분 태그를 떼어 냅니다. 태그가 없는 예전 기록은 QR봉투로 봅니다. */
 function splitBy(raw) {
   var s = String(raw == null ? '' : raw).trim();
-  var m = s.match(/\[\s*(QR|현금|온라인)\s*\]/);
+  var m = s.match(/\[\s*(QR|현금|온라인|현물)\s*\]/);
   if (!m) {
     var d = payKindOf('QR');
     return { name: s, kind: d.code, label: d.label, tag: d.tag, tagged: false };
   }
-  var kind = m[1] === 'QR' ? 'QR' : (m[1] === '현금' ? 'CASH' : 'ONLINE');
+  var kind = m[1] === 'QR' ? 'QR' : (m[1] === '현금' ? 'CASH' : (m[1] === '현물' ? 'HYEONMUL' : 'ONLINE'));
   var k = payKindOf(kind);
   var name = (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length)).replace(/\s+/g, ' ').trim();
   return { name: name, kind: k.code, label: k.label, tag: k.tag, tagged: true };
@@ -1871,7 +1878,7 @@ function onScanned(text) {
   var applied = applyScannedKind(r.kind);
   if (r.member) {
     pickMemberObj(r.member, true);
-    toast(r.member.name + ' 님 · ' + (applied || currentKind().name) + ' · QR봉투');
+    toast(r.member.name + ' 님 · ' + (applied || currentKind().name) + ' · ' + payKindOf(state.payKind).label);
     return;
   }
   if (r.ambiguous && r.ambiguous.length) {
@@ -1974,7 +1981,7 @@ function offeringsForScope() {
 }
 /** 입금 구분별 합계·건수 */
 function paySplit(rows) {
-  var out = { QR: { count: 0, sum: 0 }, CASH: { count: 0, sum: 0 }, ONLINE: { count: 0, sum: 0 } };
+  var out = { QR: { count: 0, sum: 0 }, CASH: { count: 0, sum: 0 }, ONLINE: { count: 0, sum: 0 }, HYEONMUL: { count: 0, sum: 0 } };
   for (var i = 0; i < rows.length; i++) {
     var g = out[splitBy(rows[i].by).kind] || out.QR;
     g.count += 1;
@@ -1998,7 +2005,7 @@ function renderOfferChips(rows) {
   var box = document.getElementById('offChips');
   if (!box) return;
   var sp = paySplit(rows);
-  var defs = [['all', '전체', rows.length], ['QR', 'QR봉투', sp.QR.count], ['CASH', '현금', sp.CASH.count], ['ONLINE', '온라인', sp.ONLINE.count]];
+  var defs = [['all', '전체', rows.length], ['QR', 'QR봉투', sp.QR.count], ['CASH', '현금', sp.CASH.count], ['ONLINE', '온라인', sp.ONLINE.count], ['HYEONMUL', '현물기부', sp.HYEONMUL.count]];
   var cur = state.offerFilter || 'all';
   var h = '';
   for (var i = 0; i < defs.length; i++) {
@@ -2009,7 +2016,7 @@ function renderOfferChips(rows) {
   box.innerHTML = h;
 }
 function setOfferFilter(f) {
-  state.offerFilter = (f === 'QR' || f === 'CASH' || f === 'ONLINE') ? f : 'all';
+  state.offerFilter = (f === 'QR' || f === 'CASH' || f === 'ONLINE' || f === 'HYEONMUL') ? f : 'all';
   renderOfferings();
 }
 
@@ -2103,12 +2110,19 @@ function diffText(diff) {
   return { text: (diff > 0 ? '+' : '−') + money(Math.abs(diff)) + '원', cls: 'bad' };
 }
 
-/** 날짜 범위 안의 헌금을 종류별로 묶어 봉투 수·스캔 합계·금액 미입력 건수를 냅니다. */
+/** 날짜 범위 안의 헌금을 종류별로 묶어 봉투 수·스캔 합계·금액 미입력 건수를 냅니다.
+ *  현물기부(물품)는 현장에서 세는 돈이 아니므로 대조 합계에서 빼고 따로 셉니다. */
 function reconStats() {
   var rows = offeringsForScope();
   var map = {}, order = [];
+  var hm = { count: 0, sum: 0 };
   for (var i = 0; i < rows.length; i++) {
     var o = rows[i];
+    if (splitBy(o.by).kind === 'HYEONMUL') {
+      hm.count += 1;
+      hm.sum += Number(o.amount || 0);
+      continue;
+    }
     var k = String(o.kind || '(종류 없음)');
     if (!map[k]) { map[k] = { kind: k, count: 0, sum: 0, miss: 0 }; order.push(k); }
     var r = map[k];
@@ -2126,7 +2140,7 @@ function reconStats() {
     total.sum += map[order[j]].sum;
     total.miss += map[order[j]].miss;
   }
-  return { rows: list, total: total };
+  return { rows: list, total: total, hm: hm };
 }
 
 function renderRecon() {
@@ -2136,7 +2150,8 @@ function renderRecon() {
   var st = reconStats();
   document.getElementById('reconSub').textContent =
     (state.offerAll ? '전체 기간' : date) + ' · ' + st.rows.length + '종류 · ' + st.total.count + '봉투' +
-    (st.total.miss ? ' (금액 미입력 ' + st.total.miss + '건)' : '');
+    (st.total.miss ? ' (금액 미입력 ' + st.total.miss + '건)' : '') +
+    (st.hm.count ? ' · 현물기부 ' + st.hm.count + '건 제외' : '');
   document.getElementById('reconTotalCnt').textContent = st.total.count + '봉투';
   document.getElementById('reconTotalScan').textContent = money(st.total.sum) + '원';
   var missAll = document.getElementById('reconMissAll');
@@ -2144,7 +2159,7 @@ function renderRecon() {
   else missAll.hidden = true;
 
   if (!st.rows.length) {
-    box.innerHTML = '<div class="qr-empty">이 날짜에 저장된 헌금이 없습니다. 스캔해서 넣으면 여기에 종류별로 모입니다.</div>';
+    box.innerHTML = '<div class="qr-empty">' + (st.hm.count ? '이 날짜에는 현물기부만 있습니다. 직접 세는 헌금이 없어 대조할 금액이 없습니다.' : '이 날짜에 저장된 헌금이 없습니다. 스캔해서 넣으면 여기에 종류별로 모입니다.') + '</div>';
   } else if (!box.contains(document.activeElement)) {
     // 실제 합계를 입력하는 중에는 줄을 다시 그리지 않습니다(커서가 날아가지 않게).
     var h = '';
@@ -2180,7 +2195,7 @@ function renderRecon() {
     }
   }
 
-  // 참고: 현장 계수(QR봉투+현금)와 온라인이체를 나눠 보여 줍니다.
+  // 참고: 현장 계수(QR봉투+현금)·온라인이체·현물기부를 서로 섞지 않고 나눠 보여 줍니다.
   var sp = paySplit(offeringsForScope());
   var ref = document.getElementById('reconSplit');
   if (ref) {
@@ -2189,8 +2204,14 @@ function renderRecon() {
       '<div class="rs field"><span class="k">현장 계수 합계 <i>QR봉투+현금</i></span>' +
         '<b class="v">' + money(sp.QR.sum + sp.CASH.sum) + '원</b><span class="n">' + fieldCnt + '건</span></div>' +
       '<div class="rs online"><span class="k">온라인이체 합계</span>' +
-        '<b class="v">' + money(sp.ONLINE.sum) + '원</b><span class="n">' + sp.ONLINE.count + '건</span></div>';
+        '<b class="v">' + money(sp.ONLINE.sum) + '원</b><span class="n">' + sp.ONLINE.count + '건</span></div>' +
+      '<div class="rs hyeonmul"><span class="k">현물기부 합계 <i>계수 합계 제외</i></span>' +
+        '<b class="v">' + money(sp.HYEONMUL.sum) + '원</b><span class="n">' + sp.HYEONMUL.count + '건</span></div>';
   }
+  // 현물기부는 물품이라 현장에서 세는 돈이 아닙니다. 대조 합계에서 빼고 위에 따로 적습니다.
+  var note = document.getElementById('reconNote');
+  if (note) note.innerHTML = '스캔 합계는 저장된 헌금 기록의 합계입니다. 실제 계수한 금액을 적으면 차액이 바로 보입니다.' +
+    (sp.HYEONMUL.count ? ' <b>현물기부 ' + sp.HYEONMUL.count + '건은 물품이라 대조 합계에서 빼고 따로 셉니다.</b>' : '');
 }
 
 function onReconInput(key, el) {
@@ -2239,6 +2260,7 @@ function reconData() {
     total: { kind: '전체', count: st.total.count, scan: st.total.sum, miss: st.total.miss,
       actual: hasAll ? Number(allAct) : null,
       diff: hasAll ? Number(allAct) - st.total.sum : null },
+    hm: st.hm,
     at: nowText(),
     by: state.adminUser || ''
   };
@@ -2262,7 +2284,8 @@ function reconText() {
   if (t.miss) lines.push('금액 미입력 ' + t.miss + '건');
   var sp = paySplit(offeringsForScope());
   lines.push('현장 계수 (QR봉투+현금) ' + money(sp.QR.sum + sp.CASH.sum) + '원 · ' + (sp.QR.count + sp.CASH.count) + '건' +
-    ' / 온라인이체 ' + money(sp.ONLINE.sum) + '원 · ' + sp.ONLINE.count + '건');
+    ' / 온라인이체 ' + money(sp.ONLINE.sum) + '원 · ' + sp.ONLINE.count + '건' +
+    ' / 현물기부 ' + money(sp.HYEONMUL.sum) + '원 · ' + sp.HYEONMUL.count + '건');
   lines.push('확인 ' + d.at + (d.by ? ' · ' + d.by : ''));
   return lines.join('\n');
 }
@@ -2290,7 +2313,8 @@ function printRecon() {
   document.getElementById('reconPrint').innerHTML =
     '<h1>예사랑교회 헌금 대조</h1>' +
     '<p>헌금일자: <b>' + esc(d.date) + '</b> · 확인시각: ' + esc(d.at) + (d.by ? ' · 확인자: ' + esc(d.by) : '') +
-    (d.total.miss ? ' · 금액 미입력 ' + d.total.miss + '건' : '') + '</p>' +
+    (d.total.miss ? ' · 금액 미입력 ' + d.total.miss + '건' : '') +
+    (d.hm && d.hm.count ? ' · 현물기부 ' + d.hm.count + '건(' + money(d.hm.sum) + '원)은 계수 대조에서 제외' : '') + '</p>' +
     reconTableHtml(d);
   window.print();
 }
@@ -2314,6 +2338,7 @@ function downloadReconXlsx() {
   }
   var t = d.total;
   aoa.push([d.date, '전체', t.count, t.miss, t.scan, t.actual == null ? '' : t.actual, t.diff == null ? '' : t.diff, d.at, d.by]);
+  if (d.hm && d.hm.count) aoa.push([d.date, '현물기부(계수 제외)', d.hm.count, '', d.hm.sum, '', '', d.at, d.by]);
   var ws = XLSX.utils.aoa_to_sheet(aoa);
   ws['!cols'] = [{ wch: 12 }, { wch: 12 }, { wch: 8 }, { wch: 9 }, { wch: 12 }, { wch: 12 }, { wch: 11 }, { wch: 19 }, { wch: 8 }];
   var wb = XLSX.utils.book_new();
@@ -3161,7 +3186,7 @@ function openOfferingEdit(row) {
   h += '<div class="mf"><label for="edOffKind">헌금종류</label><select id="edOffKind">' + opts + '</select></div>';
   h += '<div class="mf"><label for="edOffAmt">금액</label><input type="tel" inputmode="numeric" class="amt-in" id="edOffAmt" value="' + (Number(item.amount || 0) ? money(item.amount) : '') + '" placeholder="0" oninput="fmtAmount(this)"></div>';
   h += '<div class="mf"><label>입금 구분</label><div class="seg" id="edOffPay">' +
-    segButtons([['QR', 'QR봉투'], ['CASH', '현금'], ['ONLINE', '온라인이체']], b.kind) + '</div></div>';
+    segButtons([['QR', 'QR봉투'], ['CASH', '현금'], ['ONLINE', '온라인이체'], ['HYEONMUL', '현물기부']], b.kind) + '</div></div>';
   h += '<div class="mf"><label for="edOffName">성명</label><input type="text" id="edOffName" value="' + esc(item.name) + '" autocomplete="name" oninput="offEditNote()"></div>';
   h += '<div class="modal-note" id="edOffNote"></div>';
   showEdit('헌금 기록 수정', h);
@@ -3200,13 +3225,18 @@ function offeringEditPayload() {
   if (!(amount > 0)) { amtEl.classList.add('bad'); amtEl.focus(); toast('금액을 입력해 주세요.'); return null; }
   var name = String(nameEl.value || '').replace(/\s+/g, ' ').trim();
   var hits = roster().filter(function (m) { return String(m.name || '').replace(/\s+/g, '') === name.replace(/\s+/g, '') && name; });
-  return {
+  var pay = segValue('edOffPay') || 'QR';
+  var out = {
     action: 'update_offering', k: state.key, row: editState.row,
     date: date, kind: String(kindEl.value || ''), amount: amount, name: name,
-    payMethod: segValue('edOffPay'),
+    payMethod: pay,
     id: hits.length === 1 ? String(hits[0].id || '') : '',
     zone: hits.length === 1 ? (hits[0].zone || '') : ''
   };
+  // 서버는 [QR]·[현금]·[온라인] 태그만 알고 있습니다. 현물기부는 태그를 '입력자' 값에 직접 붙여 보내
+  // 서버가 모르는 입금 구분이어도 [현물] 태그가 그대로 남게 합니다(서버 수정 없이 동작).
+  if (pay === 'HYEONMUL') out.by = (name || String(editState.item.name || '')) + '[현물]';
+  return out;
 }
 
 /* ---------- 지출결의서 수정 ---------- */
