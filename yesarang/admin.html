@@ -558,6 +558,13 @@
   .seg.two{grid-template-columns:1fr 1fr}
   .seg button{min-height:46px;padding:4px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:#41597A;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
   .seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  /* ---------- 입력 전용·대장 조회 권한 화면 ---------- */
+  .role-input .owner-only, .role-ledger .owner-only{display:none !important}
+  /* 대장 조회 역할(남연우)은 헌금 입력 폼 없이 대장만 봅니다. */
+  .role-ledger .offering-entry{display:none !important}
+  .rolechip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#FFF4E5;border:1px solid #F3C98B;color:#8A5300;font-size:11px;font-weight:800;letter-spacing:-.01em;vertical-align:1px}
+  .rolechip.ledger{background:#EEF4FF;border-color:#B9CDF5;color:#1E4FD8}
+  .off-by{margin-left:auto;font-size:11px;font-weight:700;color:#8A96A6}
 </style>
 </head>
 <body>
@@ -581,7 +588,7 @@
   </div>
 
   <div id="main" hidden>
-    <div class="whoami" id="whoami" hidden><span class="on" aria-hidden="true"></span>접속: <b id="whoamiName">—</b> 님</div>
+    <div class="whoami" id="whoami" hidden><span class="on" aria-hidden="true"></span>접속: <b id="whoamiName">—</b><span id="whoamiSuffix"> 님</span><span class="rolechip" id="whoamiRole" hidden>입력 전용</span></div>
     <div class="summary">
       <div class="cash">
         <div class="cash-row in">
@@ -596,7 +603,7 @@
         </div>
       </div>
       <div class="mini">
-        <div class="m"><span class="k">교적 접수</span><span class="v" id="stMembers">0<span class="u">건</span></span></div>
+        <div class="m owner-only"><span class="k">교적 접수</span><span class="v" id="stMembers">0<span class="u">건</span></span></div>
         <div class="m"><span class="k">기부금 영수증</span><span class="v" id="stReceipts">0<span class="u">건</span></span></div>
         <div class="m"><span class="k">지출 승인대기</span><span class="v" id="stExpWait">0<span class="u">건</span></span></div>
       </div>
@@ -610,7 +617,7 @@
     </div>
 
     <div class="tabs" role="tablist">
-      <button type="button" class="tab" id="tabMembers" role="tab" aria-selected="true" onclick="setTab('members')">
+      <button type="button" class="tab owner-only" id="tabMembers" role="tab" aria-selected="true" onclick="setTab('members')">
         교적 확인·접수 <span class="n" id="tabNMembers">0</span>
       </button>
       <button type="button" class="tab" id="tabReceipts" role="tab" aria-selected="false" onclick="setTab('receipts')">
@@ -629,10 +636,10 @@
 
     <!-- ============ 지출 결의서 ============ -->
     <div id="expPane" hidden>
-      <button type="button" class="btn-new-exp" onclick="location.href='expense.html?from=admin'"><span class="plus" aria-hidden="true">+</span> 지출결의서 새로 입력</button>
+      <button type="button" class="btn-new-exp" onclick="newExpense()"><span class="plus" aria-hidden="true">+</span> 지출결의서 새로 입력</button>
       <div class="filters" id="expFilters"></div>
       <div class="list" id="expList"></div>
-      <div class="exp-export">
+      <div class="exp-export owner-only">
         <div class="row">
           <label for="expBank">출금 계좌</label>
           <select id="expBank">
@@ -649,7 +656,7 @@
     <!-- ============ QR 헌금 스캔 ============ -->
     <div id="qrPane" hidden>
 
-      <div class="qr-card">
+      <div class="qr-card offering-entry">
         <div class="qr-title"><span class="step">1</span>헌금 정보</div>
         <div class="field-row">
           <div class="field">
@@ -686,7 +693,7 @@
         </details>
       </div>
 
-      <div class="qr-card">
+      <div class="qr-card offering-entry">
         <div class="qr-title"><span class="step">2</span><span id="qrPickTitle">성도님 QR 스캔</span></div>
         <div class="note-inline" id="qrCashNote" hidden>현금·온라인 이체·현물기부는 <b>교번·이름</b>으로 찾거나 <b>무명 / 교회수입</b>으로 등록합니다.</div>
         <button type="button" class="btn-scan" id="scanBtn" onclick="toggleScan()">카메라로 QR 스캔</button>
@@ -714,7 +721,7 @@
         </div>
       </div>
 
-      <div class="picked" id="qrPicked" hidden>
+      <div class="picked offering-entry" id="qrPicked" hidden>
         <button type="button" class="again" onclick="clearPicked()">다시 고르기</button>
         <div class="no" id="pkNo"></div>
         <div class="nm" id="pkName"></div>
@@ -730,7 +737,7 @@
         <div class="kindline" id="pkPayLine" hidden><span class="lb">입금 구분</span><span class="kd" id="pkPay"></span></div>
       </div>
 
-      <div class="qr-card" id="qrAmountCard" hidden>
+      <div class="qr-card offering-entry" id="qrAmountCard" hidden>
         <div class="qr-title"><span class="step">3</span>금액 입력</div>
         <div class="amt-row">
           <input type="tel" id="qrAmt" inputmode="numeric" placeholder="0" oninput="fmtAmount(this)">
@@ -774,7 +781,7 @@
         <button type="button" class="btn-save-mini" id="saveBtn" onclick="saveOffering()">이 1건만 바로 저장</button>
       </div>
 
-      <div class="qr-card queue-card" id="queueCard" hidden>
+      <div class="qr-card queue-card offering-entry" id="queueCard" hidden>
         <div class="q-head">
           <h3>저장 대기 목록</h3>
           <div class="q-cnt" id="queueHead">0건 · 합계 0원</div>
@@ -796,12 +803,12 @@
         <div class="off-chips" id="offChips"></div>
         <div id="qrList"></div>
         <div class="note-inline" style="margin-top:10px;">기부금영수증은 이 목록의 <b>개인별 금액</b>으로 발급됩니다. 봉투에 가족 이름이 함께 적혀 있어도 한 사람 명의로만 기록되고, 가족끼리 합산해 발급하지 않습니다.</div>
-        <button type="button" class="btn-xlsx" id="xlsxBtn" onclick="downloadXlsx()">디모데 업로드용 엑셀(.xlsx) 받기</button>
-        <button type="button" class="btn-label" onclick="location.href='labels.html'">QR 라벨 인쇄 (헌금 봉투에 붙이기)</button>
+        <button type="button" class="btn-xlsx owner-only" id="xlsxBtn" onclick="downloadXlsx()">디모데 업로드용 엑셀(.xlsx) 받기</button>
+        <button type="button" class="btn-label owner-only" onclick="location.href='labels.html'">QR 라벨 인쇄 (헌금 봉투에 붙이기)</button>
       </div>
 
       <!-- ============ 헌금 대조 ============ -->
-      <div class="recon-card" id="reconCard">
+      <div class="recon-card owner-only" id="reconCard">
         <div class="qr-title"><span class="step">4</span>헌금 대조 (스캔 합계 ↔ 실제 합계)</div>
         <div class="recon-sub" id="reconSub">—</div>
         <div class="recon-total">
@@ -860,7 +867,7 @@ var KEY_STORE = 'yesarangAdminKey';
 var BY_STORE = 'yesarangOfferingBy';
 var BY_CUSTOM_STORE = 'yesarangOfferingByCustom';
 var BY_DEFAULTS = ['최미경', '박종미', '이지은', '남연우'];
-var state = { key: '', tab: 'members', filter: 'all', expFilter: 'all', data: null, loading: false, offerAll: false, offerFilter: 'all', payKind: 'QR', adminUser: '', byTouched: false };
+var state = { key: '', tab: 'members', filter: 'all', expFilter: 'all', data: null, loading: false, offerAll: false, offerFilter: 'all', payKind: 'QR', adminUser: '', byTouched: false, role: 'owner', inputMembers: [] };
 var picked = null, saving = false, scanStream = null, scanRaf = 0;
 /* 저장 대기 목록(한꺼번에 저장) — 서버로 바로 보내지 않고 이 기기에 담아 둡니다. */
 var QUEUE_STORE = 'yesarangQueueV1';
@@ -1143,6 +1150,77 @@ function showError(t) {
   l.innerHTML = '<div class="err">' + esc(t) + '</div>';
 }
 
+/* ======================= 권한 (실장님 전권 / 입력 전용 / 대장 조회) ======================= */
+/** role — 'owner' 실장님 · 'input' 입력 전용 · 'ledger' 대장 조회(남연우). role 이 없으면 전권으로 봅니다. */
+function roleOf() { return state.role || 'owner'; }
+function isOwnerRole() { return roleOf() === 'owner'; }
+function isInputRole() { return roleOf() === 'input'; }
+function isLedgerRole() { return roleOf() === 'ledger'; }
+function roleLabel() {
+  if (isLedgerRole()) return '대장 열람';
+  if (isInputRole()) return '입력 전용';
+  return '전권';
+}
+/** 내 이름 — 개인 키면 그 이름, 공용 키면 화면에서 고른 입력자 이름. */
+function myName() {
+  var n = String(state.adminUser || '').trim();
+  if (n) return n;
+  try { return String(byName() || '').trim(); } catch (e) { return ''; }
+}
+function sameName(a, b) {
+  return String(a == null ? '' : a).replace(/\s+/g, '') === String(b == null ? '' : b).replace(/\s+/g, '');
+}
+/** 이 헌금 기록을 고칠 수 있는지 — 실장님은 전부, 입력 전용은 자기가 입력한 것만, 대장 역할은 불가. */
+function ownsOffering(o) {
+  if (isOwnerRole()) return true;
+  if (!isInputRole()) return false;
+  var me = myName();
+  return !!me && !!o && sameName(splitBy(o.by).name, me);
+}
+/** 이 지출결의서를 고칠 수 있는지 — 입력 전용·대장 역할은 입력자(by)가 나인 것만. */
+function ownsExpense(e) {
+  if (isOwnerRole()) return true;
+  var me = myName();
+  return !!me && !!e && sameName(e.by, me);
+}
+/** 입력 전용 화면에서는 권한 없는 탭·버튼을 숨깁니다. */
+var _roleKey = '';
+function applyRole(d) {
+  var role = (d && d.role) || 'owner';
+  state.role = role;
+  if (d && d.inputMembers && d.inputMembers.length) state.inputMembers = d.inputMembers.slice();
+  var owner = isOwnerRole();
+  document.body.classList.toggle('role-input', isInputRole());
+  document.body.classList.toggle('role-ledger', isLedgerRole());
+  var tm = document.getElementById('tabMembers');
+  if (tm) tm.hidden = !owner;
+  var rc = document.getElementById('whoamiRole');
+  if (rc) { rc.hidden = owner; rc.textContent = roleLabel(); rc.className = 'rolechip' + (isLedgerRole() ? ' ledger' : ''); }
+  // 교적 확인·접수 탭이 없는 권한은 헌금 대장 화면에서 시작합니다.
+  if (!owner && state.tab === 'members') state.tab = 'offerings';
+  // 탭 이름 — 대장 조회 역할은 '헌금 대장'으로
+  var to = document.getElementById('tabOffer');
+  if (to) {
+    to.innerHTML = (isLedgerRole() ? '헌금 대장' : 'QR 헌금 스캔') + ' <span class="n" id="tabNOffer">' + ((d && d.offerings) ? d.offerings.length : 0) + '</span>';
+  }
+  // 권한이 처음 정해졌거나 입력 전용으로 바뀌면 입력자 선택 상자를 그 권한에 맞게 다시 그립니다.
+  var key = role + '|' + (state.inputMembers || []).join(',');
+  if (key !== _roleKey) {
+    _roleKey = key;
+    if (owner || isInputRole()) {
+      var saved = '';
+      try { saved = localStorage.getItem(BY_STORE) || ''; } catch (e) {}
+      buildByOptions(state.adminUser || saved);
+    }
+    if (isInputRole()) {
+      var manual = document.getElementById('qrByManual');
+      if (manual) manual.hidden = true;
+      var addBox = document.getElementById('qrByAdd');
+      if (addBox) addBox.hidden = true;
+    }
+  }
+}
+
 function modeBadge(mode) {
   var m = String(mode || '');
   if (/수정제출/.test(m)) return '<span class="badge edit">' + esc(m) + '</span>';
@@ -1153,6 +1231,7 @@ function modeBadge(mode) {
 
 function render() {
   var d = state.data;
+  applyRole(d);
   var offs = d.offerings || [];
   var exps = d.expenses || [];
   var waitN = exps.filter(function (e) { return !isExpDone(e.status); }).length;
@@ -1226,6 +1305,7 @@ function renderFilters() {
 }
 
 function setTab(t) {
+  if (isInputRole() && t === 'members') t = 'offerings';
   state.tab = t;
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1265,7 +1345,7 @@ function memberRows(m) {
 function receiptRows(r) {
   var rows = [];
   if (r.relation) rows.push(['관계', esc(r.relation), '']);
-  rows.push(['주민등록번호', esc(r.rrn || '—'), 'mono']);
+  rows.push(['주민등록번호', esc(r.rrn || r.rrnMasked || '—'), 'mono']);
   if (r.applicant) rows.push(['신청자', esc(r.applicant), '']);
   if (r.phone) rows.push(['연락처', '<a href="tel:' + esc(r.phone.replace(/[^0-9+]/g, '')) + '" style="color:var(--blue-deep);text-decoration:none;font-weight:600;">' + esc(r.phone) + '</a>', 'mono']);
   if (r.address) rows.push(['주소', esc(r.address), '']);
@@ -1322,11 +1402,15 @@ function renderList() {
 /** 서버가 알려 준 로그인 재정부원 성함을 상단에 표시하고, 계수자 기본값으로 선택합니다. */
 function applyAdminUser(name) {
   var n = String(name || '').trim();
-  if (!n) return;
-  state.adminUser = n;
+  var input = isInputRole();
   var box = document.getElementById('whoami');
   var label = document.getElementById('whoamiName');
-  if (label) label.textContent = n;
+  var suffix = document.getElementById('whoamiSuffix');
+  if (!n && !input) { if (box) box.hidden = true; return; }
+  if (n) state.adminUser = n;
+  var shown = n || myName();
+  if (label) label.textContent = shown || (input ? '입력자 미선택' : '—');
+  if (suffix) suffix.hidden = !shown;
   if (box) box.hidden = false;
   if (state.byTouched) return;
   var sel = document.getElementById('qrBy');
@@ -1531,24 +1615,40 @@ function byCustoms() {
   } catch (e) { return []; }
 }
 
-/** 입력자(계수자) 선택 상자 — 기본 4명 + 저장된 계수자 + 직접 입력 + 새 계수자 추가 */
+/** 입력자(계수자) 선택 상자 — 기본 4명 + 저장된 계수자 + 직접 입력 + 새 계수자 추가
+ *  입력 전용 권한에서는 서버가 알려 준 재정부원(박종미·이지은·남연우) 중에서만 고를 수 있습니다. */
 function buildByOptions(selected) {
   var sel = document.getElementById('qrBy');
-  var list = BY_DEFAULTS.slice();
-  var customs = byCustoms();
-  for (var i = 0; i < customs.length; i++) {
-    if (list.indexOf(customs[i]) < 0) list.push(customs[i]);
+  var list;
+  if (isInputRole()) {
+    list = (state.inputMembers && state.inputMembers.length) ? state.inputMembers.slice()
+      : (state.adminUser ? [state.adminUser] : BY_DEFAULTS.slice());
+  } else {
+    list = BY_DEFAULTS.slice();
+    var customs = byCustoms();
+    for (var i = 0; i < customs.length; i++) {
+      if (list.indexOf(customs[i]) < 0) list.push(customs[i]);
+    }
   }
   var h = '';
+  if (isInputRole()) h += '<option value="" disabled>— 입력자 이름 선택 —</option>';
   for (var j = 0; j < list.length; j++) {
     h += '<option value="' + esc(list[j]) + '">' + esc(list[j]) + '</option>';
   }
-  h += '<option value="__manual">직접 입력</option>';
-  h += '<option value="__add">+ 새 계수자 추가</option>';
+  if (!isInputRole()) {
+    h += '<option value="__manual">직접 입력</option>';
+    h += '<option value="__add">+ 새 계수자 추가</option>';
+  }
   sel.innerHTML = h;
-  if (selected === '__manual' || selected === '__add') sel.value = selected;
-  else if (selected && list.indexOf(selected) >= 0) sel.value = selected;
-  else sel.value = list[0];
+  if (!isInputRole()) {
+    if (selected === '__manual' || selected === '__add') sel.value = selected;
+    else if (selected && list.indexOf(selected) >= 0) sel.value = selected;
+    else sel.value = list[0];
+  } else {
+    // 입력 전용은 처음에 이름을 반드시 고르게 합니다(엉뚱한 사람 이름으로 저장되지 않게).
+    if (selected && list.indexOf(selected) >= 0) sel.value = selected;
+    else sel.value = '';
+  }
   onByChange(true);
 }
 
@@ -1558,9 +1658,15 @@ function onByChange(silent) {
   var addBox = document.getElementById('qrByAdd');
   manual.hidden = v !== '__manual';
   addBox.hidden = v !== '__add';
+  if (isInputRole()) {
+    var lb = document.getElementById('whoamiName');
+    if (lb) lb.textContent = v || '입력자 미선택';
+    var sfx = document.getElementById('whoamiSuffix');
+    if (sfx) sfx.hidden = !v;
+  }
   if (v === '__manual') { setTimeout(function () { try { manual.focus(); } catch (e) {} }, 60); }
   else if (v === '__add') { setTimeout(function () { try { document.getElementById('qrNewBy').focus(); } catch (e) {} }, 60); }
-  else if (!silent) { state.byTouched = true; saveBy(); }
+  else if (!silent) { state.byTouched = true; saveBy(); render(); }
 }
 
 function addCounter() {
@@ -2065,7 +2171,9 @@ function renderOfferings() {
         '</div>' +
         '<div class="off-l2">' +
           '<span class="kd">' + esc(o.kind) + (b.name ? ' · ' + esc(b.name) : '') + '</span>' +
-          '<button type="button" class="off-edit" onclick="openOfferingEdit(' + Number(o.row) + ')" aria-label="' + esc(o.name + ' ' + money(o.amount) + '원 헌금 수정') + '">수정</button>' +
+          (ownsOffering(o)
+            ? '<button type="button" class="off-edit" onclick="openOfferingEdit(' + Number(o.row) + ')" aria-label="' + esc(o.name + ' ' + money(o.amount) + '원 헌금 수정') + '">수정</button>'
+            : '') +
         '</div>' +
       '</div>';
     }
@@ -3025,6 +3133,7 @@ function renderExpenses() {
         expStatusBadge(e.status) +
         '<span class="badge pay">' + esc(e.payType) + '</span>' +
         (e.id ? '<span class="badge family">교번 ' + esc(e.id) + '</span>' : '') +
+        (e.by ? '<span class="badge family">입력 ' + esc(e.by) + '</span>' : '') +
       '</div><span class="when">' + esc(fmtAt(e.at)) + '</span></div>' +
       '<p class="exp-item"><span class="dept">' + esc(e.dept) + '</span>' + esc(e.item) + '</p>' +
       (e.memo ? '<p class="exp-memo">' + esc(e.memo) + (e.date ? ' · 지출일 ' + esc(e.date.slice(5)) : '') + '</p>' : '') +
@@ -3035,10 +3144,12 @@ function renderExpenses() {
         : '') +
       (rh ? '<div class="rcpts">' + rh + '</div>' : '') +
       '<div class="exp-acts">' +
-        (isExpDone(e.status)
+        (isOwnerRole() ? (isExpDone(e.status)
           ? '<button type="button" class="btn-undo" onclick="updateExpense(' + e.row + ',\'대기중\',this)">승인취소</button>'
-          : '<button type="button" class="btn-done" onclick="updateExpense(' + e.row + ',\'지급완료\',this)">승인</button>') +
-        '<button type="button" class="btn-edit" onclick="openExpenseEdit(' + Number(e.row) + ')">수정</button>' +
+          : '<button type="button" class="btn-done" onclick="updateExpense(' + e.row + ',\'지급완료\',this)">승인</button>') : '') +
+        (ownsExpense(e)
+          ? '<button type="button" class="btn-edit" onclick="openExpenseEdit(' + Number(e.row) + ')">수정</button>'
+          : '') +
       '</div>' +
       '</article>';
   }
@@ -3049,6 +3160,17 @@ function renderExpenses() {
 function setExpFilter(f) {
   state.expFilter = f;
   renderExpenses();
+}
+
+/** 지출결의서 입력 화면으로 — 입력 전용은 먼저 입력자 이름을 고르게 합니다. */
+function newExpense() {
+  if (isInputRole() && !byName()) {
+    toast('입력자(계수자) 이름을 먼저 골라 주세요.');
+    var sel = document.getElementById('qrBy');
+    if (sel) sel.focus();
+    return;
+  }
+  location.href = 'expense.html?from=admin';
 }
 
 function copyAccount(btn, text) {
@@ -3169,6 +3291,7 @@ function openOfferingEdit(row) {
   if (!canEdit('offering')) { editNotReady(); return; }
   var item = findRow('offering', row);
   if (!item) { toast('수정할 헌금 기록을 찾지 못했습니다. 새로고침한 뒤 다시 해 주세요.'); return; }
+  if (!ownsOffering(item)) { toast('남이 입력한 헌금은 실장님만 고칠 수 있습니다.'); return; }
   editState = { type: 'offering', row: Number(row), item: item };
   var b = splitBy(item.by);
 
@@ -3233,12 +3356,10 @@ function offeringEditPayload() {
     action: 'update_offering', k: state.key, row: editState.row,
     date: date, kind: String(kindEl.value || ''), amount: amount, name: name,
     payMethod: pay,
+    me: myName(),
     id: hits.length === 1 ? String(hits[0].id || '') : '',
     zone: hits.length === 1 ? (hits[0].zone || '') : ''
   };
-  // 서버는 [QR]·[현금]·[온라인] 태그만 알고 있습니다. 현물기부는 태그를 '입력자' 값에 직접 붙여 보내
-  // 서버가 모르는 입금 구분이어도 [현물] 태그가 그대로 남게 합니다(서버 수정 없이 동작).
-  if (pay === 'HYEONMUL') out.by = (name || String(editState.item.name || '')) + '[현물]';
   return out;
 }
 
@@ -3247,6 +3368,7 @@ function openExpenseEdit(row) {
   if (!canEdit('expense')) { editNotReady(); return; }
   var item = findRow('expense', row);
   if (!item) { toast('수정할 지출결의서를 찾지 못했습니다. 새로고침한 뒤 다시 해 주세요.'); return; }
+  if (!ownsExpense(item)) { toast('남이 입력한 지출결의서는 실장님만 고칠 수 있습니다.'); return; }
   editState = { type: 'expense', row: Number(row), item: item };
   var transfer = item.payType !== '교회 체크카드';
 
@@ -3309,6 +3431,7 @@ function expenseEditPayload() {
     action: 'update_expense', k: state.key, row: editState.row,
     date: date, dept: dept, item: String(itemEl.value || ''), memo: String(memoEl.value || '').replace(/\s+/g, ' ').trim(),
     amount: amount, payType: pay === 'card' ? '교회 체크카드' : '계좌이체',
+    me: myName(),
     bank: '', account: '', holder: ''
   };
   if (payload.payType === '계좌이체') {

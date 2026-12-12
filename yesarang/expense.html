@@ -1248,6 +1248,16 @@ function submitExpense() {
     noReceipt: document.getElementById('noReceipt').checked,
     images: state.receipts.map(function (r) { return { name: r.name, data: r.data }; })
   };
+  // 재정부 앱에서 열었을 때는 '누가 입력했는지'를 함께 보냅니다(사용권한·개인정보와는 무권).
+  // 저장 대기 목록·입력자 이름은 같은 주소라 재정부 앱이 이 기기에 남긴 값을 그대로 읽습니다.
+  try {
+    if (/(^|[?&])from=admin(&|$)/.test(String(location.search || ''))) {
+      var kk = localStorage.getItem('yesarangAdminKey') || '';
+      var bb = localStorage.getItem('yesarangOfferingBy') || '';
+      if (kk) payload.k = kk;
+      if (bb) payload.by = bb;
+    }
+  } catch (e) {}
 
   state.submitting = true;
   var btn = document.getElementById('submitBtn');

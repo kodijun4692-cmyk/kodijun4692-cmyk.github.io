@@ -4,7 +4,7 @@
   "description": "예사랑교회 재정부 — 교적·기부금 영수증·QR 헌금·지출결의서",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "./admin.html?v=4",
+  "start_url": "./admin.html?v=5",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
