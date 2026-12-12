@@ -842,8 +842,25 @@
       </label>
       <div class="opt-body" id="qReceiptBody">
         <div class="notice">
-          이미 교적부에 등록된 본인 정보로 발급되므로 <strong>별도 주민등록번호 입력 없이</strong> 발급 방식만 선택하시면 됩니다.
+          기부금 영수증에는 소득세법 제160조의3에 따라 <strong>기부자 주민등록번호</strong>가 들어갑니다.
+          교적에 등록된 본인 성명으로 발급되며, 아래에 본인 주민등록번호를 입력해 주세요.
         </div>
+
+        <div class="rcpt-block">
+          <div class="rcpt-head">영수증 발급 명의자 <span class="rcpt-auto" id="qRcptNameView">교적 성명</span></div>
+          <div class="field">
+            <label class="lbl" for="qRcptRrn1">주민등록번호 <span class="req">*</span></label>
+            <div class="rrn-row">
+              <input type="tel" id="qRcptRrn1" inputmode="numeric" placeholder="앞 6자리" maxlength="6" oninput="onlyDigits(this);rcptTouched('q','rrn1')">
+              <span class="rrn-dash">-</span>
+              <input type="password" id="qRcptRrn2" inputmode="numeric" placeholder="뒤 7자리" maxlength="7" oninput="onlyDigits(this)">
+              <button type="button" class="btn-eye" onclick="toggleRrn('qRcptRrn2')">보기</button>
+            </div>
+            <div class="hint" id="qRcptHint">앞 6자리는 조회된 생년월일로 채워 두었습니다(다르면 고쳐 주세요). <strong>뒤 7자리</strong>를 입력해 주세요.</div>
+            <div class="hint" id="qRcptSaved" style="display:none;"></div>
+          </div>
+        </div>
+
         <div class="field" style="margin-bottom:12px;">
           <label class="lbl">기부금 영수증 발급 방식 <span class="req">*</span></label>
           <div class="radio-cards">
@@ -867,6 +884,14 @@
           <label class="lbl" for="qReceiptEmail">영수증 받으실 이메일 <span class="or">(선택)</span></label>
           <input type="email" id="qReceiptEmail" inputmode="email" autocomplete="email" placeholder="예: name@example.com" oninput="updateConfirmBtnLabel()">
           <div class="hint">※ 이메일을 적어 두시면 1월 발급 시 PDF로 먼저 보내 드립니다. (비워 두시면 카톡이나 주일로 전달)</div>
+        </div>
+        <div class="hint" style="margin-bottom:12px;">입력하신 주민등록번호는 재정부 담당자만 확인하며, 기부금 영수증 발급 목적 외에는 사용하지 않습니다.</div>
+
+        <div class="field">
+          <label class="check-box">
+            <input type="checkbox" id="agreeQrrn">
+            <span><strong>[필수]</strong> 기부금 영수증 발급을 위한 고유식별정보(주민등록번호) 수집·이용에 동의합니다.</span>
+          </label>
         </div>
       </div>
     </div>
@@ -1452,6 +1477,10 @@ function fillQuickReceipt_(rc) {
     if (label) label.innerHTML = Q_RECEIPT_LABEL_APPLIED;
     if (cb) cb.checked = true;
     if (body) body.classList.add('open');
+    // 주민등록번호 칸은 다시 조회한 값으로 새로 시작합니다(교적 생년월일로 앞 6자리 자동 입력).
+    rcptEdited.q = { name: false, rrn1: false };
+    syncReceiptApplicant('q');
+    showQuickSavedRrn_(rc);
   } else {
     setRadio('qIssueMode', '');
     if (famEl) famEl.value = '';
@@ -1459,6 +1488,7 @@ function fillQuickReceipt_(rc) {
     if (label) label.innerHTML = Q_RECEIPT_LABEL_DEFAULT;
     if (cb) cb.checked = false;
     if (body) body.classList.remove('open');
+    showQuickSavedRrn_(null);
   }
   toggleIssue('q');
 }
@@ -1801,7 +1831,13 @@ function birth6_(v) {
 function receiptApplicantSource_(ctx) {
   if (ctx === 'q') {
     var m = state.member || {};
-    return { name: m.name || '', key: birth6_(m.birth) };
+    var key = birth6_(m.birth);
+    // 교적에 생년월일이 비어 있을 때만, 이미 저장된 주민등록번호의 앞 6자리로 채웁니다.
+    if (!key) {
+      var sv = savedRrnInfo_();
+      if (sv) key = sv.front;
+    }
+    return { name: m.name || '', key: key };
   }
   var nm = document.getElementById('name');
   var bt = document.getElementById('birth');
@@ -1817,12 +1853,17 @@ function syncReceiptApplicant(ctx) {
   var nm = document.getElementById(ctx + 'RcptName');
   var r1 = document.getElementById(ctx + 'RcptRrn1');
   var hint = document.getElementById(ctx + 'RcptHint');
+  if (ctx === 'q') {
+    // 기존 교인은 교적 성명 그대로 발급합니다(이름은 고치지 않습니다).
+    var chip = document.getElementById('qRcptNameView');
+    if (chip) chip.textContent = src.name || '교적 성명';
+  }
   if (nm && !ed.name) nm.value = src.name;
   if (r1 && !ed.rrn1) {
     r1.value = src.key;
     if (hint) {
       hint.innerHTML = src.key
-        ? ((ctx === 'q' ? '앞 6자리는 조회된 생년월일로 채워졌습니다. ' : '앞 6자리는 위 생년월일로 채워졌습니다. ') + '<strong>뒤 7자리만</strong> 입력해 주세요.')
+        ? ((ctx === 'q' ? '앞 6자리는 조회된 생년월일로 채워 두었습니다(다르면 고쳐 주세요). ' : '앞 6자리는 위 생년월일로 채워졌습니다. ') + '<strong>뒤 7자리</strong>를 입력해 주세요.')
         : '주민등록번호 <strong>13자리</strong>를 모두 입력해 주세요.';
     }
   }
@@ -1832,6 +1873,24 @@ function rcptTouched(ctx, field) {
   ctx = (ctx === 'q') ? 'q' : 'f';
   if (!rcptEdited[ctx]) rcptEdited[ctx] = { name: false, rrn1: false };
   rcptEdited[ctx][field] = true;
+}
+/* 이미 신청해 시트에 저장된 주민등록번호 — 화면에는 앞 6자리만 마스킹해 보여 줍니다.
+   (서버는 뒷 7자리를 내려보내지 않고 '710907-*******' 형태만 줍니다.) */
+function savedRrnInfo_() {
+  var rc = state.receipt;
+  if (!rc || !rc.hasRrn) return null;
+  var mask = String(rc.rrnMasked || '');
+  var m = mask.match(/^(\d{6})/);
+  return { front: m ? m[1] : '', masked: mask };
+}
+function showQuickSavedRrn_(rc) {
+  var el = document.getElementById('qRcptSaved');
+  if (!el) return;
+  var mask = (rc && rc.hasRrn && rc.rrnMasked) ? String(rc.rrnMasked) : '';
+  if (!mask) { el.innerHTML = ''; el.style.display = 'none'; return; }
+  el.innerHTML = '이미 등록된 주민등록번호: <strong>' + esc(mask) + '</strong><br>' +
+    '그대로 두시려면 뒤 7자리를 비워 두세요. 바꾸시려면 13자리를 다시 입력해 주세요.';
+  el.style.display = 'block';
 }
 /* 가족 합산일 때, 교적에 함께 등록된 가족 이름을 참고로 보여 줍니다. */
 function fillFamilyHint(ctx) {
@@ -1859,9 +1918,27 @@ function collectReceipt(ctx) {
   var email = emailEl ? String(emailEl.value || '').trim() : '';
   var name = '';
   if (ctx === 'q') {
-    // 기존 교인: 교적에 등록된 본인 성명으로 발급하고 주민등록번호는 받지 않습니다.
+    // 기존 교인: 교적에 등록된 본인 성명으로 발급하고, 주민등록번호는 본인 것을 받습니다.
     name = (state.member && state.member.name) ? String(state.member.name).trim() : '';
     if (!name) return { error: '교적에서 성명을 확인하지 못했습니다. 처음 화면에서 다시 조회해 주세요.' };
+    var q1El = document.getElementById('qRcptRrn1');
+    var q2El = document.getElementById('qRcptRrn2');
+    var q1 = q1El ? q1El.value.replace(/[^0-9]/g, '') : '';
+    var q2 = q2El ? q2El.value.replace(/[^0-9]/g, '') : '';
+    var saved = savedRrnInfo_();
+    if (q2.length === 0) {
+      // 이미 저장된 주민등록번호가 있고 앞 6자리를 그대로 두면, 뒤 7자리를 비워 두어도
+      // 서버가 기존 번호를 지우지 않고 그대로 둡니다(update 를 써도 빈 값으로 덮지 않음).
+      if (saved && (!q1 || q1 === saved.front)) {
+        rrn = '';
+      } else {
+        return { error: '주민등록번호 뒤 7자리를 입력해 주세요. (13자리 모두 필요합니다)', focus: q2El };
+      }
+    } else {
+      if (q1.length !== 6) return { error: '주민등록번호 앞 6자리를 확인해 주세요. (교적 생년월일로 자동 입력됩니다)', focus: q1El };
+      if (q2.length !== 7) return { error: '주민등록번호 뒤 7자리를 입력해 주세요.', focus: q2El };
+      rrn = q1 + '-' + q2;
+    }
   } else {
     var nmEl = document.getElementById(ctx + 'RcptName');
     var r1El = document.getElementById(ctx + 'RcptRrn1');
@@ -1907,10 +1984,14 @@ function resetReceiptInputs_() {
     if (hint) { hint.innerHTML = ''; hint.style.display = 'none'; }
     var rh = document.getElementById(k + 'RcptHint');
     if (rh) {
-      rh.innerHTML = (k === 'q' ? '앞 6자리는 조회된 생년월일로 채워졌습니다. ' : '앞 6자리는 위 생년월일로 채워졌습니다. ')
-        + '<strong>뒤 7자리만</strong> 입력해 주세요.';
+      rh.innerHTML = (k === 'q' ? '앞 6자리는 조회된 생년월일로 채워 두었습니다(다르면 고쳐 주세요). ' : '앞 6자리는 위 생년월일로 채워졌습니다. ')
+        + '<strong>뒤 7자리</strong>를 입력해 주세요.';
     }
   }
+  var saved = document.getElementById('qRcptSaved');
+  if (saved) { saved.innerHTML = ''; saved.style.display = 'none'; }
+  var qAgree = document.getElementById('agreeQrrn');
+  if (qAgree) qAgree.checked = false;
 }
 
 function removeEl(id) {
@@ -2067,8 +2148,14 @@ function submitConfirm() {
   var donors = [];
   var qIssueMode = '';
   if (needReceipt) {
-    // 기존 교인은 교적에 등록된 본인 정보로 발급하므로 주민등록번호를 다시 받지 않고,
-    // 발급 방식(본인 발급 / 가족 합산)만 확인합니다.
+    // 본인 기부금 영수증도 주민등록번호 13자리를 받아 저장합니다.
+    // 고유식별정보 수집·이용 동의를 받지 않으면 저장하지 않습니다.
+    if (!document.getElementById('agreeQrrn').checked) {
+      showMsg('confirmMsg', '기부금 영수증 발급을 위한 고유식별정보(주민등록번호) 동의에 체크해 주세요.');
+      var agEl = document.getElementById('agreeQrrn');
+      if (agEl) { try { agEl.scrollIntoView({ block: 'center' }); } catch (e) {} }
+      return;
+    }
     var r = collectReceipt('q');
     if (r.error) {
       showMsg('confirmMsg', r.error);
