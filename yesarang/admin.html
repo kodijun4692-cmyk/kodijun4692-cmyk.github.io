@@ -572,8 +572,8 @@
 <header class="site-header">
   <div class="inner">
     <div class="brand"><span class="dot">예</span><span class="name">예사랑교회 재정부</span></div>
-    <h1>접수 확인</h1>
-    <p class="sub">교적·기부금 영수증 · QR 헌금 · 지출결의서</p>
+    <h1 id="pageTitle">접수 확인</h1>
+    <p class="sub" id="pageSub">교적·기부금 영수증 · QR 헌금 · 지출결의서</p>
   </div>
 </header>
 
@@ -1196,6 +1196,12 @@ function applyRole(d) {
   if (tm) tm.hidden = !owner;
   var rc = document.getElementById('whoamiRole');
   if (rc) { rc.hidden = owner; rc.textContent = roleLabel(); rc.className = 'rolechip' + (isLedgerRole() ? ' ledger' : ''); }
+  // 권한에 맞는 화면 제목
+  var h1 = document.getElementById('pageTitle');
+  var sub = document.getElementById('pageSub');
+  if (h1) h1.textContent = owner ? '접수 확인' : (isLedgerRole() ? '헌금·지출 대장' : '헌금·지출 입력');
+  if (sub) sub.textContent = owner ? '교적·기부금 영수증 · QR 헌금 · 지출결의서'
+    : (isLedgerRole() ? '헌금·지출 흐름 보기 · 지출결의서 입력' : 'QR·현금 헌금 · 지출결의서 · 기부금 영수증');
   // 교적 확인·접수 탭이 없는 권한은 헌금 대장 화면에서 시작합니다.
   if (!owner && state.tab === 'members') state.tab = 'offerings';
   // 탭 이름 — 대장 조회 역할은 '헌금 대장'으로
