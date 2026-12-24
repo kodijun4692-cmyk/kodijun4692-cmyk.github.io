@@ -352,7 +352,7 @@
       <img id="cap-img" class="cap-img" alt="보홀 딥다이브 기록증">
       <p class="cap-tip">👆 위 이미지를 <b>꾹 눌러서</b> 사진에 저장하거나<br>카톡·밴드에 바로 공유하세요!</p>
       <div class="cap-actions">
-        <a id="cap-dl" class="cap-dl" href="#" download="보홀_딥다이브_기록증.png">파일로 저장</a>
+        <button id="cap-dl" class="cap-dl" type="button">사진 저장·공유</button>
         <button id="cap-close" class="cap-close" type="button">닫기</button>
       </div>
     </div>
@@ -1070,13 +1070,40 @@
     const capDl = document.getElementById("cap-dl");
     const capModal = document.getElementById("cap-modal");
     capImg.src = url;
-    capDl.href = url;
-    capDl.download = `보홀_딥다이브_${lastRecord.depth}m.png`;
+    window.__lastCapUrl = url;
+    window.__lastCapName = `보홀_딥다이브_${lastRecord.depth}m.png`;
     capModal.classList.remove("hidden");
     const msg = document.getElementById("capture-msg");
     if (msg) msg.textContent = "이미지를 꾹 누르면 바로 저장·공유돼요!";
   }
   document.getElementById("capture-btn").addEventListener("click", captureRecordCard);
+  document.getElementById("cap-dl").addEventListener("click", async () => {
+    const url = window.__lastCapUrl;
+    const fname = window.__lastCapName || "보홀_딥다이브_기록증.png";
+    if (!url) return;
+    try {
+      const res = await fetch(url);
+      const blob = await res.blob();
+      const file = new File([blob], fname, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "보홀 딥다이브 기록증" });
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({ title: "보홀 딥다이브 기록증", text: fname });
+      }
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    const tip = document.querySelector(".cap-tip");
+    if (tip) tip.innerHTML = "이 앱에서는 위 그림을 <b>1초 꾹 눌러서</b> 저장하세요!";
+  });
   document.getElementById("cap-close").addEventListener("click", () => {
     document.getElementById("cap-modal").classList.add("hidden");
   });
