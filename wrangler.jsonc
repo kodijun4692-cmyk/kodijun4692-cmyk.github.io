@@ -49,9 +49,7 @@
       "/favicon-512.png",
       "/apple-touch-icon-v2.png",
       // 프리다이버 딥다이브 실시간 랭킹 API
-      "/api/*",
-      "/api/rank",
-      "/api/score"
+      "/api/*"
     ]
   },
   // 🌊 프리다이버 딥다이브 실시간 랭킹 (D1 SQLite, Cloudflare 무료 플랜)
