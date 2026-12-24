@@ -47,7 +47,19 @@
       "/icon.svg",
       "/favicon-192.png",
       "/favicon-512.png",
-      "/apple-touch-icon-v2.png"
+      "/apple-touch-icon-v2.png",
+      // 프리다이버 딥다이브 실시간 랭킹 API
+      "/api/*",
+      "/api/rank",
+      "/api/score"
     ]
-  }
+  },
+  // 🌊 프리다이버 딥다이브 실시간 랭킹 (D1 SQLite, Cloudflare 무료 플랜)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "deepdive-scores",
+      "database_id": "dfd8805a-cc4b-40f4-ad66-b3c7dff6d7c6"
+    }
+  ]
 }
