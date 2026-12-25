@@ -186,6 +186,131 @@ async function handleDeepdiveApi(request, env, url) {
   return deepdiveError('not_found', 404, cors);
 }
 
+// 🏆 원형 1~30 숫자 찾기 실시간 랭킹 API (같은 D1 'deepdive-scores' 안의 circle_scores 테이블)
+const CIRCLE_ANON_NICK = '익명 탐색가';
+const CIRCLE_TOP_LIMIT = 20;
+const CIRCLE_TOP_SQL =
+  'SELECT id, nick, found, completed, remaining_tenths, wrong, created_at FROM circle_scores ' +
+  'ORDER BY completed DESC, remaining_tenths DESC, found DESC, wrong ASC, id ASC LIMIT ' + CIRCLE_TOP_LIMIT;
+const CIRCLE_CREATE_SQL =
+  'CREATE TABLE IF NOT EXISTS circle_scores (' +
+  'id INTEGER PRIMARY KEY AUTOINCREMENT, ' +
+  'nick TEXT NOT NULL, ' +
+  'found INTEGER NOT NULL, ' +
+  'completed INTEGER NOT NULL DEFAULT 0, ' +
+  'remaining_tenths INTEGER NOT NULL DEFAULT 0, ' +
+  'wrong INTEGER NOT NULL DEFAULT 0, ' +
+  "created_at TEXT NOT NULL DEFAULT (datetime('now')))";
+const CIRCLE_INDEX_SQL =
+  'CREATE INDEX IF NOT EXISTS idx_circle_scores_rank ON circle_scores (completed DESC, remaining_tenths DESC, found DESC, wrong ASC, id ASC)';
+let circleSchemaReady = false;
+
+async function ensureCircleSchema(env) {
+  if (circleSchemaReady) return;
+  await env.DB.prepare(CIRCLE_CREATE_SQL).run();
+  await env.DB.prepare(CIRCLE_INDEX_SQL).run();
+  circleSchemaReady = true;
+}
+
+function circleRowOut(r) {
+  return {
+    id: r.id,
+    nick: r.nick,
+    found: r.found,
+    completed: !!r.completed,
+    remaining: (Number(r.remaining_tenths) || 0) / 10,
+    wrong: r.wrong,
+    created_at: r.created_at,
+  };
+}
+
+function circleNumberInRange(v, min, max) {
+  return typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
+}
+
+async function circleTopAndTotal(env) {
+  const topRes = await env.DB.prepare(CIRCLE_TOP_SQL).all();
+  const countRow = await env.DB.prepare('SELECT COUNT(*) AS total FROM circle_scores').first();
+  return {
+    top: (topRes.results || []).map(circleRowOut),
+    total: Number(countRow && countRow.total) || 0,
+  };
+}
+
+async function handleCircleApi(request, env) {
+  const cors = deepdiveCors(request);
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  if (!env.DB) return deepdiveError('db_not_configured', 500, cors);
+
+  try {
+    await ensureCircleSchema(env);
+  } catch (_) {
+    return deepdiveError('server_error', 500, cors);
+  }
+
+  if (request.method === 'GET') {
+    try {
+      const data = await circleTopAndTotal(env);
+      return deepdiveJson({ top: data.top, total: data.total, limit: CIRCLE_TOP_LIMIT }, 200, cors);
+    } catch (_) {
+      return deepdiveError('server_error', 500, cors);
+    }
+  }
+
+  if (request.method !== 'POST') return deepdiveError('method_not_allowed', 405, cors);
+
+  let body = null;
+  try {
+    const text = await request.text();
+    if (text.length > 4096) return deepdiveError('payload_too_large', 413, cors);
+    body = JSON.parse(text);
+  } catch (_) {
+    return deepdiveError('invalid_json', 400, cors);
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return deepdiveError('invalid_body', 400, cors);
+
+  const cleanedNick = cleanDeepdiveNick(body.nick);
+  if (cleanedNick === null) return deepdiveError('invalid_nick', 400, cors);
+  const nick = cleanedNick || CIRCLE_ANON_NICK;
+
+  if (typeof body.completed !== 'boolean') return deepdiveError('invalid_completed', 400, cors);
+  const completed = body.completed;
+  if (!deepdiveIntInRange(body.found, 0, 30)) return deepdiveError('invalid_found', 400, cors);
+  if (completed && body.found !== 30) return deepdiveError('invalid_found', 400, cors);
+  if (!completed && body.found >= 30) return deepdiveError('invalid_found', 400, cors);
+  if (!deepdiveIntInRange(body.wrong, 0, 999)) return deepdiveError('invalid_wrong', 400, cors);
+
+  let remainingTenths = 0;
+  if (completed) {
+    if (!circleNumberInRange(body.remaining, 0, 60)) return deepdiveError('invalid_remaining', 400, cors);
+    remainingTenths = Math.round(body.remaining * 10);
+    if (remainingTenths > 600) return deepdiveError('invalid_remaining', 400, cors);
+  } else if (body.remaining !== undefined && body.remaining !== null && body.remaining !== 0) {
+    return deepdiveError('invalid_remaining', 400, cors);
+  }
+
+  try {
+    const ins = await env.DB.prepare(
+      'INSERT INTO circle_scores (nick, found, completed, remaining_tenths, wrong) VALUES (?, ?, ?, ?, ?)'
+    )
+      .bind(nick, body.found, completed ? 1 : 0, remainingTenths, body.wrong)
+      .run();
+    const id = ins.meta && ins.meta.last_row_id;
+    if (!id) throw new Error('no_insert_id');
+
+    const rankRow = await env.DB.prepare(
+      'SELECT COUNT(*) AS ahead FROM circle_scores WHERE completed > ?1 OR (completed = ?1 AND remaining_tenths > ?2) OR (completed = ?1 AND remaining_tenths = ?2 AND found > ?3) OR (completed = ?1 AND remaining_tenths = ?2 AND found = ?3 AND wrong < ?4) OR (completed = ?1 AND remaining_tenths = ?2 AND found = ?3 AND wrong = ?4 AND id < ?5)'
+    )
+      .bind(completed ? 1 : 0, remainingTenths, body.found, body.wrong, id)
+      .first();
+    const myRank = (Number(rankRow && rankRow.ahead) || 0) + 1;
+    const data = await circleTopAndTotal(env);
+    return deepdiveJson({ ok: true, id, myRank, total: data.total, top: data.top }, 200, cors);
+  } catch (_) {
+    return deepdiveError('server_error', 500, cors);
+  }
+}
+
 function isCalcHost(host) {
   return CALC_HOSTS.indexOf(host) !== -1;
 }
@@ -217,6 +342,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const host = url.hostname.toLowerCase();
+
+    // 🏆 원형 숫자 찾기 실시간 랭킹 API
+    if (url.pathname === '/api/circle/rank') {
+      return handleCircleApi(request, env);
+    }
 
     // 🌊 프리다이버 딥다이브 실시간 랭킹 API
     if (url.pathname === '/api/rank' || url.pathname === '/api/score') {
