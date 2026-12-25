@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#FFF6E6" />
+<link rel="apple-touch-icon" href="https://ascentplan.co.kr/roulette/icon-180.png?v=1" />
+<link rel="icon" type="image/png" href="https://ascentplan.co.kr/roulette/icon-192.png?v=1" />
+<link rel="manifest" href="manifest.json?v=1" />
+<link rel="canonical" href="https://ascentplan.co.kr/roulette/" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="산타 룰렛" />
+<meta name="description" content="이름 적고 룰렛을 돌리면 산타가 오늘의 행운 한 줄을 골라 주는 크리스마스 룰렛. 친구에게 넘겨서 같이 돌려 보세요." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="어센트플랜" />
+<meta property="og:title" content="산타의 행운 룰렛" />
+<meta property="og:description" content="이름 적고 돌리면, 산타가 오늘의 행운을 골라 줘" />
+<meta property="og:url" content="https://ascentplan.co.kr/roulette/" />
+<meta property="og:image" content="https://ascentplan.co.kr/roulette/og.png" />
+<meta property="og:image:width" content="1080" />
+<meta property="og:image:height" content="1080" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<style>
+  @font-face { font-family: "Jua"; src: url("fonts/Jua-Regular.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Pretendard"; src: url("../assets/fonts/pretendard.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+</style>
+<title>산타의 행운 룰렛</title>
+<style>
+  /* 산타의 행운 룰렛 — 크리스마스 붉은 벨벳 + 금색 룰렛 + 크림색 종이 카드.
+     살구색/크림 바탕 위에 빨강·초록 12칸 룰렛 하나가 화면의 주인공. */
+  :root {
+    --cream: #FFF6E6;
+    --paper: #FFFFFF;
+    --ink: #3A1D1A;
+    --muted: #7A5B45;
+    --red: #D9342F;
+    --red-deep: #B3221F;
+    --red-dark: #8E1914;
+    --green: #1E7B4F;
+    --gold: #E8B23A;
+    --gold-soft: #FFE39B;
+    --line: #F0D9A8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100dvh;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    color: var(--ink);
+    background: #FFF6E6;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2;
+    background:
+      radial-gradient(circle at 12% 6%, rgba(217,52,47,.10), transparent 36%),
+      radial-gradient(circle at 90% 10%, rgba(30,123,79,.12), transparent 32%),
+      radial-gradient(circle at 50% 102%, rgba(232,178,58,.22), transparent 46%),
+      #FFF6E6;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      radial-gradient(rgba(217,52,47,.09) 1.6px, transparent 1.9px),
+      radial-gradient(rgba(30,123,79,.08) 1.4px, transparent 1.7px);
+    background-size: 54px 54px, 78px 78px;
+    background-position: 0 0, 27px 39px;
+  }
+  [hidden] { display: none !important; }
+  button { font-family: inherit; touch-action: manipulation; cursor: pointer; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #1E88E5; outline-offset: 2px; }
+
+  .wrap {
+    width: 100%; max-width: 460px; margin: 0 auto;
+    padding: max(18px, env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  /* ---------- top ---------- */
+  .top { text-align: center; padding: 2px 0 0; }
+  .top h1 {
+    margin: 0; font-family: "Jua", "Pretendard", sans-serif; font-weight: 400;
+    font-size: 32px; line-height: 1.15; color: var(--red-deep); letter-spacing: -.5px;
+  }
+  .top p { margin: 6px 0 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+
+  .from-banner {
+    display: flex; align-items: center; gap: 10px;
+    background: #FFFDF6; border: 2.5px solid var(--gold); border-radius: 18px;
+    padding: 11px 14px; box-shadow: 0 4px 12px rgba(179,34,31,.10);
+  }
+  .from-banner .gift { flex-shrink: 0; width: 40px; height: 40px; }
+  .from-banner .fb-text { min-width: 0; font-size: 13.5px; line-height: 1.4; color: var(--ink); }
+  .from-banner .fb-text b { font-family: "Jua", sans-serif; font-weight: 400; color: var(--red-deep); font-size: 16px; }
+  .from-banner .fb-text span { display: block; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+
+  /* ---------- wheel ---------- */
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .wheel-box { width: min(84vw, 330px); aspect-ratio: 1; filter: drop-shadow(0 10px 18px rgba(142,25,20,.20)); }
+  .wheel-box svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .seg-num { font-family: "Jua", "Pretendard", sans-serif; font-size: 23px; fill: #FFF8EA; }
+
+  .name-field { width: 100%; display: flex; flex-direction: column; gap: 4px; }
+  .name-field span { font-size: 12.5px; font-weight: 700; color: var(--muted); padding-left: 6px; }
+  #nameInput {
+    width: 100%; height: 58px; border-radius: 18px;
+    border: 2.5px solid var(--gold); background: #FFFDF6;
+    text-align: center; font-family: "Jua", "Pretendard", sans-serif; font-size: 23px; color: var(--ink);
+    padding: 0 14px; outline: none; -webkit-appearance: none; appearance: none;
+  }
+  #nameInput::placeholder { color: #C2A98D; font-size: 20px; }
+  #nameInput:focus { border-color: var(--red); background: #fff; }
+  #nameInput.shake { animation: shake .36s; border-color: var(--red); }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(3px)} }
+
+  .spin-btn {
+    width: 100%; height: 62px; border-radius: 20px; border: 0;
+    background: linear-gradient(180deg, #EA4E43 0%, #C4271F 100%);
+    color: #FFF8EA; font-family: "Jua", "Pretendard", sans-serif; font-size: 26px; letter-spacing: 1px;
+    box-shadow: 0 6px 0 var(--red-dark), 0 12px 22px rgba(179,34,31,.28);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .spin-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 var(--red-dark), 0 6px 12px rgba(179,34,31,.24); }
+  .spin-btn:disabled { opacity: .9; transform: translateY(4px); box-shadow: 0 2px 0 var(--red-dark); }
+
+  .hint { margin: -4px 0 0; font-size: 13.5px; font-weight: 700; color: var(--red-deep); text-align: center; }
+
+  /* ---------- result card ---------- */
+  .card {
+    position: relative; background: var(--paper); border: 3px solid var(--gold);
+    border-radius: 26px; padding: 18px 16px 16px; text-align: center;
+    box-shadow: 0 10px 24px rgba(142,25,20,.16), inset 0 0 0 4px #FFF9EC;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 14px; right: 14px; top: 8px; bottom: 8px;
+    border: 1.5px dashed #F0D9A8; border-radius: 18px; pointer-events: none;
+  }
+  .card > * { position: relative; }
+  .card.pop { animation: pop .42s cubic-bezier(.2,1.45,.4,1); }
+  @keyframes pop { 0% { transform: scale(.84) translateY(10px); opacity: 0; } 60% { transform: scale(1.03) translateY(0); opacity: 1; } 100% { transform: scale(1); } }
+  .card-top { font-family: "Jua", sans-serif; font-size: 16px; color: var(--red-deep); letter-spacing: 1px; }
+  .card-ico {
+    width: 92px; height: 92px; margin: 10px auto 6px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #FFFDF4, #FFEFCF);
+    border: 2.5px solid var(--gold-soft); display: flex; align-items: center; justify-content: center;
+  }
+  .card-ico svg { width: 64px; height: 64px; display: block; }
+  .card-name { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .card-name b { font-family: "Jua", sans-serif; font-weight: 400; font-size: 21px; color: var(--ink); }
+  .card-title { margin: 4px 0 2px; font-family: "Jua", sans-serif; font-size: 19px; color: var(--red-deep); }
+  .card-line { margin: 0 auto; max-width: 320px; font-family: "Jua", "Pretendard", sans-serif; font-size: 22px; line-height: 1.45; color: var(--ink); word-break: keep-all; }
+  .card-meta { margin-top: 8px; font-size: 12px; font-weight: 700; color: #A98B6B; letter-spacing: .3px; }
+  .card-actions { display: flex; gap: 10px; margin-top: 14px; }
+  .btn { flex: 1; height: 50px; border-radius: 16px; font-family: "Jua", sans-serif; font-size: 19px; border: 0; }
+  .btn.primary { background: linear-gradient(180deg, #EA4E43, #C4271F); color: #FFF8EA; box-shadow: 0 4px 0 var(--red-dark); }
+  .btn.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
+  .btn.ghost { background: #FFF8EA; color: var(--red-deep); border: 2.5px solid var(--gold-soft); }
+  .btn.ghost:active { background: #FFF0D2; }
+
+  footer { text-align: center; font-size: 12.5px; color: #A98B6B; padding-top: 2px; }
+  footer a { color: #8B6B52; font-weight: 700; text-decoration: none; border-bottom: 1px solid #D9C3A3; }
+
+  /* ---------- share sheet ---------- */
+  .sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet-back { position: absolute; inset: 0; background: rgba(58,29,26,.45); }
+  .sheet-panel {
+    position: relative; width: 100%; max-width: 460px; background: #FFFDF6;
+    border-radius: 24px 24px 0 0; padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 28px rgba(58,29,26,.25);
+    animation: sheetUp .24s ease-out;
+  }
+  @keyframes sheetUp { from { transform: translateY(40px); opacity: .4; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-grab { width: 42px; height: 5px; border-radius: 3px; background: #E3D3B8; margin: 0 auto 10px; }
+  .sheet-panel h2 { margin: 0 0 4px; font-family: "Jua", sans-serif; font-weight: 400; font-size: 22px; color: var(--ink); text-align: center; }
+  .sheet-desc { margin: 0 0 10px; text-align: center; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+  .sheet-link {
+    background: #FFF3D9; border: 2px dashed var(--gold); border-radius: 14px;
+    padding: 11px 12px; font-size: 13.5px; font-weight: 700; color: var(--red-deep);
+    word-break: break-all; text-align: center; -webkit-user-select: text; user-select: text;
+  }
+  .sheet-actions { display: flex; gap: 10px; margin-top: 12px; }
+  .sheet-actions .btn { height: 52px; }
+  .sheet-tip { margin: 8px 0 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--green); }
+
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 70; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card.pop, .sheet-panel { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>산타의 행운 룰렛</h1>
+    <p>이름 적고 돌리면, 산타가 오늘의 행운을 골라 줘</p>
+  </header>
+
+  <div id="fromBanner" class="from-banner" hidden>
+    <div class="gift" id="fbIcon" aria-hidden="true"></div>
+    <div class="fb-text" id="fbText"></div>
+  </div>
+
+  <section class="stage">
+    <div class="wheel-box">
+      <svg id="wheelSvg" viewBox="0 0 320 320" role="img" aria-label="행운 룰렛 12칸">
+        <defs>
+          <radialGradient id="hubGrad" cx="50%" cy="35%" r="70%">
+            <stop offset="0" stop-color="#FFFDF4" />
+            <stop offset="1" stop-color="#FFE9B8" />
+          </radialGradient>
+          <filter id="ptrShadow" x="-40%" y="-40%" width="180%" height="200%">
+            <feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#5B1512" flood-opacity=".38" />
+          </filter>
+        </defs>
+        <circle cx="160" cy="160" r="157" fill="#E8B23A" />
+        <circle cx="160" cy="160" r="149" fill="#FFF6E6" />
+        <g id="wheel"></g>
+        <g id="hub">
+          <circle cx="160" cy="160" r="36" fill="url(#hubGrad)" stroke="#E8B23A" stroke-width="4.5" />
+          <g id="hub-star"></g>
+        </g>
+        <g id="pointer" filter="url(#ptrShadow)">
+          <rect x="134" y="1" width="52" height="15" rx="7.5" fill="#FFFFFF" stroke="#E7D3AC" stroke-width="1.5" />
+          <path d="M160 47 L141 15 L179 15 Z" fill="#D9342F" stroke="#A81E1A" stroke-width="2" stroke-linejoin="round" />
+          <circle cx="160" cy="9.5" r="7" fill="#FFFFFF" stroke="#E7D3AC" stroke-width="1.5" />
+          <path d="M153 9 A7 7 0 0 0 167 9" fill="none" stroke="#D9342F" stroke-width="2.4" stroke-linecap="round" />
+        </g>
+      </svg>
+    </div>
+
+    <label class="name-field" for="nameInput">
+      <span>오늘의 주인공은?</span>
+      <input id="nameInput" type="text" maxlength="12" placeholder="이름을 적어 주세요" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" />
+    </label>
+    <button id="spinBtn" class="spin-btn" type="button">룰렛 돌리기</button>
+    <p id="hint" class="hint" role="alert" hidden>이름을 먼저 적어 주세요</p>
+  </section>
+
+  <section id="resultCard" class="card" hidden aria-live="polite">
+    <div class="card-top">★ 산타가 고른 오늘의 행운 ★</div>
+    <div class="card-ico" id="resIcon" aria-hidden="true"></div>
+    <div class="card-name"><b id="resName"></b> 님</div>
+    <p class="card-title" id="resTitle"></p>
+    <p class="card-line" id="resLine"></p>
+    <div class="card-meta" id="resMeta"></div>
+    <div class="card-actions">
+      <button id="againBtn" class="btn ghost" type="button">한 번 더</button>
+      <button id="shareBtn" class="btn primary" type="button">친구에게 넘기기</button>
+    </div>
+  </section>
+
+  <footer>제작: <a href="https://ascentplan.co.kr/" target="_blank" rel="noopener">어센트플랜 · 다나</a></footer>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-back" id="sheetBack"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab"></div>
+    <h2 id="sheetTitle">친구에게 넘기기</h2>
+    <p class="sheet-desc">이 링크를 받은 친구는 자기 이름으로 룰렛을 돌릴 수 있어요.</p>
+    <div class="sheet-link" id="sheetLink"></div>
+    <div class="sheet-actions">
+      <button id="copyBtn" class="btn primary" type="button">메시지·링크 복사</button>
+      <button id="closeSheet" class="btn ghost" type="button">닫기</button>
+    </div>
+    <p class="sheet-tip" id="copyTip" hidden>복사했어요! 카카오톡에 붙여넣기</p>
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+
+<script>
+(function () {
+  'use strict';
+
+  var N = 12, C = 160, R = 149, SHARE_BASE = 'https://ascentplan.co.kr/roulette/';
+
+  function starPts(cx, cy, Rr, r, n) {
+    var pts = [], i, a, rad;
+    for (i = 0; i < n * 2; i++) {
+      rad = (i % 2 === 0) ? Rr : r;
+      a = (-90 + i * 180 / n) * Math.PI / 180;
+      pts.push((cx + rad * Math.cos(a)).toFixed(1) + ',' + (cy + rad * Math.sin(a)).toFixed(1));
+    }
+    return pts.join(' ');
+  }
+
+  function svgWrap(inner) {
+    return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + inner + '</svg>';
+  }
+
+  // 12개의 행운 문구와 작은 그림
+  var FORTUNES = [
+    { title: '선물 상자', line: '선물은 이미 와 있다. 오늘 문 앞에서 확인해 봐.',
+      icon: svgWrap('<rect x="10" y="27" width="44" height="29" rx="4" fill="#D9342F"/><rect x="7" y="20" width="50" height="12" rx="4" fill="#B3221F"/><rect x="28.5" y="20" width="7" height="36" fill="#F2BE4C"/><path d="M32 20 C 20 6 8 14 20 20 Z" fill="#F2BE4C"/><path d="M32 20 C 44 6 56 14 44 20 Z" fill="#F2BE4C"/><circle cx="32" cy="20" r="4" fill="#E8A22E"/>') },
+    { title: '별', line: '오늘 네 이름은 별표 각. 어디서든 눈에 띈다.',
+      icon: svgWrap('<polygon points="' + starPts(32, 34, 25, 10.5, 5) + '" fill="#F2BE4C" stroke="#E09A1E" stroke-width="2" stroke-linejoin="round"/><circle cx="54" cy="12" r="2.5" fill="#F2BE4C"/><circle cx="10" cy="14" r="2" fill="#F2BE4C"/>') },
+    { title: '종', line: '종이 울린다. 꼭 받아야 할 전화는 놓치지 마.',
+      icon: svgWrap('<circle cx="32" cy="10" r="4.5" fill="#E8A22E"/><path d="M32 12 C 21 12 17 22 17 32 L 13 44 Q 11 49 18 49 H 46 Q 53 49 51 44 L 47 32 C 47 22 43 12 32 12 Z" fill="#F2BE4C" stroke="#E09A1E" stroke-width="2"/><circle cx="32" cy="54" r="5" fill="#B3221F"/><path d="M20 40 H44" stroke="#E09A1E" stroke-width="2.5" stroke-linecap="round"/>') },
+    { title: '루돌프', line: '빨간 코처럼 눈에 띄는 한 가지, 오늘은 네 차례.',
+      icon: svgWrap('<path d="M20 20 L14 9 M20 19 L22 8 M44 20 L50 9 M44 19 L42 8" stroke="#7A4A24" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="13" cy="32" rx="6" ry="10" fill="#8B5A2B"/><ellipse cx="51" cy="32" rx="6" ry="10" fill="#8B5A2B"/><circle cx="32" cy="35" r="20" fill="#A56B3A"/><circle cx="24" cy="31" r="3" fill="#3A1D1A"/><circle cx="40" cy="31" r="3" fill="#3A1D1A"/><circle cx="32" cy="43" r="7" fill="#E23B32"/><circle cx="30" cy="41" r="2" fill="#FF8A80"/>') },
+    { title: '눈사람', line: '서두르지 마. 눈사람처럼 하나씩 쌓이면 된다.',
+      icon: svgWrap('<circle cx="32" cy="43" r="16" fill="#FFFFFF" stroke="#8FC3E8" stroke-width="2.5"/><circle cx="32" cy="22" r="11" fill="#FFFFFF" stroke="#8FC3E8" stroke-width="2.5"/><rect x="19" y="11" width="26" height="5" rx="2.5" fill="#1E7B4F"/><path d="M23 11 L25 2 H39 L41 11 Z" fill="#1E7B4F"/><circle cx="28" cy="22" r="1.9" fill="#3A1D1A"/><circle cx="36" cy="22" r="1.9" fill="#3A1D1A"/><path d="M32 25 L39 28 L32 29 Z" fill="#F28C28"/><circle cx="32" cy="38" r="2" fill="#3A1D1A"/><circle cx="32" cy="46" r="2" fill="#3A1D1A"/>') },
+    { title: '캔디', line: '단 건 나눌수록 더 달다. 오늘 한 조각 양보해 봐.',
+      icon: svgWrap('<path d="M16 32 L3 20 V44 Z" fill="#1E7B4F"/><path d="M48 32 L61 20 V44 Z" fill="#1E7B4F"/><circle cx="32" cy="32" r="16" fill="#D9342F"/><path d="M21 26 Q32 33 43 26 M21 38 Q32 31 43 38" stroke="#FFFFFF" stroke-width="3.2" fill="none" stroke-linecap="round"/>') },
+    { title: '촛불', line: '작은 불씨 하나가 방을 다 밝힌다. 오늘 그 한마디.',
+      icon: svgWrap('<rect x="23" y="24" width="18" height="28" rx="3" fill="#FFF1D6" stroke="#E8B23A" stroke-width="2"/><rect x="23" y="42" width="18" height="10" fill="#D9342F"/><path d="M32 5 C 39 14 41 19 36 25 C 33 28 30 28 28 25 C 24 19 26 14 32 5 Z" fill="#F2BE4C"/><path d="M32 13 C 35 17 36 20 34 23 C 33 25 31 25 30 23 C 28 20 29 17 32 13 Z" fill="#E8523F"/><rect x="15" y="52" width="34" height="6" rx="3" fill="#E8B23A"/>') },
+    { title: '양말', line: '양말 속을 비워 둬. 뜻밖의 행운이 들어온다.',
+      icon: svgWrap('<path d="M22 13 H44 V40 Q44 46 50 48 Q58 51 55 57 Q53 61 46 61 H31 Q22 61 22 52 Z" fill="#D9342F"/><rect x="18" y="7" width="30" height="10" rx="5" fill="#FFFFFF" stroke="#E5D7C2" stroke-width="2"/><path d="M22 50 H55" stroke="#FFFFFF" stroke-width="3" opacity=".0"/><circle cx="50" cy="56" r="4" fill="#FFFFFF" opacity=".85"/>') },
+    { title: '트리', line: '뿌리 깊은 나무는 겨울에 더 힘을 낸다.',
+      icon: svgWrap('<rect x="28.5" y="51" width="7" height="9" rx="1.5" fill="#8B5A2B"/><path d="M32 12 L43 27 H37.5 L49 41 H42 L54 54 H10 L22 41 H15 L26.5 27 H21 Z" fill="#1E7B4F"/><polygon points="' + starPts(32, 10, 8, 3.4, 5) + '" fill="#F2BE4C"/><circle cx="25" cy="33" r="2.6" fill="#F2BE4C"/><circle cx="40" cy="44" r="2.6" fill="#D9342F"/><circle cx="28" cy="48" r="2.6" fill="#F2BE4C"/>') },
+    { title: '눈송이', line: '눈송이는 혼자 오지 않는다. 좋은 사람 곁에 앉아.',
+      icon: svgWrap('<g stroke="#3B8FD1" stroke-width="4.2" stroke-linecap="round" fill="none"><path d="M32 6 V58 M9 19 L55 45 M55 19 L9 45"/><path d="M32 16 L26 10 M32 16 L38 10 M32 48 L26 54 M32 48 L38 54 M16 27 L12 22 M16 37 L10 38 M48 27 L52 22 M48 37 L54 38 M16 27 L20 22 M48 27 L44 22" stroke-width="3"/></g>') },
+    { title: '쿠키', line: '우유 한 잔 같은 사람이 돼라. 산타도 기다린다.',
+      icon: svgWrap('<circle cx="32" cy="33" r="23" fill="#C98A4B" stroke="#A86E36" stroke-width="3"/><circle cx="24" cy="26" r="3.6" fill="#5B3218"/><circle cx="40" cy="27" r="3.2" fill="#5B3218"/><circle cx="31" cy="40" r="3.6" fill="#5B3218"/><circle cx="44" cy="40" r="3" fill="#5B3218"/><circle cx="20" cy="40" r="2.8" fill="#5B3218"/>') },
+    { title: '북', line: '두드려라. 오늘 행운의 문은 세 번 두드리면 열린다.',
+      icon: svgWrap('<path d="M44 5 L59 17 M20 5 L5 17" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/><circle cx="59" cy="17" r="4" fill="#F2BE4C"/><circle cx="5" cy="17" r="4" fill="#F2BE4C"/><rect x="13" y="22" width="38" height="30" rx="4" fill="#D9342F"/><ellipse cx="32" cy="22" rx="19" ry="7" fill="#FFF1D6" stroke="#E8B23A" stroke-width="3"/><path d="M13 27 L32 36 L51 27 M13 47 L32 38 L51 47" stroke="#F2BE4C" stroke-width="3" fill="none"/>') }
+  ];
+
+  // ---------- wheel ----------
+  var wheelEl = document.getElementById('wheel');
+  var hubStar = document.getElementById('hub-star');
+  var html = '';
+  for (var i = 0; i < N; i++) {
+    var a0 = (i * 30 - 15 - 90) * Math.PI / 180;
+    var a1 = (i * 30 + 15 - 90) * Math.PI / 180;
+    var x0 = (C + R * Math.cos(a0)).toFixed(2), y0 = (C + R * Math.sin(a0)).toFixed(2);
+    var x1 = (C + R * Math.cos(a1)).toFixed(2), y1 = (C + R * Math.sin(a1)).toFixed(2);
+    html += '<path d="M' + C + ',' + C + ' L' + x0 + ',' + y0 + ' A' + R + ',' + R + ' 0 0 1 ' + x1 + ',' + y1 + ' Z" fill="' + (i % 2 ? '#1E7B4F' : '#D9342F') + '" stroke="#FFDF8A" stroke-width="2.4" stroke-linejoin="round"/>';
+    var am = (i * 30 - 90) * Math.PI / 180;
+    var tx = (C + 106 * Math.cos(am)).toFixed(2), ty = (C + 106 * Math.sin(am) + 8).toFixed(2);
+    html += '<text x="' + tx + '" y="' + ty + '" text-anchor="middle" class="seg-num">' + (i + 1) + '</text>';
+    var dm = (i * 30 + 15 - 90) * Math.PI / 180;
+    html += '<circle cx="' + (C + 149 * Math.cos(dm)).toFixed(2) + '" cy="' + (C + 149 * Math.sin(dm)).toFixed(2) + '" r="2.4" fill="#FFDF8A"/>';
+  }
+  wheelEl.innerHTML = html;
+  hubStar.innerHTML = '<polygon points="' + starPts(160, 161, 19, 8, 5) + '" fill="#E8B23A" stroke="#C78F1F" stroke-width="1.5" stroke-linejoin="round"/>';
+
+  // ---------- sound (작게, 되는 곳에서만) ----------
+  var ac = null;
+  function audio() {
+    if (ac) return ac;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ac = new AC();
+    } catch (e) { ac = null; }
+    return ac;
+  }
+  function tone(freq, dur, vol, when, type) {
+    var a = audio(); if (!a) return;
+    try {
+      if (a.state === 'suspended') a.resume();
+      var t = a.currentTime + (when || 0);
+      var o = a.createOscillator(), g = a.createGain();
+      o.type = type || 'triangle'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(a.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) {}
+  }
+  function tick() { tone(920, 0.045, 0.07, 0, 'triangle'); }
+  function ding() { tone(659, 0.18, 0.11, 0, 'sine'); tone(784, 0.18, 0.11, 0.09, 'sine'); tone(1047, 0.34, 0.13, 0.18, 'sine'); }
+
+  // ---------- state ----------
+  var NAME_KEY = 'santa_roulette_name';
+  var nameInput = document.getElementById('nameInput');
+  var spinBtn = document.getElementById('spinBtn');
+  var hint = document.getElementById('hint');
+  var resultCard = document.getElementById('resultCard');
+  var resIcon = document.getElementById('resIcon');
+  var resName = document.getElementById('resName');
+  var resTitle = document.getElementById('resTitle');
+  var resLine = document.getElementById('resLine');
+  var resMeta = document.getElementById('resMeta');
+  var againBtn = document.getElementById('againBtn');
+  var shareBtn = document.getElementById('shareBtn');
+  var fromBanner = document.getElementById('fromBanner');
+  var fbText = document.getElementById('fbText');
+  var fbIcon = document.getElementById('fbIcon');
+  var sheet = document.getElementById('sheet');
+  var sheetLink = document.getElementById('sheetLink');
+  var copyBtn = document.getElementById('copyBtn');
+  var copyTip = document.getElementById('copyTip');
+  var closeSheet = document.getElementById('closeSheet');
+  var sheetBack = document.getElementById('sheetBack');
+
+  var rotation = 0, spinning = false, lucky = -1, currentName = '';
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  function loadSavedName() {
+    try { return (localStorage.getItem(NAME_KEY) || '').slice(0, 12); } catch (e) { return ''; }
+  }
+  function saveName(v) {
+    try { localStorage.setItem(NAME_KEY, v); } catch (e) {}
+  }
+  function cleanName() {
+    return nameInput.value.replace(/\s+/g, ' ').trim().slice(0, 12);
+  }
+
+  nameInput.value = loadSavedName();
+  nameInput.addEventListener('change', function () {
+    var v = cleanName();
+    if (v) saveName(v);
+  });
+  nameInput.addEventListener('input', function () {
+    hint.hidden = true;
+    nameInput.classList.remove('shake');
+  });
+  nameInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); nameInput.blur(); startSpin(); }
+  });
+
+  // ---------- incoming handoff (?from=이름&lucky=N) ----------
+  (function readQuery() {
+    var from = '', idx = 0;
+    try {
+      var q = new URLSearchParams(location.search || '');
+      from = (q.get('from') || '').replace(/[<>]/g, '').trim().slice(0, 12);
+      idx = parseInt(q.get('lucky') || '0', 10);
+    } catch (e) {}
+    if (from && idx >= 1 && idx <= N) {
+      var f = FORTUNES[idx - 1];
+      fbIcon.innerHTML = f.icon;
+      fbText.innerHTML = '';
+      var b = document.createElement('b');
+      b.textContent = from + ' 님이 넘긴 행운';
+      var sp = document.createElement('span');
+      sp.textContent = '"' + f.title + '" — 이제 네 차례, 이름 적고 돌려 봐';
+      fbText.appendChild(b);
+      fbText.appendChild(sp);
+      fromBanner.hidden = false;
+      window.__incoming = { from: from, lucky: idx };
+    }
+  })();
+
+  // ---------- spin ----------
+  function setRotation(deg) {
+    rotation = deg;
+    wheelEl.setAttribute('transform', 'rotate(' + deg.toFixed(2) + ' 160 160)');
+  }
+  function segAt(deg) {
+    var a = ((-deg % 360) + 360) % 360;
+    return Math.floor(((a + 15) % 360) / 30) % N;
+  }
+
+  function startSpin() {
+    if (spinning) return;
+    var name = cleanName();
+    if (!name) {
+      hint.hidden = false;
+      nameInput.classList.remove('shake'); void nameInput.offsetWidth; nameInput.classList.add('shake');
+      try { nameInput.focus(); } catch (e) {}
+      return;
+    }
+    currentName = name;
+    saveName(name);
+    nameInput.blur();
+    hint.hidden = true;
+    spinning = true;
+    spinBtn.disabled = true;
+    spinBtn.textContent = '산타가 고르는 중…';
+    resultCard.hidden = true;
+    try { audio(); } catch (e) {}
+
+    var idx = Math.floor(Math.random() * N);
+    var turns = 5 + Math.floor(Math.random() * 2);
+    var base = Math.ceil(rotation / 360) * 360;
+    var offset = (360 - idx * 30) % 360;
+    var jitter = (Math.random() * 16 - 8);
+    var target = base + turns * 360 + offset + jitter;
+    var from = rotation;
+    var dur = reduceMotion ? 900 : 2500 + Math.random() * 400;
+    var t0 = null, lastSeg = segAt(from);
+    var ease = function (t) { return 1 - Math.pow(1 - t, 3.4); };
+
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var t = Math.min(1, (ts - t0) / dur);
+      var deg = from + (target - from) * ease(t);
+      setRotation(deg);
+      var s = segAt(deg);
+      if (s !== lastSeg) { lastSeg = s; tick(); }
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        setRotation(target);
+        settle(target);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function settle(target) {
+    // 툭 멈춘 뒤 아주 작게 되튐
+    var t0 = null, dur = reduceMotion ? 1 : 240;
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var t = Math.min(1, (ts - t0) / dur);
+      var wobble = Math.sin(t * Math.PI) * -3.2;
+      setRotation(target + wobble);
+      if (t < 1) requestAnimationFrame(frame); else setRotation(target);
+    }
+    requestAnimationFrame(frame);
+    finishSpin();
+  }
+
+  function finishSpin() {
+    var idx = Math.floor((((((-rotation % 360) + 360) % 360) + 15) % 360) / 30) % N;
+    var f = FORTUNES[idx];
+    lucky = idx;
+    resIcon.innerHTML = f.icon;
+    resName.textContent = currentName;
+    resTitle.textContent = '「' + f.title + '」';
+    resLine.textContent = f.line;
+    resMeta.textContent = '12칸 중 ' + (idx + 1) + '번 · 산타의 선택';
+    spinning = false;
+    spinBtn.disabled = false;
+    spinBtn.textContent = '룰렛 돌리기';
+    resultCard.hidden = false;
+    resultCard.classList.remove('pop'); void resultCard.offsetWidth; resultCard.classList.add('pop');
+    ding();
+    confetti();
+    try { resultCard.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+  }
+
+  spinBtn.addEventListener('click', startSpin);
+  againBtn.addEventListener('click', function () {
+    resultCard.hidden = true;
+    try { document.querySelector('.stage').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+    setTimeout(startSpin, 120);
+  });
+
+  // ---------- share ----------
+  function shareUrl() {
+    return SHARE_BASE + '?from=' + encodeURIComponent(currentName || '산타') + '&lucky=' + (lucky + 1);
+  }
+  function shareText() {
+    var f = FORTUNES[lucky];
+    return '산타의 행운 룰렛 · ' + (currentName || '산타') + ' 님의 오늘 행운\n「' + f.title + '」 ' + f.line + '\n너도 한번 돌려 봐!';
+  }
+  function openSheet() {
+    sheetLink.textContent = shareUrl();
+    copyTip.hidden = true;
+    sheet.hidden = false;
+  }
+  function closeSheetFn() { sheet.hidden = true; }
+  closeSheet.addEventListener('click', closeSheetFn);
+  sheetBack.addEventListener('click', closeSheetFn);
+
+  shareBtn.addEventListener('click', function () {
+    if (lucky < 0) return;
+    var data = { title: '산타의 행운 룰렛', text: shareText(), url: shareUrl() };
+    var canNative = false;
+    try { canNative = !!(navigator.share && (!navigator.canShare || navigator.canShare(data))); } catch (e) { canNative = false; }
+    if (canNative) {
+      navigator.share(data).then(function () {}).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        openSheet();
+      });
+    } else {
+      openSheet();
+    }
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var full = shareText() + '\n' + shareUrl();
+    function done() { copyTip.hidden = false; }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = full; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, full.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done(); else { copyTip.hidden = false; copyTip.textContent = '링크를 길게 눌러 복사해 주세요'; }
+      } catch (e) { copyTip.hidden = false; copyTip.textContent = '링크를 길게 눌러 복사해 주세요'; }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(done, fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
+  });
+
+  // ---------- confetti (작고 가볍게) ----------
+  var fx = document.getElementById('fx');
+  function confetti() {
+    if (reduceMotion) return;
+    var ctx = fx.getContext('2d');
+    if (!ctx) return;
+    var W = fx.width = window.innerWidth, H = fx.height = window.innerHeight;
+    var colors = ['#D9342F', '#E8B23A', '#1E7B4F', '#FFF1D6', '#FF8A65'];
+    var parts = [], i;
+    for (i = 0; i < 46; i++) {
+      parts.push({
+        x: W / 2 + (Math.random() - 0.5) * W * 0.55,
+        y: H * 0.34 + (Math.random() - 0.5) * 60,
+        vx: (Math.random() - 0.5) * 7,
+        vy: -5 - Math.random() * 6,
+        g: 0.24 + Math.random() * 0.1,
+        s: 5 + Math.random() * 5,
+        c: colors[i % colors.length],
+        r: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.3,
+        life: 1000 + Math.random() * 300
+      });
+    }
+    var start = performance.now();
+    function draw(now) {
+      var el = now - start;
+      ctx.clearRect(0, 0, W, H);
+      var alive = false;
+      for (i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        if (el > p.life) continue;
+        alive = true;
+        p.vy += p.g; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        var alpha = Math.max(0, 1 - el / p.life);
+        ctx.save(); ctx.globalAlpha = alpha; ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.62);
+        ctx.restore();
+      }
+      if (alive) requestAnimationFrame(draw); else ctx.clearRect(0, 0, W, H);
+    }
+    requestAnimationFrame(draw);
+  }
+})();
+</script>
+</body>
+</html>
