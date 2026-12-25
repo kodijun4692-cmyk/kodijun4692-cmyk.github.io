@@ -577,6 +577,9 @@
   .win-av .pbadge { font-size: 14px; padding: 4px 10px; bottom: -11px; border-width: 2px; }
   .win-card h2 { font-family: "Jua", "Pretendard", sans-serif; font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--green-800); margin: 6px 0 4px; }
   .win-card p { font-size: 13px; color: var(--muted); font-weight: 700; margin: 0 0 12px; line-height: 1.4; }
+  .win-bless { margin: 0 0 12px; padding: 9px 12px 11px; border-radius: 16px; background: linear-gradient(180deg, #FFF6DA 0%, #FFE9B0 100%); border: 2px solid #E9C15C; box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 3px 8px rgba(180,127,16,.14); }
+  .win-bless-label { display: inline-block; font-family: "Jua", "Pretendard", sans-serif; font-size: 12.5px; line-height: 1.2; color: #7A4200; background: #FFE08A; border-radius: 999px; padding: 3px 10px 4px; margin-bottom: 5px; letter-spacing: .2px; }
+  .win-card p.win-bless-text { margin: 0; font-size: 16.5px; font-weight: 800; color: #5A3500; line-height: 1.42; word-break: keep-all; overflow-wrap: anywhere; }
   .win-btns { display: flex; flex-direction: column; gap: 8px; }
   .win-view { display: flex; flex-direction: column; }
   .main-btn.gold { background: linear-gradient(180deg, #FFD561 0%, #E7A61F 100%); color: #3D2500; box-shadow: 0 5px 0 #B57F10, 0 8px 16px rgba(180,127,16,.28); }
@@ -779,6 +782,10 @@
         <div class="win-av" id="win-av"><img id="win-img" alt="" /><span class="pbadge" id="win-badge">1P</span></div>
         <h2 id="win-name">1P 산타</h2>
         <p id="win-msg">가족·교회 윷놀이 챔피언!</p>
+        <div id="win-bless" class="win-bless">
+          <span class="win-bless-label">오늘의 성탄 덕담</span>
+          <p id="win-bless-text" class="win-bless-text"></p>
+        </div>
         <div class="pass-field">
           <label class="pass-label" for="name-input">우승자 이름을 적고 친구에게 넘겨 보세요</label>
           <input id="name-input" class="name-input" type="text" maxlength="12" placeholder="이름 (예: 미경)" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" />
@@ -836,6 +843,34 @@
   ];
   const CHAR_BY_ID = {};
   CHARS.forEach((c) => { CHAR_BY_ID[c.id] = c; });
+  // 우승 캐릭터별 성탄 덕담(성도·어른용 1 + 아이용 2). 점·행운·운세 표현 없이 은혜·감사·평안·칭찬만.
+  const BLESS = {
+    santa: [
+      { adult: true, text: '나누는 기쁨이 큰 분이시네요 — 올 성탄 평안 가득하시길.' },
+      { adult: false, text: '산타 할아버지가 네 편이래요!' },
+      { adult: false, text: '나눠 주는 네 마음이 제일 반짝여!' }
+    ],
+    rudolph: [
+      { adult: true, text: '앞장서서 길을 비춰 주신 한 해였네요.' },
+      { adult: false, text: '네가 제일 반짝였어! 최고!' },
+      { adult: false, text: '어두운 밤도 환하게 밝혀 주는 네가 멋져!' }
+    ],
+    snowman: [
+      { adult: true, text: '눈처럼 평안이 소복이 쌓이는 성탄 되세요.' },
+      { adult: false, text: '눈처럼 하얗게 웃는 네가 제일 예뻐!' },
+      { adult: false, text: '동글동글 귀여운 네 웃음이 최고야!' }
+    ],
+    elf: [
+      { adult: true, text: '보이지 않는 곳의 수고, 주님도 기억하고 계세요.' },
+      { adult: false, text: '꼼꼼하게 도와주는 네 마음, 정말 멋져!' },
+      { adult: false, text: '정성 담긴 네 손길, 엘프들이 제일 좋아한대!' }
+    ],
+    angel: [
+      { adult: true, text: '기쁜 소식을 전하는 성탄 되세요.' },
+      { adult: false, text: '네 웃음 소식이 제일 기뻤대요.' },
+      { adult: false, text: '천사처럼 예쁜 노래 한 곡 들려줘!' }
+    ]
+  };
   const COLORS = ['#C62828', '#1565C0', '#2E7D32', '#B45309', '#6A1B9A', '#00838F'];
   const COLOR_NAMES = ['빨간', '파란', '초록', '주황', '보라', '청록'];
 
@@ -1611,17 +1646,36 @@
     const p = S.winner;
     return `${S.pieces === 1 ? '말 1개' : '말 2개'} 윷놀이 — 가장 먼저 완주했어요!`;
   }
+  let currentBless = null;
+  let lastBlessText = '';
+  function pickBless(p) {
+    const list = (p && BLESS[p.charId]) || [];
+    if (!list.length) return null;
+    let pick = list[Math.floor(Math.random() * list.length)];
+    // 같은 덕담이 연달아 나오지 않게 한 칸 옆으로
+    if (list.length > 1 && pick.text === lastBlessText) pick = list[(list.indexOf(pick) + 1) % list.length];
+    lastBlessText = pick.text;
+    return pick;
+  }
+  function blessLine(name) {
+    if (!currentBless) return '';
+    return (currentBless.adult && name) ? `${name} 님, ${currentBless.text}` : currentBless.text;
+  }
   function refreshWinMsg() {
     const p = S.winner; if (!p) return;
     const name = $('name-input').value.trim().slice(0, 12);
     $('win-msg').textContent = name ? `${name} 님, ${p.pid} ${p.name}로 우승!` : winnerBaseMsg();
+    const b = blessLine(name);
+    $('win-bless-text').textContent = b;
+    $('win-bless').hidden = !b;
   }
   function passMessage() {
     const p = S.winner;
     const name = ($('name-input').value || '').trim().slice(0, 12);
     const who = name ? `${name} 님` : '우리 가족';
     const charTxt = p ? `, ${p.pid} ${p.name}로` : '';
-    return `🎄 성탄 캐릭터 윷놀이 — ${who}${charTxt} 우승!\n한 폰으로 가족·교회 다 같이 도·개·걸·윷·모!\n다음 차례는 너야 👉 ${SHARE_URL}`;
+    const bless = currentBless ? `\n${currentBless.text}` : '';
+    return `🎄 성탄 캐릭터 윷놀이 — ${who}${charTxt} 우승!${bless}\n한 폰으로 가족·교회 다 같이 도·개·걸·윷·모!\n다음 차례는 너야 👉 ${SHARE_URL}`;
   }
   function setPassNote(text, tone) {
     const n = $('pass-note');
@@ -1729,6 +1783,7 @@
 
   function winGame(p) {
     S.winner = p;
+    currentBless = pickBless(p);
     S.bonus = false; S.busy = false; S.pending = []; S.selected = null;
     clearTimeout(skipTimer);
     render();
