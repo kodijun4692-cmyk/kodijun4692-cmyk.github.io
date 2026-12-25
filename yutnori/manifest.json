@@ -4,8 +4,8 @@
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFF6E3",
-  "theme_color": "#FFF6E3",
+  "background_color": "#0B2819",
+  "theme_color": "#0B2819",
   "icons": [
     {
       "src": "icon-192.png",
