@@ -5,18 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="theme-color" content="#1D3557" />
 <meta name="color-scheme" content="light" />
-<title>원형 1~30 숫자 찾기 — 실시간 랭킹</title>
-<meta name="description" content="원 안에 흩어진 1부터 30까지, 60초 안에 차례대로 찾아라! 완주하면 남은 시간으로 겨루는 실시간 전국 랭킹에 도전하세요." />
+<title>60초 순발력 테스트</title>
+<link rel="manifest" href="manifest.json?v=1" />
+<meta name="description" content="60초 순발력 테스트! 원 안에 흩어진 1부터 30까지, 60초 안에 차례대로 찾아라! 완주하면 남은 시간으로 겨루는 실시간 전국 랭킹에 도전하세요." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="어센트플랜" />
-<meta property="og:title" content="🏆 원형 1~30 숫자 찾기 — 실시간 랭킹" />
-<meta property="og:description" content="원 안의 1부터 30까지, 60초 안에 차례대로 찾아라! 지금 전국 1등에 도전해 보세요." />
+<meta property="og:title" content="60초 순발력 테스트 — 1부터 30까지, 차례대로" />
+<meta property="og:description" content="60초 순발력 테스트! 원 안의 1부터 30까지, 60초 안에 차례대로 찾아라. 지금 전국 1등에 도전해 보세요." />
 <meta property="og:url" content="https://ascentplan.co.kr/numbercircle/" />
-<meta property="og:image" content="https://ascentplan.co.kr/numbercircle/og.png" />
+<meta property="og:image" content="https://ascentplan.co.kr/numbercircle/og.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://ascentplan.co.kr/numbercircle/og.png" />
+<meta name="twitter:image" content="https://ascentplan.co.kr/numbercircle/og.png?v=2" />
 <style>
   @font-face { font-family: "Jua"; src: url("fonts/Jua-Regular.woff2") format("woff2"); font-display: swap; }
   @font-face { font-family: "Pretendard"; src: url("../assets/fonts/pretendard.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -80,7 +81,7 @@
     margin: 0;
     font-family: "Jua", "Pretendard", sans-serif;
     font-weight: 400;
-    font-size: clamp(21px, 6vw, 25px);
+    font-size: clamp(19px, 5.4vw, 25px);
     line-height: 1.15;
     letter-spacing: -0.01em;
     color: var(--ink);
@@ -102,6 +103,20 @@
   .icon-btn:active { transform: scale(.94); }
   .icon-btn.off { color: #8AA3BF; background: #F4F7FC; }
   .top-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+  /* 한글 알약 사운드 버튼 (소리 켬 / 소리 끔) */
+  .sound-pill {
+    width: auto; min-width: 0;
+    height: 40px; padding: 0 13px 0 10px;
+    border-radius: 999px;
+    gap: 5px;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: .01em; line-height: 1;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: transform .08s ease, background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .sound-pill svg { width: 17px; height: 17px; flex: none; }
+  .sound-pill.off { color: #52678C; background: #EEF3FA; border-color: #C9D8EF; }
 
   /* ---------- HUD ---------- */
   .hud { display: grid; grid-template-columns: 1.22fr .9fr .9fr; gap: 8px; }
@@ -219,7 +234,7 @@
     margin-top: clamp(9px, 1.6vh, 13px);
     font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     font-weight: 700;
-    font-size: clamp(30px, min(9.8vw, 6.4vh), 42px);
+    font-size: clamp(24px, min(7.6vw, 6.4vh), 42px);
     line-height: 1.12;
     letter-spacing: 0.015em;
     color: #F8FAFC;
@@ -253,7 +268,7 @@
   .app.start #subRule { display: none; }
   .app.start .top-actions {
     position: absolute; top: 0; right: 0;
-    flex-direction: column; gap: 8px;
+    flex-direction: column; align-items: flex-end; gap: 8px;
   }
   .app.start .top-actions .icon-btn {
     width: 44px; height: 44px;
@@ -266,6 +281,18 @@
   }
   .app.start .top-actions .icon-btn svg { stroke-width: 1.7; }
   .app.start .top-actions .icon-btn.off { color: rgba(228, 235, 245, .45); background: rgba(255, 255, 255, .05); }
+  /* 커버: 사운드 알약을 맨 위에 두고(제목과 겹침 방지) 랭킹 버튼은 그 아래 */
+  .app.start .top-actions #muteBtn {
+    order: -1;
+    width: auto; height: 40px; padding: 0 13px 0 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(229, 205, 150, .58);
+    color: #E5CD96;
+    font-size: 13.5px;
+  }
+  .app.start .top-actions #muteBtn svg { stroke-width: 1.7; }
+  .app.start .top-actions #muteBtn.off { color: #C3CFE0; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .26); }
   .app.start .hud { display: none; }
   .app.start .stage-wrap { padding-bottom: clamp(0px, 2.4vh, 22px); }
   .app.start .stage::before {
@@ -666,8 +693,8 @@
 <div class="app start" id="app">
   <header class="top">
     <div class="brand">
-      <div class="start-badge">60초 집중력 · 순발력</div>
-      <h1 id="title"><span class="t-pre">원형</span> <span class="t-main">숫자 찾기</span></h1>
+      <div class="start-badge">1~30 숫자 챌린지</div>
+      <h1 id="title"><span class="t-main">60초 순발력 테스트</span></h1>
       <p class="hook">1부터 30까지, 차례대로</p>
       <p class="cover-sub"><span class="live-tag">실시간 랭킹</span></p>
       <p id="subRule">1부터 30까지, <b>60초</b> 안에 차례대로</p>
@@ -676,9 +703,10 @@
       <button id="rankBtn" class="icon-btn" type="button" aria-label="실시간 랭킹 보기">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3a2 2 0 0 1-2 4h-1"/><path d="M7 5H4a2 2 0 0 0 2 4h1"/></svg>
       </button>
-      <button id="muteBtn" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false">
-        <svg id="iconOn" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-        <svg id="iconOff" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>
+      <button id="muteBtn" class="icon-btn sound-pill" type="button" aria-label="소리 켬" aria-pressed="false">
+        <svg id="iconOn" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <svg id="iconOff" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>
+        <span class="mute-label" id="muteLabel">소리 켬</span>
       </button>
     </div>
   </header>
@@ -863,7 +891,7 @@
     myRankBanner: $('myRankBanner'), resultBoard: $('resultBoard'), seeRankBtn: $('seeRankBtn'),
     rankModal: $('rankModal'), modalBoard: $('modalBoard'), rankClose: $('rankClose'),
     rankBtn: $('rankBtn'),
-    muteBtn: $('muteBtn'), iconOn: $('iconOn'), iconOff: $('iconOff'),
+    muteBtn: $('muteBtn'), iconOn: $('iconOn'), iconOff: $('iconOff'), muteLabel: $('muteLabel'),
     toast: $('toast'), copySheet: $('copySheet'), copyText: $('copyText'), copyClose: $('copyClose'),
     copyDo: $('copyDo'), copyHint: $('copyHint')
   };
@@ -1502,7 +1530,7 @@
       line = '내 기록: ' + state.found + '개 찾음 · 오답 ' + state.wrong + '회';
     }
     return [
-      '🧩 원형 1~30 숫자 찾기 도전장!',
+      '🧩 60초 순발력 테스트 도전장!',
       '60초 안에 1부터 30까지 차례대로 찾는 게임이야 👀',
       line,
       '등급: ' + g.emoji + ' ' + g.title,
@@ -1746,10 +1774,12 @@
   }
 
   function applyMute() {
-    els.muteBtn.setAttribute('aria-label', state.muted ? '소리 켜기' : '소리 끄기');
+    var txt = state.muted ? '소리 끔' : '소리 켬';
+    els.muteBtn.setAttribute('aria-label', txt);
     els.muteBtn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
-    els.iconOn.hidden = state.muted;
-    els.iconOff.hidden = !state.muted;
+    els.iconOn.toggleAttribute('hidden', !!state.muted);
+    els.iconOff.toggleAttribute('hidden', !state.muted);
+    if (els.muteLabel) els.muteLabel.textContent = txt;
     els.muteBtn.classList.toggle('off', state.muted);
   }
 

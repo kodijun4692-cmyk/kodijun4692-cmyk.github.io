@@ -1,0 +1,31 @@
+{
+  "name": "60초 순발력 테스트",
+  "short_name": "순발력 테스트",
+  "description": "60초 순발력 테스트 — 원 안에 흩어진 1부터 30까지를 차례대로 찾고, 남은 시간으로 실시간 랭킹에 도전!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1D3557",
+  "theme_color": "#1D3557",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
