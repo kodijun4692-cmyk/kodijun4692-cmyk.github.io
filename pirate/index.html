@@ -445,41 +445,9 @@
     color: var(--red);
     text-shadow: 2px 0 0 #fff, -2px 0 0 #fff, 0 2px 0 #fff, 0 -2px 0 #fff, 0 5px 0 #FFD34D, 0 7px 0 rgba(120, 60, 0, .18);
   }
-  .res-btns { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-top: 14px; }
+  .res-btns { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
   .cta.small { height: 56px; font-size: 23px; border-radius: 16px; box-shadow: 0 4px 0 #B23B00, inset 0 2px 0 rgba(255, 255, 255, .5); }
-  .ghost {
-    height: 56px;
-    border-radius: 16px;
-    border: 2.5px solid #102A66;
-    background: #fff;
-    color: #102A66;
-    font-family: var(--font-d);
-    font-size: 21px;
-    box-shadow: 0 4px 0 #C8D4EA;
-    cursor: pointer;
-    transition: transform .07s;
-  }
-  .ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 #C8D4EA; }
   .linkbtn { margin-top: 8px; background: none; border: 0; padding: 6px 12px; font: 700 14px var(--font-b); color: #5A6E94; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .share-box { margin-top: 10px; text-align: left; }
-  .share-text {
-    display: block;
-    width: 100%;
-    border: 2px solid #102A66;
-    border-radius: 12px;
-    background: #fff;
-    color: var(--ink);
-    font: 600 14.5px/1.5 var(--font-b);
-    padding: 9px 11px;
-    resize: none;
-    -webkit-user-select: text;
-    user-select: text;
-    -webkit-touch-callout: default;
-  }
-  .share-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
-  .share-hint { font: 700 13px var(--font-b); color: #5A6E94; }
-  .mini-btn { flex: none; height: 38px; padding: 0 16px; border-radius: 10px; border: 2px solid #102A66; background: #fff; color: #102A66; font: 800 14px var(--font-b); cursor: pointer; }
-  .mini-btn:active { transform: scale(.95); }
 
   @media (min-width: 760px) {
     .result { bottom: 14px; width: min(92vw, 480px); border-radius: 28px; border: 3px solid var(--gold); padding: 20px 24px 16px; transform: translate(-50%, 140%); }
@@ -655,14 +623,6 @@
     <div class="res-title" id="resTitle">당첨!</div>
     <div class="res-btns">
       <button id="againBtn" class="cta small" type="button">다시 하기</button>
-      <button id="shareBtn" class="ghost" type="button">결과 공유</button>
-    </div>
-    <div class="share-box" id="shareBox" hidden>
-      <textarea id="shareTextArea" class="share-text" readonly rows="3" aria-label="공유 문구"></textarea>
-      <div class="share-row">
-        <span class="share-hint">길게 눌러 전체 선택 → 복사</span>
-        <button type="button" id="shareCopy" class="mini-btn">복사</button>
-      </div>
     </div>
     <button id="setupBtn" class="linkbtn" type="button">칸수 바꾸기</button>
   </section>
@@ -1061,7 +1021,6 @@
 
     result.hidden = true;
     result.classList.remove('show');
-    shareBox.hidden = true;
     play.classList.remove('popped');
     stageInner.classList.remove('sm', 'shake-hard');
     cover.hidden = true;
@@ -1141,7 +1100,6 @@
     stopConfetti();
     result.classList.remove('show');
     result.hidden = true;
-    shareBox.hidden = true;
     play.hidden = true;
     play.classList.remove('popped');
     state.over = false;
@@ -1155,51 +1113,6 @@
   startBtn.addEventListener('click', function () {
     playSfx('au-start');
     startGame({ slots: state.slots });
-  });
-
-  /* ---------- 공유 ---------- */
-  function toast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
-  }
-  const shareBox = $('#shareBox');
-  const shareArea = $('#shareTextArea');
-  const shareCopy = $('#shareCopy');
-  function legacyCopy() {
-    try {
-      shareArea.focus();
-      shareArea.select();
-      shareArea.setSelectionRange(0, shareArea.value.length);
-      return document.execCommand('copy');
-    } catch (_) { return false; }
-  }
-  function showShareBox(text) {
-    // navigator.clipboard는 이 화면(아이폰 WebView)에서 막히므로, 고를 수 있는 글상자로 보여 준다.
-    shareArea.value = text;
-    shareBox.hidden = false;
-    try { shareArea.focus(); shareArea.select(); shareArea.setSelectionRange(0, text.length); } catch (_) {}
-    const ok = legacyCopy();
-    toast(ok ? '복사했어요! 카톡에 붙여넣기 하세요' : '아래 문구를 길게 눌러 전체 복사해 주세요');
-  }
-  shareArea.addEventListener('click', function () {
-    try { shareArea.select(); shareArea.setSelectionRange(0, shareArea.value.length); } catch (_) {}
-  });
-  shareCopy.addEventListener('click', function () {
-    const ok = legacyCopy();
-    toast(ok ? '복사했어요! 카톡에 붙여넣기 하세요' : '문구를 길게 눌러 복사해 주세요');
-  });
-  function shareText() {
-    return '🏴‍☠️ 해적 룰렛 — 당첨!';
-  }
-  $('#shareBtn').addEventListener('click', async function () {
-    const text = shareText();
-    if (navigator.share) {
-      try { await navigator.share({ title: '🏴‍☠️ 해적 룰렛', text: text }); return; }
-      catch (err) { if (err && err.name === 'AbortError') return; }
-    }
-    showShareBox(text);
   });
 
   /* ---------- 색종이 ---------- */

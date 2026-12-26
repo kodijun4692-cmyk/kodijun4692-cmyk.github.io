@@ -293,32 +293,6 @@
   .btn-ghost:active { transform: scale(.985); }
   .btn-ghost.gold { border-color: #C9A86A; color: #7A5F2A; background: linear-gradient(180deg, #FFFDF6, #FBF3DF); }
 
-  /* ---------- share sheet ---------- */
-  .sheet {
-    position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center;
-    background: rgba(14,24,40,.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-  }
-  .sheet-panel {
-    width: min(100%, 480px);
-    background: linear-gradient(180deg, #FFFEF9, #F9F1E1);
-    border: 1.5px solid #C9A86A; border-bottom: 0; border-radius: 24px 24px 0 0;
-    padding: 20px 18px calc(16px + env(safe-area-inset-bottom)); text-align: center;
-    animation: sheetIn .3s cubic-bezier(.2,.8,.25,1);
-  }
-  @keyframes sheetIn { 0% { transform: translateY(40px); opacity: .4; } 100% { transform: none; opacity: 1; } }
-  .sheet-title { margin: 0; font-size: 20px; font-weight: 800; color: #1E3252; letter-spacing: -.02em; }
-  .sheet-hint { margin: 6px 0 12px; font-size: 14.5px; color: #5A6780; line-height: 1.5; }
-  #share-text {
-    width: 100%; border: 1px solid rgba(201,168,106,.8); border-radius: 14px; background: #FAF5EC;
-    padding: 12px 13px; font: inherit; font-size: 15px; line-height: 1.55; color: #1E3252;
-    resize: none; outline: none; display: block; -webkit-user-select: text; user-select: text;
-  }
-  .sheet-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-  @media (min-width: 620px) {
-    .sheet { align-items: center; }
-    .sheet-panel { border-bottom: 1.5px solid #C9A86A; border-radius: 24px; }
-  }
-
   /* ---------- toast & petals ---------- */
   .toast {
     position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -1230,21 +1204,6 @@
     <div class="win-btns">
       <button type="button" class="btn-primary" id="btn-again">한 판 더</button>
       <button type="button" class="btn-ghost" id="btn-change">난이도 바꾸기</button>
-      <button type="button" class="btn-ghost gold" id="btn-win-share">결과 공유</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===================== SHARE SHEET ===================== -->
-<div id="sheet" class="sheet" hidden>
-  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <h3 class="sheet-title" id="sheet-title">결과 공유</h3>
-    <p class="sheet-hint">아래 글을 복사해 카카오톡으로 보내 보세요.</p>
-    <textarea id="share-text" rows="4" readonly></textarea>
-    <div class="sheet-btns">
-      <button type="button" class="btn-primary" id="btn-share-native">공유하기</button>
-      <button type="button" class="btn-ghost gold" id="btn-copy">복사하기</button>
-      <button type="button" class="btn-ghost" id="btn-share-close">닫기</button>
     </div>
   </div>
 </div>
@@ -1525,7 +1484,6 @@
     unlockAudio();
     clearTimers();
     $('win').hidden = true;
-    $('sheet').hidden = true;
     petals.length = 0;
     G.diff = key;
     G.total = d.pairs;
@@ -1647,56 +1605,10 @@
     G.phase = 'idle';
     G.lock = true;
     $('win').hidden = true;
-    $('sheet').hidden = true;
     $('peek').hidden = true;
     petals.length = 0;
     showScreen('start');
     refreshBest();
-  }
-
-  /* ---------- share ---------- */
-  function shareText() {
-    var d = DIFF[G.diff];
-    return '🌺 전통·교양 짝 맞추기 — ' + THEMES[G.theme].name + ' · ' + d.name + '\n' +
-      fmt(G.lastSec) + ' 만에 ' + G.tries + '번 만에 ' + G.total + '쌍을 모두 맞췄어요!\n' +
-      '가족과 함께 해 보세요!';
-  }
-  function openShare() {
-    var ta = $('share-text');
-    ta.value = shareText();
-    $('btn-share-native').hidden = !(navigator.share);
-    $('sheet').hidden = false;
-    setTimeout(function () {
-      try { ta.focus(); ta.setSelectionRange(0, 0); } catch (e) {}
-    }, 60);
-  }
-  function closeShare() { $('sheet').hidden = true; }
-  var toastTimer = null;
-  function toast(msg) {
-    var t = $('toast');
-    t.textContent = msg;
-    t.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.hidden = true; }, 1800);
-  }
-  function nativeShare() {
-    var text = $('share-text').value;
-    if (navigator.share) {
-      navigator.share({ title: '전통·교양 짝 맞추기', text: text }).then(function () {
-        closeShare();
-      }).catch(function () {});
-    }
-  }
-  function copyShare() {
-    var ta = $('share-text');
-    var ok = false;
-    try {
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, ta.value.length);
-      ok = document.execCommand('copy');
-    } catch (e) { ok = false; }
-    toast(ok ? '복사했어요.' : '글을 길게 눌러 복사해 주세요.');
   }
 
   /* ---------- gold petals ---------- */
@@ -1810,12 +1722,6 @@
   $('btn-home').addEventListener('click', goHome);
   $('btn-again').addEventListener('click', function () { $('win').hidden = true; startGame(G.diff); });
   $('btn-change').addEventListener('click', function () { $('win').hidden = true; goHome(); });
-  $('btn-win-share').addEventListener('click', openShare);
-  $('btn-share-native').addEventListener('click', nativeShare);
-  $('btn-copy').addEventListener('click', copyShare);
-  $('btn-share-close').addEventListener('click', closeShare);
-  $('share-text').addEventListener('click', function () { try { this.select(); } catch (e) {} });
-  $('sheet').addEventListener('click', function (e) { if (e.target === this) closeShare(); });
 })();
 </script>
 </body>
