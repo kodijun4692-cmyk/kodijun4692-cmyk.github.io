@@ -13,20 +13,20 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="커피 룰렛" />
-<meta name="description" content="이름 넣고 돌리면 끝! 오늘의 커피는 누가 쏠지 정해 주는 커피 룰렛. 메뉴·벌칙 한 줄까지 같이 뽑아 줘요." />
+<meta name="description" content="12칸 룰렛을 돌려 오늘의 커피 내기를 정해요. 당첨!·통과·다시 한 번·꽝 — 이름 넣기 모드로 커피 대장도 뽑고요." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="어센트플랜" />
-<meta property="og:title" content="☕ 커피 룰렛 — 오늘 누가 쏠까?" />
-<meta property="og:description" content="이름 넣고 돌리기만 하면 끝! 점심·회식 커피 내기, 오늘의 커피 대장을 뽑아 보세요." />
+<meta property="og:title" content="☕ 커피 룰렛 — 12칸 룰렛으로 오늘의 커피 내기" />
+<meta property="og:description" content="당첨!·통과·다시 한 번·꽝 — 12칸 룰렛을 한 번 돌리면 끝! 점심·회식 커피 내기, 오늘의 커피 대장 뽑기." />
 <meta property="og:url" content="https://ascentplan.co.kr/coffeeroulette/" />
-<meta property="og:image" content="https://ascentplan.co.kr/coffeeroulette/og.png?v=1" />
+<meta property="og:image" content="https://ascentplan.co.kr/coffeeroulette/og.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="☕ 커피 룰렛 — 오늘 누가 쏠까?" />
-<meta name="twitter:description" content="이름 넣고 돌리기만 하면 끝! 점심·회식 커피 내기, 오늘의 커피 대장을 뽑아 보세요." />
-<meta name="twitter:image" content="https://ascentplan.co.kr/coffeeroulette/og.png?v=1" />
+<meta name="twitter:title" content="☕ 커피 룰렛 — 12칸 룰렛으로 오늘의 커피 내기" />
+<meta name="twitter:description" content="당첨!·통과·다시 한 번·꽝 — 12칸 룰렛을 한 번 돌리면 끝! 점심·회식 커피 내기, 오늘의 커피 대장 뽑기." />
+<meta name="twitter:image" content="https://ascentplan.co.kr/coffeeroulette/og.png?v=2" />
 <style>
   @font-face { font-family: "Pretendard"; src: url("../assets/fonts/pretendard.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 </style>
@@ -115,6 +115,26 @@
   @media (max-width: 359px) {
     .hero { padding-top: 52px; }
     .sound-btn { top: 0; }
+  }
+
+  /* ---------- mode tabs (🎰 12칸 내기 | 👥 이름 넣기) ---------- */
+  .tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    width: min(100%, 344px); margin: 0 auto; padding: 4px;
+    border-radius: 999px; background: rgba(14, 10, 8, .62);
+    border: 1px solid rgba(214, 180, 108, .28);
+  }
+  .tab {
+    height: 44px; border: 0; border-radius: 999px; padding: 0 6px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    background: transparent; color: #D9C7AF; font-size: 14.5px; font-weight: 800; letter-spacing: -.01em;
+    white-space: nowrap; transition: background .16s, color .16s, box-shadow .16s;
+  }
+  .tab .t-emoji { font-size: 15px; line-height: 1; }
+  .tab:active { background: rgba(250, 246, 240, .08); }
+  .tab[aria-selected="true"] {
+    background: linear-gradient(180deg, #EBD098 0%, #D6B46C 52%, #C79252 100%); color: #1D1613;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .4);
   }
 
   /* ---------- stage ---------- */
@@ -216,6 +236,15 @@
   .add-btn:active { background: #E6C98C; }
 
   .card-hint { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: #F0C98A; }
+  .card-sub { margin: 7px 0 0; font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--muted); }
+  .reset-btn {
+    margin-top: 14px; width: 100%; height: 46px; border-radius: 14px;
+    border: 1px solid rgba(214, 180, 108, .32); background: rgba(250, 246, 240, .04);
+    color: #E9DCC8; font-size: 14.5px; font-weight: 700; letter-spacing: -.01em;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .reset-btn:active { background: rgba(250, 246, 240, .11); }
+  .reset-btn.armed { border-color: transparent; color: #1D1613; background: linear-gradient(180deg, #E8CD93, #D0AA61); }
 
   /* ---------- menu/penalty option ---------- */
   .switch-row { display: flex; align-items: center; gap: 12px; }
@@ -272,6 +301,15 @@
     display: grid; place-items: center;
   }
   .win-medal svg { width: 56px; height: 56px; display: block; }
+  .win-card.k-win { box-shadow: 0 30px 80px rgba(0, 0, 0, .62), 0 0 0 6px rgba(214, 180, 108, .12), 0 0 70px rgba(214, 180, 108, .22); }
+  .win-card.k-win .win-kicker, .win-card.k-pass .win-kicker, .win-card.k-retry .win-kicker, .win-card.k-blank .win-kicker { font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
+  .win-card.k-win .win-kicker { font-size: 25px; color: #F2D79C; text-shadow: 0 0 20px rgba(214, 180, 108, .5); }
+  .win-card.k-pass .win-kicker { color: #B9D3AE; }
+  .win-card.k-pass .win-medal { background: radial-gradient(circle at 50% 32%, #FFFFFA, #ECF4E6 72%, #D6E5CB 100%); box-shadow: 0 0 0 1px #A9C29E, 0 0 0 8px rgba(183, 195, 175, .14), 0 12px 24px rgba(0, 0, 0, .35); }
+  .win-card.k-retry .win-kicker { color: #F4D9A0; }
+  .win-card.k-retry { border-color: rgba(235, 207, 149, .82); }
+  .win-card.k-blank .win-kicker { color: #CBBBA9; }
+  .win-card.k-blank .win-medal { background: radial-gradient(circle at 50% 32%, #FAF6F0, #E8DFD3 72%, #D3C6B5 100%); box-shadow: 0 0 0 1px #B7A591, 0 0 0 8px rgba(198, 181, 162, .10), 0 12px 24px rgba(0, 0, 0, .35); }
   .win-title { margin: 14px 0 0; font-size: 36px; line-height: 1.2; font-weight: 800; letter-spacing: -.025em; color: var(--ivory); word-break: keep-all; }
   .win-sub { margin: 9px 0 0; font-size: 14.5px; font-weight: 500; line-height: 1.45; color: var(--muted); word-break: keep-all; }
   .win-menu {
@@ -324,6 +362,7 @@
   @media (min-width: 700px) and (max-width: 959px) {
     .layout { max-width: 600px; margin: 0 auto; gap: 14px; }
     .widget { width: 100%; }
+    .tabs { width: min(100%, 400px); }
     .hero h1 { font-size: 38px; }
     .hero p { font-size: 15.5px; margin-top: 5px; }
     .stage { gap: 12px; }
@@ -342,6 +381,7 @@
       gap: 44px; align-items: center; width: 100%; max-width: 1020px; margin: 0 auto;
     }
     .stage { gap: 18px; }
+    .tabs { width: min(100%, 400px); }
     .hero h1 { font-size: 46px; }
     .hero p { font-size: 17px; }
     .wheel-box { width: min(100%, 424px); }
@@ -363,11 +403,16 @@
     <section class="stage widget">
       <header class="hero">
         <h1>커피 <span class="accent">룰렛</span></h1>
-        <p>오늘의 커피, 누가 쏠까요?</p>
+        <p id="heroSub">돌려서 뽑는 오늘의 커피 내기</p>
         <button id="soundBtn" class="sound-btn" type="button" aria-pressed="true">
           <span class="snd-emoji" id="soundEmoji" aria-hidden="true">🔊</span><span id="soundText">소리 켬</span>
         </button>
       </header>
+
+      <div class="tabs" role="tablist" aria-label="룰렛 모드">
+        <button id="tabGrid" class="tab" type="button" role="tab" aria-selected="true" data-mode="grid"><span class="t-emoji" aria-hidden="true">🎰</span>12칸 내기</button>
+        <button id="tabName" class="tab" type="button" role="tab" aria-selected="false" data-mode="name"><span class="t-emoji" aria-hidden="true">👥</span>이름 넣기</button>
+      </div>
 
       <div class="wheel-wrap">
         <div id="wheelBox" class="wheel-box" role="button" tabindex="0" aria-label="커피 룰렛 돌리기">
@@ -413,9 +458,9 @@
             <circle cx="180" cy="180" r="164" fill="url(#glossGrad)" />
 
             <g id="hub">
-              <circle cx="180" cy="180" r="42" fill="url(#hubGrad)" stroke="#C89254" stroke-width="2.8" />
-              <circle cx="180" cy="180" r="36.4" fill="none" stroke="#C89254" stroke-opacity=".34" stroke-width="1" />
-              <g transform="translate(155.5 155.5) scale(.765)">
+              <circle id="hubBg" cx="180" cy="180" r="42" fill="url(#hubGrad)" stroke="#C89254" stroke-width="2.8" />
+              <circle id="hubRing" cx="180" cy="180" r="36.4" fill="none" stroke="#C89254" stroke-opacity=".34" stroke-width="1" />
+              <g id="hubIcon" transform="translate(155.5 155.5) scale(.765)">
                 <ellipse cx="32" cy="55" rx="17" ry="3.4" fill="#C89254" />
                 <path d="M45 30 Q55 30 54 38 Q53 45 44 45" fill="none" stroke="#2A201B" stroke-width="4.2" stroke-linecap="round" />
                 <path d="M15 27 H45 L42.2 46 Q41.4 51 36 51 H24 Q18.6 51 17.8 46 Z" fill="#2A201B" />
@@ -427,7 +472,7 @@
             </g>
 
             <g id="ptrPivot">
-              <g filter="url(#ptrShadow)">
+              <g filter="url(#ptrShadow)" transform="translate(180 10) scale(.74) translate(-180 -10)">
                 <path d="M180 35 L164.5 19 Q159 7 171 7 H189 Q201 7 195.5 19 Z" fill="url(#ptrGrad)" stroke="#7E5732" stroke-width="1.6" stroke-linejoin="round" />
                 <circle cx="180" cy="12.6" r="4.4" fill="#FAF6F0" stroke="#8E6238" stroke-width="1.4" />
               </g>
@@ -441,7 +486,19 @@
     </section>
 
     <aside class="side widget">
-      <section class="card" aria-labelledby="partTitle">
+      <section class="card" id="gridCard" aria-labelledby="gridTitle">
+        <h2 class="card-title" id="gridTitle">칸 항목 <span class="count" id="gCount">12칸</span></h2>
+        <p class="card-sub">칸 글씨를 눌러 고치고, ＋로 더 넣을 수 있어요 (4~12칸)</p>
+        <div class="chips" id="gChips"></div>
+        <form class="add-row" id="gForm" autocomplete="off">
+          <input id="gInput" class="add-input" type="text" maxlength="10" placeholder="새 칸 내용 (예: 꽝, 커피 쏘기)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="새 칸 내용 추가" />
+          <button class="add-btn" type="submit">추가</button>
+        </form>
+        <p id="gHint" class="card-hint" role="status" hidden></p>
+        <button id="gReset" class="reset-btn" type="button">기본 12칸으로 되돌리기</button>
+      </section>
+
+      <section class="card" id="partCard" aria-labelledby="partTitle" hidden>
         <h2 class="card-title" id="partTitle">참가자 <span class="count" id="countBadge">4명</span></h2>
         <div class="quick" role="group" aria-label="인원수 빠른 채우기">
           <button class="qbtn" type="button" data-n="2">2명</button>
@@ -458,7 +515,7 @@
         <p id="partHint" class="card-hint" role="status" hidden></p>
       </section>
 
-      <section class="card" aria-labelledby="optTitle">
+      <section class="card" id="optCard" aria-labelledby="optTitle" hidden>
         <div class="switch-row">
           <div class="sw-text">
             <span class="sw-title" id="optTitle">메뉴·벌칙도 한 줄 뽑기</span>
@@ -488,19 +545,9 @@
     <button id="winClose" class="win-x" type="button" aria-label="닫기">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
     </button>
-    <p class="win-kicker">오늘의 커피 대장</p>
-    <div class="win-medal" aria-hidden="true">
-      <svg viewBox="0 0 64 64">
-        <ellipse cx="32" cy="55" rx="17" ry="3.4" fill="#C89254" />
-        <path d="M45 30 Q55 30 54 38 Q53 45 44 45" fill="none" stroke="#2A201B" stroke-width="4.2" stroke-linecap="round" />
-        <path d="M15 27 H45 L42.2 46 Q41.4 51 36 51 H24 Q18.6 51 17.8 46 Z" fill="#2A201B" />
-        <ellipse cx="30" cy="27" rx="15" ry="3.6" fill="#D6B46C" />
-        <ellipse cx="30" cy="27" rx="9.5" ry="1.9" fill="#B48146" opacity=".55" />
-        <path d="M25 8 C22 12 28 14 25 19" fill="none" stroke="#B48146" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M34 6 C31 10 37 12 34 17" fill="none" stroke="#B48146" stroke-width="2.4" stroke-linecap="round" />
-      </svg>
-    </div>
-    <h2 class="win-title" id="winTitle"><span id="winName">1번</span>님 당첨</h2>
+    <p class="win-kicker" id="winKicker">오늘의 커피 대장</p>
+    <div class="win-medal" id="winMedal" aria-hidden="true"></div>
+    <h2 class="win-title" id="winTitle">1번님 당첨</h2>
     <p class="win-sub" id="winSub">오늘의 커피 주문, 부탁해요!</p>
     <div class="win-menu" id="winMenu" hidden>
       <span class="wm-label">오늘의 메뉴</span>
@@ -536,6 +583,9 @@
 <audio id="auTick2" src="tick.mp3" preload="auto"></audio>
 <audio id="auTick3" src="tick.mp3" preload="auto"></audio>
 <audio id="auWin" src="win.mp3" preload="auto"></audio>
+<audio id="auPass" src="pass.mp3" preload="auto"></audio>
+<audio id="auRetry" src="retry.mp3" preload="auto"></audio>
+<audio id="auBlank" src="blank.mp3" preload="auto"></audio>
 
 <script>
 (function () {
@@ -543,13 +593,43 @@
 
   var NS = 'http://www.w3.org/2000/svg';
   var CX = 180, CY = 180, WR = 164;
-  var MIN_P = 2, MAX_P = 12, MAX_O = 8;
+  var MIN_P = 2, MAX_P = 12, MAX_O = 8, MIN_G = 4, MAX_G = 12;
   var SHARE_URL = 'https://ascentplan.co.kr/coffeeroulette/';
   var LIGHT = ['#F2E6D2', '#D6B46C', '#B7C3AF', '#C9925A'];
   var DARK  = ['#241A16', '#33454E', '#3B2A21', '#4A3A2B'];
   var INK_L = '#1D1613', INK_D = '#FAF6F0';
   var DEF_PLAYERS = ['1번', '2번', '3번', '4번'];
   var DEF_OPTS = ['아이스 아메리카노 쏘기', '카페라떼 쏘기', '디저트까지 한턱', '커피 주문·픽업 담당', '오늘 간식까지 내기', '아무 커피나 한 잔 (당첨자 픽)'];
+  var DEF_GRID = ['아메리카노 쏘기', '통과', '다시 한 번', '라떼 쏘기', '꽝', '디저트 한턱', '다시 한 번', '통과', '커피 전담 주문', '통과', '아무 커피 한 잔', '옆 사람 지목'];
+
+  var MEDALS = {
+    cup: '<svg viewBox="0 0 64 64">' +
+      '<ellipse cx="32" cy="55" rx="17" ry="3.4" fill="#C89254" />' +
+      '<path d="M45 30 Q55 30 54 38 Q53 45 44 45" fill="none" stroke="#2A201B" stroke-width="4.2" stroke-linecap="round" />' +
+      '<path d="M15 27 H45 L42.2 46 Q41.4 51 36 51 H24 Q18.6 51 17.8 46 Z" fill="#2A201B" />' +
+      '<ellipse cx="30" cy="27" rx="15" ry="3.6" fill="#D6B46C" />' +
+      '<ellipse cx="30" cy="27" rx="9.5" ry="1.9" fill="#B48146" opacity=".55" />' +
+      '<path d="M25 8 C22 12 28 14 25 19" fill="none" stroke="#B48146" stroke-width="2.4" stroke-linecap="round" />' +
+      '<path d="M34 6 C31 10 37 12 34 17" fill="none" stroke="#B48146" stroke-width="2.4" stroke-linecap="round" />' +
+      '</svg>',
+    check: '<svg viewBox="0 0 64 64">' +
+      '<path d="M17.5 33.5 L28 44 L47 21.5" fill="none" stroke="#2E6B4E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />' +
+      '</svg>',
+    retry: '<svg viewBox="0 0 64 64">' +
+      '<path d="M47.6 34.5 A16 16 0 1 1 41.8 19.2" fill="none" stroke="#8A5A2C" stroke-width="6.2" stroke-linecap="round" />' +
+      '<path d="M36.5 7.5 L51.5 14.6 L42.4 27.6 Z" fill="#8A5A2C" />' +
+      '</svg>',
+    blank: '<svg viewBox="0 0 64 64">' +
+      '<path d="M21 21 L43 43 M43 21 L21 43" fill="none" stroke="#7C6B5B" stroke-width="7" stroke-linecap="round" />' +
+      '</svg>'
+  };
+
+  var GRID_COPY = {
+    win:   { kicker: '당첨!', medal: 'cup', sub: '오늘의 커피 내기, 이 칸으로 정해졌어요!' },
+    pass:  { kicker: '통과', medal: 'check', sub: '다음 사람 차례예요' },
+    retry: { kicker: '한 번 더', medal: 'retry', sub: '아직 끝이 아니에요 — 한 번 더 돌려 보세요!' },
+    blank: { kicker: '꽝', medal: 'blank', sub: '아쉽지만 오늘은 그냥 넘어가요' }
+  };
 
   function $(id) { return document.getElementById(id); }
   function mk(name, attrs) {
@@ -564,27 +644,47 @@
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, String(v)); } catch (e) {} }
   function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
 
   // ---------- elements ----------
   var wheelBox = $('wheelBox'), wheelG = $('wheelG'), ptrPivot = $('ptrPivot');
+  var hubBg = $('hubBg'), hubRing = $('hubRing'), hubIcon = $('hubIcon');
   var spinBtn = $('spinBtn'), spinLabel = $('spinLabel'), spinHint = $('spinHint');
+  var heroSub = $('heroSub');
+  var tabGrid = $('tabGrid'), tabName = $('tabName');
+  var gridCard = $('gridCard'), gChipsEl = $('gChips'), gCount = $('gCount'), gForm = $('gForm'), gInput = $('gInput'), gHint = $('gHint'), gReset = $('gReset');
+  var partCard = $('partCard'), optCard = $('optCard');
   var chipsEl = $('chips'), countBadge = $('countBadge'), addForm = $('addForm'), addInput = $('addInput'), partHint = $('partHint');
   var qbtns = Array.prototype.slice.call(document.querySelectorAll('.qbtn'));
   var optToggle = $('optToggle'), optListWrap = $('optListWrap'), optChipsEl = $('optChips'), optForm = $('optForm'), optInput = $('optInput'), optHint = $('optHint');
   var winLayer = $('winLayer'), winCard = $('winCard'), winBack = $('winBack'), winClose = $('winClose');
-  var winName = $('winName'), winTitle = $('winTitle'), winSub = $('winSub'), winMenu = $('winMenu'), winMenuText = $('winMenuText');
+  var winKicker = $('winKicker'), winMedal = $('winMedal'), winTitle = $('winTitle'), winSub = $('winSub'), winMenu = $('winMenu'), winMenuText = $('winMenuText');
   var againBtn = $('againBtn'), shareBtn = $('shareBtn');
   var sheet = $('sheet'), sheetBack = $('sheetBack'), sheetText = $('sheetText'), copyBtn = $('copyBtn'), sheetClose = $('sheetClose'), copyTip = $('copyTip');
   var soundBtn = $('soundBtn'), soundEmoji = $('soundEmoji'), soundText = $('soundText'), fx = $('fx');
 
   // ---------- state ----------
-  var players = [], options = [], optOn = true, soundOn = true;
-  var rotation = 0, spinning = false, lastWinner = -1, lastMenu = '';
+  var mode = 'grid';
+  var gridItems = [], players = [], options = [], optOn = true, soundOn = true;
+  var rotation = 0, spinning = false, lastWinner = -1, lastMenu = '', lastLabel = '', lastKind = '';
   var reduceMotion = false;
   try { reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
 
   // ---------- persistence (한 항목에 키 하나씩) ----------
   function loadState() {
+    var m = lsGet('cr_mode');
+    mode = (m === 'name') ? 'name' : 'grid';
+
+    var gn = parseInt(lsGet('cr_gcnt') || '', 10);
+    gridItems = [];
+    if (gn >= MIN_G && gn <= MAX_G) {
+      for (var g = 0; g < gn; g++) {
+        var gv = clean(lsGet('cr_g' + g), 10);
+        if (gv) gridItems.push(gv);
+      }
+    }
+    if (gridItems.length < MIN_G) gridItems = DEF_GRID.slice();
+
     var n = parseInt(lsGet('cr_pcnt') || '', 10);
     players = [];
     if (n >= MIN_P && n <= MAX_P) {
@@ -610,6 +710,12 @@
     var sv = lsGet('cr_snd');
     soundOn = (sv === null) ? true : (sv === '1');
   }
+  function saveGrid() {
+    lsSet('cr_gcnt', gridItems.length);
+    for (var i = 0; i < MAX_G; i++) {
+      if (i < gridItems.length) lsSet('cr_g' + i, gridItems[i]); else lsDel('cr_g' + i);
+    }
+  }
   function savePlayers() {
     lsSet('cr_pcnt', players.length);
     for (var i = 0; i < MAX_P; i++) {
@@ -634,7 +740,17 @@
   }
   function hideHint(el) { if (el) { el.hidden = true; if (hintTimers[el.id]) clearTimeout(hintTimers[el.id]); } }
 
+  // ---------- kinds ----------
+  function kindOf(text) {
+    var t = String(text || '').replace(/\s+/g, '');
+    if (/꽝|빵|아웃|실패|탈락/.test(t)) return 'blank';
+    if (/통과|안전|패스|면제|휴식/.test(t)) return 'pass';
+    if (/다시|한번더|재도전|부활|리셋|한번만/.test(t)) return 'retry';
+    return 'win';
+  }
+
   // ---------- wheel ----------
+  function wheelItems() { return mode === 'grid' ? gridItems : players; }
   function slicePalette(i, n) {
     var light = (i % 2 === 0);
     if (n % 2 === 1 && i === n - 1) light = false;
@@ -643,17 +759,24 @@
     if (n % 2 === 1 && i === n - 1) k = (k + 1) % 4;
     return { fill: DARK[k], ink: INK_D };
   }
+  function emWidth(s) {
+    var w = 0, arr = Array.from ? Array.from(s) : String(s).split('');
+    for (var i = 0; i < arr.length; i++) {
+      var c = arr[i], code = c.charCodeAt(0);
+      if (c === ' ') w += 0.30;
+      else if (code >= 0xAC00 && code <= 0xD7A3) w += 1.0;
+      else if (code >= 0x3130 && code <= 0x318F) w += 0.95;
+      else if (code >= 48 && code <= 57) w += 0.60;
+      else if ((code >= 65 && code <= 90) || (code >= 97 && code <= 122)) w += 0.58;
+      else w += 0.5;
+    }
+    return w;
+  }
 
   function redrawWheel() {
-    var n = players.length, seg = 360 / n;
+    var items = wheelItems(), n = items.length, seg = 360 / n;
     while (wheelG.firstChild) wheelG.removeChild(wheelG.firstChild);
     wheelG.appendChild(mk('circle', { cx: CX, cy: CY, r: 166, fill: '#1D1613' }));
-
-    var maxLen = 1;
-    for (var m = 0; m < n; m++) maxLen = Math.max(maxLen, ulen(players[m]));
-    var baseFs = n <= 2 ? 30 : n <= 3 ? 26 : n <= 5 ? 22 : n <= 7 ? 19 : n <= 9 ? 17 : 15;
-    var fs = Math.min(baseFs, 88 / maxLen);
-    fs = Math.max(11, Math.min(30, fs));
 
     var i, pal, a0, a1, x0, y0, x1, y1;
     for (i = 0; i < n; i++) {
@@ -664,15 +787,26 @@
       x1 = (CX + WR * Math.cos(a1)).toFixed(2); y1 = (CY + WR * Math.sin(a1)).toFixed(2);
       wheelG.appendChild(mk('path', {
         d: 'M' + CX + ',' + CY + ' L' + x0 + ',' + y0 + ' A' + WR + ',' + WR + ' 0 0 1 ' + x1 + ',' + y1 + ' Z',
-        fill: pal.fill, stroke: '#1D1613', 'stroke-width': '1.6', 'stroke-linejoin': 'round'
+        fill: pal.fill, stroke: '#1D1613', 'stroke-width': n > 9 ? '1.3' : '1.6', 'stroke-linejoin': 'round'
       }));
     }
+
+    // 글씨: 바깥 테두리 쪽 기준점에서 안쪽(허브)으로 뻗는 반지름 방향.
+    // 왼쪽 반은 180° 뒤집어 어느 칸이든 바로 읽히게. 크기는 가장 긴 글씨에 맞춰 하나로 통일.
+    // 12칸처럼 글씨가 긴 모드에서는 허브를 조금 줄여 글씨 자리를 넓힌다.
+    var hubR = (mode === 'grid' && n >= 9) ? 34 : 42;
+    var hs = hubR === 34 ? 0.62 : 0.765;
+    hubBg.setAttribute('r', hubR);
+    hubRing.setAttribute('r', (hubR - 5.6).toFixed(1));
+    hubIcon.setAttribute('transform', 'translate(' + (CX - 30 * hs).toFixed(2) + ' ' + (CY - 32 * hs).toFixed(2) + ') scale(' + hs + ')');
+    var rA = 145, rIn = hubR + 3, avail = rA - rIn;
+    var fsMax = mode === 'grid' ? 16 : (n <= 2 ? 30 : n <= 3 ? 26 : n <= 5 ? 22 : n <= 7 ? 19 : n <= 9 ? 17 : 15);
+    var texts = [], maxEm = 0;
     for (i = 0; i < n; i++) {
       pal = slicePalette(i, n);
       var am = (i * seg - 90) * Math.PI / 180;
       var dx = Math.cos(am), dy = Math.sin(am);
-      var rT = 136;
-      var px = CX + rT * dx, py = CY + rT * dy;
+      var px = CX + rA * dx, py = CY + rA * dy;
       var flip = dx < 0;
       var rot = (i * seg - 90) + (flip ? 180 : 0);
       var t = mk('text', {
@@ -680,17 +814,31 @@
         transform: 'rotate(' + rot.toFixed(2) + ' ' + px.toFixed(2) + ' ' + py.toFixed(2) + ')',
         'text-anchor': flip ? 'start' : 'end',
         'dominant-baseline': 'central',
-        fill: pal.ink, 'font-size': fs.toFixed(1), 'font-weight': '700'
+        fill: pal.ink, 'font-size': fsMax.toFixed(1), 'font-weight': mode === 'grid' ? '800' : '700'
       });
-      t.textContent = players[i];
+      t.textContent = items[i];
       wheelG.appendChild(t);
+      texts.push(t);
+      maxEm = Math.max(maxEm, emWidth(items[i]));
     }
+    var fs = fsMax;
+    if (maxEm * fs > avail) fs = Math.max(9, avail / maxEm);
+    for (var pass = 0; pass < 4; pass++) {
+      var over = 0;
+      for (i = 0; i < texts.length; i++) {
+        texts[i].setAttribute('font-size', fs.toFixed(2));
+        try { over = Math.max(over, texts[i].getComputedTextLength() - avail); } catch (e) { over = 0; }
+      }
+      if (over <= 0.5 || fs <= 9) break;
+      fs = Math.max(9, fs * (avail / (avail + over)) * 0.985);
+    }
+
     // 바퀴 테두리의 작은 핀 — 돌 때마다 포인터가 이 핀을 넘어가며 똑딱 소리를 낸다
     for (i = 0; i < n; i++) {
       var ab = (i * seg - seg / 2 - 90) * Math.PI / 180;
       wheelG.appendChild(mk('circle', {
         cx: (CX + 169 * Math.cos(ab)).toFixed(2), cy: (CY + 169 * Math.sin(ab)).toFixed(2),
-        r: '2.9', fill: '#FAF6F0', stroke: '#8E6238', 'stroke-width': '1'
+        r: n > 9 ? '2.7' : '2.9', fill: '#FAF6F0', stroke: '#8E6238', 'stroke-width': '1'
       }));
     }
     wheelG.setAttribute('transform', 'rotate(' + rotation.toFixed(2) + ' ' + CX + ' ' + CY + ')');
@@ -701,10 +849,168 @@
     wheelG.setAttribute('transform', 'rotate(' + deg.toFixed(2) + ' ' + CX + ' ' + CY + ')');
   }
   function segAt(deg) {
-    var n = players.length, seg = 360 / n;
+    var n = wheelItems().length, seg = 360 / n;
     var a = ((-deg % 360) + 360) % 360;
     return Math.floor(((a + seg / 2) % 360) / seg) % n;
   }
+
+  // ---------- pointer kick (스프링: 톡 젖혔다가 튕겨 돌아온다) ----------
+  var ptrAngle = 0, ptrVel = 0, ptrRunning = false, ptrLast = 0;
+  var PT_K = 42, PT_Z = 0.21;
+  function kickPointer(power) {
+    if (reduceMotion) return;
+    ptrVel -= (power || 480);
+    if (!ptrRunning) { ptrRunning = true; ptrLast = 0; requestAnimationFrame(ptrFrame); }
+  }
+  function ptrFrame(ts) {
+    if (!ptrLast) ptrLast = ts;
+    var dt = Math.min(0.05, Math.max(0, (ts - ptrLast) / 1000));
+    ptrLast = ts;
+    var steps = Math.max(1, Math.ceil(dt / 0.004));
+    var h = dt / steps;
+    for (var s = 0; s < steps; s++) {
+      var acc = -PT_K * PT_K * ptrAngle - 2 * PT_Z * PT_K * ptrVel;
+      ptrVel += acc * h;
+      ptrAngle += ptrVel * h;
+    }
+    if (ptrAngle < -19) { ptrAngle = -19; if (ptrVel < 0) ptrVel = 0; }
+    if (ptrAngle > 6) { ptrAngle = 6; if (ptrVel > 0) ptrVel = 0; }
+    ptrPivot.setAttribute('transform', 'rotate(' + ptrAngle.toFixed(2) + ' 180 11)');
+    if (Math.abs(ptrAngle) > 0.08 || Math.abs(ptrVel) > 12) requestAnimationFrame(ptrFrame);
+    else { ptrAngle = 0; ptrVel = 0; ptrRunning = false; ptrPivot.setAttribute('transform', 'rotate(0 180 11)'); }
+  }
+
+  // ---------- 12칸 항목 UI ----------
+  function gSize(input) {
+    var len = ulen(input.value || '');
+    var w = Math.max(70, Math.min(236, len * 15.5 + 14));
+    input.style.width = w + 'px';
+    input.style.maxWidth = '100%';
+  }
+  function renderGrid() {
+    gChipsEl.innerHTML = '';
+    gridItems.forEach(function (text, i) {
+      var chip = document.createElement('span');
+      chip.className = 'chip opt';
+      var input = document.createElement('input');
+      input.className = 'chip-input';
+      input.type = 'text';
+      input.maxLength = 10;
+      input.value = text;
+      input.setAttribute('aria-label', (i + 1) + '번째 칸 내용');
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('autocapitalize', 'off');
+      input.setAttribute('autocorrect', 'off');
+      input.setAttribute('spellcheck', 'false');
+      input.setAttribute('enterkeyhint', 'done');
+      gSize(input);
+      input.addEventListener('input', function () { gSize(input); });
+      input.addEventListener('focus', function () { try { input.select(); } catch (e) {} });
+      input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
+      input.addEventListener('change', function () { commitGrid(i, input); });
+      input.addEventListener('blur', function () { commitGrid(i, input); });
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'chip-del';
+      del.setAttribute('aria-label', text + ' 삭제');
+      del.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>';
+      del.addEventListener('click', function () { removeGrid(i); });
+      chip.appendChild(input);
+      chip.appendChild(del);
+      gChipsEl.appendChild(chip);
+    });
+    gCount.textContent = gridItems.length + '칸';
+  }
+  function commitGrid(i, input) {
+    if (spinning) { input.value = gridItems[i]; gSize(input); return; }
+    var v = clean(input.value, 10);
+    if (!v) { input.value = gridItems[i]; gSize(input); showHint(gHint, '칸 내용은 비울 수 없어요'); return; }
+    if (v === gridItems[i]) { input.value = gridItems[i]; gSize(input); return; }
+    gridItems[i] = v;
+    input.value = v;
+    gSize(input);
+    saveGrid();
+    disarmReset();
+    renderGrid();
+    redrawWheel();
+    hideHint(gHint);
+  }
+  function addGrid() {
+    if (spinning) { showHint(gHint, '룰렛이 도는 중에는 바꿀 수 없어요'); return; }
+    if (gridItems.length >= MAX_G) { showHint(gHint, '칸은 최대 12칸까지 넣을 수 있어요'); return; }
+    var v = clean(gInput.value, 10);
+    if (!v) { showHint(gHint, '칸 내용을 입력해 주세요'); try { gInput.focus(); } catch (e) {} return; }
+    gridItems.push(v);
+    gInput.value = '';
+    saveGrid();
+    disarmReset();
+    renderGrid();
+    redrawWheel();
+    hideHint(gHint);
+  }
+  function removeGrid(i) {
+    if (spinning) { showHint(gHint, '룰렛이 도는 중에는 바꿀 수 없어요'); return; }
+    if (gridItems.length <= MIN_G) { showHint(gHint, '칸은 4개 이상 있어야 해요'); return; }
+    gridItems.splice(i, 1);
+    saveGrid();
+    disarmReset();
+    renderGrid();
+    redrawWheel();
+    hideHint(gHint);
+  }
+  gForm.addEventListener('submit', function (e) { e.preventDefault(); addGrid(); });
+  gInput.addEventListener('input', function () { hideHint(gHint); });
+
+  var resetArmed = false, resetTimer = null;
+  function disarmReset() {
+    resetArmed = false;
+    gReset.classList.remove('armed');
+    gReset.textContent = '기본 12칸으로 되돌리기';
+    if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+  }
+  gReset.addEventListener('click', function () {
+    if (spinning) { showHint(gHint, '룰렛이 도는 중에는 바꿀 수 없어요'); return; }
+    var same = gridItems.length === DEF_GRID.length;
+    if (same) { for (var i = 0; i < DEF_GRID.length; i++) { if (gridItems[i] !== DEF_GRID[i]) { same = false; break; } } }
+    if (same) { disarmReset(); showHint(gHint, '이미 기본 12칸이에요'); return; }
+    if (!resetArmed) {
+      resetArmed = true;
+      gReset.classList.add('armed');
+      gReset.textContent = '한 번 더 누르면 되돌려요';
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(disarmReset, 3200);
+      return;
+    }
+    disarmReset();
+    gridItems = DEF_GRID.slice();
+    saveGrid();
+    renderGrid();
+    redrawWheel();
+    showHint(gHint, '기본 12칸으로 되돌렸어요');
+  });
+
+  // ---------- mode tabs ----------
+  function syncMode() {
+    tabGrid.setAttribute('aria-selected', mode === 'grid' ? 'true' : 'false');
+    tabName.setAttribute('aria-selected', mode === 'name' ? 'true' : 'false');
+    gridCard.hidden = mode !== 'grid';
+    partCard.hidden = mode !== 'name';
+    optCard.hidden = mode !== 'name';
+    heroSub.textContent = mode === 'grid' ? '돌려서 뽑는 오늘의 커피 내기' : '오늘의 커피, 누가 쏠까요?';
+  }
+  function setMode(m) {
+    if (spinning) { showHint(spinHint, '룰렛이 도는 중에는 바꿀 수 없어요'); return; }
+    if (m !== 'grid' && m !== 'name') return;
+    if (m === mode) return;
+    mode = m;
+    lsSet('cr_mode', m);
+    disarmReset();
+    syncMode();
+    redrawWheel();
+    hideHint(spinHint);
+  }
+  tabGrid.addEventListener('click', function () { setMode('grid'); });
+  tabName.addEventListener('click', function () { setMode('name'); });
 
   // ---------- participants UI ----------
   function hasDup(v, skip) {
@@ -781,7 +1087,7 @@
     sizeChipInput(input);
     savePlayers();
     redrawWheel();
-    renderChips(); // 색 점·삭제 버튼 이름 갱신
+    renderChips();
   }
   function nextNumberName() {
     var used = {};
@@ -916,13 +1222,15 @@
   }
 
   // ---------- sound ----------
-  var tickPool = [], winAudio = null, tickIdx = 0, primed = false, mp3Ok = true;
+  var tickPool = [], winAudio = null, passAudio = null, retryAudio = null, blankAudio = null, tickIdx = 0, primed = false, mp3Ok = true;
   for (var ai = 0; ai < 4; ai++) {
     var ae = $('auTick' + ai);
     if (ae) { try { ae.volume = 0.55; } catch (e) {} tickPool.push(ae); }
   }
-  winAudio = $('auWin');
-  if (winAudio) { try { winAudio.volume = 0.95; } catch (e) {} }
+  winAudio = $('auWin'); if (winAudio) { try { winAudio.volume = 0.95; } catch (e) {} }
+  passAudio = $('auPass'); if (passAudio) { try { passAudio.volume = 0.9; } catch (e) {} }
+  retryAudio = $('auRetry'); if (retryAudio) { try { retryAudio.volume = 0.92; } catch (e) {} }
+  blankAudio = $('auBlank'); if (blankAudio) { try { blankAudio.volume = 0.85; } catch (e) {} }
 
   var ac = null;
   function audioCtx() {
@@ -949,6 +1257,9 @@
   }
   function fallbackTick() { tone(920, 0.045, 0.07, 0, 'triangle'); }
   function fallbackDing() { tone(659, 0.18, 0.11, 0, 'sine'); tone(784, 0.18, 0.11, 0.09, 'sine'); tone(1047, 0.34, 0.13, 0.18, 'sine'); }
+  function fallbackPass() { tone(784, 0.14, 0.09, 0, 'triangle'); tone(587, 0.28, 0.09, 0.085, 'triangle'); }
+  function fallbackRetry() { tone(659, 0.1, 0.1, 0, 'triangle'); tone(880, 0.12, 0.1, 0.065, 'triangle'); tone(1319, 0.3, 0.1, 0.13, 'triangle'); }
+  function fallbackBlank() { tone(294, 0.3, 0.09, 0, 'sine'); tone(196, 0.34, 0.08, 0.12, 'sine'); }
 
   function playEl(el) {
     if (!el) return;
@@ -974,6 +1285,9 @@
     primed = true;
     for (var i = 0; i < tickPool.length; i++) primeEl(tickPool[i], 0.55);
     primeEl(winAudio, 0.95);
+    primeEl(passAudio, 0.9);
+    primeEl(retryAudio, 0.92);
+    primeEl(blankAudio, 0.85);
   }
   function tickSound() {
     if (!soundOn) return;
@@ -982,9 +1296,9 @@
       playEl(tickPool[tickIdx]);
     } else fallbackTick();
   }
-  function winSound() {
+  function resultSound(el, fallback) {
     if (!soundOn) return;
-    if (mp3Ok) playEl(winAudio); else fallbackDing();
+    if (mp3Ok && el) playEl(el); else fallback();
   }
   function syncSoundBtn() {
     soundBtn.classList.toggle('off', !soundOn);
@@ -999,23 +1313,9 @@
     if (soundOn) {
       primed = false;
       unlockAudio();
-      setTimeout(function () { if (soundOn) { kickPointer(); tickSound(); } }, 90);
+      setTimeout(function () { if (soundOn) { kickPointer(420); tickSound(); } }, 90);
     }
   });
-
-  // ---------- pointer kick ----------
-  var kickTimer = null;
-  function kickPointer() {
-    if (reduceMotion) return;
-    try {
-      ptrPivot.setAttribute('transform', 'rotate(-9 180 11)');
-      if (kickTimer) clearTimeout(kickTimer);
-      kickTimer = setTimeout(function () {
-        kickTimer = null;
-        ptrPivot.setAttribute('transform', 'rotate(0 180 11)');
-      }, 62);
-    } catch (e) {}
-  }
 
   // ---------- spin ----------
   function buildEase(a, q) {
@@ -1037,7 +1337,8 @@
 
   function startSpin() {
     if (spinning) return;
-    if (players.length < MIN_P) { showHint(spinHint, '참가자가 2명 이상 있어야 해요'); return; }
+    var items = wheelItems(), n = items.length;
+    if (n < (mode === 'grid' ? MIN_G : MIN_P)) { showHint(spinHint, '칸이 4개 이상 있어야 해요'); return; }
     unlockAudio();
     spinning = true;
     spinBtn.disabled = true;
@@ -1046,67 +1347,165 @@
     hideHint(spinHint);
     if (document.activeElement && document.activeElement.blur) { try { document.activeElement.blur(); } catch (e) {} }
 
-    var n = players.length, seg = 360 / n;
+    var seg = 360 / n;
     var idx = Math.floor(Math.random() * n);
-    var turns = 4 + Math.floor(Math.random() * 2);
-    var base = Math.ceil(rotation / 360) * 360;
+    var turns = 5 + Math.floor(Math.random() * 2);
+    var base = Math.ceil((rotation + 0.001) / 360) * 360;
     var offset = (((360 - idx * seg) % 360) + 360) % 360;
-    var jitter = (Math.random() * 2 - 1) * seg * 0.30;
-    var target = base + turns * 360 + offset + jitter;
+    var centerDeg = base + turns * 360 + offset;
+    var rr = Math.random();
+
+    // 최종 휴식 각 F: 당첨 칸 안에서 '앞 칸에서 막 넘어온' 경계 쪽(-0.42 ~ -0.06칸).
+    // B(앞 칸→당첨 칸 경계) 바로 앞 T까지 천천히 기어오른 뒤,
+    // 경계를 넘고 살짝 더 굴러갔다가(오버슈트) 두어 번 되튀며 F에 앉는다.
+    var jit = -(0.06 + Math.random() * 0.36) * seg;
+    var F = centerDeg + jit;
+    var B = centerDeg - seg * 0.5;
+    var T = B - seg * 0.08;
+    var crawl = (0.85 + rr * 0.25) * seg;     // 마지막 크롤 거리 0.85~1.10칸
+    var S = T - crawl;
+
     var from = rotation;
-    var dur = reduceMotion ? 900 : 3200 + Math.random() * 500;
-    var ease = buildEase(0.16, 2.0);
-    var t0 = null, lastSeg = segAt(from), lastTickAt = 0;
+    var dur0 = reduceMotion ? 500 : 2300 + rr * 500;
+    var durC = reduceMotion ? 120 : 700;
+    var durS = reduceMotion ? 1 : 850;
+    var ease = buildEase(0.16, 2.2);
 
-    function frame(ts) {
-      if (t0 === null) t0 = ts;
-      var t = Math.min(1, (ts - t0) / dur);
-      var deg = from + (target - from) * ease(t);
-      setRotation(deg);
-      var s = segAt(deg);
-      if (s !== lastSeg) {
-        lastSeg = s;
-        var now = (window.performance && performance.now) ? performance.now() : Date.now();
-        if (now - lastTickAt >= 34) { lastTickAt = now; kickPointer(); tickSound(); }
+    var lastSeg = segAt(from), lastTickAt = 0;
+    var t0 = null;
+
+    function fireTick(power) {
+      var now = nowMs();
+      if (now - lastTickAt >= 30) {
+        kickPointer(power || (now - lastTickAt > 85 ? 560 : 330));
+        tickSound();
+        lastTickAt = now;
       }
-      if (t < 1) requestAnimationFrame(frame);
-      else { setRotation(target); settle(target); }
     }
-    requestAnimationFrame(frame);
-  }
+    function track(deg, power) {
+      var s = segAt(deg);
+      if (s !== lastSeg) { lastSeg = s; fireTick(power); }
+    }
 
-  function settle(target) {
-    var t0 = null, dur = reduceMotion ? 1 : 240;
-    function frame(ts) {
+    // 1) 본 회전: 빠르게 돌다가 S에서 거의 멈춘다
+    function frame0(ts) {
       if (t0 === null) t0 = ts;
-      var t = Math.min(1, (ts - t0) / dur);
-      var wobble = Math.sin(t * Math.PI) * -3.4;
-      setRotation(target + wobble);
-      if (t < 1) requestAnimationFrame(frame);
-      else { setRotation(target); finishSpin(); }
+      var t = Math.min(1, (ts - t0) / dur0);
+      var deg = from + (S - from) * ease(t);
+      setRotation(deg);
+      track(deg, 0);
+      if (t < 1) requestAnimationFrame(frame0);
+      else crawlPhase();
     }
-    requestAnimationFrame(frame);
+
+    // 2) 마지막 크롤: 0.85~1.10칸을 0.7초 동안 천천히 기어간다 (핀을 똑… 똑… 넘으며)
+    function crawlPhase() {
+      var tc = null;
+      function frameC(ts) {
+        if (tc === null) tc = ts;
+        var t = Math.min(1, (ts - tc) / durC);
+        var e = 0.5 - 0.5 * Math.cos(Math.PI * t);
+        var deg = S + (T - S) * e;
+        setRotation(deg);
+        track(deg, 520);
+        if (t < 1) requestAnimationFrame(frameC);
+        else tipOver();
+      }
+      requestAnimationFrame(frameC);
+    }
+
+    // 3) 경계 넘어가기 + 되튐: T → 앞 칸 경계를 넘어(똑!) → 오버슈트 → 톡 되돌아와 앉는다
+    function tipOver() {
+      var back = F - T;                 // 0.14 ~ 0.50칸
+      var ov = 0.32;                    // 오버슈트 비율
+      var peakD = back * (1.02 + ov);
+      var tp = null;
+      function frameS(ts) {
+        if (tp === null) tp = ts;
+        var u = Math.min(1, (ts - tp) / durS);
+        var d;
+        if (u < 0.5) {
+          var x = u / 0.5;
+          d = peakD * (0.5 - 0.5 * Math.cos(Math.PI * x));
+        } else {
+          var y = (u - 0.5) / 0.5;
+          d = back + (peakD - back) * Math.exp(-3.0 * y) * Math.cos(y * Math.PI * 2.5);
+        }
+        var deg = T + (u < 1 ? d : back);
+        setRotation(deg);
+        track(deg, 540);
+        if (u < 1) requestAnimationFrame(frameS);
+        else { setRotation(F); finishSpin(); }
+      }
+      requestAnimationFrame(frameS);
+    }
+
+    requestAnimationFrame(frame0);
   }
 
-  function finishSpin() {
-    var idx = segAt(rotation);
-    if (idx < 0 || idx >= players.length) idx = 0;
-    lastWinner = idx;
-    var name = players[idx];
+  function setActions(againGold) {
+    againBtn.className = 'btn ' + (againGold ? 'gold' : 'ghost');
+    shareBtn.className = 'btn ' + (againGold ? 'ghost' : 'gold');
+    againBtn.textContent = againGold ? '다시 한 번 돌리기!' : '다시 돌리기';
+  }
+
+  function showGridCard(label, kind) {
+    var c = GRID_COPY[kind] || GRID_COPY.win;
+    winCard.className = 'win-card k-' + kind;
+    winKicker.textContent = c.kicker;
+    winMedal.innerHTML = MEDALS[c.medal];
+    var title = label;
+    if (kind === 'pass') title = '휴, 통과!';
+    else if (kind === 'retry') title = '다시 한 번!';
+    else if (kind === 'blank') title = '아쉽다, 꽝!';
+    winTitle.textContent = title;
+    var L = ulen(title);
+    winTitle.style.fontSize = L > 10 ? '26px' : L > 8 ? '30px' : '';
+    winSub.textContent = c.sub;
+    winMenu.hidden = true;
+    winMenuText.textContent = '';
+    setActions(kind === 'retry');
+  }
+
+  function showNameCard(name) {
+    winCard.className = 'win-card k-name';
+    winKicker.textContent = '오늘의 커피 대장';
+    winMedal.innerHTML = MEDALS.cup;
+    winTitle.textContent = name + '님 당첨';
+    winTitle.style.fontSize = ulen(name) > 5 ? '28px' : '';
     lastMenu = '';
     if (optOn && options.length) {
       lastMenu = options[Math.floor(Math.random() * options.length)];
       if (options.length > 1 && lastMenu === winMenuText.textContent) {
-        // 바로 전과 같은 메뉴가 또 나오면 한 번만 다시 뽑는다
         var again = options[Math.floor(Math.random() * options.length)];
         lastMenu = again || lastMenu;
       }
     }
-    winName.textContent = name;
-    winTitle.style.fontSize = ulen(name) > 5 ? '28px' : '';
     winSub.textContent = lastMenu ? '오늘의 커피와 메뉴가 정해졌어요' : '오늘의 커피 주문, 부탁해요!';
     if (lastMenu) { winMenuText.textContent = lastMenu; winMenu.hidden = false; }
     else { winMenuText.textContent = ''; winMenu.hidden = true; }
+    setActions(false);
+  }
+
+  function buzz(pattern) {
+    try { if (navigator && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  }
+
+  function finishSpin() {
+    var items = wheelItems(), n = items.length;
+    var idx = segAt(rotation);
+    if (idx < 0 || idx >= n) idx = 0;
+    lastWinner = idx;
+    lastMenu = '';
+    if (mode === 'grid') {
+      lastLabel = items[idx];
+      lastKind = kindOf(lastLabel);
+      showGridCard(lastLabel, lastKind);
+    } else {
+      lastLabel = items[idx];
+      lastKind = 'name';
+      showNameCard(lastLabel);
+    }
 
     spinning = false;
     spinBtn.disabled = false;
@@ -1115,9 +1514,17 @@
     winLayer.hidden = false;
     winCard.classList.remove('pop'); void winCard.offsetWidth; winCard.classList.add('pop');
     try { winCard.focus({ preventScroll: true }); } catch (e) {}
-    winSound();
-    kickPointer();
-    confetti();
+
+    if (lastKind === 'win' || lastKind === 'name') {
+      resultSound(winAudio, fallbackDing); confetti('win'); buzz([14, 34, 44]);
+    } else if (lastKind === 'retry') {
+      resultSound(retryAudio, fallbackRetry); confetti('retry'); buzz([12, 28, 26]);
+    } else if (lastKind === 'pass') {
+      resultSound(passAudio, fallbackPass); confetti('pass'); buzz(10);
+    } else {
+      resultSound(blankAudio, fallbackBlank);
+    }
+    kickPointer(620);
   }
 
   function hideWin() {
@@ -1145,9 +1552,17 @@
 
   // ---------- share ----------
   function shareText(withUrl) {
-    var name = players[lastWinner] || '';
-    var s = '☕ 커피 룰렛 결과\n오늘 커피는 ' + name + ' 님 차례!';
-    if (lastMenu) s += '\n메뉴: ' + lastMenu;
+    var s;
+    if (mode === 'grid') {
+      if (lastKind === 'pass') s = '☕ 커피 룰렛 결과\n휴, 통과! 다음 사람 차례예요';
+      else if (lastKind === 'retry') s = '☕ 커피 룰렛 결과\n다시 한 번! 한 번 더 돌려 보세요';
+      else if (lastKind === 'blank') s = '☕ 커피 룰렛 결과\n아쉽다, 꽝! 다음 기회에';
+      else s = '☕ 커피 룰렛 결과\n당첨! ' + lastLabel;
+    } else {
+      var name = players[lastWinner] || '';
+      s = '☕ 커피 룰렛 결과\n오늘 커피는 ' + name + ' 님 차례!';
+      if (lastMenu) s += '\n메뉴: ' + lastMenu;
+    }
     if (withUrl !== false) s += '\n같이 돌려 보기 → ' + SHARE_URL;
     return s;
   }
@@ -1210,38 +1625,43 @@
     if (!winLayer.hidden) closeWin();
   });
 
-  // ---------- confetti (은은한 골드·크림 플레이크) ----------
-  function confetti() {
+  // ---------- confetti (당첨은 풍성하게 골드·크림, 통과는 가볍게) ----------
+  function confetti(kind) {
     if (reduceMotion) return;
     var ctx = fx.getContext && fx.getContext('2d');
     if (!ctx) return;
+    var cfg = {
+      win:   { n: 190, colors: ['#F6E2B4', '#E8CD93', '#D6B46C', '#C89254', '#FAF6F0', '#FFF3D6', '#B7C3AF'], wMin: 5, wMax: 10, hMin: 3, hMax: 5.5, vyMin: 1.5, vyMax: 2.7, lifeMin: 2600, lifeMax: 3900, delay: 700, round: 0.35 },
+      retry: { n: 66,  colors: ['#E8CD93', '#D6B46C', '#FAF6F0', '#EADFCB'], wMin: 4, wMax: 8, hMin: 2.5, hMax: 4.5, vyMin: 1.4, vyMax: 2.3, lifeMin: 2200, lifeMax: 3200, delay: 420, round: 0.2 },
+      pass:  { n: 24,  colors: ['#FAF6F0', '#B7C3AF', '#EADFCB'], wMin: 4, wMax: 7, hMin: 2, hMax: 3.6, vyMin: 1.0, vyMax: 1.7, lifeMin: 1800, lifeMax: 2400, delay: 260, round: 0.3 }
+    }[kind];
+    if (!cfg) return;
     var W = window.innerWidth, H = window.innerHeight;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     fx.width = Math.round(W * dpr); fx.height = Math.round(H * dpr);
     fx.style.width = W + 'px'; fx.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var colors = ['#E8CD93', '#D6B46C', '#C89254', '#FAF6F0', '#EADFCB', '#B7C3AF'];
     var parts = [], i;
-    for (i = 0; i < 72; i++) {
+    for (i = 0; i < cfg.n; i++) {
       parts.push({
         x: Math.random() * W,
         y: -20 + Math.random() * (H * 0.34 + 20),
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: 1.4 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: cfg.vyMin + Math.random() * (cfg.vyMax - cfg.vyMin),
         g: 0.02 + Math.random() * 0.02,
-        w: 4 + Math.random() * 5,
-        h: 2 + Math.random() * 3,
-        c: colors[i % colors.length],
+        w: cfg.wMin + Math.random() * (cfg.wMax - cfg.wMin),
+        h: cfg.hMin + Math.random() * (cfg.hMax - cfg.hMin),
+        round: Math.random() < cfg.round,
+        c: cfg.colors[i % cfg.colors.length],
         r: Math.random() * Math.PI,
-        vr: (Math.random() - 0.5) * 0.15,
+        vr: (Math.random() - 0.5) * 0.16,
         sway: Math.random() * Math.PI * 2,
         swaySpd: 0.02 + Math.random() * 0.03,
-        delay: Math.random() * 550,
-        life: 2400 + Math.random() * 800
+        delay: Math.random() * cfg.delay,
+        life: cfg.lifeMin + Math.random() * (cfg.lifeMax - cfg.lifeMin)
       });
     }
-    var start = (window.performance && performance.now) ? performance.now() : Date.now();
-    function nowMs() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+    var start = nowMs();
     function draw() {
       var el = nowMs() - start;
       ctx.clearRect(0, 0, W, H);
@@ -1261,8 +1681,11 @@
         ctx.globalAlpha = Math.max(0, Math.min(1, alpha)) * 0.95;
         ctx.translate(p.x, p.y); ctx.rotate(p.r);
         ctx.fillStyle = p.c;
-        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 1.3); ctx.fill(); }
-        else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        if (p.round) {
+          ctx.beginPath(); ctx.arc(0, 0, p.h * 0.8, 0, Math.PI * 2); ctx.fill();
+        } else if (ctx.roundRect) {
+          ctx.beginPath(); ctx.roundRect(-p.w / 2, -p.h / 2, p.w, p.h, 1.3); ctx.fill();
+        } else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
       }
       if (alive) requestAnimationFrame(draw); else ctx.clearRect(0, 0, W, H);
@@ -1272,9 +1695,11 @@
 
   // ---------- init ----------
   loadState();
+  syncMode();
   redrawWheel();
   renderChips();
   renderOpts();
+  renderGrid();
   syncOptToggle();
   syncSoundBtn();
 })();

@@ -1,7 +1,7 @@
 {
   "name": "커피 룰렛",
   "short_name": "커피 룰렛",
-  "description": "오늘의 커피, 누가 쏠까요? 이름 넣고 돌리면 끝 — 점심·회식 커피 내기",
+  "description": "12칸 룰렛을 돌려 오늘의 커피 내기를 정해요 — 당첨!·통과·다시 한 번·꽝, 이름 넣기 모드까지",
   "start_url": "/coffeeroulette/",
   "scope": "/coffeeroulette/",
   "display": "standalone",
