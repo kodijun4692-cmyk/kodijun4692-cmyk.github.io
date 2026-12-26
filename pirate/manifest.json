@@ -1,0 +1,31 @@
+{
+  "name": "해적 룰렛",
+  "short_name": "해적 룰렛",
+  "description": "칼을 하나씩 꽂다가 해적이 튀어나오면 당첨! 커피·회식 내기 파티 게임",
+  "start_url": "/pirate/",
+  "scope": "/pirate/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A8BE0",
+  "theme_color": "#0A8BE0",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
