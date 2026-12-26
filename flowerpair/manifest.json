@@ -1,7 +1,7 @@
 {
   "name": "전통·교양 짝 맞추기",
   "short_name": "전통·교양 짝",
-  "description": "전통 꽃 12종, 12간지 12종, 세계 국기 12개국을 짝으로 맞추며 꽃말·띠 상징·나라 수도를 익히는 교양 기억력 놀이",
+  "description": "전통 꽃 12종, 12간지 12종, 세계 국기 12개국 카드를 뒤집어 짝을 맞추는 기억력 놀이 — 쉬움 8장부터 전설 24장까지 5단계",
   "start_url": "/flowerpair/",
   "scope": "/flowerpair/",
   "display": "standalone",
@@ -9,8 +9,23 @@
   "background_color": "#FAF5EC",
   "theme_color": "#FAF5EC",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
