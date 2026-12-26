@@ -1,0 +1,16 @@
+{
+  "name": "손가락 미로 길찾기",
+  "short_name": "손가락 미로",
+  "description": "초록 점에서 출발해 벽을 피해 금색 별까지! 쉬움·보통·도전 3단계, 매번 새로 나오는 미로",
+  "start_url": "/maze/",
+  "scope": "/maze/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1D3557",
+  "theme_color": "#1D3557",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
