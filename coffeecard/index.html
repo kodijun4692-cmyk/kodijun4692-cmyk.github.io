@@ -44,11 +44,6 @@
     -webkit-user-select: none;
   }
 
-  input, textarea {
-    user-select: text;
-    -webkit-user-select: text;
-  }
-
   html, body {
     margin: 0;
     padding: 0;
@@ -176,7 +171,9 @@
     color: var(--ink);
   }
 
-  /* Per-player setup roster: exactly playerCount slots (1번 ~ N번) */
+  /* Per-player setup roster: exactly playerCount slots (1번 ~ N번).
+     No name inputs — just the avatar, the 번호 badge and the character name,
+     centred both ways in each slot. */
   .preview-roster {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -187,17 +184,18 @@
   .player-card {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     background: #F8FAFC;
     border: 1.5px solid #DBEAFE;
-    border-radius: 14px;
-    padding: 7px 8px;
+    border-radius: 16px;
+    padding: 9px 4px;
     min-width: 0;
   }
 
   .pc-avatar {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     object-fit: cover;
     background: #FFFFFF;
@@ -206,56 +204,36 @@
   }
 
   .pc-info {
-    flex: 1;
-    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 3px;
-  }
-
-  .pc-line {
-    display: flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 3px;
     min-width: 0;
   }
 
   .pc-no {
     font-family: "Jua", "Pretendard", sans-serif;
     font-weight: 400;
-    font-size: 12.5px;
+    font-size: 13px;
+    line-height: 1.25;
     color: #1D4ED8;
     background: #DBEAFE;
-    padding: 1px 6px;
+    padding: 1px 8px;
     border-radius: 999px;
     flex-shrink: 0;
   }
 
   .pc-hero {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--ink-soft);
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-weight: 400;
+    font-size: clamp(17px, 5vw, 21px);
+    line-height: 1.15;
+    color: var(--ink);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  .pc-name {
-    width: 100%;
-    height: 32px;
-    border: 1.5px solid #CBD5E1;
-    border-radius: 9px;
-    padding: 0 7px;
-    font-family: inherit;
-    font-size: 14px;
-    color: var(--ink);
-    background: #FFFFFF;
-    outline: none;
-  }
-  .pc-name::placeholder { color: #94A3B8; }
-  .pc-name:focus {
-    border-color: #2563EB;
-    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    max-width: 100%;
   }
 
   .rule-note {
@@ -1054,7 +1032,6 @@
   ];
   const FINAL_LINES = ["오늘의 커피 천사!", "오늘의 한 턱 주인공!"];
   const LS_COUNT = "coffee_v2_count";
-  const LS_NAME = "coffee_v2_name_";
 
   const setupPanel = document.getElementById("setup-panel");
   const pickPanel = document.getElementById("pick-panel");
@@ -1089,7 +1066,6 @@
   let shuffleTimer = null;
   let revealTimer = null;
   let backPending = null;
-  const playerNames = ["", "", "", "", "", "", "", ""];
 
   function randInt(max) {
     if (window.crypto && crypto.getRandomValues) {
@@ -1105,22 +1081,18 @@
     return CHEERS[randInt(CHEERS.length)];
   }
 
-  // ---- saved count / nicknames (light localStorage memory) ----
+  // ---- saved count (light localStorage memory) ----
   function loadSavedSettings() {
     try {
       const c = parseInt(localStorage.getItem(LS_COUNT), 10);
       if (c >= 2 && c <= 8) playerCount = c;
-      for (let i = 0; i < 8; i++) {
-        const v = localStorage.getItem(LS_NAME + i);
-        if (v) playerNames[i] = String(v).slice(0, 6);
-      }
     } catch (_) {}
   }
   function saveCount() {
     try { localStorage.setItem(LS_COUNT, String(playerCount)); } catch (_) {}
   }
 
-  // ---- per-player setup roster: exactly n slots, 1번 ~ n번 ----
+  // ---- per-player setup roster: exactly n slots, 1번 ~ n번 (avatar + 번호 + 캐릭터명, no input) ----
   function renderRoster(n) {
     rosterEl.innerHTML = "";
     for (let i = 0; i < n; i++) {
@@ -1137,39 +1109,16 @@
       const info = document.createElement("div");
       info.className = "pc-info";
 
-      const line = document.createElement("div");
-      line.className = "pc-line";
       const no = document.createElement("b");
       no.className = "pc-no";
       no.textContent = `${i + 1}번`;
+
       const hero = document.createElement("span");
       hero.className = "pc-hero";
       hero.textContent = h.name;
-      line.appendChild(no);
-      line.appendChild(hero);
 
-      const input = document.createElement("input");
-      input.className = "pc-name";
-      input.type = "text";
-      input.maxLength = 6;
-      input.placeholder = h.name;
-      input.value = playerNames[i] || "";
-      input.setAttribute("aria-label", `${i + 1}번 이름 (비우면 ${h.name})`);
-      input.setAttribute("autocomplete", "off");
-      input.setAttribute("enterkeyhint", "done");
-      input.addEventListener("input", () => {
-        playerNames[i] = input.value.slice(0, 6);
-        try {
-          if (playerNames[i]) localStorage.setItem(LS_NAME + i, playerNames[i]);
-          else localStorage.removeItem(LS_NAME + i);
-        } catch (_) {}
-      });
-      input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") input.blur();
-      });
-
-      info.appendChild(line);
-      info.appendChild(input);
+      info.appendChild(no);
+      info.appendChild(hero);
       card.appendChild(img);
       card.appendChild(info);
       rosterEl.appendChild(card);
@@ -1302,13 +1251,6 @@
     openPicker();
   }
 
-  function slotDisplayName(slot) {
-    const nick = (playerNames[slot] || "").trim();
-    if (nick) return nick;
-    const preset = HEROES[slot];
-    return preset ? preset.name : "";
-  }
-
   // The pre-set hero for this slot (set up on the first screen).
   // If that hero was already claimed by an earlier player, fall back to the next free one.
   function defaultHeroForTurn(slot) {
@@ -1328,10 +1270,9 @@
     badge.textContent = `${turnIdx + 1} / ${totalTurns}번째 차례`;
 
     const suggested = defaultHeroForTurn(turnIdx);
-    const who = slotDisplayName(turnIdx);
     document.getElementById("pick-sub").textContent = suggested
-      ? `${turnIdx + 1}번 ${who}님 차례 · "${suggested.name}"를 누르면 바로 시작!`
-      : `${turnIdx + 1}번 ${who}님 차례 · 남은 캐릭터를 골라 주세요!`;
+      ? `${turnIdx + 1}번 차례 · "${suggested.name}"를 누르면 바로 시작!`
+      : `${turnIdx + 1}번 차례 · 남은 캐릭터를 골라 주세요!`;
 
     heroGrid.innerHTML = "";
     HEROES.slice(0, playerCount).forEach((h) => {
@@ -1362,13 +1303,11 @@
     [...heroGrid.querySelectorAll(".hero-btn")].forEach((b) => { b.disabled = true; });
     playSfx("sfx-flip");
     const slot = turnIdx;
-    const nick = (playerNames[slot] || "").trim();
     startTurn({
       slot,
       baseId: h.id,
       heroName: h.name,
-      name: nick || h.name,
-      hasNick: !!nick,
+      name: h.name,
       img: h.img
     });
   }
@@ -1472,10 +1411,9 @@
 
     const av = document.getElementById("turn-avatar");
     av.src = player.img;
-    av.alt = player.hasNick ? `${player.name} (${player.heroName})` : player.name;
+    av.alt = player.name;
     document.getElementById("turn-name").textContent = `${player.name}님`;
-    document.getElementById("turn-sub").textContent =
-      (player.hasNick ? `${player.heroName} · ` : "") + "카드 두 장을 차례대로 눌러 열어 보세요!";
+    document.getElementById("turn-sub").textContent = "카드 두 장을 차례대로 눌러 열어 보세요!";
 
     [0, 1].forEach((idx) => {
       const btn = document.getElementById(`card-${idx}`);
@@ -1601,7 +1539,7 @@
       tieBtn.onclick = () => {
         playSfx("sfx-flip");
         isTieRound = true;
-        tieQueue = losers.map((l) => ({ slot: l.slot, baseId: l.baseId, heroName: l.heroName, name: l.name, hasNick: l.hasNick, img: l.img }));
+        tieQueue = losers.map((l) => ({ slot: l.slot, baseId: l.baseId, heroName: l.heroName, name: l.name, img: l.img }));
         totalTurns = tieQueue.length;
         turnIdx = 0;
         results = [];
