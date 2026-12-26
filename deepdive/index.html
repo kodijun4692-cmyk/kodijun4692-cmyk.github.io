@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://ascentplan.co.kr/deepdive/icon-180.png?v=2" />
 <link rel="icon" type="image/png" href="icon-192.png?v=2" />
 <link rel="manifest" href="manifest.json?v=2" />
-<meta name="description" content="산소 거품 먹고 암초·해파리 피해 보홀 발리카삭 → 30m → 심해까지! 전국 실시간 랭킹에 도전하는 프리다이버 딥다이브 미니게임" />
+<meta name="description" content="산소 거품 먹고 산호·해파리 피해 보홀 발리카삭 → 30m → 심해까지! 전국 실시간 랭킹에 도전하는 프리다이버 딥다이브 미니게임" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="어센트플랜" />
 <meta property="og:title" content="🤿 프리다이버 딥다이브 — 보홀 실시간 랭킹" />
-<meta property="og:description" content="산소 거품 먹고 암초·해파리 피해 보홀 발리카삭 → 30m → 심해까지! 지금 전국 1등에 도전해 보세요 🌊" />
+<meta property="og:description" content="산소 거품 먹고 산호·해파리 피해 보홀 발리카삭 → 30m → 심해까지! 지금 전국 1등에 도전해 보세요 🌊" />
 <meta property="og:url" content="https://ascentplan.co.kr/deepdive/" />
 <meta property="og:image" content="https://ascentplan.co.kr/deepdive/og.png" />
 <meta property="og:image:width" content="1080" />
@@ -320,7 +320,7 @@
       <div class="legend">
         <div class="legend-item">🫧 산소 O₂ +22%</div>
         <div class="legend-item">🐚 황금 진주 +150</div>
-        <div class="legend-item">🪸 산호 암초 주의</div>
+        <div class="legend-item">🪸 산호초 주의</div>
         <div class="legend-item">🪼 해파리 피하기</div>
       </div>
       <button id="start-btn" class="big-btn" type="button">다이빙 시작!</button>
@@ -681,17 +681,21 @@
       });
       objs[objs.length - 1].baseX = objs[objs.length - 1].x;
     } else {
-      // Tighter jagged coral reefs
+      // Colorful Bohol coral reefs
       const side = Math.random();
       const rw = 74 + Math.random() * 68;
       let rx = side < 0.35 ? rw * 0.42 : (side < 0.7 ? W - rw * 0.42 : 55 + Math.random() * (W - 110));
+      const coralType = Math.floor(Math.random() * 4);
+      const coralPalKeys = CORAL_TYPE_PALS[coralType];
+      const coralPal = CORAL_PALETTES[coralPalKeys[Math.floor(Math.random() * coralPalKeys.length)]];
       objs.push({
         kind: "rock",
         x: rx, y: H + 48,
         vy: speed,
         w: rw, h: 38 + Math.random() * 14,
-        col: ["#0F4C81", "#1E3A5F", "#3B4252"][Math.floor(Math.random() * 3)],
-        coral: ["#FB7185", "#FBBF24", "#34D399", "#C084FC"][Math.floor(Math.random() * 4)]
+        coralType: coralType,
+        pal: coralPal,
+        seed: Math.random() * 1000
       });
     }
   }
@@ -1225,55 +1229,402 @@
     ctx.restore();
   }
 
+  // ── 보홀 트로피컬 산호 (예전 어두운 암초 바위를 대신함) ──
+  const CORAL_PALETTES = {
+    pink:     { main: "#FF7A90", light: "#FFC2CE", dark: "#C2285A" },
+    peach:    { main: "#FB923C", light: "#FED0A3", dark: "#C2561A" },
+    gold:     { main: "#FBBF24", light: "#FDE68A", dark: "#B87908" },
+    lavender: { main: "#C084FC", light: "#E9D5FF", dark: "#8341D9" },
+    mint:     { main: "#34D399", light: "#A7F3D0", dark: "#0B8F6B" },
+    teal:     { main: "#2DD4BF", light: "#99F6E4", dark: "#0B8A80" }
+  };
+  const CORAL_TYPE_PALS = [
+    ["pink", "peach", "gold", "lavender"],        // 0 사슴뿔 산호
+    ["lavender", "pink", "teal", "gold"],         // 1 부채 산호
+    ["peach", "gold", "pink", "mint"],            // 2 뇌/둥근 산호 + 말미잘
+    ["mint", "teal", "lavender", "pink", "gold"]  // 3 테이블 산호 + 꽃산호
+  ];
+  function coralRgba(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return "rgba(" + ((n >> 16) & 255) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", " + a + ")";
+  }
+
+  function drawCoralSeaweed(hw, hh, ph) {
+    // Gentle sea grass swaying beside the coral bed
+    ctx.lineCap = "round";
+    [[-hw * 0.88, 0], [hw * 0.88, 1], [-hw * 0.42, 2], [hw * 0.46, 3]].forEach(([kx, idx]) => {
+      const sway = Math.sin(ph * 1.9 + idx * 1.7) * 6;
+      const tall = hh * 0.45 + 12 + (idx < 2 ? 9 : 0);
+      ctx.strokeStyle = idx % 2 === 0 ? "rgba(52, 211, 153, 0.85)" : "rgba(45, 212, 191, 0.85)";
+      ctx.lineWidth = idx < 2 ? 3.2 : 2.3;
+      ctx.beginPath();
+      ctx.moveTo(kx, hh * 0.56);
+      ctx.quadraticCurveTo(kx + sway, hh * 0.56 - tall * 0.55, kx - sway * 0.5, hh * 0.56 - tall);
+      ctx.stroke();
+    });
+  }
+
+  function drawCoralBase(hw, hh) {
+    // Soft sandy limestone bed the coral grows on
+    const g = ctx.createLinearGradient(0, hh * 0.18, 0, hh * 1.12);
+    g.addColorStop(0, "rgba(255, 240, 205, 0.97)");
+    g.addColorStop(0.55, "rgba(236, 198, 138, 0.96)");
+    g.addColorStop(1, "rgba(173, 122, 82, 0.95)");
+    const trace = () => {
+      ctx.beginPath();
+      ctx.moveTo(-hw * 0.98, hh * 0.66);
+      ctx.bezierCurveTo(-hw * 0.8, hh * 0.3, -hw * 0.34, hh * 0.18, 0, hh * 0.2);
+      ctx.bezierCurveTo(hw * 0.34, hh * 0.18, hw * 0.8, hh * 0.3, hw * 0.98, hh * 0.66);
+      ctx.quadraticCurveTo(hw * 0.64, hh * 1.12, 0, hh * 1.1);
+      ctx.quadraticCurveTo(-hw * 0.64, hh * 1.12, -hw * 0.98, hh * 0.66);
+      ctx.closePath();
+    };
+    trace();
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(3, 18, 42, 0.38)";
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+    // bright warm rim on top + little sand specks
+    ctx.strokeStyle = "rgba(255, 247, 224, 0.85)";
+    ctx.lineWidth = 1.8;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(-hw * 0.7, hh * 0.42);
+    ctx.quadraticCurveTo(-hw * 0.3, hh * 0.17, 0, hh * 0.2);
+    ctx.quadraticCurveTo(hw * 0.3, hh * 0.17, hw * 0.7, hh * 0.42);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 244, 214, 0.8)";
+    [[-0.42, 0.62, 1.4], [0.1, 0.72, 1.7], [0.46, 0.58, 1.3], [-0.14, 0.88, 1.2], [0.28, 0.92, 1.4]].forEach(([sx, sy, sr]) => {
+      ctx.beginPath(); ctx.arc(sx * hw, sy * hh, sr, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  // 0. 사슴뿔 산호(Staghorn): rounded forking branches in layered depth
+  function drawCoralStaghorn(o, hw, hh, pal, ph) {
+    const baseY = hh * 0.36;
+    let s = (Math.floor((o.seed || 7) * 977) % 100003) + 1;
+    const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    const back = [], front = [], backTips = [], frontTips = [];
+    const grow = (list, tips, x, y, ang, len, w, lvl) => {
+      const bend = (rnd() - 0.5) * 0.62;
+      const cx = x + Math.sin(ang + bend * 0.55) * len * 0.55;
+      const cy = y - Math.cos(ang + bend * 0.55) * len * 0.55;
+      const ex = x + Math.sin(ang + bend) * len;
+      const ey = y - Math.cos(ang + bend) * len;
+      list.push({ x, y, cx, cy, ex, ey, w });
+      if (lvl <= 0) { tips.push({ x: ex, y: ey, r: Math.max(2, w * 0.62) }); return; }
+      const n = lvl >= 2 ? (rnd() > 0.4 ? 3 : 2) : 2;
+      for (let i = 0; i < n; i++) {
+        const off = (i - (n - 1) / 2) * (0.5 + rnd() * 0.16);
+        grow(list, tips, ex, ey, ang + bend * 0.55 + off, len * (0.66 + rnd() * 0.12), w * 0.74, lvl - 1);
+      }
+    };
+    // back layer: darker, peeking out behind
+    grow(back, backTips, -hw * 0.48, baseY, -0.72, hh * 0.56 + 6, 4.8, 1);
+    grow(back, backTips, hw * 0.06, baseY, 0.06, hh * 0.66 + 7, 5.0, 1);
+    grow(back, backTips, hw * 0.48, baseY, 0.7, hh * 0.55 + 6, 4.8, 1);
+    // front layer: three lush roots
+    grow(front, frontTips, -hw * 0.3, baseY, -0.58, hh * 0.58 + 7, 6.4, 2);
+    grow(front, frontTips, 0, baseY, 0.02, hh * 0.68 + 8, 6.8, 2);
+    grow(front, frontTips, hw * 0.3, baseY, 0.58, hh * 0.58 + 7, 6.4, 2);
+
+    const init = ((o.seed || 0) % 6.28);
+    const sway = Math.sin(ph * 1.5 + init) * 0.028;
+    ctx.save();
+    ctx.translate(0, baseY);
+    ctx.rotate(sway);
+    ctx.translate(0, -baseY);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    const strokeList = (list, color, widthFn, dx, dy, alpha) => {
+      ctx.save();
+      if (dx || dy) ctx.translate(dx, dy);
+      if (alpha !== undefined) ctx.globalAlpha = alpha;
+      ctx.strokeStyle = color;
+      list.forEach((sg) => {
+        ctx.lineWidth = widthFn(sg);
+        ctx.beginPath();
+        ctx.moveTo(sg.x, sg.y);
+        ctx.quadraticCurveTo(sg.cx, sg.cy, sg.ex, sg.ey);
+        ctx.stroke();
+      });
+      ctx.restore();
+    };
+    // dark halo for clear contrast on turquoise and deep navy
+    strokeList(back, "rgba(3, 18, 42, 0.4)", (sg) => sg.w + 4.4);
+    strokeList(front, "rgba(3, 18, 42, 0.4)", (sg) => sg.w + 4.4);
+    // back branches darker
+    strokeList(back, pal.dark, (sg) => sg.w);
+    // front branches main colour
+    strokeList(front, pal.main, (sg) => sg.w);
+    // soft up-left rim light on the front branches
+    strokeList(front, pal.light, (sg) => Math.max(1.3, sg.w * 0.3), -1.1, -1.3, 0.82);
+    // rounded bright tips
+    const drawTips = (tips, fill, halo) => {
+      tips.forEach((tp) => {
+        if (halo) { ctx.fillStyle = "rgba(3, 18, 42, 0.4)"; ctx.beginPath(); ctx.arc(tp.x, tp.y, tp.r + 1.8, 0, Math.PI * 2); ctx.fill(); }
+        ctx.fillStyle = fill;
+        ctx.beginPath(); ctx.arc(tp.x, tp.y, tp.r, 0, Math.PI * 2); ctx.fill();
+      });
+    };
+    drawTips(backTips, pal.dark, true);
+    drawTips(frontTips, pal.light, true);
+    frontTips.forEach((tp) => {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+      ctx.beginPath(); ctx.arc(tp.x - tp.r * 0.3, tp.y - tp.r * 0.3, tp.r * 0.42, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  // 1. 부채 산호(Sea Fan): delicate swaying lattice fan
+  function drawCoralSeafan(o, hw, hh, pal, ph) {
+    const baseY = hh * 0.36;
+    const R = Math.min(hw * 1.06, hh * 1.5 + 13);
+    const A = 1.0;
+    const sway = Math.sin(ph * 1.8 + (o.seed || 0)) * 0.07;
+    ctx.save();
+    ctx.translate(0, baseY);
+    ctx.rotate(sway);
+    ctx.lineCap = "round";
+    // short stem down into the sand bed
+    ctx.strokeStyle = "rgba(3, 18, 42, 0.4)"; ctx.lineWidth = 6.4;
+    ctx.beginPath(); ctx.moveTo(0, hh * 0.34); ctx.lineTo(0, 0); ctx.stroke();
+    ctx.strokeStyle = pal.dark; ctx.lineWidth = 3.6;
+    ctx.beginPath(); ctx.moveTo(0, hh * 0.34); ctx.lineTo(0, 0); ctx.stroke();
+    // translucent fan body
+    const fg = ctx.createRadialGradient(0, 0, R * 0.05, 0, 0, R);
+    fg.addColorStop(0, coralRgba(pal.dark, 0.7));
+    fg.addColorStop(0.55, coralRgba(pal.main, 0.36));
+    fg.addColorStop(1, coralRgba(pal.light, 0.46));
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, R, -Math.PI / 2 - A, -Math.PI / 2 + A);
+    ctx.closePath();
+    ctx.fillStyle = fg;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(3, 18, 42, 0.42)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // fine spokes (between the main ribs)
+    const ribN = 9;
+    ctx.strokeStyle = coralRgba(pal.light, 0.42);
+    ctx.lineWidth = 1;
+    for (let i = 0; i < ribN - 1; i++) {
+      const a = -A + (2 * A) * (i + 0.5) / (ribN - 1);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(a) * R * 0.98, -Math.cos(a) * R * 0.98); ctx.stroke();
+    }
+    // main ribs: dark halo then main colour, then bright tip beads
+    ctx.strokeStyle = "rgba(3, 18, 42, 0.4)";
+    ctx.lineWidth = 4.4;
+    for (let i = 0; i < ribN; i++) {
+      const a = -A + (2 * A) * i / (ribN - 1);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(a) * R, -Math.cos(a) * R); ctx.stroke();
+    }
+    ctx.strokeStyle = pal.main;
+    ctx.lineWidth = 2.2;
+    for (let i = 0; i < ribN; i++) {
+      const a = -A + (2 * A) * i / (ribN - 1);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(a) * R, -Math.cos(a) * R); ctx.stroke();
+    }
+    // concentric lattice arcs
+    [0.34, 0.58, 0.8].forEach((k) => {
+      ctx.strokeStyle = coralRgba(pal.light, 0.78);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, R * k, -Math.PI / 2 - A, -Math.PI / 2 + A);
+      ctx.stroke();
+    });
+    // outer rim
+    ctx.strokeStyle = coralRgba(pal.light, 0.96);
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(0, 0, R, -Math.PI / 2 - A, -Math.PI / 2 + A);
+    ctx.stroke();
+    // bright tip beads on every rib
+    for (let i = 0; i < ribN; i++) {
+      const a = -A + (2 * A) * i / (ribN - 1);
+      const tx = Math.sin(a) * R, ty = -Math.cos(a) * R;
+      ctx.fillStyle = pal.light;
+      ctx.beginPath(); ctx.arc(tx, ty, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+      ctx.beginPath(); ctx.arc(tx - 0.8, ty - 0.8, 1.1, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 2. 뇌/둥근 산호(Brain/Dome Coral) + 작은 말미잘
+  function drawCoralBrain(o, hw, hh, pal, ph) {
+    const baseY = hh * 0.4;
+    const rx = hw * 0.6;
+    const ry = hh * 1.22 + 8;
+    const dome = () => {
+      ctx.beginPath();
+      ctx.moveTo(-rx, baseY);
+      ctx.bezierCurveTo(-rx, baseY - ry * 0.92, -rx * 0.5, baseY - ry, 0, baseY - ry);
+      ctx.bezierCurveTo(rx * 0.5, baseY - ry, rx, baseY - ry * 0.92, rx, baseY);
+      ctx.closePath();
+    };
+    // flanking bubble-tip anemones (behind the dome)
+    [-hw * 0.82, hw * 0.84].forEach((ax, ai) => {
+      const sway = Math.sin(ph * 1.7 + ai * 2.2 + (o.seed || 0)) * 3;
+      for (let k = -1; k <= 1; k++) {
+        const bx = ax + k * 5.5;
+        const topY = baseY - (9 + (k === 0 ? 5 : 0)) - hh * 0.52;
+        ctx.strokeStyle = "rgba(3, 18, 42, 0.42)";
+        ctx.lineWidth = 5; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(ax + k * 2, baseY + 2); ctx.quadraticCurveTo(bx, baseY - hh * 0.3, bx + sway, topY); ctx.stroke();
+        ctx.strokeStyle = pal.dark;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(ax + k * 2, baseY + 2); ctx.quadraticCurveTo(bx, baseY - hh * 0.3, bx + sway, topY); ctx.stroke();
+        ctx.fillStyle = "rgba(3, 18, 42, 0.4)";
+        ctx.beginPath(); ctx.arc(bx + sway, topY, 5.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.main;
+        ctx.beginPath(); ctx.arc(bx + sway, topY, 4.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = coralRgba(pal.light, 0.92);
+        ctx.beginPath(); ctx.arc(bx + sway - 1.0, topY - 1.0, 2.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.beginPath(); ctx.arc(bx + sway - 1.4, topY - 1.4, 0.9, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+    // dome body
+    dome();
+    const g = ctx.createLinearGradient(0, baseY - ry, 0, baseY);
+    g.addColorStop(0, pal.light);
+    g.addColorStop(0.34, pal.main);
+    g.addColorStop(1, pal.dark);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(3, 18, 42, 0.45)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // meandering brain grooves clipped inside the dome
+    ctx.save();
+    dome();
+    ctx.clip();
+    ctx.lineCap = "round";
+    for (let i = 0; i < 5; i++) {
+      const gy = baseY - ry * (0.14 + i * 0.19);
+      ctx.strokeStyle = coralRgba(pal.dark, 0.5);
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      for (let x = -rx - 2; x <= rx + 2; x += 4) {
+        const yy = gy + Math.sin(x * 0.16 + (o.seed || 0) * 0.9 + i * 1.7) * (ry * 0.065);
+        if (x === -rx - 2) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = coralRgba(pal.light, 0.35);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let x = -rx - 2; x <= rx + 2; x += 4) {
+        const yy = gy - 2.2 + Math.sin(x * 0.16 + (o.seed || 0) * 0.9 + i * 1.7) * (ry * 0.065);
+        if (x === -rx - 2) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+    // bright top-left rim light
+    ctx.strokeStyle = coralRgba(pal.light, 0.92);
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.ellipse(0, baseY, rx * 0.93, ry * 0.96, 0, Math.PI * 1.1, Math.PI * 1.68);
+    ctx.stroke();
+    // tiny rising bubbles
+    for (let i = 0; i < 3; i++) {
+      const t = (ph * 0.2 + i / 3) % 1;
+      const bx = (i - 1) * hw * 0.5 + Math.sin(t * 6 + i * 2.1 + (o.seed || 0)) * 4;
+      const by = baseY - ry - 2 - t * 24;
+      ctx.strokeStyle = coralRgba(pal.light, (1 - t) * 0.85);
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.arc(bx, by, 1.5 + t * 1.8, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  // 3. 테이블 산호(Table Coral) + 층층이 꽃산호
+  function drawCoralTable(o, hw, hh, pal, ph) {
+    const baseY = hh * 0.38;
+    const sway = Math.sin(ph * 1.4 + (o.seed || 0)) * 0.012;
+    ctx.save();
+    ctx.translate(0, baseY);
+    ctx.rotate(sway);
+    ctx.lineCap = "round";
+    const lowerCy = -hh * 0.42, lowerRx = hw * 0.94, lowerRy = hh * 0.4 + 3;
+    const upperCy = -hh * 1.02, upperRx = hw * 0.58, upperRy = hh * 0.32 + 2.5;
+    const stem = (x, y0, y1, w) => {
+      ctx.strokeStyle = "rgba(3, 18, 42, 0.4)"; ctx.lineWidth = w + 3;
+      ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+      ctx.strokeStyle = pal.dark; ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+    };
+    const plate = (cy, rx, ry) => {
+      // soft shadow under the dish
+      ctx.fillStyle = "rgba(3, 18, 42, 0.35)";
+      ctx.beginPath(); ctx.ellipse(0, cy + 3.2, rx * 1.01, ry, 0, 0, Math.PI * 2); ctx.fill();
+      // thick underside lip
+      ctx.fillStyle = pal.dark;
+      ctx.beginPath(); ctx.ellipse(0, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+      // sunlit top surface
+      const pg = ctx.createLinearGradient(0, cy - ry * 1.2, 0, cy + ry * 0.4);
+      pg.addColorStop(0, pal.light);
+      pg.addColorStop(0.45, pal.main);
+      pg.addColorStop(1, pal.dark);
+      ctx.fillStyle = pg;
+      ctx.beginPath(); ctx.ellipse(0, cy - ry * 0.34, rx * 0.98, ry * 0.86, 0, 0, Math.PI * 2); ctx.fill();
+      // bright rim along the upper edge
+      ctx.strokeStyle = coralRgba(pal.light, 0.92);
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.ellipse(0, cy - ry * 0.34, rx * 0.96, ry * 0.84, 0, Math.PI * 1.06, Math.PI * 1.94);
+      ctx.stroke();
+    };
+    // stems
+    stem(0, hh * 0.3, lowerCy, Math.min(11, hw * 0.16));
+    stem(0, lowerCy - lowerRy * 0.34, upperCy, Math.min(9, hw * 0.13));
+    // lower wide dish, then upper smaller dish
+    plate(lowerCy, lowerRx, lowerRy);
+    plate(upperCy, upperRx, upperRy);
+    // layered flower coral blooms on the upper dish
+    const bloom = (bx, by, br, mainCol) => {
+      const lobes = [[0, 0, 1], [-0.72, 0.26, 0.72], [0.72, 0.26, 0.72], [0.05, 0.5, 0.68], [-0.4, -0.36, 0.62], [0.44, -0.32, 0.68], [0, -0.55, 0.5]];
+      ctx.fillStyle = "rgba(3, 18, 42, 0.4)";
+      lobes.forEach(([lx, ly, lr]) => { ctx.beginPath(); ctx.arc(bx + lx * br, by + ly * br, lr * br + 1.8, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = mainCol;
+      lobes.forEach(([lx, ly, lr]) => { ctx.beginPath(); ctx.arc(bx + lx * br, by + ly * br, lr * br, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = coralRgba(pal.light, 0.9);
+      lobes.forEach(([lx, ly, lr]) => { ctx.beginPath(); ctx.arc(bx + lx * br - 0.2 * br, by + ly * br - 0.22 * br, lr * br * 0.42, 0, Math.PI * 2); ctx.fill(); });
+    };
+    const fr = Math.min(11, hh * 0.44);
+    const fy = upperCy - upperRy * 1.05;
+    bloom(-upperRx * 0.42, upperCy - upperRy * 0.62, fr * 0.66, pal.dark);
+    bloom(upperRx * 0.44, upperCy - upperRy * 0.62, fr * 0.62, pal.dark);
+    bloom(upperRx * 0.04, fy, fr, pal.main);
+    // tiny rising bubbles above the blooms
+    for (let i = 0; i < 3; i++) {
+      const t = (ph * 0.2 + i / 3) % 1;
+      const bx = (i - 1) * hw * 0.4 + Math.sin(t * 6 + i * 2.1 + (o.seed || 0)) * 4;
+      const by = fy - fr * 1.2 - t * 24;
+      ctx.strokeStyle = coralRgba(pal.light, (1 - t) * 0.85);
+      ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.arc(bx, by, 1.5 + t * 1.8, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function drawRock(o) {
     ctx.save();
     ctx.translate(o.x, o.y);
     const hw = o.w * 0.5;
     const hh = o.h * 0.5;
-    // Waving seaweed/kelp beside reef rock
-    ctx.strokeStyle = "rgba(16, 185, 129, 0.72)";
-    ctx.lineWidth = 3.5;
-    ctx.lineCap = "round";
-    [-hw * 0.72, hw * 0.68].forEach((kx, idx) => {
-      const sway = Math.sin(o.ph * 2.2 + idx * 1.8) * 7;
-      ctx.beginPath();
-      ctx.moveTo(kx, -hh * 0.1);
-      ctx.quadraticCurveTo(kx + sway, -hh - 12, kx - sway * 0.4, -hh - 26);
-      ctx.stroke();
-    });
-    // Natural jagged sculpted coral rock silhouette (zero box rectangles!)
-    ctx.fillStyle = o.col;
-    ctx.beginPath();
-    ctx.moveTo(-hw * 1.05, hh * 0.65);
-    ctx.lineTo(-hw * 0.88, -hh * 0.25);
-    ctx.lineTo(-hw * 0.52, -hh * 0.92);
-    ctx.lineTo(-hw * 0.12, -hh * 0.48);
-    ctx.lineTo(hw * 0.22, -hh * 1.08);
-    ctx.lineTo(hw * 0.64, -hh * 0.45);
-    ctx.lineTo(hw * 0.95, -hh * 0.08);
-    ctx.lineTo(hw * 1.08, hh * 0.65);
-    ctx.quadraticCurveTo(0, hh * 1.15, -hw * 1.05, hh * 0.65);
-    ctx.closePath();
-    ctx.fill();
-    // Upper rock rim highlight for 3D underwater depth
-    ctx.strokeStyle = "rgba(186, 230, 253, 0.28)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(-hw * 0.88, -hh * 0.25);
-    ctx.lineTo(-hw * 0.52, -hh * 0.92);
-    ctx.lineTo(-hw * 0.12, -hh * 0.48);
-    ctx.lineTo(hw * 0.22, -hh * 1.08);
-    ctx.lineTo(hw * 0.64, -hh * 0.45);
-    ctx.stroke();
-    // Branching staghorn coral cluster
-    ctx.strokeStyle = o.coral;
-    ctx.lineWidth = 4.2;
-    ctx.beginPath();
-    ctx.moveTo(-hw * 0.46, -hh * 0.8); ctx.lineTo(-hw * 0.56, -hh - 14);
-    ctx.moveTo(-hw * 0.46, -hh * 0.8); ctx.lineTo(-hw * 0.34, -hh - 16);
-    ctx.moveTo(hw * 0.24, -hh * 0.98); ctx.lineTo(hw * 0.14, -hh - 18);
-    ctx.moveTo(hw * 0.24, -hh * 0.98); ctx.lineTo(hw * 0.36, -hh - 15);
-    ctx.stroke();
+    const pal = o.pal || CORAL_PALETTES.pink;
+    const type = o.coralType || 0;
+    const ph = o.ph || 0;
+    drawCoralSeaweed(hw, hh, ph);
+    drawCoralBase(hw, hh);
+    if (type === 1) drawCoralSeafan(o, hw, hh, pal, ph);
+    else if (type === 2) drawCoralBrain(o, hw, hh, pal, ph);
+    else if (type === 3) drawCoralTable(o, hw, hh, pal, ph);
+    else drawCoralStaghorn(o, hw, hh, pal, ph);
     ctx.restore();
   }
 
@@ -1437,7 +1788,7 @@
             burst(diver.x, diver.y, "#F87171", 20);
             shake = 24;
             o2 = Math.max(0, o2 - 48);
-            addFloat(diver.x, diver.y - 30, "암초 -48%", "#FCA5A5");
+            addFloat(diver.x, diver.y - 30, "산호 -48%", "#FCA5A5");
             objs.splice(i, 1);
             if (o2 <= 0) { endGame("hit"); ctx.restore(); return; }
             invuln = 0.85;
