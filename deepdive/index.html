@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://ascentplan.co.kr/deepdive/icon-180.png?v=2" />
 <link rel="icon" type="image/png" href="icon-192.png?v=2" />
 <link rel="manifest" href="manifest.json?v=2" />
-<meta name="description" content="산소 거품 먹고 산호·해파리 피해 보홀 발리카삭 → 30m → 심해까지! 전국 실시간 랭킹에 도전하는 프리다이버 딥다이브 미니게임" />
+<meta name="description" content="산소 거품 먹고 암초·해파리 피해 보홀 발리카삭 → 30m → 심해까지! 전국 실시간 랭킹에 도전하는 프리다이버 딥다이브 미니게임" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="어센트플랜" />
 <meta property="og:title" content="🤿 프리다이버 딥다이브 — 보홀 실시간 랭킹" />
-<meta property="og:description" content="산소 거품 먹고 산호·해파리 피해 보홀 발리카삭 → 30m → 심해까지! 지금 전국 1등에 도전해 보세요 🌊" />
+<meta property="og:description" content="산소 거품 먹고 암초·해파리 피해 보홀 발리카삭 → 30m → 심해까지! 지금 전국 1등에 도전해 보세요 🌊" />
 <meta property="og:url" content="https://ascentplan.co.kr/deepdive/" />
 <meta property="og:image" content="https://ascentplan.co.kr/deepdive/og.png" />
 <meta property="og:image:width" content="1080" />
@@ -320,7 +320,7 @@
       <div class="legend">
         <div class="legend-item">🫧 산소 O₂ +22%</div>
         <div class="legend-item">🐚 황금 진주 +150</div>
-        <div class="legend-item">🪸 산호초 주의</div>
+        <div class="legend-item">🪸 산호 암초 주의</div>
         <div class="legend-item">🪼 해파리 피하기</div>
       </div>
       <button id="start-btn" class="big-btn" type="button">다이빙 시작!</button>
@@ -681,21 +681,17 @@
       });
       objs[objs.length - 1].baseX = objs[objs.length - 1].x;
     } else {
-      // Colorful Bohol coral reefs
+      // Tighter jagged coral reefs
       const side = Math.random();
       const rw = 74 + Math.random() * 68;
       let rx = side < 0.35 ? rw * 0.42 : (side < 0.7 ? W - rw * 0.42 : 55 + Math.random() * (W - 110));
-      const coralType = Math.floor(Math.random() * 4);
-      const coralPalKeys = CORAL_TYPE_PALS[coralType];
-      const coralPal = CORAL_PALETTES[coralPalKeys[Math.floor(Math.random() * coralPalKeys.length)]];
       objs.push({
         kind: "rock",
         x: rx, y: H + 48,
         vy: speed,
         w: rw, h: 38 + Math.random() * 14,
-        coralType: coralType,
-        pal: coralPal,
-        seed: Math.random() * 1000
+        col: ["#0F4C81", "#1E3A5F", "#3B4252"][Math.floor(Math.random() * 3)],
+        coral: ["#FB7185", "#FBBF24", "#34D399", "#C084FC"][Math.floor(Math.random() * 4)]
       });
     }
   }
@@ -1229,491 +1225,55 @@
     ctx.restore();
   }
 
-  // ── 보홀 트로피컬 산호 (예전 어두운 암초 바위를 대신함) ──
-  // 모래 받침·해초 없이 순수 산호 군락만 그린다. 좌표 기준: 중심 (0,0), 가로 반폭 hw, 세로 반높이 hh.
-  const CORAL_PALETTES = {
-    pink:     { main: "#FF7A90", light: "#FFC2CE", dark: "#C2285A" },
-    peach:    { main: "#FB923C", light: "#FED0A3", dark: "#C2561A" },
-    gold:     { main: "#FBBF24", light: "#FDE68A", dark: "#B87908" },
-    lavender: { main: "#C084FC", light: "#E9D5FF", dark: "#8341D9" },
-    mint:     { main: "#34D399", light: "#A7F3D0", dark: "#0B8F6B" },
-    teal:     { main: "#2DD4BF", light: "#99F6E4", dark: "#0B8A80" }
-  };
-  const CORAL_TYPE_PALS = [
-    ["pink", "peach", "gold", "lavender"],        // 0 사슴뿔 산호 군락
-    ["lavender", "pink", "teal", "gold"],         // 1 꽃/부채 산호 군락
-    ["peach", "gold", "pink", "mint"],            // 2 뇌/버블 산호 군락
-    ["mint", "teal", "lavender", "pink", "gold"]  // 3 층층이 꽃잎 산호 군락
-  ];
-  const CORAL_LINE = "rgba(3, 18, 42, 0.34)";     // 옅은 테두리(어두운 후광 최소화)
-  const CORAL_HALO = "rgba(3, 18, 42, 0.22)";
-  function coralRgba(hex, a) {
-    const n = parseInt(hex.slice(1), 16);
-    return "rgba(" + ((n >> 16) & 255) + ", " + ((n >> 8) & 255) + ", " + (n & 255) + ", " + a + ")";
-  }
-  function coralMix(h1, h2, t) {
-    const a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16);
-    const r = Math.round(((a >> 16) & 255) * (1 - t) + ((b >> 16) & 255) * t);
-    const g = Math.round(((a >> 8) & 255) * (1 - t) + ((b >> 8) & 255) * t);
-    const bl = Math.round((a & 255) * (1 - t) + (b & 255) * t);
-    return "#" + ((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1);
-  }
-  function coralShade(hex, f) {
-    const n = parseInt(hex.slice(1), 16);
-    const r = Math.max(0, Math.min(255, Math.round(((n >> 16) & 255) * f)));
-    const g = Math.max(0, Math.min(255, Math.round(((n >> 8) & 255) * f)));
-    const b = Math.max(0, Math.min(255, Math.round((n & 255) * f)));
-    return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
-  }
-  function coralSeedRand(seed) {
-    let s = (Math.floor(Math.abs(seed || 7) * 977) % 100003) + 1;
-    return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
-  }
-  // 산호가 뭉쳐 자란 짧은 공통 밑동(모래 아님): 둥근 산호 덩어리 3~4개가 붙어 있는 모양
-  function drawCoralFoot(hw, hh, pal, botK, widthK, tone) {
-    const yb = hh * botK;
-    const fw = Math.min(hw * (widthK || 0.42), hh * 1.55);
-    const lumps = [
-      [-fw * 0.6, fw * 0.5, 0.72],
-      [fw * 0.62, fw * 0.44, 0.66],
-      [0, fw * 0.78, 0.86]
-    ];
-    lumps.forEach(([lx, lr, shade], li) => {
-      const rx = lr, ry = lr * (0.78 + 0.08 * shade);
-      const cy = yb - ry * 0.94;
-      ctx.beginPath();
-      ctx.ellipse(lx, cy, rx, ry, 0, 0, Math.PI * 2);
-      const g = ctx.createRadialGradient(lx - rx * 0.35, cy - ry * 0.55, rx * 0.1, lx, cy, rx * 1.08);
-      if (tone && li === 2) {
-        g.addColorStop(0, pal.light);
-        g.addColorStop(0.55, pal.main);
-        g.addColorStop(1, pal.dark);
-      } else {
-        g.addColorStop(0, coralRgba(pal.light, 0.95));
-        g.addColorStop(0.5, pal.main);
-        g.addColorStop(1, coralShade(pal.dark, 0.92));
-      }
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.strokeStyle = CORAL_LINE;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      // 작은 폴립 점
-      ctx.fillStyle = coralRgba(pal.light, 0.75);
-      ctx.beginPath(); ctx.arc(lx - rx * 0.3, cy - ry * 0.42, Math.max(1, rx * 0.085), 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(lx + rx * 0.28, cy - ry * 0.05, Math.max(0.9, rx * 0.07), 0, Math.PI * 2); ctx.fill();
-    });
-  }
-
-  // 0. 사슴뿔 산호 군락(Staghorn Cluster): 짧은 산호 밑동에서 여러 층의 둥근 가지가 풍성하게
-  function drawCoralStaghorn(o, hw, hh, pal, ph) {
-    const rnd = coralSeedRand((o.seed || 3) * 1.37 + 11);
-    const sway = Math.sin(ph * 1.5 + (o.seed || 0)) * 0.026;
-    ctx.save();
-    ctx.translate(0, hh * 0.8); ctx.rotate(sway); ctx.translate(0, -hh * 0.8);
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    const back = [], front = [], backTips = [], frontTips = [];
-    const grow = (list, tips, x, y, ang, len, w, lvl) => {
-      const bend = (rnd() - 0.5) * 0.6;
-      const cx = x + Math.sin(ang + bend * 0.55) * len * 0.55;
-      const cy = y - Math.cos(ang + bend * 0.55) * len * 0.55;
-      const ex = x + Math.sin(ang + bend) * len;
-      const ey = y - Math.cos(ang + bend) * len;
-      list.push({ x, y, cx, cy, ex, ey, w });
-      if (lvl <= 0) { tips.push({ x: ex, y: ey, r: Math.max(1.9, w * 0.62) }); return; }
-      const n = lvl >= 2 ? (rnd() > 0.35 ? 3 : 2) : 2;
-      for (let i = 0; i < n; i++) {
-        const off = (i - (n - 1) / 2) * (0.5 + rnd() * 0.16);
-        grow(list, tips, ex, ey, ang + bend * 0.55 + off, len * (0.64 + rnd() * 0.12), w * 0.72, lvl - 1);
-      }
-    };
-    const by = hh * 0.52;
-    // 뒤층: 짙은 색 가지가 뒤에서 비쳐 보임
-    grow(back, backTips, -hw * 0.18, by, -0.84, hh * 0.6 + 5, 4.2, 1);
-    grow(back, backTips, hw * 0.02, by, 0.02, hh * 0.7 + 6, 4.5, 1);
-    grow(back, backTips, hw * 0.19, by, 0.82, hh * 0.58 + 5, 4.2, 1);
-    grow(back, backTips, -hw * 0.08, by, -0.42, hh * 0.66 + 6, 4.4, 1);
-    grow(back, backTips, hw * 0.09, by, 0.4, hh * 0.66 + 6, 4.4, 1);
-    // 앞층: 밑동에서 솟는 다섯 줄기
-    grow(front, frontTips, -hw * 0.26, by, -0.68, hh * 0.54 + 5, 5.6, 2);
-    grow(front, frontTips, -hw * 0.1, by, -0.26, hh * 0.6 + 6, 6.1, 2);
-    grow(front, frontTips, hw * 0.05, by, 0.09, hh * 0.66 + 7, 6.4, 2);
-    grow(front, frontTips, hw * 0.19, by, 0.44, hh * 0.58 + 6, 6.0, 2);
-    grow(front, frontTips, hw * 0.3, by, 0.8, hh * 0.46 + 5, 5.2, 2);
-
-    const strokeList = (list, color, widthFn, dx, dy, alpha) => {
-      ctx.save();
-      if (dx || dy) ctx.translate(dx, dy);
-      if (alpha !== undefined) ctx.globalAlpha = alpha;
-      ctx.strokeStyle = color;
-      list.forEach((sg) => {
-        ctx.lineWidth = widthFn(sg);
-        ctx.beginPath();
-        ctx.moveTo(sg.x, sg.y);
-        ctx.quadraticCurveTo(sg.cx, sg.cy, sg.ex, sg.ey);
-        ctx.stroke();
-      });
-      ctx.restore();
-    };
-    // 뒤층: 아주 옅은 테두리 + 짙은 가지
-    strokeList(back, CORAL_HALO, (sg) => sg.w + 2.2);
-    strokeList(back, pal.dark, (sg) => sg.w);
-    strokeList(back, pal.main, (sg) => Math.max(1, sg.w * 0.32), 0.7, -0.8, 0.5);
-    // 뒤층 가지 끝
-    backTips.forEach((tp) => {
-      ctx.fillStyle = CORAL_HALO; ctx.beginPath(); ctx.arc(tp.x, tp.y, tp.r + 1.1, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = pal.main; ctx.beginPath(); ctx.arc(tp.x, tp.y, tp.r, 0, Math.PI * 2); ctx.fill();
-    });
-    // 공통 밑동
-    drawCoralFoot(hw, hh, pal, 0.92, 0.42, 0);
-    // 앞층: 옅은 테두리 + 밝은 가지 + 윗면 하이라이트
-    strokeList(front, CORAL_HALO, (sg) => sg.w + 2.4);
-    strokeList(front, pal.main, (sg) => sg.w);
-    strokeList(front, pal.light, (sg) => Math.max(1.3, sg.w * 0.3), -1.1, -1.3, 0.8);
-    // 앞층 둥근 가지 끝
-    frontTips.forEach((tp) => {
-      ctx.fillStyle = CORAL_HALO; ctx.beginPath(); ctx.arc(tp.x, tp.y, tp.r + 1.3, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = pal.light; ctx.beginPath(); ctx.arc(tp.x, tp.y, tp.r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.75)"; ctx.beginPath(); ctx.arc(tp.x - tp.r * 0.3, tp.y - tp.r * 0.3, tp.r * 0.42, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.restore();
-  }
-
-  // 1. 꽃/부채 산호 군락(Organic Sea Fan Cluster): 물결치듯 자연스럽게 퍼지는 잎 모양 산호 가지
-  function drawCoralSeafan(o, hw, hh, pal, ph) {
-    const sd = o.seed || 0;
-    const sway = Math.sin(ph * 1.8 + sd) * 0.04;
-    ctx.save();
-    ctx.translate(0, hh * 0.86); ctx.rotate(sway); ctx.translate(0, -hh * 0.86);
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-
-    // 부채 잎사귀 하나: 밑동에서 물결치며 퍼지는 잎 모양 산호 가지
-    const blade = (ang, L, W, curve, phase, c0, c1, c2, hl) => {
-      ctx.save();
-      ctx.rotate(ang);
-      const n = 18;
-      const spine = (t) => [Math.sin(t * curve) * L * 0.14 + Math.sin(t * 5.2 + phase) * W * 0.3 * t, -L * t];
-      const halfw = (t) => W * Math.pow(Math.sin(Math.PI * Math.min(1, Math.pow(t, 0.72))), 0.6) * (1 + 0.18 * Math.sin(t * 9 + phase * 1.7));
-      ctx.beginPath();
-      for (let i = 0; i <= n; i++) {
-        const t = i / n; const sp = spine(t); const w = halfw(t);
-        if (i === 0) ctx.moveTo(sp[0] - w, sp[1]); else ctx.lineTo(sp[0] - w, sp[1]);
-      }
-      for (let i = n; i >= 0; i--) {
-        const t = i / n; const sp = spine(t); const w = halfw(t);
-        ctx.lineTo(sp[0] + w, sp[1]);
-      }
-      ctx.closePath();
-      const g = ctx.createLinearGradient(0, 0, 0, -L);
-      g.addColorStop(0, c0); g.addColorStop(0.55, c1); g.addColorStop(1, c2);
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.strokeStyle = CORAL_HALO;
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-      // 가운데 잎맥 (부드러운 곡선)
-      ctx.beginPath();
-      for (let i = 0; i <= n; i++) {
-        const sp = spine((i / n) * 0.84);
-        if (i === 0) ctx.moveTo(sp[0], sp[1]); else ctx.lineTo(sp[0], sp[1]);
-      }
-      ctx.strokeStyle = coralRgba(hl, 0.7);
-      ctx.lineWidth = Math.max(0.9, W * 0.1);
-      ctx.stroke();
-      // 잎 끝 윤기
-      const ep = spine(0.8);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
-      ctx.beginPath(); ctx.arc(ep[0] - W * 0.16, ep[1], Math.max(0.8, W * 0.14), 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    };
-
-    // 부채 한 장: 잎사귀 여러 장이 밑동에서 물결처럼 퍼짐
-    const fan = (fx, fy, R, tilt, phase, n, span, tone) => {
-      const rnd = coralSeedRand(sd * 2.3 + phase * 13.7 + 5);
-      ctx.save();
-      ctx.translate(fx, fy);
-      ctx.rotate(tilt);
-      // 짧은 줄기
-      ctx.strokeStyle = CORAL_HALO; ctx.lineWidth = Math.max(4.4, R * 0.1) + 2.4;
-      ctx.beginPath(); ctx.moveTo(0, R * 0.26); ctx.lineTo(0, R * 0.02); ctx.stroke();
-      ctx.strokeStyle = pal.dark; ctx.lineWidth = Math.max(4.4, R * 0.1);
-      ctx.beginPath(); ctx.moveTo(0, R * 0.26); ctx.lineTo(0, R * 0.02); ctx.stroke();
-      const order = [];
-      for (let i = 0; i < n; i++) order.push(i);
-      // 뒤(짙은 잎) → 앞(밝은 잎) 두 번에 나눠 그림
-      [0, 1].forEach((pass) => {
-        order.forEach((i) => {
-          if (i % 2 !== pass) return;
-          const t = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
-          const ang = t * span + (rnd() - 0.5) * 0.06;
-          const L = R * (0.76 + 0.24 * Math.cos(t * 1.3)) * (0.94 + rnd() * 0.1);
-          const W = R * 0.088 * (1 - 0.1 * Math.abs(t));
-          const curve = t * 1.3 + (rnd() - 0.5) * 0.5;
-          const ph = phase + i * 1.37;
-          if (tone) {
-            if (pass === 0) blade(ang, L, W, curve, ph, pal.dark, pal.main, pal.main, pal.light);
-            else blade(ang, L, W * 1.04, curve, ph, pal.main, pal.main, pal.light, pal.light);
-          } else {
-            if (pass === 0) blade(ang, L, W, curve, ph, coralShade(pal.dark, 0.92), pal.dark, pal.main, pal.main);
-            else blade(ang, L, W * 1.04, curve, ph, pal.dark, pal.main, pal.main, pal.light);
-          }
-        });
-      });
-      ctx.restore();
-    };
-
-    // 공통 밑동
-    drawCoralFoot(hw, hh, pal, 0.94, 0.4, 0);
-    // 뒤쪽 작은 부채 두 장
-    fan(-hw * 0.46, hh * 0.6, hh * 0.92 + 5, -0.44, 0.37 + (sd % 1) * 0.2, 6, 0.82, 0);
-    fan(hw * 0.47, hh * 0.6, hh * 0.9 + 5, 0.42, 0.71 + (sd % 1) * 0.2, 6, 0.82, 0);
-    // 앞쪽 큰 부채
-    fan(0, hh * 0.4, hh * 1.34 + 12, ((sd * 7.3) % 1 - 0.5) * 0.14, 0.2 + (sd % 1) * 0.3, 9, 0.95, 1);
-    ctx.restore();
-  }
-
-  // 2. 둥근/버블 산호 군락(Bubble/Brain Coral Cluster): 크기가 다른 뇌산호·버블팁 산호가 옹기종기
-  function drawCoralBrain(o, hw, hh, pal, ph) {
-    const yb = hh * 0.96;
-    const sd = o.seed || 0;
-    ctx.save();
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-
-    const brain = (cx, rx, ry, tone, phase) => {
-      const cy = yb - ry * 0.97;
-      const dome = () => {
-        ctx.beginPath();
-        const steps = 72;
-        for (let s = 0; s <= steps; s++) {
-          const a = (s / steps) * Math.PI * 2;
-          const rr = 1 + 0.05 * Math.sin(a * 4 + phase * 1.9 + sd) + 0.03 * Math.sin(a * 7 + phase * 2.7);
-          const px = cx + Math.cos(a) * rx * rr;
-          const py = cy + Math.sin(a) * ry * rr;
-          if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-      };
-      dome();
-      const g = ctx.createRadialGradient(cx - rx * 0.38, cy - ry * 0.5, rx * 0.12, cx, cy, Math.max(rx, ry) * 1.18);
-      if (tone) { g.addColorStop(0, pal.light); g.addColorStop(0.45, pal.main); g.addColorStop(1, pal.dark); }
-      else { g.addColorStop(0, pal.main); g.addColorStop(0.5, pal.main); g.addColorStop(1, pal.dark); }
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.strokeStyle = CORAL_LINE;
-      ctx.lineWidth = 1.7;
-      ctx.stroke();
-      // 뇌산호의 굽이굽이 홈
-      ctx.save();
-      dome();
-      ctx.clip();
-      const rows = Math.max(4, Math.round(ry / 5.2));
-      for (let i = 0; i < rows; i++) {
-        const fy = (i + 0.5) / rows;
-        const gy = cy - ry + ry * 2 * fy;
-        const half = Math.sqrt(Math.max(0, 1 - Math.pow((gy - cy) / (ry * 1.04), 2))) * rx;
-        if (half < rx * 0.1) continue;
-        const amp = Math.max(1.1, ry * 0.055);
-        const ph0 = sd * 0.9 + i * 1.7 + phase;
-        const freq = 0.15 + 3.2 / rx;
-        for (let pass = 0; pass < 2; pass++) {
-          ctx.strokeStyle = pass === 0 ? coralRgba(pal.dark, 0.55) : coralRgba(pal.light, 0.34);
-          ctx.lineWidth = pass === 0 ? Math.max(1.3, rx * 0.05) : 1.1;
-          ctx.beginPath();
-          const off = pass === 0 ? 0 : -amp * 0.6;
-          let first = true;
-          for (let x = cx - half - 2; x <= cx + half + 2; x += 2.5) {
-            const yy = gy + off + Math.sin((x - cx) * freq + ph0) * amp;
-            if (first) { ctx.moveTo(x, yy); first = false; } else ctx.lineTo(x, yy);
-          }
-          ctx.stroke();
-        }
-      }
-      // 아래쪽 살짝 어둡게 마무리
-      const sh = ctx.createLinearGradient(0, cy, 0, cy + ry);
-      sh.addColorStop(0, "rgba(3, 18, 42, 0)");
-      sh.addColorStop(1, "rgba(3, 18, 42, 0.22)");
-      ctx.fillStyle = sh;
-      ctx.fillRect(cx - rx * 1.1, cy, rx * 2.2, ry * 1.1);
-      ctx.restore();
-      // 윗면 왼쪽 하이라이트
-      ctx.strokeStyle = coralRgba(pal.light, tone ? 0.95 : 0.8);
-      ctx.lineWidth = Math.max(1.5, rx * 0.06);
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx * 0.88, ry * 0.9, 0, Math.PI * 1.1, Math.PI * 1.6);
-      ctx.stroke();
-    };
-
-    const drawBubble = (bx, by, br, shade) => {
-      ctx.fillStyle = CORAL_HALO;
-      ctx.beginPath(); ctx.arc(bx, by, br + 1.2, 0, Math.PI * 2); ctx.fill();
-      const bg = ctx.createRadialGradient(bx - br * 0.36, by - br * 0.4, br * 0.06, bx, by, br * 1.02);
-      bg.addColorStop(0, pal.light);
-      bg.addColorStop(0.5, shade ? pal.main : pal.dark);
-      bg.addColorStop(1, pal.dark);
-      ctx.fillStyle = bg;
-      ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = CORAL_LINE; ctx.lineWidth = 1.1; ctx.stroke();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-      ctx.beginPath(); ctx.arc(bx - br * 0.32, by - br * 0.36, br * 0.24, 0, Math.PI * 2); ctx.fill();
-    };
-    // 버블팁 산호: 둥근 돔 모양으로 빽빽하게 뭉친 거품알들
-    const bubbles = (cx, rx, topY, phase) => {
-      const rnd = coralSeedRand(sd * 3.1 + phase * 7.9 + 3);
-      const ryE = (yb - topY) / 2;
-      const cyE = yb - ryE;
-      const rows = 5;
-      for (let r = rows - 1; r >= 0; r--) {
-        const t = (r + 0.55) / (rows + 0.1);          // 1 = 위, 0 = 아래
-        const yy = yb - (yb - topY) * t;
-        const half = rx * Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, cyE - yy) / ryE, 2)));
-        const brad = rx * (0.19 + 0.1 * (1 - t));
-        const cnt = Math.max(1, Math.round((half * 2) / (brad * 1.5)));
-        for (let i = 0; i < cnt; i++) {
-          const xx = cnt === 1 ? cx : cx - half + brad + (half * 2 - brad * 2) * (i / (cnt - 1));
-          drawBubble(xx + (rnd() - 0.5) * 2.4, yy + (rnd() - 0.5) * 3, brad * (0.82 + rnd() * 0.34), r <= 2);
-        }
-      }
-    };
-
-    // 큰 뇌산호 (뒤 왼쪽)
-    brain(-hw * 0.24, hw * 0.5, hh * 1.08, 0, 0.4);
-    // 버블팁 산호 군락 (오른쪽)
-    bubbles(hw * 0.36, hw * 0.42, -hh * 1.05, 1.1);
-    // 작은 뇌산호 (앞 가운데)
-    brain(-hw * 0.03, hw * 0.3, hh * 0.66, 1, 2.3);
-    // 떠오르는 작은 거품
-    for (let i = 0; i < 3; i++) {
-      const t = (ph * 0.2 + i / 3) % 1;
-      const bx = (i - 1) * hw * 0.5 + Math.sin(t * 6 + i * 2.1 + sd) * 4;
-      const by = -hh * 1.4 - 2 - t * 24;
-      ctx.strokeStyle = coralRgba(pal.light, (1 - t) * 0.85);
-      ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.arc(bx, by, 1.5 + t * 1.8, 0, Math.PI * 2); ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  // 3. 층층이 꽃잎 산호 군락(Ruffle Bloom Cluster): 물결치는 꽃잎이 겹겹이 피어난 층상 산호
-  function drawCoralTable(o, hw, hh, pal, ph) {
-    const yb = hh * 0.97;
-    const sd = o.seed || 0;
-    const sway = Math.sin(ph * 1.4 + sd) * 0.016;
-    ctx.save();
-    ctx.translate(0, hh * 0.9); ctx.rotate(sway); ctx.translate(0, -hh * 0.9);
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-
-    // 꽃잎 하나: 밑에서 위로 부풀었다가 둥글게 끝나는 물결 잎
-    const petal = (len, wid) => {
-      const b = len * 0.16;
-      ctx.beginPath();
-      ctx.moveTo(-wid * 0.26, -b);
-      ctx.bezierCurveTo(-wid * 1.0, -len * 0.3, -wid * 0.95, -len * 0.8, -wid * 0.22, -len * 0.985);
-      ctx.quadraticCurveTo(0, -len * 1.035, wid * 0.22, -len * 0.985);
-      ctx.bezierCurveTo(wid * 0.95, -len * 0.8, wid * 1.0, -len * 0.3, wid * 0.26, -b);
-      ctx.quadraticCurveTo(0, -b * 0.5, -wid * 0.26, -b);
-      ctx.closePath();
-    };
-
-    // 꽃 한 송이: 꽃잎 고리가 바깥→안쪽으로 겹겹이
-    const bloom = (cx, cy, rx, ry, counts, phase, tone) => {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(1, ry / rx);
-      const layers = counts.length;
-      for (let i = 0; i < layers; i++) {
-        const n = counts[i];
-        const Ri = rx * (1 - i * (0.72 / layers));
-        const ccy = -Ri * 0.1 * i;
-        const wid = Ri * (Math.PI / n) * 0.86;
-        // 이 꽃잎 고리의 그라데이션은 한 번만 만들어 모든 꽃잎에 새로 쓴다 (그림 방향에 맞춰 회전해 칠하므로)
-        const pg = ctx.createLinearGradient(0, 0, 0, -Ri);
-        if (tone) {
-          if (i === 0) { pg.addColorStop(0, pal.main); pg.addColorStop(0.62, pal.main); pg.addColorStop(1, pal.light); }
-          else if (i === 1) { pg.addColorStop(0, pal.main); pg.addColorStop(0.55, pal.light); pg.addColorStop(1, pal.light); }
-          else { pg.addColorStop(0, pal.light); pg.addColorStop(0.6, pal.light); pg.addColorStop(1, i === 2 ? coralMix(pal.light, "#FFFFFF", 0.55) : pal.light); }
-        } else {
-          if (i === 0) { pg.addColorStop(0, pal.dark); pg.addColorStop(0.55, pal.dark); pg.addColorStop(1, pal.main); }
-          else if (i === 1) { pg.addColorStop(0, pal.main); pg.addColorStop(0.55, pal.main); pg.addColorStop(1, pal.light); }
-          else { pg.addColorStop(0, pal.light); pg.addColorStop(0.6, pal.light); pg.addColorStop(1, coralMix(pal.light, "#FFFFFF", 0.4)); }
-        }
-        const veinCol = coralRgba(tone ? pal.main : pal.dark, 0.35);
-        for (let j = 0; j < n; j++) {
-          const a = -Math.PI / 2 + ((j + (i % 2) * 0.5) / n) * Math.PI * 2 + phase * 0.4;
-          const len = Ri * (1 + 0.06 * Math.sin(j * 2.4 + phase + i * 1.3));
-          ctx.save();
-          ctx.translate(0, ccy);
-          ctx.rotate(a);
-          petal(len, wid);
-          ctx.fillStyle = pg;
-          ctx.fill();
-          ctx.strokeStyle = CORAL_LINE;
-          ctx.lineWidth = 1.25;
-          ctx.stroke();
-          // 꽃잎 한가운데 결
-          ctx.strokeStyle = veinCol;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(0, -len * 0.25);
-          ctx.quadraticCurveTo(wid * 0.12, -len * 0.6, 0, -len * 0.86);
-          ctx.stroke();
-          // 꽃잎 끝의 윤기
-          ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
-          ctx.beginPath(); ctx.arc(-wid * 0.16, -len * 0.78, Math.max(0.8, len * 0.055), 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
-        }
-      }
-      // 꽃 중심의 작은 꽃봉오리
-      const Rc = rx * (1 - (layers - 1) * (0.72 / layers));
-      const cyc = -Rc * 0.1 * (layers - 1);
-      const cg = ctx.createRadialGradient(-Rc * 0.2, cyc - Rc * 0.2, Rc * 0.05, 0, cyc, Rc * 0.55);
-      cg.addColorStop(0, pal.light);
-      cg.addColorStop(0.7, pal.main);
-      cg.addColorStop(1, pal.dark);
-      ctx.fillStyle = cg;
-      ctx.beginPath(); ctx.arc(0, cyc, Rc * 0.44, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = CORAL_LINE; ctx.lineWidth = 1.1; ctx.stroke();
-      ctx.strokeStyle = coralRgba(pal.dark, 0.5);
-      ctx.lineWidth = 1.1;
-      ctx.beginPath(); ctx.arc(0, cyc, Rc * 0.24, -0.6 + phase, 2.6 + phase); ctx.stroke();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
-      ctx.beginPath(); ctx.arc(-Rc * 0.1, cyc - Rc * 0.14, Math.max(0.9, Rc * 0.11), 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    };
-
-    // 공통 밑동 (뒤에 살짝)
-    drawCoralFoot(hw, hh, pal, 0.96, 0.5, 0);
-    // 뒤 왼쪽 꽃
-    bloom(-hw * 0.5, yb - hh * 0.86, hh * 0.95, hh * 0.82, [6, 5, 3], 0.3, 0);
-    // 뒤 오른쪽 꽃
-    bloom(hw * 0.52, yb - hh * 0.8, hh * 0.9, hh * 0.77, [6, 5, 3], 1.9, 0);
-    // 앞 가운데 큰 꽃 (겹겹이)
-    bloom(0, yb - hh * 1.1, hh * 1.24, hh * 1.06, [8, 6, 5, 3], 0.9, 1);
-    // 위쪽 작은 꽃봉오리
-    bloom(hw * 0.27, -hh * 0.98, hh * 0.42, hh * 0.38, [5, 3], 2.6, 1);
-    // 떠오르는 작은 거품
-    for (let i = 0; i < 3; i++) {
-      const t = (ph * 0.2 + i / 3) % 1;
-      const bx = (i - 1) * hw * 0.4 + Math.sin(t * 6 + i * 2.1 + sd) * 4;
-      const by = -hh * 1.55 - t * 24;
-      ctx.strokeStyle = coralRgba(pal.light, (1 - t) * 0.85);
-      ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.arc(bx, by, 1.5 + t * 1.8, 0, Math.PI * 2); ctx.stroke();
-    }
-    ctx.restore();
-  }
-
   function drawRock(o) {
     ctx.save();
     ctx.translate(o.x, o.y);
     const hw = o.w * 0.5;
     const hh = o.h * 0.5;
-    const pal = o.pal || CORAL_PALETTES.pink;
-    const type = o.coralType || 0;
-    const ph = o.ph || 0;
-    if (type === 1) drawCoralSeafan(o, hw, hh, pal, ph);
-    else if (type === 2) drawCoralBrain(o, hw, hh, pal, ph);
-    else if (type === 3) drawCoralTable(o, hw, hh, pal, ph);
-    else drawCoralStaghorn(o, hw, hh, pal, ph);
+    // Waving seaweed/kelp beside reef rock
+    ctx.strokeStyle = "rgba(16, 185, 129, 0.72)";
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = "round";
+    [-hw * 0.72, hw * 0.68].forEach((kx, idx) => {
+      const sway = Math.sin(o.ph * 2.2 + idx * 1.8) * 7;
+      ctx.beginPath();
+      ctx.moveTo(kx, -hh * 0.1);
+      ctx.quadraticCurveTo(kx + sway, -hh - 12, kx - sway * 0.4, -hh - 26);
+      ctx.stroke();
+    });
+    // Natural jagged sculpted coral rock silhouette (zero box rectangles!)
+    ctx.fillStyle = o.col;
+    ctx.beginPath();
+    ctx.moveTo(-hw * 1.05, hh * 0.65);
+    ctx.lineTo(-hw * 0.88, -hh * 0.25);
+    ctx.lineTo(-hw * 0.52, -hh * 0.92);
+    ctx.lineTo(-hw * 0.12, -hh * 0.48);
+    ctx.lineTo(hw * 0.22, -hh * 1.08);
+    ctx.lineTo(hw * 0.64, -hh * 0.45);
+    ctx.lineTo(hw * 0.95, -hh * 0.08);
+    ctx.lineTo(hw * 1.08, hh * 0.65);
+    ctx.quadraticCurveTo(0, hh * 1.15, -hw * 1.05, hh * 0.65);
+    ctx.closePath();
+    ctx.fill();
+    // Upper rock rim highlight for 3D underwater depth
+    ctx.strokeStyle = "rgba(186, 230, 253, 0.28)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-hw * 0.88, -hh * 0.25);
+    ctx.lineTo(-hw * 0.52, -hh * 0.92);
+    ctx.lineTo(-hw * 0.12, -hh * 0.48);
+    ctx.lineTo(hw * 0.22, -hh * 1.08);
+    ctx.lineTo(hw * 0.64, -hh * 0.45);
+    ctx.stroke();
+    // Branching staghorn coral cluster
+    ctx.strokeStyle = o.coral;
+    ctx.lineWidth = 4.2;
+    ctx.beginPath();
+    ctx.moveTo(-hw * 0.46, -hh * 0.8); ctx.lineTo(-hw * 0.56, -hh - 14);
+    ctx.moveTo(-hw * 0.46, -hh * 0.8); ctx.lineTo(-hw * 0.34, -hh - 16);
+    ctx.moveTo(hw * 0.24, -hh * 0.98); ctx.lineTo(hw * 0.14, -hh - 18);
+    ctx.moveTo(hw * 0.24, -hh * 0.98); ctx.lineTo(hw * 0.36, -hh - 15);
+    ctx.stroke();
     ctx.restore();
   }
 
@@ -1877,7 +1437,7 @@
             burst(diver.x, diver.y, "#F87171", 20);
             shake = 24;
             o2 = Math.max(0, o2 - 48);
-            addFloat(diver.x, diver.y - 30, "산호 -48%", "#FCA5A5");
+            addFloat(diver.x, diver.y - 30, "암초 -48%", "#FCA5A5");
             objs.splice(i, 1);
             if (o2 <= 0) { endGame("hit"); ctx.restore(); return; }
             invuln = 0.85;
