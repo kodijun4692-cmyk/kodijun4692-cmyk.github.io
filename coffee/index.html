@@ -1333,7 +1333,7 @@
       dudungLayer.classList.remove("show");
       if (!playPanel.classList.contains("hidden")) wrapEl.classList.remove("shake");
       dudungTimer = null;
-    }, 1950);
+    }, 1200);
   }
 
   // ---- back to the count/setup screen ----
@@ -1438,7 +1438,7 @@
       row.classList.remove("shuffling");
       shuffling = false;
       if (!playPanel.classList.contains("hidden")) sumBar.textContent = "두근두근… 카드를 눌러 주세요!";
-    }, 780);
+    }, 500);
   }
 
   function onCardTap(idx) {
@@ -1485,7 +1485,7 @@
           nextBtn.textContent = "최종 결과 발표!!";
         }
         nextBtn.style.display = "block";
-      }, 260);
+      }, 150);
     } else {
       sumBar.textContent = "한 장 더 눌러 주세요!";
     }
@@ -1553,13 +1553,14 @@
       tieBtn.style.display = "none";
     }
 
-    loserHero.classList.remove("pop");
-    loserHero.classList.add("pending");
+    const isTie = losers.length > 1;
 
     const bar = document.getElementById("suspense-bar");
-    bar.textContent = "두구두구두구… 오늘의 커피 천사는?";
+    bar.textContent = isTie
+      ? "공동 커피 천사 후보! 연장전 가실까요?"
+      : FINAL_LINES[randInt(FINAL_LINES.length)];
     const btnStack = document.querySelector("#result-panel .btn-stack");
-    btnStack.classList.add("hold");
+    btnStack.classList.remove("hold");
 
     const list = document.getElementById("rank-list");
     list.innerHTML = "";
@@ -1568,7 +1569,7 @@
     highFirst.forEach((r, idx) => {
       const isLoser = r.sum === minSum;
       const row = document.createElement("div");
-      row.className = "rank-row pending" + (isLoser ? " loser" : "");
+      row.className = "rank-row" + (isLoser ? " loser" : "");
       const medal = isLoser ? "😇" : (idx === 0 ? "👑" : `${idx + 1}위`);
       row.innerHTML = `
         <span class="rank-left"><img class="rank-avatar" src="${r.img}" alt="${r.name}" />${medal} ${r.name} <span class="rank-cards">(${r.c0.suit}${r.c0.label}+${r.c1.suit}${r.c1.label})</span></span>
@@ -1579,39 +1580,21 @@
     });
 
     const wrapEl = document.querySelector(".wrap");
-    let delay = 500;
-    rows.forEach((row, idx) => {
-      const isLast = idx === rows.length - 1;
-      resultTimers.push(setTimeout(() => {
-        row.classList.remove("pending");
-        row.classList.add("reveal");
-        playSfx("sfx-flip");
-        if (isLast) btnStack.classList.remove("hold");
-        if (!isLast) {
-          bar.textContent = idx === rows.length - 2
-            ? "두구두구두구… 오늘의 커피 천사는?"
-            : `한 명씩 공개 중… (${idx + 1}/${rows.length})`;
-          return;
-        }
-        if (losers.length > 1) {
-          bar.textContent = "공동 커피 천사 후보! 연장전 가실까요?";
-          loserHero.classList.remove("pending");
-          loserHero.classList.add("pop");
-          playSfx("sfx-pair");
-        } else {
-          bar.textContent = FINAL_LINES[randInt(FINAL_LINES.length)];
-          wrapEl.classList.remove("shake");
-          void wrapEl.offsetWidth;
-          wrapEl.classList.add("shake");
-          resultTimers.push(setTimeout(() => wrapEl.classList.remove("shake"), 520));
-          loserHero.classList.remove("pending");
-          loserHero.classList.add("pop");
-          playSfx("sfx-coffee");
-          burst(window.innerWidth / 2, window.innerHeight * 0.28, 55);
-        }
-      }, delay));
-      delay += isLast ? 1200 : 650;
-    });
+    // 짠! — 한 명씩 기다리지 않고 모든 순위 줄과 커피 천사를 한 번에 공개
+    loserHero.classList.remove("pending", "pop");
+    wrapEl.classList.remove("shake");
+    void loserHero.offsetWidth;
+    void wrapEl.offsetWidth;
+    rows.forEach((row) => row.classList.add("reveal"));
+    loserHero.classList.add("pop");
+    if (isTie) {
+      playSfx("sfx-pair");
+    } else {
+      wrapEl.classList.add("shake");
+      resultTimers.push(setTimeout(() => wrapEl.classList.remove("shake"), 520));
+      playSfx("sfx-coffee");
+      burst(window.innerWidth / 2, window.innerHeight * 0.28, 55);
+    }
   }
 
   document.getElementById("start-btn").addEventListener("click", () => {
