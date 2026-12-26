@@ -1,7 +1,7 @@
 {
-  "name": "전통 꽃 짝 맞추기",
-  "short_name": "전통 꽃 짝",
-  "description": "매화·모란·연꽃·달항아리·학까지 12가지 전통 꽃과 무늬로 짝을 맞추는 기억력 놀이",
+  "name": "전통·교양 짝 맞추기",
+  "short_name": "전통·교양 짝",
+  "description": "전통 꽃 12종, 12간지 12종, 세계 국기 12개국을 짝으로 맞추며 꽃말·띠 상징·나라 수도를 익히는 교양 기억력 놀이",
   "start_url": "/flowerpair/",
   "scope": "/flowerpair/",
   "display": "standalone",

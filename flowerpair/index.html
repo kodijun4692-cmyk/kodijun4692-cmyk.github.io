@@ -7,26 +7,26 @@
 <meta name="color-scheme" content="light" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="전통 꽃 짝 맞추기" />
+<meta name="apple-mobile-web-app-title" content="전통·교양 짝 맞추기" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="description" content="매화·모란·연꽃·국화·달항아리·학·나비까지, 한국 전통 꽃과 무늬 카드를 뒤집어 짝을 맞추는 기억력 놀이. 쉬움·보통·도전 3단계, 큰 글씨로 어르신도 편하게." />
+<meta name="description" content="매화·모란·연꽃부터 12간지 동물, 세계 국기까지 — 짝을 맞추며 꽃말·띠 상징·나라 수도를 함께 익히는 교양 기억력 놀이. 쉬움·보통·도전 3단계, 큰 글씨로 어르신도 편하게." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="어센트플랜" />
-<meta property="og:title" content="🌺 전통 꽃 짝 맞추기 — 부모님 기억력 놀이" />
-<meta property="og:description" content="매화·모란·연꽃·달항아리·학까지 12가지 전통 꽃과 무늬로 짝을 맞추는 기억력 놀이. 쉬움·보통·도전 3단계, 큰 글씨로 어르신도 편하게." />
+<meta property="og:title" content="🌺 전통·교양 짝 맞추기 — 전통 꽃 · 12간지 · 세계 국기" />
+<meta property="og:description" content="전통 꽃 12종, 12간지 12종, 세계 국기 12개국을 짝으로 맞추며 꽃말·띠 상징·나라 수도를 익히는 교양 놀이. 쉬움·보통·도전 3단계, 큰 글씨로 어르신도 편하게." />
 <meta property="og:url" content="https://ascentplan.co.kr/flowerpair/" />
-<meta property="og:image" content="https://ascentplan.co.kr/flowerpair/og.png?v=1" />
+<meta property="og:image" content="https://ascentplan.co.kr/flowerpair/og.png?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://ascentplan.co.kr/flowerpair/og.png?v=1" />
-<title>전통 꽃 짝 맞추기</title>
+<meta name="twitter:image" content="https://ascentplan.co.kr/flowerpair/og.png?v=2" />
+<title>전통·교양 짝 맞추기</title>
 <style>
   @font-face { font-family: "Pretendard"; src: url("fonts/pretendard.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="https://ascentplan.co.kr/flowerpair/icon-180.png?v=1" />
-<link rel="icon" type="image/png" href="icon-192.png?v=1" />
-<link rel="manifest" href="manifest.json?v=1" />
+<link rel="apple-touch-icon" sizes="180x180" href="https://ascentplan.co.kr/flowerpair/icon-180.png?v=2" />
+<link rel="icon" type="image/png" href="icon-192.png?v=2" />
+<link rel="manifest" href="manifest.json?v=2" />
 <style>
   /*
     Look exploration — three physical things this page could be:
@@ -131,8 +131,30 @@
   .tip { margin: 18px 0 0; font-size: 14.5px; line-height: 1.6; color: #66728A; text-align: center; word-break: keep-all; }
   .tip b { color: #1E3252; font-weight: 700; }
 
+  /* ---------- theme tabs ---------- */
+  .theme-tabs {
+    width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+    padding: 5px; border-radius: 18px; border: 1.5px solid rgba(201,168,106,.78);
+    background: rgba(255,253,248,.86);
+    box-shadow: 0 3px 0 rgba(30,50,82,.05), 0 8px 18px rgba(30,50,82,.05);
+  }
+  .ttab {
+    min-height: 48px; padding: 0 4px; border-radius: 13px; border: 1.5px solid transparent;
+    background: transparent; color: #46587A; font-size: clamp(15px, 4.1vw, 17px); font-weight: 800;
+    letter-spacing: -.02em; white-space: nowrap; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .16s ease, color .16s ease, transform .08s ease;
+  }
+  .ttab:active { transform: scale(.97); }
+  .ttab[aria-selected="true"] {
+    background: linear-gradient(180deg, #294670 0%, #1E3252 78%);
+    border-color: #C9A86A; color: #FAF5EC;
+    box-shadow: 0 4px 10px rgba(30,50,82,.25), inset 0 0 0 1px rgba(201,168,106,.28);
+  }
+  .ttab:focus-visible { outline: 2.5px solid #C9A86A; outline-offset: 2px; }
+
   /* ---------- play screen ---------- */
-  #play { padding: max(10px, env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)); --board-w: min(100%, 620px, calc((100dvh - 222px) / 1.38)); }
+  #play { padding: max(10px, env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)); --board-w: min(100%, 620px, calc((100dvh - 282px) / 1.38)); }
   #play .topbar { display: grid; grid-template-columns: 1fr auto 1fr; max-width: 860px; }
   .play-body { width: 100%; display: flex; flex-direction: column; align-items: center; margin: auto 0; padding: 12px 0 6px; }
   .btn-back {
@@ -153,6 +175,30 @@
   .stat .k { display: block; font-size: 12.5px; font-weight: 700; color: #66728A; letter-spacing: .02em; line-height: 1.25; }
   .stat .v { display: block; font-size: 20px; font-weight: 800; color: #1E3252; font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1.3; white-space: nowrap; }
   .board-wrap { width: var(--board-w); margin-top: 12px; position: relative; }
+
+  /* ---------- education bar (한 줄 배움) ---------- */
+  .learn {
+    width: var(--board-w); margin-top: 10px; min-height: 48px;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 7px 12px; border-radius: 14px;
+    border: 1.5px solid rgba(201,168,106,.7);
+    background: linear-gradient(180deg, #FFFEF9 0%, #FBF3E2 100%);
+    box-shadow: 0 2px 6px rgba(30,50,82,.05);
+    text-align: center;
+  }
+  .learn-mark { flex: none; width: 7px; height: 7px; background: #C9A86A; transform: rotate(45deg); }
+  .learn-txt {
+    font-size: clamp(14px, 4vw, 16px); font-weight: 800; color: #1E3252;
+    letter-spacing: -.02em; line-height: 1.3; white-space: nowrap;
+  }
+  .learn-txt .lt-sep { color: #C9A86A; font-weight: 800; margin: 0 5px; }
+  .learn-txt .lt-val { color: #3C4F70; font-weight: 700; }
+  .learn[data-empty="true"] .learn-txt { color: #66728A; font-weight: 700; font-size: clamp(13px, 3.7vw, 15px); }
+  .learn[data-empty="true"] .learn-mark { background: #D8CCB4; }
+  .learn.show .learn-txt { animation: learnIn .34s cubic-bezier(.2,.8,.25,1); }
+  @keyframes learnIn { 0% { opacity: 0; transform: translateY(5px); } 100% { opacity: 1; transform: none; } }
+  @media (min-width: 700px) { .learn { min-height: 54px; } .learn-txt { font-size: 18px; } }
+  @media (max-width: 370px) { .learn-txt { font-size: 13px; } .learn-txt .lt-sep { margin: 0 3px; } }
   .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(7px, 2.1vw, 13px); width: 100%; }
 
   /* ---------- cards ---------- */
@@ -183,6 +229,8 @@
   }
   .art { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8% 9% 0; }
   .art svg { width: 100%; height: 100%; display: block; }
+  .art.flag { padding: 10% 8% 0; }
+  .art.flag svg { filter: drop-shadow(0 2px 2px rgba(30,50,82,.2)); }
   .cname {
     flex: none; text-align: center; font-weight: 800; color: #1E3252;
     font-size: clamp(13px, 3.85vw, 17px); letter-spacing: -.035em; line-height: 1.15;
@@ -191,6 +239,7 @@
   @media (min-width: 700px) { .cname { font-size: 24px; } }
   @media (min-width: 1100px) { .cname { font-size: 21px; } }
   @media (max-width: 340px) { .cname { font-size: 12px; } }
+  .cname-sub { font-size: .74em; font-weight: 800; color: #8C7B54; margin-left: .22em; letter-spacing: 0; }
 
   .card.matched { cursor: default; }
   .card.matched .face.front {
@@ -253,6 +302,16 @@
   .win-stat .k { display: block; font-size: 13.5px; font-weight: 700; color: #66728A; }
   .win-stat .v { display: block; font-size: 23px; font-weight: 800; color: #1E3252; font-variant-numeric: tabular-nums; line-height: 1.3; white-space: nowrap; }
   .win-btns { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; position: relative; }
+  .win-learn {
+    margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(201,168,106,.55);
+    font-size: 14.5px; font-weight: 700; color: #6B5527; letter-spacing: -.01em; line-height: 1.4;
+  }
+  .win-learn b { color: #1E3252; font-weight: 800; }
+  .win-learn .wl-k {
+    display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px;
+    background: #F1E7D3; border: 1px solid rgba(201,168,106,.7); font-size: 12px; font-weight: 800;
+    color: #7A5F2A; vertical-align: 1px;
+  }
   .btn-primary {
     width: 100%; min-height: 58px; border-radius: 16px; border: 1.5px solid #1E3252;
     background: linear-gradient(180deg, #294670, #1E3252); color: #FAF5EC;
@@ -690,6 +749,396 @@
     <path d="M60 111 v 4" stroke="#C9A86A" stroke-width="2.4" stroke-linecap="round"/>
     <circle cx="60" cy="116.5" r="3" fill="#EBD49A" stroke="#8E6E3A" stroke-width="1"/>
   </symbol>
+
+
+  <!-- ===== 12간지 (십이지) 12종 ===== -->
+
+  <!-- 1. 쥐(子) -->
+  <symbol id="z-rat" viewBox="0 0 120 120">
+    <path d="M82 86 C 98 90, 110 99, 106 110 C 103 117, 93 115, 93 107" fill="none" stroke="#E798AE" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="33" cy="42" r="19" fill="#A3ADC0" stroke="#1E3252" stroke-width="3"/>
+    <circle cx="87" cy="42" r="19" fill="#A3ADC0" stroke="#1E3252" stroke-width="3"/>
+    <circle cx="33" cy="42" r="11" fill="#F3B6C4"/>
+    <circle cx="87" cy="42" r="11" fill="#F3B6C4"/>
+    <ellipse cx="60" cy="68" rx="34" ry="30" fill="#B6BFCE" stroke="#1E3252" stroke-width="3.2"/>
+    <ellipse cx="60" cy="84" rx="16" ry="11" fill="#FFFDF8" opacity=".92"/>
+    <circle cx="46" cy="63" r="4.8" fill="#1E3252"/>
+    <circle cx="74" cy="63" r="4.8" fill="#1E3252"/>
+    <circle cx="47.6" cy="61.4" r="1.6" fill="#FFFDF8"/>
+    <circle cx="75.6" cy="61.4" r="1.6" fill="#FFFDF8"/>
+    <ellipse cx="34" cy="77" rx="6" ry="3.8" fill="#E9799C" opacity=".5"/>
+    <ellipse cx="86" cy="77" rx="6" ry="3.8" fill="#E9799C" opacity=".5"/>
+    <ellipse cx="60" cy="78" rx="5" ry="3.8" fill="#E2678F"/>
+    <path d="M60 82 q -4 6 -9 4 M60 82 q 4 6 9 4" fill="none" stroke="#1E3252" stroke-width="2" stroke-linecap="round"/>
+    <path d="M43 83 L 27 79 M43 88 L 27 89 M77 83 L 93 79 M77 88 L 93 89" stroke="#1E3252" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".7"/>
+  </symbol>
+
+  <!-- 2. 소(丑) -->
+  <symbol id="z-ox" viewBox="0 0 120 120">
+    <path d="M44 34 C 32 24, 20 14, 9 12 C 14 25, 25 39, 40 46 Z" fill="#F3E6C8" stroke="#1E3252" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M76 34 C 88 24, 100 14, 111 12 C 106 25, 95 39, 80 46 Z" fill="#F3E6C8" stroke="#1E3252" stroke-width="3" stroke-linejoin="round"/> 
+    <ellipse cx="23" cy="58" rx="11" ry="6.5" transform="rotate(-18 23 58)" fill="#C69C6D" stroke="#1E3252" stroke-width="2.8"/>
+    <ellipse cx="97" cy="58" rx="11" ry="6.5" transform="rotate(18 97 58)" fill="#C69C6D" stroke="#1E3252" stroke-width="2.8"/>
+    <ellipse cx="60" cy="64" rx="33" ry="31" fill="#C69C6D" stroke="#1E3252" stroke-width="3.2"/>
+    <ellipse cx="60" cy="42" rx="13" ry="7" fill="#E8C9A0" opacity=".85"/>
+    <circle cx="44" cy="59" r="4.6" fill="#1E3252"/>
+    <circle cx="76" cy="59" r="4.6" fill="#1E3252"/>
+    <circle cx="45.4" cy="57.4" r="1.5" fill="#FFFDF8"/>
+    <circle cx="77.4" cy="57.4" r="1.5" fill="#FFFDF8"/>
+    <ellipse cx="60" cy="84" rx="26" ry="16.5" fill="#F7E3D0" stroke="#1E3252" stroke-width="2.8"/>
+    <ellipse cx="51" cy="81" rx="4.2" ry="3" fill="#1E3252" opacity=".82"/>
+    <ellipse cx="69" cy="81" rx="4.2" ry="3" fill="#1E3252" opacity=".82"/>
+    <path d="M51 91 q 9 6 18 0" fill="none" stroke="#1E3252" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="60" cy="99" r="5.6" fill="none" stroke="#C9A86A" stroke-width="3"/>
+  </symbol>
+
+  <!-- 3. 호랑이(寅) -->
+  <symbol id="z-tiger" viewBox="0 0 120 120">
+    <circle cx="30" cy="36" r="13" fill="#E89A3E" stroke="#1E3252" stroke-width="3"/>
+    <circle cx="90" cy="36" r="13" fill="#E89A3E" stroke="#1E3252" stroke-width="3"/>
+    <circle cx="30" cy="36" r="6" fill="#F6D6AE"/>
+    <circle cx="90" cy="36" r="6" fill="#F6D6AE"/>
+    <circle cx="60" cy="64" r="33" fill="#E89A3E" stroke="#1E3252" stroke-width="3.2"/>
+    <path d="M40 88 C 44 78, 76 78, 80 88 C 76 96, 44 96, 40 88Z" fill="#FFF6E8"/>
+    <g stroke="#1E3252" stroke-width="2.6" stroke-linecap="round" fill="none">
+      <path d="M51 41 H 69 M54 46 H 66 M51 51 H 69 M60 41 V 51"/>
+    </g>
+    <g stroke="#1E3252" stroke-width="2.8" stroke-linecap="round" fill="none">
+      <path d="M31 60 h 9 M29 70 h 9 M33 80 h 8"/>
+      <path d="M89 60 h -9 M91 70 h -9 M87 80 h -8"/>
+    </g>
+    <circle cx="46" cy="63" r="4.6" fill="#1E3252"/>
+    <circle cx="74" cy="63" r="4.6" fill="#1E3252"/>
+    <circle cx="47.4" cy="61.4" r="1.5" fill="#FFF6E8"/>
+    <circle cx="75.4" cy="61.4" r="1.5" fill="#FFF6E8"/>
+    <path d="M54 77 H 66 L 60 82 Z" fill="#1E3252"/>
+    <path d="M60 82 q -5 5 -10 3 M60 82 q 5 5 10 3" fill="none" stroke="#1E3252" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 4. 토끼(卯) -->
+  <symbol id="z-rabbit" viewBox="0 0 120 120">
+    <ellipse cx="44" cy="30" rx="10" ry="24" transform="rotate(-10 44 30)" fill="#FFFDF8" stroke="#1E3252" stroke-width="3"/>
+    <ellipse cx="76" cy="30" rx="10" ry="24" transform="rotate(10 76 30)" fill="#FFFDF8" stroke="#1E3252" stroke-width="3"/>
+    <ellipse cx="44" cy="30" rx="4.6" ry="16" transform="rotate(-10 44 30)" fill="#F6BCCB"/>
+    <ellipse cx="76" cy="30" rx="4.6" ry="16" transform="rotate(10 76 30)" fill="#F6BCCB"/>
+    <circle cx="60" cy="74" r="30" fill="#FFFDF8" stroke="#1E3252" stroke-width="3.2"/>
+    <circle cx="47" cy="70" r="4.6" fill="#1E3252"/>
+    <circle cx="73" cy="70" r="4.6" fill="#1E3252"/>
+    <circle cx="48.4" cy="68.4" r="1.5" fill="#FFFDF8"/>
+    <circle cx="74.4" cy="68.4" r="1.5" fill="#FFFDF8"/>
+    <ellipse cx="37" cy="82" rx="6.5" ry="4.2" fill="#F6BCCB" opacity=".75"/>
+    <ellipse cx="83" cy="82" rx="6.5" ry="4.2" fill="#F6BCCB" opacity=".75"/>
+    <ellipse cx="60" cy="79" rx="4.4" ry="3.4" fill="#E2678F"/>
+    <path d="M60 83 q -4 5 -8 3 M60 83 q 4 5 8 3" fill="none" stroke="#1E3252" stroke-width="2" stroke-linecap="round"/>
+    <path d="M46 84 L 32 81 M47 88 L 34 90 M74 84 L 88 81 M73 88 L 86 90" stroke="#1E3252" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".55"/>
+  </symbol>
+
+  <!-- 5. 용(辰) -->
+  <symbol id="z-dragon" viewBox="0 0 120 120">
+    <path d="M33 47 C 20 45, 9 36, 6 21 C 15 28, 25 30, 35 30 Z" fill="#C73645"/>
+    <path d="M87 47 C 100 45, 111 36, 114 21 C 105 28, 95 30, 85 30 Z" fill="#C73645"/>
+    <path d="M44 34 C 38 26, 30 18, 22 10" fill="none" stroke="#C9A86A" stroke-width="5.6" stroke-linecap="round"/>
+    <path d="M34 23 L 23 22" fill="none" stroke="#C9A86A" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M76 34 C 82 26, 90 18, 98 10" fill="none" stroke="#C9A86A" stroke-width="5.6" stroke-linecap="round"/>
+    <path d="M86 23 L 97 22" fill="none" stroke="#C9A86A" stroke-width="4.6" stroke-linecap="round"/>
+    <ellipse cx="60" cy="62" rx="31" ry="28" fill="#3E947E" stroke="#1E3252" stroke-width="3.2"/> 
+    <path d="M38 76 C 38 85, 46 96, 60 96 C 74 96, 82 85, 82 76 C 82 69, 72 65, 60 65 C 48 65, 38 69, 38 76Z" fill="#5CB59F" stroke="#1E3252" stroke-width="2.8"/>
+    <circle cx="47" cy="60" r="5.2" fill="#FFFDF8" stroke="#1E3252" stroke-width="2"/>
+    <circle cx="73" cy="60" r="5.2" fill="#FFFDF8" stroke="#1E3252" stroke-width="2"/>
+    <circle cx="48" cy="60" r="2.6" fill="#1E3252"/>
+    <circle cx="72" cy="60" r="2.6" fill="#1E3252"/>
+    <path d="M39 50 q 8 -5 15 -1 M81 50 q -8 -5 -15 -1" stroke="#C9A86A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="52" cy="80" rx="3.2" ry="2.4" fill="#1E3252" opacity=".85"/>
+    <ellipse cx="68" cy="80" rx="3.2" ry="2.4" fill="#1E3252" opacity=".85"/>
+    <path d="M40 84 C 26 82, 17 88, 11 98" fill="none" stroke="#C9A86A" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M80 84 C 94 82, 103 88, 109 98" fill="none" stroke="#C9A86A" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M52 96 q -2 8 3 11 M60 97 v 11 M68 96 q 2 8 -3 11" fill="none" stroke="#C9A86A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M49 94 l 3 6 l 3 -6 Z M65 94 l 3 6 l 3 -6 Z" fill="#FFFDF8" stroke="#1E3252" stroke-width="1.4" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- 6. 뱀(巳) -->
+  <symbol id="z-snake" viewBox="0 0 120 120">
+    <path d="M31 101 C 62 113, 102 103, 100 84 C 98 68, 68 71, 54 68 C 36 65, 26 55, 35 44" fill="none" stroke="#3E947E" stroke-width="16" stroke-linecap="round"/>
+    <path d="M37 105 C 66 113, 97 103, 96 86" fill="none" stroke="#8BCDB8" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+    <g fill="#C9A86A">
+      <circle cx="48" cy="109" r="2.8"/><circle cx="70" cy="108" r="2.8"/><circle cx="90" cy="101" r="2.8"/>
+      <circle cx="97" cy="86" r="2.8"/><circle cx="82" cy="75" r="2.8"/><circle cx="62" cy="70" r="2.8"/><circle cx="42" cy="60" r="2.8"/>
+    </g>
+    <ellipse cx="40" cy="33" rx="19" ry="15" transform="rotate(-20 40 33)" fill="#4AA68E" stroke="#1E3252" stroke-width="3"/>
+    <circle cx="34" cy="27" r="4.2" fill="#FFFDF8"/>
+    <circle cx="47" cy="31" r="4.2" fill="#FFFDF8"/>
+    <circle cx="33.4" cy="27.4" r="2.3" fill="#1E3252"/>
+    <circle cx="46.4" cy="31.4" r="2.3" fill="#1E3252"/>
+    <path d="M23 42 L 9 47 M9 47 l -3 -4 M9 47 l -2 5" stroke="#C73645" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 7. 말(午) -->
+  <symbol id="z-horse" viewBox="0 0 120 120">
+    <path d="M40 34 L 33 13 L 51 26 Z" fill="#C98C55" stroke="#1E3252" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M80 34 L 87 13 L 69 26 Z" fill="#C98C55" stroke="#1E3252" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M60 22 C 80 22, 91 42, 89 62 C 87 84, 75 102, 60 108 C 45 102, 33 84, 31 62 C 29 42, 40 22, 60 22Z" fill="#C98C55" stroke="#1E3252" stroke-width="3.2"/>
+    <path d="M36 31 C 28 42, 26 54, 28 66 C 32 55, 34 43, 42 35 Z" fill="#5B3A2B"/>
+    <path d="M84 31 C 92 42, 94 54, 92 66 C 88 55, 86 43, 78 35 Z" fill="#5B3A2B"/>
+    <path d="M39 27 C 51 18, 69 18, 81 27 C 75 36, 66 36, 60 31 C 54 36, 45 35, 39 27Z" fill="#5B3A2B"/>
+    <circle cx="46" cy="56" r="4.8" fill="#1E3252"/>
+    <circle cx="74" cy="56" r="4.8" fill="#1E3252"/>
+    <circle cx="47.6" cy="54.4" r="1.6" fill="#FFFDF8"/>
+    <circle cx="75.6" cy="54.4" r="1.6" fill="#FFFDF8"/>
+    <ellipse cx="60" cy="92" rx="16.5" ry="14" fill="#F3E0C8" stroke="#1E3252" stroke-width="2.8"/>
+    <ellipse cx="54" cy="89" rx="3.2" ry="4.2" fill="#1E3252" opacity=".82"/>
+    <ellipse cx="66" cy="89" rx="3.2" ry="4.2" fill="#1E3252" opacity=".82"/>
+    <path d="M42 80 Q 60 88 78 80" fill="none" stroke="#C9A86A" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="42" cy="80" r="3.4" fill="#C9A86A"/>
+    <circle cx="78" cy="80" r="3.4" fill="#C9A86A"/>
+  </symbol>
+
+  <!-- 8. 양(未) -->
+  <symbol id="z-sheep" viewBox="0 0 120 120">
+    <g fill="#FFFDF8" stroke="#1E3252" stroke-width="3">
+      <circle cx="60" cy="34" r="18"/>
+      <circle cx="34" cy="44" r="16"/>
+      <circle cx="86" cy="44" r="16"/>
+      <circle cx="26" cy="66" r="14"/>
+      <circle cx="94" cy="66" r="14"/>
+    </g>
+    <path d="M34 53 C 16 55, 9 36, 21 27 C 31 20, 42 28, 36 38 C 33 43, 26 42, 27 36" fill="none" stroke="#C9A86A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M86 53 C 104 55, 111 36, 99 27 C 89 20, 78 28, 84 38 C 87 43, 94 42, 93 36" fill="none" stroke="#C9A86A" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="60" cy="70" rx="23" ry="25" fill="#F2D3B3" stroke="#1E3252" stroke-width="3"/>
+    <path d="M40 54 C 46 43, 74 43, 80 54 C 74 59, 66 56, 60 60 C 54 56, 46 59, 40 54Z" fill="#FFFDF8" stroke="#1E3252" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="50" cy="69" r="4.4" fill="#1E3252"/>
+    <circle cx="70" cy="69" r="4.4" fill="#1E3252"/>
+    <circle cx="51.2" cy="67.6" r="1.4" fill="#FFFDF8"/>
+    <circle cx="71.2" cy="67.6" r="1.4" fill="#FFFDF8"/>
+    <ellipse cx="41" cy="79" rx="5.4" ry="3.4" fill="#E9799C" opacity=".55"/>
+    <ellipse cx="79" cy="79" rx="5.4" ry="3.4" fill="#E9799C" opacity=".55"/>
+    <path d="M56 81 H 64 L 60 86 Z" fill="#C4677E"/>
+    <path d="M60 86 q -4 4 -8 2 M60 86 q 4 4 8 2" fill="none" stroke="#1E3252" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 9. 원숭이(申) -->
+  <symbol id="z-monkey" viewBox="0 0 120 120">
+    <circle cx="24" cy="62" r="14" fill="#B47B4B" stroke="#1E3252" stroke-width="3"/>
+    <circle cx="96" cy="62" r="14" fill="#B47B4B" stroke="#1E3252" stroke-width="3"/>
+    <circle cx="24" cy="62" r="7.5" fill="#F2D3B3"/>
+    <circle cx="96" cy="62" r="7.5" fill="#F2D3B3"/>
+    <circle cx="60" cy="60" r="31" fill="#B47B4B" stroke="#1E3252" stroke-width="3.2"/>
+    <path d="M52 30 C 54 20, 64 18, 68 25 C 72 19, 81 23, 77 34" fill="#B47B4B" stroke="#1E3252" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M60 41 C 70 35, 87 43, 85 60 C 83 79, 71 91, 60 93 C 49 91, 37 79, 35 60 C 33 43, 50 35, 60 41Z" fill="#F2D3B3" stroke="#1E3252" stroke-width="2.6"/>
+    <circle cx="48" cy="60" r="4.6" fill="#1E3252"/>
+    <circle cx="72" cy="60" r="4.6" fill="#1E3252"/>
+    <circle cx="49.4" cy="58.4" r="1.5" fill="#FFFDF8"/>
+    <circle cx="73.4" cy="58.4" r="1.5" fill="#FFFDF8"/>
+    <circle cx="56" cy="74" r="2.2" fill="#1E3252" opacity=".8"/>
+    <circle cx="64" cy="74" r="2.2" fill="#1E3252" opacity=".8"/>
+    <path d="M47 80 C 53 89, 67 89, 73 80" fill="none" stroke="#1E3252" stroke-width="2.8" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 10. 닭(酉) -->
+  <symbol id="z-rooster" viewBox="0 0 120 120">
+    <g fill="#C73645" stroke="#8E1F2B" stroke-width="2">
+      <circle cx="46" cy="27" r="9"/>
+      <circle cx="60" cy="20" r="10"/>
+      <circle cx="74" cy="27" r="9"/>
+    </g>
+    <circle cx="60" cy="58" r="27" fill="#FFFDF8" stroke="#1E3252" stroke-width="3.2"/>
+    <path d="M36 70 C 32 88, 44 104, 60 104 C 76 104, 88 88, 84 70 C 76 78, 44 78, 36 70Z" fill="#F3E6C8" stroke="#1E3252" stroke-width="2.8"/>
+    <path d="M46 86 q 14 12 28 0 M42 92 q 18 14 36 0" fill="none" stroke="#C9A86A" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="49" cy="54" r="4.4" fill="#1E3252"/>
+    <circle cx="71" cy="54" r="4.4" fill="#1E3252"/>
+    <circle cx="50.2" cy="52.6" r="1.4" fill="#FFFDF8"/>
+    <circle cx="72.2" cy="52.6" r="1.4" fill="#FFFDF8"/>
+    <ellipse cx="40" cy="62" rx="4.6" ry="3" fill="#E3A52C" opacity=".55"/>
+    <ellipse cx="80" cy="62" rx="4.6" ry="3" fill="#E3A52C" opacity=".55"/>
+    <path d="M52 60 L 60 71 L 68 60 Z" fill="#E3A52C" stroke="#1E3252" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M60 74 C 54 76, 54 88, 60 92 C 66 88, 66 76, 60 74Z" fill="#C73645" stroke="#8E1F2B" stroke-width="2"/>
+  </symbol>
+
+  <!-- 11. 개(戌) -->
+  <symbol id="z-dog" viewBox="0 0 120 120">
+    <path d="M36 92 C 48 105, 72 105, 84 92" stroke="#C73645" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="28" cy="63" rx="13" ry="25" transform="rotate(14 28 63)" fill="#A9713F" stroke="#1E3252" stroke-width="3"/>
+    <ellipse cx="92" cy="63" rx="13" ry="25" transform="rotate(-14 92 63)" fill="#A9713F" stroke="#1E3252" stroke-width="3"/>
+    <ellipse cx="60" cy="60" rx="30" ry="29" fill="#E0B77E" stroke="#1E3252" stroke-width="3.2"/>
+    <ellipse cx="60" cy="73" rx="17" ry="15" fill="#FFF3DE" opacity=".92"/>
+    <circle cx="46" cy="56" r="4.8" fill="#1E3252"/>
+    <circle cx="74" cy="56" r="4.8" fill="#1E3252"/>
+    <circle cx="47.4" cy="54.4" r="1.6" fill="#FFFDF8"/>
+    <circle cx="75.4" cy="54.4" r="1.6" fill="#FFFDF8"/>
+    <ellipse cx="45" cy="45" rx="4.4" ry="2.8" fill="#C9A86A" opacity=".9"/>
+    <ellipse cx="75" cy="45" rx="4.4" ry="2.8" fill="#C9A86A" opacity=".9"/>
+    <ellipse cx="60" cy="68" rx="6.8" ry="5" fill="#1E3252"/>
+    <ellipse cx="60" cy="66.6" rx="2.2" ry="1.3" fill="#FFFDF8" opacity=".55"/>
+    <path d="M60 74 C 56 78, 56 88, 60 91 C 64 88, 64 78, 60 74Z" fill="#E9799C" stroke="#C4677E" stroke-width="1.6"/>
+    <path d="M60 73 v 3 M60 76 q -5 4 -9 1 M60 76 q 5 4 9 1" stroke="#1E3252" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="99" r="5" fill="#C9A86A" stroke="#8E6E3A" stroke-width="1.6"/>
+  </symbol>
+
+  <!-- 12. 돼지(亥) -->
+  <symbol id="z-pig" viewBox="0 0 120 120">
+    <path d="M32 45 C 21 29, 30 17, 45 26 L 49 41 Z" fill="#E98A9E" stroke="#1E3252" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M88 45 C 99 29, 90 17, 75 26 L 71 41 Z" fill="#E98A9E" stroke="#1E3252" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="60" cy="64" r="33" fill="#F3B6C2" stroke="#1E3252" stroke-width="3.2"/>
+    <circle cx="45" cy="55" r="4.6" fill="#1E3252"/>
+    <circle cx="75" cy="55" r="4.6" fill="#1E3252"/>
+    <circle cx="46.4" cy="53.4" r="1.5" fill="#FFFDF8"/>
+    <circle cx="76.4" cy="53.4" r="1.5" fill="#FFFDF8"/>
+    <ellipse cx="33" cy="71" rx="6.2" ry="4" fill="#E9799C" opacity=".55"/>
+    <ellipse cx="87" cy="71" rx="6.2" ry="4" fill="#E9799C" opacity=".55"/>
+    <ellipse cx="60" cy="77" rx="19" ry="14.5" fill="#F9D6DE" stroke="#1E3252" stroke-width="2.8"/>
+    <ellipse cx="52.5" cy="77" rx="3.8" ry="4.8" fill="#A9506A"/>
+    <ellipse cx="67.5" cy="77" rx="3.8" ry="4.8" fill="#A9506A"/>
+    <path d="M50 92 q 10 5 20 0" fill="none" stroke="#1E3252" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- 국기 그룹은 defs 안에 둔다(use 참조용) -->
+  <defs>
+    <!-- ===== 세계 국기 12개국 ===== -->
+    <g id="f-kr">
+      <path fill="#fff" d="M-72-48v96H72v-96z"/>
+      <g stroke="#000" stroke-width="4">
+        <path transform="rotate(33.69006752598)" d="M-50-12v24m6 0v-24m6 0v24m76 0V1m0-2v-11m6 0v11m0 2v11m6 0V1m0-2v-11"/>
+        <path transform="rotate(-33.69006752598)" d="M-50-12v24m6 0V1m0-2v-11m6 0v24m76 0V1m0-2v-11m6 0v24m6 0V1m0-2v-11"/>
+      </g>
+      <g transform="rotate(33.69006752598)">
+        <path fill="#cd2e3a" d="M12 0a18 18 0 11-36 0 24 24 0 1148 0"/>
+        <path fill="#0047a0" d="M-24 0a24 24 0 1048 0A12 12 0 100 0a12 12 0 11-24 0"/>
+      </g>
+      <rect x="-70.9" y="-46.9" width="141.8" height="93.8" fill="none" stroke="#C9A86A" stroke-width="2.2"/>
+    </g>
+    <g id="f-jp">
+      <rect width="300" height="200" fill="#fff"/>
+      <circle cx="150" cy="100" r="60" fill="#bc002d"/>
+      <rect x="2.25" y="2.25" width="295.5" height="195.5" fill="none" stroke="#C9A86A" stroke-width="4.5"/>
+    </g>
+    <g id="f-us">
+      <rect width="380" height="200" fill="#b31942"/>
+      <rect y="15.385" width="380" height="15.385" fill="#fff"/>
+      <rect y="46.154" width="380" height="15.385" fill="#fff"/>
+      <rect y="76.923" width="380" height="15.385" fill="#fff"/>
+      <rect y="107.692" width="380" height="15.385" fill="#fff"/>
+      <rect y="138.462" width="380" height="15.385" fill="#fff"/>
+      <rect y="169.231" width="380" height="15.385" fill="#fff"/>
+      <rect width="152.000" height="107.692" fill="#0a3161"/>
+      <path fill="#fff" d="M12.67,5.17 13.92,9.04 17.99,9.04 14.70,11.43 15.96,15.30 12.67,12.91 9.38,15.30 10.63,11.43 7.34,9.04 11.41,9.04ZM38.00,5.17 39.26,9.04 43.33,9.04 40.03,11.43 41.29,15.30 38.00,12.91 34.71,15.30 35.97,11.43 32.67,9.04 36.74,9.04ZM63.33,5.17 64.59,9.04 68.66,9.04 65.37,11.43 66.62,15.30 63.33,12.91 60.04,15.30 61.30,11.43 58.01,9.04 62.08,9.04ZM88.67,5.17 89.92,9.04 93.99,9.04 90.70,11.43 91.96,15.30 88.67,12.91 85.38,15.30 86.63,11.43 83.34,9.04 87.41,9.04ZM114.00,5.17 115.26,9.04 119.33,9.04 116.03,11.43 117.29,15.30 114.00,12.91 110.71,15.30 111.97,11.43 108.67,9.04 112.74,9.04ZM139.33,5.17 140.59,9.04 144.66,9.04 141.37,11.43 142.62,15.30 139.33,12.91 136.04,15.30 137.30,11.43 134.01,9.04 138.08,9.04ZM25.33,15.94 26.59,19.81 30.66,19.81 27.37,22.20 28.62,26.07 25.33,23.68 22.04,26.07 23.30,22.20 20.01,19.81 24.08,19.81ZM50.67,15.94 51.92,19.81 55.99,19.81 52.70,22.20 53.96,26.07 50.67,23.68 47.38,26.07 48.63,22.20 45.34,19.81 49.41,19.81ZM76.00,15.94 77.26,19.81 81.33,19.81 78.03,22.20 79.29,26.07 76.00,23.68 72.71,26.07 73.97,22.20 70.67,19.81 74.74,19.81ZM101.33,15.94 102.59,19.81 106.66,19.81 103.37,22.20 104.62,26.07 101.33,23.68 98.04,26.07 99.30,22.20 96.01,19.81 100.08,19.81ZM126.67,15.94 127.92,19.81 131.99,19.81 128.70,22.20 129.96,26.07 126.67,23.68 123.38,26.07 124.63,22.20 121.34,19.81 125.41,19.81ZM12.67,26.71 13.92,30.58 17.99,30.58 14.70,32.97 15.96,36.84 12.67,34.45 9.38,36.84 10.63,32.97 7.34,30.58 11.41,30.58ZM38.00,26.71 39.26,30.58 43.33,30.58 40.03,32.97 41.29,36.84 38.00,34.45 34.71,36.84 35.97,32.97 32.67,30.58 36.74,30.58ZM63.33,26.71 64.59,30.58 68.66,30.58 65.37,32.97 66.62,36.84 63.33,34.45 60.04,36.84 61.30,32.97 58.01,30.58 62.08,30.58ZM88.67,26.71 89.92,30.58 93.99,30.58 90.70,32.97 91.96,36.84 88.67,34.45 85.38,36.84 86.63,32.97 83.34,30.58 87.41,30.58ZM114.00,26.71 115.26,30.58 119.33,30.58 116.03,32.97 117.29,36.84 114.00,34.45 110.71,36.84 111.97,32.97 108.67,30.58 112.74,30.58ZM139.33,26.71 140.59,30.58 144.66,30.58 141.37,32.97 142.62,36.84 139.33,34.45 136.04,36.84 137.30,32.97 134.01,30.58 138.08,30.58ZM25.33,37.48 26.59,41.35 30.66,41.35 27.37,43.74 28.62,47.61 25.33,45.22 22.04,47.61 23.30,43.74 20.01,41.35 24.08,41.35ZM50.67,37.48 51.92,41.35 55.99,41.35 52.70,43.74 53.96,47.61 50.67,45.22 47.38,47.61 48.63,43.74 45.34,41.35 49.41,41.35ZM76.00,37.48 77.26,41.35 81.33,41.35 78.03,43.74 79.29,47.61 76.00,45.22 72.71,47.61 73.97,43.74 70.67,41.35 74.74,41.35ZM101.33,37.48 102.59,41.35 106.66,41.35 103.37,43.74 104.62,47.61 101.33,45.22 98.04,47.61 99.30,43.74 96.01,41.35 100.08,41.35ZM126.67,37.48 127.92,41.35 131.99,41.35 128.70,43.74 129.96,47.61 126.67,45.22 123.38,47.61 124.63,43.74 121.34,41.35 125.41,41.35ZM12.67,48.25 13.92,52.12 17.99,52.12 14.70,54.51 15.96,58.38 12.67,55.99 9.38,58.38 10.63,54.51 7.34,52.12 11.41,52.12ZM38.00,48.25 39.26,52.12 43.33,52.12 40.03,54.51 41.29,58.38 38.00,55.99 34.71,58.38 35.97,54.51 32.67,52.12 36.74,52.12ZM63.33,48.25 64.59,52.12 68.66,52.12 65.37,54.51 66.62,58.38 63.33,55.99 60.04,58.38 61.30,54.51 58.01,52.12 62.08,52.12ZM88.67,48.25 89.92,52.12 93.99,52.12 90.70,54.51 91.96,58.38 88.67,55.99 85.38,58.38 86.63,54.51 83.34,52.12 87.41,52.12ZM114.00,48.25 115.26,52.12 119.33,52.12 116.03,54.51 117.29,58.38 114.00,55.99 110.71,58.38 111.97,54.51 108.67,52.12 112.74,52.12ZM139.33,48.25 140.59,52.12 144.66,52.12 141.37,54.51 142.62,58.38 139.33,55.99 136.04,58.38 137.30,54.51 134.01,52.12 138.08,52.12ZM25.33,59.02 26.59,62.88 30.66,62.88 27.37,65.28 28.62,69.15 25.33,66.75 22.04,69.15 23.30,65.28 20.01,62.88 24.08,62.88ZM50.67,59.02 51.92,62.88 55.99,62.88 52.70,65.28 53.96,69.15 50.67,66.75 47.38,69.15 48.63,65.28 45.34,62.88 49.41,62.88ZM76.00,59.02 77.26,62.88 81.33,62.88 78.03,65.28 79.29,69.15 76.00,66.75 72.71,69.15 73.97,65.28 70.67,62.88 74.74,62.88ZM101.33,59.02 102.59,62.88 106.66,62.88 103.37,65.28 104.62,69.15 101.33,66.75 98.04,69.15 99.30,65.28 96.01,62.88 100.08,62.88ZM126.67,59.02 127.92,62.88 131.99,62.88 128.70,65.28 129.96,69.15 126.67,66.75 123.38,69.15 124.63,65.28 121.34,62.88 125.41,62.88ZM12.67,69.78 13.92,73.65 17.99,73.65 14.70,76.05 15.96,79.92 12.67,77.52 9.38,79.92 10.63,76.05 7.34,73.65 11.41,73.65ZM38.00,69.78 39.26,73.65 43.33,73.65 40.03,76.05 41.29,79.92 38.00,77.52 34.71,79.92 35.97,76.05 32.67,73.65 36.74,73.65ZM63.33,69.78 64.59,73.65 68.66,73.65 65.37,76.05 66.62,79.92 63.33,77.52 60.04,79.92 61.30,76.05 58.01,73.65 62.08,73.65ZM88.67,69.78 89.92,73.65 93.99,73.65 90.70,76.05 91.96,79.92 88.67,77.52 85.38,79.92 86.63,76.05 83.34,73.65 87.41,73.65ZM114.00,69.78 115.26,73.65 119.33,73.65 116.03,76.05 117.29,79.92 114.00,77.52 110.71,79.92 111.97,76.05 108.67,73.65 112.74,73.65ZM139.33,69.78 140.59,73.65 144.66,73.65 141.37,76.05 142.62,79.92 139.33,77.52 136.04,79.92 137.30,76.05 134.01,73.65 138.08,73.65ZM25.33,80.55 26.59,84.42 30.66,84.42 27.37,86.81 28.62,90.68 25.33,88.29 22.04,90.68 23.30,86.81 20.01,84.42 24.08,84.42ZM50.67,80.55 51.92,84.42 55.99,84.42 52.70,86.81 53.96,90.68 50.67,88.29 47.38,90.68 48.63,86.81 45.34,84.42 49.41,84.42ZM76.00,80.55 77.26,84.42 81.33,84.42 78.03,86.81 79.29,90.68 76.00,88.29 72.71,90.68 73.97,86.81 70.67,84.42 74.74,84.42ZM101.33,80.55 102.59,84.42 106.66,84.42 103.37,86.81 104.62,90.68 101.33,88.29 98.04,90.68 99.30,86.81 96.01,84.42 100.08,84.42ZM126.67,80.55 127.92,84.42 131.99,84.42 128.70,86.81 129.96,90.68 126.67,88.29 123.38,90.68 124.63,86.81 121.34,84.42 125.41,84.42ZM12.67,91.32 13.92,95.19 17.99,95.19 14.70,97.58 15.96,101.45 12.67,99.06 9.38,101.45 10.63,97.58 7.34,95.19 11.41,95.19ZM38.00,91.32 39.26,95.19 43.33,95.19 40.03,97.58 41.29,101.45 38.00,99.06 34.71,101.45 35.97,97.58 32.67,95.19 36.74,95.19ZM63.33,91.32 64.59,95.19 68.66,95.19 65.37,97.58 66.62,101.45 63.33,99.06 60.04,101.45 61.30,97.58 58.01,95.19 62.08,95.19ZM88.67,91.32 89.92,95.19 93.99,95.19 90.70,97.58 91.96,101.45 88.67,99.06 85.38,101.45 86.63,97.58 83.34,95.19 87.41,95.19ZM114.00,91.32 115.26,95.19 119.33,95.19 116.03,97.58 117.29,101.45 114.00,99.06 110.71,101.45 111.97,97.58 108.67,95.19 112.74,95.19ZM139.33,91.32 140.59,95.19 144.66,95.19 141.37,97.58 142.62,101.45 139.33,99.06 136.04,101.45 137.30,97.58 134.01,95.19 138.08,95.19Z"/>
+      <rect x="2.75" y="2.75" width="374.5" height="194.5" fill="none" stroke="#C9A86A" stroke-width="5.5"/>
+    </g>
+    <g id="f-fr">
+      <rect width="300" height="200" fill="#CE1126"/>
+      <rect width="200" height="200" fill="#FFFFFF"/>
+      <rect width="100" height="200" fill="#002654"/>
+      <rect x="2.25" y="2.25" width="295.5" height="195.5" fill="none" stroke="#C9A86A" stroke-width="4.5"/>
+    </g>
+    <clipPath id="f-uk-t"><path d="M120,60 h120 v60 z v60 h-120 z h-120 v-60 z v-60 h120 z"/></clipPath>
+    <g id="f-uk-art">
+      <path d="M0,0 v120 h240 v-120 z" fill="#012169"/>
+      <path d="M0,0 L240,120 M240,0 L0,120" stroke="#fff" stroke-width="24"/>
+      <path d="M0,0 L240,120 M240,0 L0,120" clip-path="url(#f-uk-t)" stroke="#C8102E" stroke-width="16"/>
+      <path d="M120,0 v120 M0,60 h240" stroke="#fff" stroke-width="40"/>
+      <path d="M120,0 v120 M0,60 h240" stroke="#C8102E" stroke-width="24"/>
+    </g>
+    <g id="f-uk">
+      <use href="#f-uk-art"/>
+      <rect x="1.8" y="1.8" width="236.4" height="116.4" fill="none" stroke="#C9A86A" stroke-width="3.6"/>
+    </g>
+    <g id="f-de">
+      <rect width="300" height="180" fill="#000"/>
+      <rect y="60" width="300" height="60" fill="#D00"/>
+      <rect y="120" width="300" height="60" fill="#FFCE00"/>
+      <rect x="2.25" y="2.25" width="295.5" height="175.5" fill="none" stroke="#C9A86A" stroke-width="4.5"/>
+    </g>
+    <g id="f-it">
+      <rect width="200" height="300" fill="#fff"/>
+      <rect width="66.667" height="300" fill="#009246"/>
+      <rect x="133.333" width="66.667" height="300" fill="#ce2b37"/>
+      <rect x="1.5" y="1.5" width="197" height="297" fill="none" stroke="#C9A86A" stroke-width="3"/>
+    </g>
+    <g id="f-ca">
+      <path fill="#d52b1e" d="m0 0h2400l99 99h4602l99-99h2400v4800h-2400l-99-99h-4602l-99 99H0z"/>
+      <path fill="#fff" d="m2400 0h4800v4800h-4800zm2490 4430-45-863a95 95 0 0 1 111-98l859 151-116-320a65 65 0 0 1 20-73l941-762-212-99a65 65 0 0 1-34-79l186-572-542 115a65 65 0 0 1-73-38l-105-247-423 454a65 65 0 0 1-111-57l204-1052-327 189a65 65 0 0 1-91-27l-332-652-332 652a65 65 0 0 1-91 27l-327-189 204 1052a65 65 0 0 1-111 57l-423-454-105 247a65 65 0 0 1-73 38l-542-115 186 572a65 65 0 0 1-34 79l-212 99 941 762a65 65 0 0 1 20 73l-116 320 859-151a95 95 0 0 1 111 98l-45 863z"/>
+      <rect x="72" y="72" width="9456" height="4656" fill="none" stroke="#C9A86A" stroke-width="144"/>
+    </g>
+    <path id="f-au-s7" d="M0,-360 69.421398,-144.155019 281.459334,-224.456329 155.988466,-35.603349 350.974048,80.107536 125.093037,99.758368 156.198146,324.348792 0,160 -156.198146,324.348792 -125.093037,99.758368 -350.974048,80.107536 -155.988466,-35.603349 -281.459334,-224.456329 -69.421398,-144.155019z"/>
+    <path id="f-au-s5" d="M0,-210 54.859957,-75.508253 199.721868,-64.893569 88.765275,28.841586 123.434903,169.893569 0,93.333333 -123.434903,169.893569 -88.765275,28.841586 -199.721868,-64.893569 -54.859957,-75.508253z"/>
+    <g id="f-au">
+      <rect width="240" height="120" fill="#00008b"/>
+      <use href="#f-uk-art" transform="scale(.5)"/>
+      <g fill="#fff">
+        <use href="#f-au-s7" transform="translate(60 90) scale(.05)"/>
+        <use href="#f-au-s7" transform="translate(180 100) scale(.02381)"/>
+        <use href="#f-au-s7" transform="translate(150 52.5) scale(.02381)"/>
+        <use href="#f-au-s7" transform="translate(180 20) scale(.02381)"/>
+        <use href="#f-au-s7" transform="translate(206.67 44.5) scale(.02381)"/>
+        <use href="#f-au-s5" transform="translate(192 65) scale(.02381)"/>
+      </g>
+      <rect x="1.8" y="1.8" width="236.4" height="116.4" fill="none" stroke="#C9A86A" stroke-width="3.6"/>
+    </g>
+    <g id="f-br">
+      <defs><g id="fbr-G"><clipPath id="fbr-g"><path d="m-31.5 0v-70h63v70zm31.5-47v12h31.5v-12z"/></clipPath><use clip-path="url(#fbr-g)" href="#fbr-O"/><path d="M5-35H31.5V-25H5z"/><path d="m21.5-35h10v35h-10z"/></g><g id="fbr-R"><use href="#fbr-P"/><path d="m28 0c0-10 0-32-15-32h-19c22 0 22 22 22 32"/></g><g id="fbr-s" fill="#fff"><g id="fbr-c"><path id="fbr-t" transform="rotate(18,0,-1)" d="m0-1v1h0.5"/><use transform="scale(-1,1)" href="#fbr-t"/></g><use transform="rotate(72)" href="#fbr-c"/><use transform="rotate(-72)" href="#fbr-c"/><use transform="rotate(144)" href="#fbr-c"/><use transform="rotate(216)" href="#fbr-c"/></g><g id="fbr-a"><use transform="scale(31.5)" href="#fbr-s"/></g><g id="fbr-b"><use transform="scale(26.25)" href="#fbr-s"/></g><g id="fbr-f"><use transform="scale(21)" href="#fbr-s"/></g><g id="fbr-h"><use transform="scale(15)" href="#fbr-s"/></g><g id="fbr-i"><use transform="scale(10.5)" href="#fbr-s"/></g><path id="fbr-D" d="m-31.5 0h33a30 30 0 0 0 30-30v-10a30 30 0 0 0-30-30h-33zm13-13h19a19 19 0 0 0 19-19v-6a19 19 0 0 0-19-19h-19z" fill-rule="evenodd"/><path id="fbr-E" transform="translate(-31.5)" d="m0 0h63v-13h-51v-18h40v-12h-40v-14h48v-13h-60z"/><path id="fbr-e" d="m-26.25 0h52.5v-12h-40.5v-16h33v-12h-33v-11h39.25v-12h-51.25z"/><path id="fbr-M" d="m-31.5 0h12v-48l14 48h11l14-48v48h12v-70h-17.5l-14 48-14-48h-17.5z"/><path id="fbr-O" d="m0 0a31.5 35 0 0 0 0-70 31.5 35 0 0 0 0 70m0-13a18.5 22 0 0 0 0-44 18.5 22 0 0 0 0 44" fill-rule="evenodd"/><path id="fbr-P" d="m-31.5 0h13v-26h28a22 22 0 0 0 0-44h-40zm13-39h27a9 9 0 0 0 0-18h-27z" fill-rule="evenodd"/><path id="fbr-S" d="m-15.75-22c0 7 6.75 10.5 16.75 10.5s14.74-3.25 14.75-7.75c0-14.25-46.75-5.25-46.5-30.25 0.25-21.5 24.75-20.5 33.75-20.5s26 4 25.75 21.25h-15.25c0-7.5-7-10.25-15-10.25-7.75 0-13.25 1.25-13.25 8.5-0.25 11.75 46.25 4 46.25 28.75 0 18.25-18 21.75-31.5 21.75-11.5 0-31.55-4.5-31.5-22z"/></defs><clipPath id="fbr-B"><circle r="735"/></clipPath><path d="m-2100-1470h4200v2940h-4200z" fill="#009440"/><path d="M -1743,0 0,1113 1743,0 0,-1113 Z" fill="#ffcb00"/><circle r="735" fill="#302681"/><path d="m-2205 1470a1785 1785 0 0 1 3570 0h-105a1680 1680 0 1 0-3360 0z" clip-path="url(#fbr-B)" fill="#fff"/><g transform="translate(-420,1470)" fill="#009440"><use transform="rotate(-7)" y="-1697.5" href="#fbr-O"/><use transform="rotate(-4)" y="-1697.5" href="#fbr-R"/><use transform="rotate(-1)" y="-1697.5" href="#fbr-D"/><use transform="rotate(2)" y="-1697.5" href="#fbr-E"/><use transform="rotate(5)" y="-1697.5" href="#fbr-M"/><use transform="rotate(9.75)" y="-1697.5" href="#fbr-e"/><use transform="rotate(14.5)" y="-1697.5" href="#fbr-P"/><use transform="rotate(17.5)" y="-1697.5" href="#fbr-R"/><use transform="rotate(20.5)" y="-1697.5" href="#fbr-O"/><use transform="rotate(23.5)" y="-1697.5" href="#fbr-G"/><use transform="rotate(26.5)" y="-1697.5" href="#fbr-R"/><use transform="rotate(29.5)" y="-1697.5" href="#fbr-E"/><use transform="rotate(32.5)" y="-1697.5" href="#fbr-S"/><use transform="rotate(35.5)" y="-1697.5" href="#fbr-S"/><use transform="rotate(38.5)" y="-1697.5" href="#fbr-O"/></g><use x="-600" y="-132" href="#fbr-a"/><use x="-535" y="177" href="#fbr-a"/><use x="-625" y="243" href="#fbr-b"/><use x="-463" y="132" href="#fbr-h"/><use x="-382" y="250" href="#fbr-b"/><use x="-404" y="323" href="#fbr-f"/><use x="228" y="-228" href="#fbr-a"/><use x="515" y="258" href="#fbr-a"/><use x="617" y="265" href="#fbr-f"/><use x="545" y="323" href="#fbr-b"/><use x="368" y="477" href="#fbr-b"/><use x="367" y="551" href="#fbr-f"/><use x="441" y="419" href="#fbr-f"/><use x="500" y="382" href="#fbr-b"/><use x="365" y="405" href="#fbr-f"/><use x="-280" y="30" href="#fbr-b"/><use x="200" y="-37" href="#fbr-f"/><use y="330" href="#fbr-a"/><use x="85" y="184" href="#fbr-b"/><use y="118" href="#fbr-b"/><use x="-74" y="184" href="#fbr-f"/><use x="-37" y="235" href="#fbr-h"/><use x="220" y="495" href="#fbr-b"/><use x="283" y="430" href="#fbr-f"/><use x="162" y="412" href="#fbr-f"/><use x="-295" y="390" href="#fbr-a"/><use y="575" href="#fbr-i"/>
+      <rect x="-2069" y="-1439" width="4138" height="2878" fill="none" stroke="#C9A86A" stroke-width="61.8"/>
+    </g>
+    <g id="f-ch">
+      <rect width="32" height="32" fill="#f00"/>
+      <path d="M13 6h6v7h7v6h-7v7h-6v-7h-7v-6h7z" fill="#fff"/>
+      <rect x="0.24" y="0.24" width="31.52" height="31.52" fill="none" stroke="#C9A86A" stroke-width="0.48"/>
+    </g>
+    <clipPath id="f-es-sh"><path d="M11.5 29.5 H54.5 V55.5 C54.5 66.5 44.5 73.7 33 76.5 C21.5 73.7 11.5 66.5 11.5 55.5 Z"/></clipPath>
+    <g id="f-es">
+      <rect width="300" height="200" fill="#ad1519"/>
+      <rect y="50" width="300" height="100" fill="#fabd00"/>
+      <g transform="translate(66 57)">
+        <!-- 좌 기둥 -->
+        <path d="M3.2 30 h5.6 v-4 l-1.4 1.8 l-1.4 -2.4 l-1.4 2.4 Z" fill="#C73645" stroke="#6B5527" stroke-width=".7"/>
+        <rect x="3.6" y="30" width="4.8" height="46" fill="#F5EFD9" stroke="#7A5F2A" stroke-width=".9"/>
+        <path d="M5.2 32 V 74 M6.8 32 V 74" stroke="#CFC5AC" stroke-width=".6"/>
+        <path d="M1.6 50 C 4 46, 8 45, 10.4 47 L 10.4 54 C 7.5 52, 4 53, 1.6 57 Z" fill="#B50027" stroke="#6E0E18" stroke-width=".6"/>
+        <rect x="2.4" y="76" width="7.2" height="3.2" fill="#C9A86A" stroke="#6B5527" stroke-width=".8"/>
+        <path d="M1.8 82 q 1.6 -1.8 3.2 0 t 3.2 0 M1.8 85.5 q 1.6 -1.8 3.2 0 t 3.2 0" stroke="#2A5CA8" stroke-width="1.4" fill="none"/>
+        <!-- 우 기둥 -->
+        <path d="M57.2 30 h5.6 v-4 l-1.4 1.8 l-1.4 -2.4 l-1.4 2.4 Z" fill="#C73645" stroke="#6B5527" stroke-width=".7"/>
+        <rect x="57.6" y="30" width="4.8" height="46" fill="#F5EFD9" stroke="#7A5F2A" stroke-width=".9"/>
+        <path d="M59.2 32 V 74 M60.8 32 V 74" stroke="#CFC5AC" stroke-width=".6"/>
+        <rect x="56.4" y="76" width="7.2" height="3.2" fill="#C9A86A" stroke="#6B5527" stroke-width=".8"/>
+        <path d="M55.8 82 q 1.6 -1.8 3.2 0 t 3.2 0 M55.8 85.5 q 1.6 -1.8 3.2 0 t 3.2 0" stroke="#2A5CA8" stroke-width="1.4" fill="none"/>
+        <!-- 왕관 -->
+        <path d="M33 0 v 7 M30 2.6 h 6" stroke="#C9A86A" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="33" cy="9" r="2.4" fill="#C9A86A"/>
+        <path d="M16 24 C 13 14, 22 7, 33 10 C 44 7, 53 14, 50 24 Z" fill="#C73645" stroke="#6B5527" stroke-width="1.3"/>
+        <g fill="#EBD49A"><circle cx="23" cy="13" r="1.7"/><circle cx="33" cy="10.5" r="1.9"/><circle cx="43" cy="13" r="1.7"/><circle cx="17.5" cy="20" r="1.5"/><circle cx="48.5" cy="20" r="1.5"/></g>
+        <rect x="14.5" y="22" width="37" height="5.2" rx="1.6" fill="#C9A86A" stroke="#6B5527" stroke-width="1"/>
+        <g fill="#B50027"><circle cx="21" cy="24.6" r="1.2"/><circle cx="33" cy="24.6" r="1.2"/><circle cx="45" cy="24.6" r="1.2"/></g>
+        <!-- 방패 -->
+        <path d="M9 27 H57 V56 C57 68 46 76 33 79 C20 76 9 68 9 56 Z" fill="#B50027" stroke="#5E0E16" stroke-width="1.4"/>
+        <g clip-path="url(#f-es-sh)">
+          <rect x="11.5" y="29.5" width="21.5" height="23" fill="#B50027"/>
+          <rect x="33" y="29.5" width="21.5" height="23" fill="#FFFDF8"/>
+          <rect x="11.5" y="52.5" width="21.5" height="25" fill="#F1BF00"/>
+          <g fill="#B50027"><rect x="14.6" y="52.5" width="2.2" height="25"/><rect x="19" y="52.5" width="2.2" height="25"/><rect x="23.4" y="52.5" width="2.2" height="25"/><rect x="27.8" y="52.5" width="2.2" height="25"/></g>
+          <rect x="33" y="52.5" width="21.5" height="25" fill="#B50027"/>
+          <g stroke="#E8C46A" stroke-width="1.2" fill="none">
+            <rect x="35" y="54.5" width="17.5" height="20.5"/>
+            <path d="M33 60 H 54.5 M33 68 H 54.5 M43.7 52.5 V 77 M36 55.5 L 51.5 74 M51.5 55.5 L 36 74"/>
+          </g>
+          <!-- 카스티야 성 -->
+          <g fill="#E8C46A" stroke="#7A5F2A" stroke-width=".7">
+            <rect x="17.5" y="42" width="10" height="9"/>
+            <rect x="15.5" y="37" width="4" height="6"/><rect x="20.5" y="34.5" width="4" height="8"/><rect x="25.5" y="37" width="4" height="6"/>
+          </g>
+          <path d="M21.4 51 v -3.6 a 1.2 1.2 0 0 1 2.4 0 V 51 Z" fill="#2A5CA8"/>
+          <!-- 레온 사자(단순화) -->
+          <path d="M43 37.5 l 1.6 2.6 l 2.6 -1.2 l -.8 2.8 l 2.4 1.8 l -2.6 1.2 l 1 2.6 l -2.8 -.8 l -1 2.6 l -1.6 -2.2 l -2.6 1.4 l .8 -2.8 l -2.2 -1.8 l 2.6 -1.2 l -.8 -2.6 l 2.6 .6 Z" fill="#D47E9B" stroke="#A34C68" stroke-width=".6"/>
+          <!-- 부르봉 중앙 문장 -->
+          <ellipse cx="33" cy="54" rx="6.6" ry="8.4" fill="#2A5CA8" stroke="#E8C46A" stroke-width="1.5"/>
+          <g fill="#E8C46A"><circle cx="33" cy="50.5" r="1.3"/><circle cx="30.4" cy="56.2" r="1.3"/><circle cx="35.6" cy="56.2" r="1.3"/></g>
+          <!-- 석류 -->
+          <ellipse cx="33" cy="70.5" rx="5.4" ry="6.4" fill="#FFFDF8" stroke="#7A5F2A" stroke-width="1"/>
+          <circle cx="33" cy="71" r="2.6" fill="#C73645"/>
+          <path d="M33 65.5 l 1.4 1.6 l -1.4 1.6 l -1.4 -1.6 Z" fill="#3E947E"/>
+        </g>
+        <path d="M9 27 H57 V56 C57 68 46 76 33 79 C20 76 9 68 9 56 Z" fill="none" stroke="#5E0E16" stroke-width="1.4"/>
+      </g>
+      <rect x="2.25" y="2.25" width="295.5" height="195.5" fill="none" stroke="#C9A86A" stroke-width="4.5"/>
+    </g>
+  </defs>
 </svg>
 
 <!-- ===================== START SCREEN ===================== -->
@@ -702,6 +1151,12 @@
   </div>
 
   <div class="start-inner">
+    <div class="theme-tabs" role="tablist" aria-label="테마 선택">
+      <button type="button" class="ttab" role="tab" data-theme="flower" aria-selected="true">전통 꽃</button>
+      <button type="button" class="ttab" role="tab" data-theme="zodiac" aria-selected="false">12간지</button>
+      <button type="button" class="ttab" role="tab" data-theme="flag" aria-selected="false">세계 국기</button>
+    </div>
+
     <svg class="crest" viewBox="0 0 80 80" aria-hidden="true">
       <circle cx="40" cy="40" r="36" fill="none" stroke="#C9A86A" stroke-width="1.5"/>
       <circle cx="40" cy="40" r="31" fill="none" stroke="#C9A86A" stroke-width=".8" opacity=".65"/>
@@ -720,9 +1175,9 @@
       </g>
     </svg>
 
-    <h1 class="title">전통 꽃 짝 맞추기</h1>
+    <h1 class="title">전통·교양 짝 맞추기</h1>
     <div class="rule"><span></span><i></i><span></span></div>
-    <p class="lead">뒤집힌 카드에서 같은 꽃과 무늬를<br />찾아 짝을 맞춰 보세요</p>
+    <p class="lead" id="lead">뒤집힌 카드에서 같은 꽃과 무늬를<br />찾아 짝을 맞춰 보세요</p>
 
     <div class="diffs">
       <button type="button" class="diff" data-diff="easy">
@@ -742,7 +1197,7 @@
       </button>
     </div>
 
-    <p class="tip">시작하면 잠깐 그림을 보여 드려요.<br /><b>천천히 외운 뒤</b> 같은 꽃 두 장을 찾으면 됩니다.</p>
+    <p class="tip">시작하면 잠깐 그림을 보여 드려요.<br /><b>천천히 외운 뒤</b> 같은 짝 두 장을 찾으면 됩니다.</p>
   </div>
 </main>
 
@@ -750,7 +1205,7 @@
 <main id="play" class="screen" hidden>
   <div class="topbar">
     <button type="button" id="btn-home" class="btn-back">← 처음으로</button>
-    <div class="mini-title">전통 꽃 짝 맞추기</div>
+    <div class="mini-title" id="mini-title">전통·교양 짝 맞추기</div>
     <button type="button" class="sound-btn js-mute" aria-label="소리 끄기" aria-pressed="false">
       <span class="snd-on"><span class="snd-ic" aria-hidden="true">🔊</span>소리 켬</span>
       <span class="snd-off"><span class="snd-ic" aria-hidden="true">🔇</span>소리 끔</span>
@@ -762,6 +1217,11 @@
       <div class="stat"><span class="k">맞춘 짝</span><span class="v" id="stat-pairs">0 / 6</span></div>
       <div class="stat"><span class="k">시도</span><span class="v" id="stat-tries">0회</span></div>
       <div class="stat"><span class="k">시간</span><span class="v" id="stat-time">0:00</span></div>
+    </div>
+
+    <div class="learn" id="learn" data-empty="true" aria-live="polite">
+      <span class="learn-mark" aria-hidden="true"></span>
+      <span class="learn-txt" id="learn-txt">짝을 맞추면 꽃말을 알려 드려요</span>
     </div>
 
     <div class="board-wrap">
@@ -798,6 +1258,7 @@
       <div class="win-stat"><span class="k">시도</span><span class="v" id="win-tries">0회</span></div>
       <div class="win-stat"><span class="k">최고 기록</span><span class="v" id="win-best">0:00</span></div>
     </div>
+    <p class="win-learn" id="win-learn" hidden></p>
     <div class="win-btns">
       <button type="button" class="btn-primary" id="btn-again">한 판 더</button>
       <button type="button" class="btn-ghost" id="btn-change">난이도 바꾸기</button>
@@ -831,24 +1292,72 @@
     normal: { key: 'normal', name: '보통', pairs: 6, peek: 1500 },
     hard:   { key: 'hard',   name: '도전', pairs: 8, peek: 1000 }
   };
-  var MOTIFS = [
-    { id: 'maehwa',         name: '매화' },
-    { id: 'moran',          name: '모란' },
-    { id: 'yeonkkot',       name: '연꽃' },
-    { id: 'gukhwa',         name: '국화' },
-    { id: 'daenamu',        name: '대나무' },
-    { id: 'nabi',           name: '나비' },
-    { id: 'dalhangari',     name: '달항아리' },
-    { id: 'buchae',         name: '부채' },
-    { id: 'cheongsachorong',name: '청사초롱' },
-    { id: 'hak',            name: '학' },
-    { id: 'sonamu',         name: '소나무' },
-    { id: 'bokjumeoni',     name: '복주머니' }
-  ];
+  var THEMES = {
+    flower: {
+      key: 'flower', name: '전통 꽃',
+      lead: '뒤집힌 카드에서 같은 꽃과 무늬를<br />찾아 짝을 맞춰 보세요',
+      hint: '짝을 맞추면 꽃말을 알려 드려요',
+      items: [
+        { id: 'maehwa',          sym: 'm-maehwa',          name: '매화',     ln: '매화',     lt: '고결한 지조' },
+        { id: 'moran',           sym: 'm-moran',           name: '모란',     ln: '모란',     lt: '부귀영화' },
+        { id: 'yeonkkot',        sym: 'm-yeonkkot',        name: '연꽃',     ln: '연꽃',     lt: '맑은 마음' },
+        { id: 'gukhwa',          sym: 'm-gukhwa',          name: '국화',     ln: '국화',     lt: '장수·평안' },
+        { id: 'daenamu',         sym: 'm-daenamu',         name: '대나무',   ln: '대나무',   lt: '변치 않는 절개' },
+        { id: 'nabi',            sym: 'm-nabi',            name: '나비',     ln: '나비',     lt: '행복·변화' },
+        { id: 'dalhangari',      sym: 'm-dalhangari',      name: '달항아리', ln: '달항아리', lt: '넉넉한 품격' },
+        { id: 'buchae',          sym: 'm-buchae',          name: '부채',     ln: '부채',     lt: '바람·여유' },
+        { id: 'cheongsachorong', sym: 'm-cheongsachorong', name: '청사초롱', ln: '청사초롱', lt: '경사·환영' },
+        { id: 'hak',             sym: 'm-hak',             name: '학',       ln: '학',       lt: '장수·행운' },
+        { id: 'sonamu',          sym: 'm-sonamu',          name: '소나무',   ln: '소나무',   lt: '늘 푸른 기상' },
+        { id: 'bokjumeoni',      sym: 'm-bokjumeoni',      name: '복주머니', ln: '복주머니', lt: '복과 재물' }
+      ]
+    },
+    zodiac: {
+      key: 'zodiac', name: '12간지',
+      lead: '쥐부터 돼지까지, 열두 띠 동물의<br />짝을 찾으며 상징을 익혀 보세요',
+      hint: '짝을 맞추면 띠 동물의 상징을 알려 드려요',
+      items: [
+        { id: 'rat',     sym: 'z-rat',     name: '쥐',     sub: '子', ln: '쥐(子 · 1번째)',     lt: '지혜와 근면' },
+        { id: 'ox',      sym: 'z-ox',      name: '소',     sub: '丑', ln: '소(丑 · 2번째)',     lt: '성실과 인내' },
+        { id: 'tiger',   sym: 'z-tiger',   name: '호랑이', sub: '寅', ln: '호랑이(寅 · 3번째)', lt: '용맹과 기개' },
+        { id: 'rabbit',  sym: 'z-rabbit',  name: '토끼',   sub: '卯', ln: '토끼(卯 · 4번째)',   lt: '지혜와 온화함' },
+        { id: 'dragon',  sym: 'z-dragon',  name: '용',     sub: '辰', ln: '용(辰 · 5번째)',     lt: '번영과 행운' },
+        { id: 'snake',   sym: 'z-snake',   name: '뱀',     sub: '巳', ln: '뱀(巳 · 6번째)',     lt: '직관과 신중함' },
+        { id: 'horse',   sym: 'z-horse',   name: '말',     sub: '午', ln: '말(午 · 7번째)',     lt: '활력과 자유' },
+        { id: 'sheep',   sym: 'z-sheep',   name: '양',     sub: '未', ln: '양(未 · 8번째)',     lt: '평화와 배려' },
+        { id: 'monkey',  sym: 'z-monkey',  name: '원숭이', sub: '申', ln: '원숭이(申 · 9번째)', lt: '재치와 재주' },
+        { id: 'rooster', sym: 'z-rooster', name: '닭',     sub: '酉', ln: '닭(酉 · 10번째)',    lt: '근면과 새벽' },
+        { id: 'dog',     sym: 'z-dog',     name: '개',     sub: '戌', ln: '개(戌 · 11번째)',    lt: '충직과 믿음' },
+        { id: 'pig',     sym: 'z-pig',     name: '돼지',   sub: '亥', ln: '돼지(亥 · 12번째)',  lt: '풍요와 복' }
+      ]
+    },
+    flag: {
+      key: 'flag', name: '세계 국기',
+      lead: '세계 12개 나라의 국기를 짝지으며<br />수도와 대륙을 함께 익혀 보세요',
+      hint: '짝을 맞추면 나라의 수도와 대륙을 알려 드려요',
+      items: [
+        { id: 'kr', sym: 'f-kr', vb: '-72 -48 144 96',        name: '대한민국', ln: '대한민국', lt: '수도 서울 · 아시아' },
+        { id: 'jp', sym: 'f-jp', vb: '0 0 300 200',           name: '일본',     ln: '일본',     lt: '수도 도쿄 · 아시아' },
+        { id: 'us', sym: 'f-us', vb: '0 0 380 200',           name: '미국',     ln: '미국',     lt: '수도 워싱턴 D.C. · 북미' },
+        { id: 'fr', sym: 'f-fr', vb: '0 0 300 200',           name: '프랑스',   ln: '프랑스',   lt: '수도 파리 · 유럽' },
+        { id: 'uk', sym: 'f-uk', vb: '0 0 240 120',           name: '영국',     ln: '영국',     lt: '수도 런던 · 유럽' },
+        { id: 'de', sym: 'f-de', vb: '0 0 300 180',           name: '독일',     ln: '독일',     lt: '수도 베를린 · 유럽' },
+        { id: 'it', sym: 'f-it', vb: '0 0 200 300',           name: '이탈리아', ln: '이탈리아', lt: '수도 로마 · 유럽' },
+        { id: 'ca', sym: 'f-ca', vb: '0 0 9600 4800',         name: '캐나다',   ln: '캐나다',   lt: '수도 오타와 · 북미' },
+        { id: 'au', sym: 'f-au', vb: '0 0 240 120',           name: '호주',     ln: '호주',     lt: '수도 캔버라 · 오세아니아' },
+        { id: 'br', sym: 'f-br', vb: '-2100 -1470 4200 2940', name: '브라질',   ln: '브라질',   lt: '수도 브라질리아 · 남미' },
+        { id: 'ch', sym: 'f-ch', vb: '0 0 32 32',             name: '스위스',   ln: '스위스',   lt: '수도 베른 · 유럽' },
+        { id: 'es', sym: 'f-es', vb: '0 0 300 200',           name: '스페인',   ln: '스페인',   lt: '수도 마드리드 · 유럽' }
+      ]
+    }
+  };
   var KEY_MUTE = 'flowerpair.mute';
   var KEY_BEST = 'flowerpair.best.';
+  var KEY_THEME = 'flowerpair.theme';
+  var curTheme = 'flower';
 
   var G = {
+    theme: 'flower', byId: {}, lastLearn: null,
     diff: null, deck: [], first: null, second: null, lock: true, phase: 'idle',
     pairs: 0, total: 0, tries: 0, t0: 0, elapsed: 0, lastSec: 0, muted: false,
     timer: null, peekTimer: null, flipTimer: null, winTimer: null
@@ -867,8 +1376,8 @@
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   }
 
-  /* ---------- records ---------- */
-  function getBest(k) {
+  /* ---------- records (테마×난이도별 분리, 꽃은 기존 키 호환) ---------- */
+  function readBest(k) {
     try {
       var s = localStorage.getItem(KEY_BEST + k);
       if (!s) return null;
@@ -877,16 +1386,50 @@
       return b;
     } catch (e) { return null; }
   }
-  function saveBest(k, b) {
-    try { localStorage.setItem(KEY_BEST + k, JSON.stringify(b)); } catch (e) {}
+  function getBest(theme, k) {
+    var b = readBest(theme + '.' + k);
+    if (!b && theme === 'flower') b = readBest(k);
+    return b;
+  }
+  function saveBest(theme, k, b) {
+    try { localStorage.setItem(KEY_BEST + theme + '.' + k, JSON.stringify(b)); } catch (e) {}
   }
   function refreshBest() {
     ['easy', 'normal', 'hard'].forEach(function (k) {
       var el = $('best-' + k);
       if (!el) return;
-      var b = getBest(k);
+      var b = getBest(curTheme, k);
       el.textContent = b ? fmt(b.t) + ' · ' + b.a + '회' : '—';
     });
+  }
+
+  /* ---------- theme ---------- */
+  function applyTheme(theme, persist) {
+    if (!THEMES[theme]) theme = 'flower';
+    curTheme = theme;
+    var tabs = document.querySelectorAll('.ttab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute('aria-selected', tabs[i].dataset.theme === theme ? 'true' : 'false');
+    }
+    $('lead').innerHTML = THEMES[theme].lead;
+    if (persist) { try { localStorage.setItem(KEY_THEME, theme); } catch (e) {} }
+    refreshBest();
+  }
+  function resetLearn() {
+    var el = $('learn');
+    el.dataset.empty = 'true';
+    el.classList.remove('show');
+    $('learn-txt').textContent = THEMES[G.theme].hint;
+  }
+  function showLearn(item) {
+    if (!item) return;
+    var el = $('learn');
+    el.dataset.empty = 'false';
+    $('learn-txt').innerHTML = '<span class="lt-name">' + item.ln + '</span><span class="lt-sep">—</span><span class="lt-val">' + item.lt + '</span>';
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    G.lastLearn = item;
   }
 
   /* ---------- sound ---------- */
@@ -957,14 +1500,18 @@
   function setTime(sec) { $('stat-time').textContent = fmt(sec); }
 
   /* ---------- board ---------- */
-  function buildDeck(pairs) {
-    var pool = shuffle(MOTIFS.slice()).slice(0, pairs);
-    var deck = pool.concat(pool).map(function (m) { return { id: m.id, name: m.name }; });
+  function buildDeck(themeKey, pairs) {
+    var items = THEMES[themeKey].items;
+    var pool = shuffle(items.slice()).slice(0, pairs);
+    var deck = pool.concat(pool).map(function (m) {
+      return { id: m.id, name: m.name, sub: m.sub || '', sym: m.sym, vb: m.vb || '0 0 120 120' };
+    });
     return shuffle(deck);
   }
   function renderBoard() {
     var b = $('board');
     b.innerHTML = '';
+    var isFlag = G.theme === 'flag';
     G.deck.forEach(function (m, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -976,8 +1523,8 @@
         '<div class="card-inner">' +
           '<div class="face back" aria-hidden="true"><svg viewBox="0 0 100 140" preserveAspectRatio="none"><use href="#back-orn"/></svg></div>' +
           '<div class="face front">' +
-            '<div class="art"><svg viewBox="0 0 120 120" role="img" aria-label="' + m.name + '"><use href="#m-' + m.id + '"/></svg></div>' +
-            '<div class="cname">' + m.name + '</div>' +
+            '<div class="art' + (isFlag ? ' flag' : '') + '"><svg viewBox="' + m.vb + '" role="img" aria-label="' + m.name + '"><use href="#' + m.sym + '"/></svg></div>' +
+            '<div class="cname">' + m.name + (m.sub ? '<span class="cname-sub">' + m.sub + '</span>' : '') + '</div>' +
           '</div>' +
         '</div>';
       btn.addEventListener('click', function () { onCard(btn); });
@@ -1001,6 +1548,10 @@
   function startGame(key) {
     var d = DIFF[key];
     if (!d) return;
+    var th = curTheme;
+    G.theme = th;
+    G.byId = {};
+    THEMES[th].items.forEach(function (it) { G.byId[it.id] = it; });
     unlockAudio();
     clearTimers();
     $('win').hidden = true;
@@ -1010,8 +1561,11 @@
     G.total = d.pairs;
     G.pairs = 0; G.tries = 0;
     G.first = null; G.second = null;
+    G.lastLearn = null;
     G.lock = true; G.phase = 'preview';
-    G.deck = buildDeck(d.pairs);
+    G.deck = buildDeck(th, d.pairs);
+    $('mini-title').textContent = THEMES[th].name + ' · ' + d.name;
+    resetLearn();
     showScreen('play');
     renderBoard();
     updHud();
@@ -1068,6 +1622,7 @@
         snd('match');
         G.pairs++;
         updHud();
+        showLearn(G.byId[a.dataset.m]);
         G.first = null; G.second = null;
         if (G.pairs === G.total) {
           G.phase = 'done';
@@ -1101,19 +1656,26 @@
     G.lastSec = sec;
     setTime(sec);
 
-    var prev = getBest(G.diff);
+    var prev = getBest(G.theme, G.diff);
     var isNew = false;
     if (!prev || sec < prev.t - 1e-9 || (Math.abs(sec - prev.t) < 1e-9 && G.tries < prev.a)) {
       isNew = true;
-      saveBest(G.diff, { t: sec, a: G.tries });
+      saveBest(G.theme, G.diff, { t: sec, a: G.tries });
     }
-    var best = getBest(G.diff);
+    var best = getBest(G.theme, G.diff);
 
-    $('win-sub').textContent = DIFF[G.diff].name + ' · ' + G.total + '쌍';
+    $('win-sub').textContent = THEMES[G.theme].name + ' · ' + DIFF[G.diff].name + ' · ' + G.total + '쌍';
     $('win-time').textContent = fmt(sec);
     $('win-tries').textContent = G.tries + '회';
     $('win-best').textContent = fmt(best.t);
     $('new-rec').hidden = !isNew;
+    var wl = $('win-learn');
+    if (G.lastLearn) {
+      wl.innerHTML = '<span class="wl-k">배운 것</span><b>' + G.lastLearn.ln + '</b> — ' + G.lastLearn.lt;
+      wl.hidden = false;
+    } else {
+      wl.hidden = true;
+    }
 
     snd('win');
     launchPetals();
@@ -1135,9 +1697,9 @@
   /* ---------- share ---------- */
   function shareText() {
     var d = DIFF[G.diff];
-    return '🌺 전통 꽃 짝 맞추기 — ' + d.name + '\n' +
+    return '🌺 전통·교양 짝 맞추기 — ' + THEMES[G.theme].name + ' · ' + d.name + '\n' +
       fmt(G.lastSec) + ' 만에 ' + G.tries + '번 만에 ' + G.total + '쌍을 모두 맞췄어요!\n' +
-      '부모님과 함께 해 보세요: https://ascentplan.co.kr/flowerpair/';
+      '가족과 함께 해 보세요: https://ascentplan.co.kr/flowerpair/';
   }
   function openShare() {
     var ta = $('share-text');
@@ -1160,7 +1722,7 @@
   function nativeShare() {
     var text = $('share-text').value;
     if (navigator.share) {
-      navigator.share({ title: '전통 꽃 짝 맞추기', text: text }).then(function () {
+      navigator.share({ title: '전통·교양 짝 맞추기', text: text }).then(function () {
         closeShare();
       }).catch(function () {});
     }
@@ -1264,10 +1826,18 @@
   initAudio();
   try { G.muted = localStorage.getItem(KEY_MUTE) === '1'; } catch (e) { G.muted = false; }
   applyMute();
-  refreshBest();
+  var savedTheme = 'flower';
+  try { savedTheme = localStorage.getItem(KEY_THEME) || 'flower'; } catch (e) { savedTheme = 'flower'; }
+  applyTheme(savedTheme, false);
   sizeFx();
   window.addEventListener('resize', sizeFx);
 
+  var tabBtns = document.querySelectorAll('.ttab');
+  for (var t = 0; t < tabBtns.length; t++) {
+    (function (b) {
+      b.addEventListener('click', function () { applyTheme(b.dataset.theme, true); });
+    })(tabBtns[t]);
+  }
   var diffBtns = document.querySelectorAll('.diff');
   for (var i = 0; i < diffBtns.length; i++) {
     (function (b) {
