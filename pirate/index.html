@@ -28,6 +28,7 @@
 <meta name="apple-mobile-web-app-title" content="해적 룰렛" />
 <style>
   @font-face { font-family: "Pretendard"; src: url("fonts/pretendard.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  /* 글씨: Pretendard(웹 내장 woff2) 하나로 통일. */
 
   /*
     해적 룰렛 — 카리브해 한낮.
@@ -511,6 +512,25 @@
   }
   .ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 #C8D4EA; }
   .linkbtn { margin-top: 8px; background: none; border: 0; padding: 6px 12px; font: 700 14px var(--font-b); color: #5A6E94; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .share-box { margin-top: 10px; text-align: left; }
+  .share-text {
+    display: block;
+    width: 100%;
+    border: 2px solid #102A66;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: 600 14.5px/1.5 var(--font-b);
+    padding: 9px 11px;
+    resize: none;
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+  .share-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+  .share-hint { font: 700 13px var(--font-b); color: #5A6E94; }
+  .mini-btn { flex: none; height: 38px; padding: 0 16px; border-radius: 10px; border: 2px solid #102A66; background: #fff; color: #102A66; font: 800 14px var(--font-b); cursor: pointer; }
+  .mini-btn:active { transform: scale(.95); }
 
   @media (min-width: 760px) {
     .result { bottom: 14px; width: min(92vw, 480px); border-radius: 28px; border: 3px solid var(--gold); padding: 20px 24px 16px; transform: translate(-50%, 140%); }
@@ -521,15 +541,15 @@
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
-    transform: translate(-50%, 20px);
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    transform: translate(-50%, -16px);
     z-index: 95;
-    background: rgba(6, 22, 58, .94);
+    background: rgba(6, 22, 58, .95);
     color: #fff;
     font: 700 15px var(--font-b);
     padding: 12px 18px;
     border-radius: 999px;
-    border: 1.5px solid rgba(255, 220, 120, .6);
+    border: 1.5px solid rgba(255, 220, 120, .65);
     opacity: 0;
     pointer-events: none;
     transition: opacity .2s, transform .2s;
@@ -537,6 +557,7 @@
     max-width: 92vw;
     overflow: hidden;
     text-overflow: ellipsis;
+    box-shadow: 0 8px 22px rgba(0, 12, 40, .4);
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -695,6 +716,13 @@
     <div class="res-btns">
       <button id="againBtn" class="cta small" type="button">다시 하기</button>
       <button id="shareBtn" class="ghost" type="button">결과 공유</button>
+    </div>
+    <div class="share-box" id="shareBox" hidden>
+      <textarea id="shareTextArea" class="share-text" readonly rows="3" aria-label="공유 문구"></textarea>
+      <div class="share-row">
+        <span class="share-hint">길게 눌러 전체 선택 → 복사</span>
+        <button type="button" id="shareCopy" class="mini-btn">복사</button>
+      </div>
     </div>
     <button id="setupBtn" class="linkbtn" type="button">칸수 · 벌칙 바꾸기</button>
   </section>
@@ -1067,6 +1095,7 @@
 
     result.hidden = true;
     result.classList.remove('show');
+    shareBox.hidden = true;
     play.classList.remove('popped');
     stageInner.classList.remove('sm', 'shake-hard');
     cover.hidden = true;
@@ -1156,6 +1185,7 @@
     stopConfetti();
     result.classList.remove('show');
     result.hidden = true;
+    shareBox.hidden = true;
     play.hidden = true;
     play.classList.remove('popped');
     state.over = false;
@@ -1182,25 +1212,32 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
   }
-  async function copyText(t) {
-    try { await navigator.clipboard.writeText(t); return true; } catch (_) {}
+  const shareBox = $('#shareBox');
+  const shareArea = $('#shareTextArea');
+  const shareCopy = $('#shareCopy');
+  function legacyCopy() {
     try {
-      const ta = document.createElement('textarea');
-      ta.value = t;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '0';
-      ta.style.left = '0';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      ta.setSelectionRange(0, t.length);
-      const ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      return ok;
+      shareArea.focus();
+      shareArea.select();
+      shareArea.setSelectionRange(0, shareArea.value.length);
+      return document.execCommand('copy');
     } catch (_) { return false; }
   }
+  function showShareBox(text) {
+    // navigator.clipboard는 이 화면(아이폰 WebView)에서 막히므로, 고를 수 있는 글상자로 보여 준다.
+    shareArea.value = text;
+    shareBox.hidden = false;
+    try { shareArea.focus(); shareArea.select(); shareArea.setSelectionRange(0, text.length); } catch (_) {}
+    const ok = legacyCopy();
+    toast(ok ? '복사했어요! 카톡에 붙여넣기 하세요' : '아래 문구를 길게 눌러 전체 복사해 주세요');
+  }
+  shareArea.addEventListener('click', function () {
+    try { shareArea.select(); shareArea.setSelectionRange(0, shareArea.value.length); } catch (_) {}
+  });
+  shareCopy.addEventListener('click', function () {
+    const ok = legacyCopy();
+    toast(ok ? '복사했어요! 카톡에 붙여넣기 하세요' : '문구를 길게 눌러 복사해 주세요');
+  });
   function shareText() {
     const name = state.names.length ? state.names[state.turn % state.names.length] : '';
     const who = name ? (name + ' 님이 걸렸다!') : '칼 꽂은 사람이 걸렸다!';
@@ -1212,8 +1249,7 @@
       try { await navigator.share({ title: '🏴‍☠️ 해적 룰렛', text: text }); return; }
       catch (err) { if (err && err.name === 'AbortError') return; }
     }
-    const ok = await copyText(text);
-    toast(ok ? '복사했어요! 카톡에 붙여넣기 하세요' : '복사가 안 됐어요. 길게 눌러 복사해 주세요');
+    showShareBox(text);
   });
 
   /* ---------- 색종이 ---------- */
