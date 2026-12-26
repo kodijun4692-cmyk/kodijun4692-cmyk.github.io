@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-<meta name="theme-color" content="#EAF6FF" />
+<meta name="theme-color" content="#1D3557" />
 <meta name="color-scheme" content="light" />
 <title>원형 1~30 숫자 찾기 — 실시간 랭킹</title>
 <meta name="description" content="원 안에 흩어진 1부터 30까지, 60초 안에 차례대로 찾아라! 완주하면 남은 시간으로 겨루는 실시간 전국 랭킹에 도전하세요." />
@@ -55,9 +55,9 @@
   }
   body.start-mode {
     background:
-      radial-gradient(92% 42% at 50% -6%, rgba(186, 204, 236, .13) 0%, rgba(186, 204, 236, 0) 70%),
-      radial-gradient(64% 38% at 50% 46%, rgba(214, 180, 108, .07) 0%, rgba(214, 180, 108, 0) 74%),
-      linear-gradient(178deg, #0B1220 0%, #111C33 48%, #0D1526 100%);
+      radial-gradient(94% 44% at 50% -8%, rgba(240, 231, 212, .14) 0%, rgba(240, 231, 212, 0) 70%),
+      radial-gradient(68% 40% at 50% 47%, rgba(229, 205, 150, .15) 0%, rgba(229, 205, 150, 0) 72%),
+      linear-gradient(178deg, #1D3557 0%, #26436E 48%, #192D4A 100%);
     background-attachment: fixed;
   }
   .app {
@@ -193,7 +193,7 @@
   .piece.wrong text { fill: #FFFFFF !important; }
   .piece text.mask { opacity: 0; }
 
-  /* ---------- start: 정규방송급 미드나잇 네이비 커버 ---------- */
+  /* ---------- start: 딥 슬레이트 블루 · 샴페인 골드 커버 ---------- */
   .start-badge, .hook, .cover-sub { display: none; }
   .app.start { gap: clamp(8px, 1.9vh, 16px); padding-left: 10px; padding-right: 10px; }
   .app.start .top { display: block; position: relative; padding: 0; }
@@ -201,19 +201,19 @@
   .app.start .start-badge {
     position: relative;
     display: inline-flex; align-items: center; justify-content: center;
-    padding: 0 0 7px;
-    color: #D9BD82;
+    padding: 0 0 8px;
+    color: #E5CD96;
     font-family: "Pretendard", sans-serif;
-    font-size: clamp(11px, 3.05vw, 12.5px);
+    font-size: clamp(14px, 3.7vw, 15px);
     font-weight: 600;
-    letter-spacing: 0.24em;
-    text-indent: 0.24em;
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
     white-space: nowrap;
   }
   .app.start .start-badge::after {
     content: ""; position: absolute; left: 50%; bottom: 0;
-    width: 26px; height: 1px; transform: translateX(-50%);
-    background: rgba(214, 180, 108, .50);
+    width: 28px; height: 1px; transform: translateX(-50%);
+    background: rgba(229, 205, 150, .55);
   }
   .app.start .brand h1 {
     margin-top: clamp(9px, 1.6vh, 13px);
@@ -229,25 +229,25 @@
   .app.start .brand .hook {
     display: block;
     margin: clamp(8px, 1.4vh, 11px) 0 0;
-    font-size: clamp(13.5px, min(4vw, 2.5vh), 17px);
+    font-size: clamp(17px, min(4.5vw, 2.7vh), 18px);
     font-weight: 500;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     line-height: 1.3;
-    color: #A8B5C9;
+    color: #DCE6F2;
     text-shadow: none;
   }
-  .app.start .brand .hook b { color: #A8B5C9; font-weight: 500; }
+  .app.start .brand .hook b { color: #DCE6F2; font-weight: 500; }
   .app.start .brand .cover-sub {
     display: block;
-    margin: 10px 0 0;
+    margin: 11px 0 0;
     line-height: 1;
   }
   .app.start .brand .cover-sub .live-tag {
-    display: inline-flex; align-items: center; height: 24px; padding: 0 11px;
+    display: inline-flex; align-items: center; height: 29px; padding: 0 14px;
     border-radius: 999px;
     background: transparent;
-    border: 1px solid rgba(214, 180, 108, .55);
-    color: #D9BD82; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em;
+    border: 1px solid rgba(229, 205, 150, .60);
+    color: #E5CD96; font-size: clamp(13px, 3.6vw, 14px); font-weight: 600; letter-spacing: 0.08em;
     white-space: nowrap;
   }
   .app.start #subRule { display: none; }
@@ -258,21 +258,21 @@
   .app.start .top-actions .icon-btn {
     width: 44px; height: 44px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, .08);
-    border: 1px solid rgba(255, 255, 255, .16);
-    color: #DDE4EE;
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .22);
+    color: #E4EBF5;
     box-shadow: none;
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
   .app.start .top-actions .icon-btn svg { stroke-width: 1.7; }
-  .app.start .top-actions .icon-btn.off { color: rgba(221, 228, 238, .45); background: rgba(255, 255, 255, .05); }
+  .app.start .top-actions .icon-btn.off { color: rgba(228, 235, 245, .45); background: rgba(255, 255, 255, .05); }
   .app.start .hud { display: none; }
   .app.start .stage-wrap { padding-bottom: clamp(0px, 2.4vh, 22px); }
   .app.start .stage::before {
     inset: -13%;
-    background: radial-gradient(closest-side, rgba(214, 180, 108, .11) 0%, rgba(214, 180, 108, .045) 52%, rgba(214, 180, 108, 0) 100%);
+    background: radial-gradient(closest-side, rgba(229, 205, 150, .12) 0%, rgba(229, 205, 150, .05) 52%, rgba(229, 205, 150, 0) 100%);
   }
-  .app.start .disc-shadow { filter: drop-shadow(0 18px 30px rgba(2, 6, 14, .55)); }
+  .app.start .disc-shadow { filter: drop-shadow(0 16px 28px rgba(6, 18, 36, .46)); }
   .app.start #ringFill { display: none; }
 
   /* 커버 원판: 시계 다이얼처럼 균일한 매트 아이보리 + 얇은 골드 헤어라인 */
@@ -286,23 +286,23 @@
     font-weight: 700;
     fill: #0F172A;
   }
-  body.start-mode .ring-inner { stroke: #D6B46C; stroke-width: 2.4; }
-  body.start-mode .ring-outer { stroke: #D6B46C; stroke-width: 1.4; }
+  body.start-mode .ring-inner { stroke: #D9BD82; stroke-width: 2.4; }
+  body.start-mode .ring-outer { stroke: #D9BD82; stroke-width: 1.4; }
   body.start-mode .ring-halo { display: none; }
 
   .app.start .footer { min-height: 0; }
   .app.start .start-box { width: 100%; max-width: 520px; margin: 0 auto; }
   .app.start .nick-input {
-    height: 44px; border-radius: 12px;
-    background: rgba(255, 255, 255, .05);
-    border: 1px solid rgba(255, 255, 255, .16);
+    height: 46px; border-radius: 12px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .22);
     color: #F1F5F9;
-    font-weight: 500; font-size: 14px;
+    font-weight: 500; font-size: 15px;
     box-shadow: none;
     -webkit-backdrop-filter: none; backdrop-filter: none;
   }
-  .app.start .nick-input::placeholder { color: #7C8BA3; font-weight: 500; }
-  .app.start .nick-input:focus { border-color: #D6B46C; box-shadow: 0 0 0 3px rgba(214, 180, 108, .16); }
+  .app.start .nick-input::placeholder { color: #A3B5CF; font-weight: 500; }
+  .app.start .nick-input:focus { border-color: #D9BD82; box-shadow: 0 0 0 3px rgba(217, 189, 130, .18); }
   .app.start .btn.primary {
     height: 58px;
     border-radius: 14px;
@@ -314,21 +314,21 @@
     color: #0E1729;
     text-shadow: none;
     background: linear-gradient(180deg, #E7CE9A 0%, #DFC48A 46%, #C9A760 100%);
-    box-shadow: 0 12px 24px rgba(2, 6, 14, .46), inset 0 1px 0 rgba(255, 255, 255, .50);
+    box-shadow: 0 12px 24px rgba(8, 20, 40, .40), inset 0 1px 0 rgba(255, 255, 255, .50);
   }
-  .app.start .btn.primary:active { transform: translateY(1px) scale(.99); box-shadow: 0 5px 12px rgba(2, 6, 14, .40), inset 0 1px 0 rgba(255, 255, 255, .45); }
+  .app.start .btn.primary:active { transform: translateY(1px) scale(.99); box-shadow: 0 5px 12px rgba(8, 20, 40, .34), inset 0 1px 0 rgba(255, 255, 255, .45); }
 
   @media (min-width: 600px) {
     .app.start { max-width: 620px; padding-left: 16px; padding-right: 16px; }
     .app.start .brand { padding-top: 14px; }
-    .app.start .start-badge { font-size: 14px; }
+    .app.start .start-badge { font-size: 15px; }
     .app.start .brand h1 { font-size: clamp(38px, 5.2vh, 54px); }
     .app.start .brand .hook { font-size: 19px; }
-    .app.start .brand .cover-sub .live-tag { height: 26px; font-size: 12.5px; }
+    .app.start .brand .cover-sub .live-tag { height: 31px; font-size: 14px; }
     .app.start .btn.primary { height: 64px; font-size: 22px; }
   }
 
-  /* ---------- cover: 가운데 메달리온 (딥 옵시디언 + 샴페인 골드 이중 링) ---------- */
+  /* ---------- cover: 가운데 메달리온 (딥 슬레이트 + 샴페인 골드 이중 링) ---------- */
   .cover {
     position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
@@ -342,29 +342,29 @@
     width: calc(var(--cover-frac, 0.50) * 100%);
     aspect-ratio: 1 / 1;
     border-radius: 50%;
-    background: radial-gradient(130% 120% at 50% 0%, #16223A 0%, #0E1729 54%, #0A101C 100%);
+    background: radial-gradient(130% 120% at 50% 0%, #1A2E4D 0%, #13233B 58%, #0E1B30 100%);
     box-shadow:
-      0 0 0 1.5px #D6B46C,
-      0 10px 22px rgba(2, 6, 14, .40),
-      inset 0 1px 0 rgba(255, 255, 255, .06);
+      0 0 0 1.5px #D9BD82,
+      0 12px 24px rgba(7, 18, 36, .42),
+      inset 0 1px 0 rgba(255, 255, 255, .08);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: calc(var(--cu, 1.25px) * 1.5);
+    gap: calc(var(--cu, 1.25px) * 2);
     padding: 0 6%;
     text-align: center;
   }
   .cover-card::before {
     content: ""; position: absolute; inset: 4.2%;
     border-radius: 50%;
-    border: 1px solid rgba(214, 180, 108, .42);
+    border: 1px solid rgba(217, 189, 130, .48);
     pointer-events: none;
   }
   .rec-label {
     font-family: "Pretendard", sans-serif; font-weight: 600;
-    font-size: calc(var(--cu, 1.25px) * 5.9);
+    font-size: clamp(15px, calc(var(--cu, 1.25px) * 8.4), 19px);
     line-height: 1;
-    letter-spacing: 0.28em;
-    text-indent: 0.28em;
-    color: #D9BD82;
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+    color: #E5CD96;
     white-space: nowrap;
   }
   .rec-value {
@@ -376,7 +376,7 @@
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
-  .rec-value.dim { font-size: calc(var(--cu, 1.25px) * 11.4); font-weight: 500; color: #8C9CB3; letter-spacing: 0.14em; text-indent: 0.14em; }
+  .rec-value.dim { font-size: clamp(21px, calc(var(--cu, 1.25px) * 12.2), 28px); font-weight: 500; color: #C9D6E8; letter-spacing: 0.12em; text-indent: 0.12em; }
 
   /* ---------- result sheet ---------- */
   .sheet {
@@ -1809,7 +1809,7 @@
   function init() {
     try { state.muted = localStorage.getItem(KEY_MUTE) === '1'; } catch (e) { state.muted = false; }
     document.body.classList.add('start-mode');
-    setTheme('#0B1220');
+    setTheme('#1D3557');
     els.app.classList.add('start');
     applyMute();
     els.startNick.value = savedNick();
