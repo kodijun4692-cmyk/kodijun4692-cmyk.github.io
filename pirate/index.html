@@ -671,7 +671,7 @@
     </div>
     <div class="penalty-row">
       <button type="button" id="penaltyBtn" class="chip" aria-label="벌칙 바꾸기 (누르면 다른 벌칙으로)">
-        <span class="k">벌칙</span><span id="penaltyText">커피 쏨기 ☕</span><span class="dice">🎲</span>
+        <span class="k">벌칙</span><span id="penaltyText">커피 쏘기 ☕</span><span class="dice">🎲</span>
       </button>
       <button type="button" id="penaltyEdit" class="icon-btn pencil" aria-label="벌칙 직접 입력" aria-expanded="false">✏️</button>
     </div>
@@ -700,7 +700,7 @@
   </div>
   <div class="status" id="status">
     <div id="turnLine" class="turn">구멍을 눌러 칼을 꽂아!</div>
-    <div id="subLine" class="sub">남은 구멍 12개 · 벌칙: 커피 쏨기 ☕</div>
+    <div id="subLine" class="sub">남은 구멍 12개 · 벌칙: 커피 쏘기 ☕</div>
   </div>
   <div class="stage" id="stage">
     <div class="stage-inner" id="stageInner">
@@ -712,7 +712,7 @@
     <div class="res-kicker">🏴‍☠️ 해적이 튀어나왔다!</div>
     <div class="res-title" id="resTitle">빵! 당첨!</div>
     <div class="res-who" id="resWho">칼 꽂은 사람이 걸렸어요!</div>
-    <div class="res-penalty" id="resPenalty"><span>벌칙</span><b id="resPenaltyText">커피 쏨기 ☕</b></div>
+    <div class="res-penalty" id="resPenalty"><span>벌칙</span><b id="resPenaltyText">커피 쏘기 ☕</b></div>
     <div class="res-btns">
       <button id="againBtn" class="cta small" type="button">다시 하기</button>
       <button id="shareBtn" class="ghost" type="button">결과 공유</button>
@@ -742,7 +742,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.prototype.slice.call(r.querySelectorAll(s));
 
-  const PENALTIES = ['커피 쏨기 ☕', '디저트 쏨기 🍰', '오늘 설거지 🧽', '노래 한 소절 🎤', '박수 받기 👏'];
+  const PENALTIES = ['커피 쏘기 ☕', '디저트 쏘기 🍰', '오늘 설거지 🧽', '노래 한 소절 🎤', '박수 받기 👏'];
   const SWORDS = [
     { m: '#FF3B30', d: '#9E120C', h: '#FFA69E' },
     { m: '#FFD60A', d: '#9C7200', h: '#FFF3A6' },
@@ -1327,7 +1327,7 @@
   if (params.has('og')) {
     document.documentElement.classList.add('og');
     state.muted = true;
-    startGame({ slots: 16, penalty: '커피 쏨기 ☕', names: ['미경'], trap: 9 });
+    startGame({ slots: 16, penalty: '커피 쏘기 ☕', names: ['미경'], trap: 9 });
     [0, 2, 5, 7, 11].forEach(function (i, k) { state.filled[i] = true; state.count++; fillSword(playRig, i, k, false); });
     play.classList.add('popped');
     playRig.classList.add('popped');
