@@ -935,11 +935,9 @@
     badge.className = "turn-badge";
     badge.textContent = `${turnIdx + 1} / ${totalTurns}번째 차례`;
 
-    // If all 5 heroes taken (for 6-8 players), reset availability gracefully
-    const allTaken = takenIds.size >= HEROES.length;
     heroGrid.innerHTML = "";
-    HEROES.forEach((h) => {
-      const taken = !allTaken && takenIds.has(h.id);
+    HEROES.slice(0, playerCount).forEach((h) => {
+      const taken = takenIds.has(h.id);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "hero-btn";
