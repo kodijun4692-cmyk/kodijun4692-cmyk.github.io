@@ -632,6 +632,61 @@
   }
   .rank-row.loser .rank-score { color: var(--coral); }
 
+  .suspense-bar {
+    text-align: center;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 19px;
+    color: #1E40AF;
+    min-height: 26px;
+    margin-bottom: 6px;
+  }
+  .loser-teaser {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    margin: 6px auto 12px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 42px;
+    color: #FFFFFF;
+    background: linear-gradient(145deg, #60A5FA, #2563EB);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    animation: teasePulse 0.5s ease-in-out infinite alternate;
+  }
+  .loser-hero.pending .loser-teaser { display: flex; }
+  .loser-hero.pending > *:not(.loser-teaser) { display: none; }
+  @keyframes teasePulse { from { transform: scale(0.92); } to { transform: scale(1.08); } }
+  .loser-hero.pending { transform: none; }
+  .btn-stack.hold { visibility: hidden; }
+  .loser-hero.pop { animation: loserPop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+  @keyframes loserPop {
+    0% { opacity: 0; transform: scale(0.55) rotate(-4deg); }
+    65% { opacity: 1; transform: scale(1.1) rotate(3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  .rank-row.pending { opacity: 0; transform: translateY(10px); }
+  .rank-row.reveal { animation: rowIn 0.32s ease-out both; }
+  @keyframes rowIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  .rank-row.loser.reveal { animation: loserRowIn 0.55s cubic-bezier(0.2, 1.8, 0.4, 1) both; }
+  @keyframes loserRowIn {
+    0% { opacity: 0; transform: scale(0.75); }
+    60% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .wrap.shake { animation: shakeScreen 0.45s; }
+  @keyframes shakeScreen {
+    0%, 100% { transform: none; }
+    20% { transform: translate(-6px, 3px); }
+    40% { transform: translate(5px, -3px); }
+    60% { transform: translate(-4px, 2px); }
+    80% { transform: translate(3px, -2px); }
+  }
+
   .btn-stack {
     display: flex;
     flex-direction: column;
@@ -729,7 +784,9 @@
 
     <!-- 4. Result panel -->
     <section id="result-panel" class="panel hidden">
+      <div id="suspense-bar" class="suspense-bar">결과 발표! 두구두구…</div>
       <div id="loser-hero" class="loser-hero">
+        <div id="loser-teaser" class="loser-teaser">?</div>
         <img id="loser-avatar" class="loser-avatar" alt="당첨 캐릭터" />
         <span id="loser-tag" class="tag">오늘 커피 당첨!</span>
         <h2 id="loser-name">전사님</h2>
@@ -918,7 +975,9 @@
   }
 
   function beginMainGame() {
+    clearResultTimers();
     isTieRound = false;
+    document.getElementById("loser-hero").classList.remove("pop", "pending");
     tieQueue = [];
     totalTurns = playerCount;
     turnIdx = 0;
@@ -1070,7 +1129,14 @@
     }
   });
 
+  let resultTimers = [];
+  function clearResultTimers() {
+    resultTimers.forEach((t) => clearTimeout(t));
+    resultTimers = [];
+  }
+
   function showResults() {
+    clearResultTimers();
     showOnly(resultPanel);
     miniBoard.innerHTML = "";
 
@@ -1078,6 +1144,7 @@
     const minSum = sorted[0].sum;
     const losers = sorted.filter((r) => r.sum === minSum);
 
+    const loserHero = document.getElementById("loser-hero");
     const loserAv = document.getElementById("loser-avatar");
     loserAv.src = losers[0].img;
     loserAv.alt = losers[0].name;
@@ -1101,29 +1168,71 @@
         deck = buildDeck();
         startTurn(tieQueue[0]);
       };
-      playSfx("sfx-pair");
     } else {
       loserTag.textContent = "오늘 커피 당첨!";
       loserName.textContent = `${losers[0].name}님 (${minSum}점)`;
       loserMsg.textContent = "잘 마시겠습니다! 시원~한 걸로 부탁드려요 ㅎㅎ";
       tieBtn.style.display = "none";
-      playSfx("sfx-coffee");
-      burst(window.innerWidth / 2, window.innerHeight * 0.28, 55);
     }
+
+    loserHero.classList.remove("pop");
+    loserHero.classList.add("pending");
+
+    const bar = document.getElementById("suspense-bar");
+    bar.textContent = "결과 발표! 두구두구…";
+    const btnStack = document.querySelector("#result-panel .btn-stack");
+    btnStack.classList.add("hold");
 
     const list = document.getElementById("rank-list");
     list.innerHTML = "";
     const highFirst = sorted.slice().reverse();
+    const rows = [];
     highFirst.forEach((r, idx) => {
       const isLoser = r.sum === minSum;
       const row = document.createElement("div");
-      row.className = "rank-row" + (isLoser ? " loser" : "");
+      row.className = "rank-row pending" + (isLoser ? " loser" : "");
       const medal = isLoser ? "☕" : (idx === 0 ? "👑" : `${idx + 1}위`);
       row.innerHTML = `
         <span class="rank-left"><img class="rank-avatar" src="${r.img}" alt="${r.name}" />${medal} ${r.name} <span class="rank-cards">(${r.c0.suit}${r.c0.label}+${r.c1.suit}${r.c1.label})</span></span>
         <span class="rank-score">${r.sum}점</span>
       `;
       list.appendChild(row);
+      rows.push(row);
+    });
+
+    const wrapEl = document.querySelector(".wrap");
+    let delay = 500;
+    rows.forEach((row, idx) => {
+      const isLast = idx === rows.length - 1;
+      resultTimers.push(setTimeout(() => {
+        row.classList.remove("pending");
+        row.classList.add("reveal");
+        playSfx("sfx-flip");
+        if (isLast) btnStack.classList.remove("hold");
+        if (!isLast) {
+          bar.textContent = idx === rows.length - 2
+            ? "두구두구두구… 꼴찌 발표!"
+            : `한 명씩 공개 중… (${idx + 1}/${rows.length})`;
+          return;
+        }
+        if (losers.length > 1) {
+          bar.textContent = "공동 꼴찌!";
+          loserHero.classList.remove("pending");
+          loserHero.classList.add("pop");
+          playSfx("sfx-pair");
+        } else {
+          bar.textContent = "오늘의 커피 당첨자!";
+          wrapEl.classList.remove("shake");
+          void wrapEl.offsetWidth;
+          wrapEl.classList.add("shake");
+          resultTimers.push(setTimeout(() => wrapEl.classList.remove("shake"), 520));
+          loserHero.classList.remove("pending");
+          loserHero.classList.add("pop");
+          playSfx("sfx-coffee");
+          burst(window.innerWidth / 2, window.innerHeight * 0.28, 55);
+        }
+      }, delay));
+      delay += isLast ? 1200 : 650;
     });
   }
 
