@@ -374,6 +374,26 @@
     transform: rotateY(180deg);
   }
 
+  @keyframes shuffleA {
+    0% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(46px) rotate(9deg); }
+    50% { transform: translateX(-38px) rotate(-7deg); }
+    75% { transform: translateX(24px) rotate(4deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+  }
+  @keyframes shuffleB {
+    0% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-46px) rotate(-9deg); }
+    50% { transform: translateX(38px) rotate(7deg); }
+    75% { transform: translateX(-24px) rotate(-4deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+  }
+  .cards-row.shuffling .play-card {
+    transition: none;
+  }
+  .cards-row.shuffling #card-0 { animation: shuffleA 0.75s ease-in-out; }
+  .cards-row.shuffling #card-1 { animation: shuffleB 0.75s ease-in-out; }
+
   .c-face {
     position: absolute;
     inset: 0;
@@ -409,7 +429,8 @@
     background: #FFFFFF;
     border: 3px solid #BFDBFE;
     padding: 12px;
-    position: relative;
+    position: absolute;
+    inset: 0;
   }
   .c-front.red { color: #DC2626; }
   .c-front.black { color: #0F172A; }
@@ -795,6 +816,7 @@
   let flipped = [false, false];
   let isTieRound = false;
   let tieQueue = [];
+  let shuffling = false;
 
   document.getElementById("minus-btn").addEventListener("click", () => {
     if (playerCount > 2) { playerCount--; countVal.textContent = `${playerCount}명`; }
@@ -912,9 +934,21 @@
     });
 
     sumBar.className = "sum-bar";
-    sumBar.textContent = "두근두근… 카드를 눌러 주세요!";
+    sumBar.textContent = "카드를 섞는 중…";
     nextBtn.style.display = "none";
     renderMiniBoard();
+
+    const row = document.querySelector(".cards-row");
+    shuffling = true;
+    row.classList.remove("shuffling");
+    void row.offsetWidth;
+    row.classList.add("shuffling");
+    playSfx("sfx-flip");
+    setTimeout(() => {
+      row.classList.remove("shuffling");
+      shuffling = false;
+      sumBar.textContent = "두근두근… 카드를 눌러 주세요!";
+    }, 780);
   }
 
   function onCardTap(idx) {
