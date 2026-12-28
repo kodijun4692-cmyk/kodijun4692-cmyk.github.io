@@ -439,6 +439,28 @@
       if (netp) line.push('실지급액 ' + commaN(onlyNum(netp)) + '원');
       flush();
 
+    } else if (/신고 출력기|신고출력기/.test(c)){
+      var siteNm = pick(r, /\[일용직 신고 출력기\]\s*(.*?)\s*\/\s*(?:\d{4}년|$)/);
+      var monNm = pick(r, /\/\s*(\d{4}년 \d{1,2}월)/);
+      var noneTxt = pick(r, /(출역 기록 없음[^(]*)/);
+      var headCnt = pick(r, /신고인원 (\d+명)/);
+      var daysCnt = pick(r, /연인원 ([0-9,]+일)/);
+      var totalAmt = pick(r, /월 합계 신고액 ([0-9,]+원)/);
+      var insAmt = pick(r, /4대보험 사업주 부담 ([0-9,]+원)/);
+      var appliedCnt = pick(r, /연금·건강 적용 (\d+)명/);
+      if (siteNm) line.push(siteNm);
+      if (monNm) line.push(monNm);
+      flush();
+      if (noneTxt) line.push(noneTxt.trim());
+      if (headCnt) line.push('신고인원 ' + headCnt);
+      if (daysCnt) line.push('연인원 ' + daysCnt);
+      flush();
+      if (totalAmt) line.push('월 합계 ' + moneyKR(onlyNum(totalAmt)));
+      if (insAmt) line.push('4대보험 사업주 부담 ' + moneyKR(onlyNum(insAmt)));
+      flush();
+      if (appliedCnt) line.push('연금·건강 적용 ' + appliedCnt + '명');
+      flush();
+
     } else if (/4대보험|일용/.test(c)){
       var wage = pick(r, /월급여 ([0-9,]+)원/);
       var staff = pick(r, /직원 ([0-9,]+)명/);
@@ -486,7 +508,7 @@
     var c = String(calc || '');
     if (/등기|설립|공과금|법인/.test(c)) return '등기';
     if (/회생|탕감/.test(c)) return '회생';
-    if (/세무|소득세|원천|3\.3|4대보험|급여|기장/.test(c)) return '세무';
+    if (/세무|소득세|원천|3\.3|4대보험|급여|기장|일용직/.test(c)) return '세무';
     return '';   /* 계산기가 없거나 매핑이 없으면 고르지 않는다 */
   }
   function pickedKind(){

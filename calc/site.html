@@ -633,7 +633,7 @@
     <div class="head-cta">
       <a class="head-tel" href="tel:02-6956-8141" aria-label="대표전화 02-6956-8141">02-6956-8141</a>
       <a class="head-kakao" href="apply.html" aria-label="상담 신청서 작성">신청서 작성</a>
-      <a class="head-simple" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener" aria-label="간편 상담 신청 (새 창)">간편 상담</a>
+      <a class="head-simple" id="headSimple" href="apply.html" data-apply="on" aria-label="간편 상담 신청">간편 상담</a>
     </div>
   </div>
 </header>
@@ -1061,7 +1061,7 @@
 
   <div class="cta">
     <p class="cta-lead">일용직 지급명세서·원천세 신고, 4대보험 취득·상실 신고까지<br>놓치면 가산세가 붙습니다.</p>
-    <a class="cta-apply" href="https://docs.google.com/forms/d/e/1FAIpQLSdIXW1HcoL6hFb2Pv_dq9QOOh7EvcN9kCfsQm81BHZgRlY9DA/viewform" target="_blank" rel="noopener">
+    <a class="cta-apply" id="ctaApply" href="apply.html" data-apply="on">
       <span class="cta-hand" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></span>
       <span class="cta-txt"><span class="cta-brand">드림종합법률세무사무소</span><span class="cta-act">건설 일용직 정리 상담 신청하기</span></span>
     </a>
@@ -1985,6 +1985,46 @@
     renderAll();
     toast('출역 기록을 지웠습니다.');
   }
+
+  /* ---------------- 상담 신청서로 넘기기 ----------------
+     계산 결과는 화면에 찍지 않는다. 상담 신청 버튼을 누른 순간에만
+     apply.html 로 넘기고, 신청서에서 보내기 전에는 어디로도 전송되지 않는다. */
+  function applySummary(){
+    var p = current();
+    var month = state.month || thisMonth();
+    var mLabel = monthLabel(month);
+    if(!p) return '[일용직 신고 출력기] 현장 없음 · 입력값 없이 상담 신청';
+    var rows = monthRows(p, month);
+    var totalAmount = 0, totalDays = 0;
+    var sums = { jaehae:0, goyong:0, pension:0, health:0, total:0, applied:0 };
+    rows.forEach(function(r){
+      var c = calcInsurance(r, p);
+      totalAmount += r.amount; totalDays += r.days;
+      sums.jaehae += c.jaehae; sums.goyong += c.goyong;
+      sums.pension += c.pension; sums.health += c.health; sums.total += c.total;
+      if(c.judge.applied.pension) sums.applied++;
+    });
+    var head = '[일용직 신고 출력기] ' + (p.name || '현장 이름 미입력') + ' / ' + mLabel;
+    if(!rows.length){
+      return head + ' / 출역 기록 없음 (등록 일용직 ' + p.workers.length + '명 · 업종 ' + industryNameOf(p) + ')';
+    }
+    return head
+      + ' / 신고인원 ' + rows.length + '명 · 연인원 ' + totalDays + '일'
+      + ' / 월 합계 신고액 ' + won(totalAmount)
+      + ' / 4대보험 사업주 부담 ' + won(sums.total)
+      + ' (산재 ' + won(sums.jaehae) + ' / 고용 ' + won(sums.goyong) + ' / 국민연금 ' + won(sums.pension) + ' / 건강 ' + won(sums.health) + ' / 연금·건강 적용 ' + sums.applied + '명)'
+      + ' / 등록 일용직 ' + p.workers.length + '명 · 업종 ' + industryNameOf(p);
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var a = (t && t.closest) ? t.closest('a[data-apply="on"]') : null;
+    if(!a) return;
+    try{
+      sessionStorage.setItem('dream_apply_v1', JSON.stringify({
+        calc: '일용직 신고 출력기', result: applySummary(), ts: Date.now()
+      }));
+    }catch(err){}
+  });
 
   /* ---------------- 전체 렌더 ---------------- */
   function renderAll(){
