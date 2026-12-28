@@ -1184,7 +1184,9 @@
         : '기간 연장형 · 월 가용소득 유지 (약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월 상환)';
     } else if (liquidationApplied){
       $('availNum').textContent = num(fixedMonthly);
-      $('availSub').textContent = '36개월 단축형 · ' + manLabel(total) + ' ÷ 36개월';
+      $('availSub').textContent = fullRepay
+        ? '36개월 균등 변제 · ' + manLabel(total) + ' ÷ 36개월 (채무 전액 변제)'
+        : '36개월 단축형 · ' + manLabel(total) + ' ÷ 36개월';
     } else {
       $('availNum').textContent = num(monthlyPay);
       $('availSub').textContent = '월 가용소득 기준';
@@ -1303,9 +1305,13 @@
 
     // 상담 신청 링크에 지금 화면의 입력값과 계산 결과를 미리 채운다.
     var liqPlan = liquidationApplied
-      ? (isExtend
-          ? ' / 선택: 기간 연장형(월 ' + num(avail) + '원 × 약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월)'
-          : ' / 선택: 36개월 단축형(월 ' + num(fixedMonthly) + '원 × 36개월)')
+      ? (fullRepay
+          ? ' / 채무 전액 변제(탕감 없음) · ' + (isExtend
+              ? '월 ' + num(avail) + '원 × 약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월'
+              : '월 ' + num(fixedMonthly) + '원 × 36개월')
+          : (isExtend
+              ? ' / 선택: 기간 연장형(월 ' + num(avail) + '원 × 약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월)'
+              : ' / 선택: 36개월 단축형(월 ' + num(fixedMonthly) + '원 × 36개월)'))
       : '';
     var summary = incomeError
       ? '[개인회생 탕감계산기] 총 채무 ' + num(d) + '원 / 월 소득 ' + num(inc) + '원 / 부양가족 ' + S.fam + '명(생계비 ' + num(liv) + '원) → 생계비가 소득 이상(개인회생·파산 상담 필요)'
