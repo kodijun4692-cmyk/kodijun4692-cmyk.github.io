@@ -49,7 +49,10 @@
       "/favicon-512.png",
       "/apple-touch-icon-v2.png",
       // 프리다이버 딥다이브 실시간 랭킹 API
-      "/api/*"
+      "/api/*",
+      // ascentplan.co.kr 의 계산기 주소(/calc, /calc/*)를 dreamtaxlaw.com 으로 301 이동하기 위한 규칙
+      // (dreamtaxlaw.com 자신은 워커에서 그대로 정적 자산을 넘겨줍니다)
+      "/calc/*"
     ]
   },
   // 🌊 프리다이버 딥다이브 실시간 랭킹 (D1 SQLite, Cloudflare 무료 플랜)

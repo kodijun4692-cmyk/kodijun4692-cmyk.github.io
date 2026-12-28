@@ -368,9 +368,15 @@ export default {
     }
 
     if (isAscentHost(host)) {
+      // 어센트플랜 도메인의 계산기 주소(/calc, /calc/*)는 계산기가 실제로 동작하는 대표 주소로 301 이동합니다.
+      // 예전에는 /calc/* 정적 HTML만 열리고 계산 API(/calc/api/calc)가 없어 계산이 전혀 되지 않았습니다.
+      // (주소 경로·검색어는 그대로 넘기고, _redirects·run_worker_first 의 /calc/* 규칙으로 여기까지 옵니다.)
+      if (url.pathname === '/calc' || url.pathname.startsWith('/calc/')) {
+        return Response.redirect('https://dreamtaxlaw.com' + url.pathname + url.search, 301);
+      }
       const target = ascentAssetPath(url.pathname);
       if (target) return env.ASSETS.fetch(assetRequest(target, url, request));
-      // 어센트플랜 도메인의 나머지 경로(계산기 등)는 지금처럼 그대로 넘깁니다.
+      // 어센트플랜 도메인의 나머지 경로는 지금처럼 그대로 넘깁니다.
       return env.ASSETS.fetch(request);
     }
 

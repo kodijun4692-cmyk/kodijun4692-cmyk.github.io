@@ -1118,6 +1118,7 @@
     var forgive = R.forgive;
     var ready = R.ready;
     var rate = R.rate;
+    var fullRepay = liquidationApplied && d > 0 && total >= d;   /* 청산가치가 채무 이상 → 전액 변제(탕감 0) */
 
     livingEl.classList.toggle('is-error', incomeError);
     var lh = $('livingHint');
@@ -1162,7 +1163,7 @@
       $('liqExtendRec').style.display = canExtend ? 'inline-block' : 'none';
       $('liqFixedRec').style.display = canExtend ? 'none' : 'inline-block';
       $('liqExtendSub').textContent = '월 ' + num(avail) + '원 · 약 ' + mLabel + (canExtend ? '' : ' (60개월 초과)');
-      $('liqExtendNote').textContent = canExtend ? '월 부담 그대로 · 탕감액 최대' : '60개월 초과로 재산 처분 등 상담 필요';
+      $('liqExtendNote').textContent = canExtend ? (fullRepay ? '월 부담 그대로 · 채무 전액 변제' : '월 부담 그대로 · 탕감액 최대') : '60개월 초과로 재산 처분 등 상담 필요';
       $('liqFixedSub').textContent = '월 ' + num(fixedMonthly) + '원 · 36개월';
       $('liqFixedNote').textContent = '월 +' + num(diffPay) + '원 부담↑ (기간을 줄이면 탕감액도 줄어 조정 필요)';
     } else {
@@ -1173,9 +1174,14 @@
     if (incomeError){
       $('availNum').textContent = '—';
       $('availSub').textContent = '생계비가 월 소득 이상입니다';
+    } else if (inc <= 0){
+      $('availNum').textContent = '—';
+      $('availSub').textContent = '월 소득을 입력해 주세요';
     } else if (liquidationApplied && isExtend){
       $('availNum').textContent = num(avail);
-      $('availSub').textContent = '기간 연장형 · 월 가용소득 유지 (약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월 상환)';
+      $('availSub').textContent = fullRepay
+        ? '월 가용소득 유지 · 약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월 상환 (채무 전액 변제)'
+        : '기간 연장형 · 월 가용소득 유지 (약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월 상환)';
     } else if (liquidationApplied){
       $('availNum').textContent = num(fixedMonthly);
       $('availSub').textContent = '36개월 단축형 · ' + manLabel(total) + ' ÷ 36개월';
@@ -1202,8 +1208,8 @@
       $('forgiveExact').textContent = d > 0 ? '월 실수령 소득을 입력해 주세요' : '총 채무액을 입력해 주세요';
     }
 
-    // 총 변제 예정액
-    if (incomeError){
+    // 총 변제 예정액 (소득을 입력하기 전에는 보여 주지 않는다)
+    if (incomeError || inc <= 0){
       $('totalNum').innerHTML = '—';
     } else {
       put($('totalNum'), total);
@@ -1271,6 +1277,10 @@
       text = '';
     } else if (inc <= 0){
       text = '월 실수령 소득을 입력하면 예상 탕감액이 계산됩니다.';
+    } else if (total >= d){
+      text = '채무 전액을 변제하는 조건이라 예상 탕감액이 0원입니다.'
+        + (liquidationApplied ? ' 청산가치 보장의 원칙에 따라 월 가용소득(' + num(avail) + '원)으로 약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월에 걸쳐 모두 갚는 조건입니다.' : '');
+      warn = liquidationApplied;
     } else if (liquidationApplied){
       text = isExtend
         ? (estMonths > 60
@@ -1278,8 +1288,6 @@
           : '청산가치 보장의 원칙에 따라 월 가용소득(' + num(avail) + '원)을 유지하면서 상환 기간이 약 ' + (Math.round(exactMonths * 10) / 10).toFixed(1) + '개월로 연장됩니다. 36개월 단축형으로 전환해 비교하실 수 있습니다.')
         : '청산가치 보장의 원칙에 따라 36개월 기준 월 변제금이 ' + num(fixedMonthly) + '원으로 조정됩니다. 월 부담을 줄이려면 위에서 [기간 연장]을 선택해 보세요.';
       warn = true;
-    } else if (total >= d){
-      text = '채무 전액을 변제하는 조건이라 예상 탕감액이 0원입니다.';
     }
     // 하단 고정 요약
     var bar = $('sticky');
@@ -1314,9 +1322,13 @@
       if (d > 0 && S.secured > 0){
         sumEl.hidden = false;
         sumEl.textContent = '담보 없는 빚 ' + num(d) + '원 + 담보 잡힌 대출 ' + num(S.secured) + '원 = 전체 ' + (function(){
-          var t = d + S.secured, u = [[100000000,'억'],[10000,'만']], out = '';
-          for (var i = 0; i < u.length; i++){ var q = Math.floor(t / u[i][0] / 10) * 10; if (q){ out += q + u[i][1] + ' '; t -= q * u[i][0]; } }
-          return (out + (t > 0 ? num(t) + '원' : '원')).trim();
+          var t = d + S.secured;
+          var eok = Math.floor(t / 100000000), man = Math.floor((t % 100000000) / 10000), rest = t % 10000;
+          var out = '';
+          if (eok) out += num(eok) + '억';
+          if (man) out += (out ? ' ' : '') + num(man) + '만';
+          if (rest) out += (out ? ' ' : '') + num(rest) + '원';
+          return out ? out + ' 원' : '0원';
         })();
       } else {
         sumEl.hidden = true; sumEl.textContent = '';
