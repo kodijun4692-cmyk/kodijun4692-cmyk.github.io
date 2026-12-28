@@ -90,11 +90,16 @@
       return;
     }
 
+    /* 유입 채널(인스타그램·네이버 블로그·카카오채널·유튜브 등)은 시트 열을 늘리지 않고
+       상담 내용 맨 끝 줄에 '[유입: 인스타그램]' 꼴로 붙인다. (calc/src-track.js 가 기억해 둔 값) */
+    var srcTag = '';
+    try { srcTag = (window.DreamSrc && typeof window.DreamSrc.tag === 'function') ? window.DreamSrc.tag() : ''; } catch (err) {}
+
     var payload = {
       no: makeNo(),
       name: name,
       tel: contact,
-      msg: msg,
+      msg: msg + (srcTag ? '\n' + srcTag : ''),
       calc: kind + ' · 홈페이지',
       result: '',
       hp: ''

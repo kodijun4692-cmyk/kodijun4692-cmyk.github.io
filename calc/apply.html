@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <script>if (location.hostname.endsWith('github.io')) location.replace('https://dreamtaxlaw.com' + location.pathname + location.search + location.hash);</script>
+<script src="./src-track.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJWRXJFWK0"></script>
 <script>
@@ -696,7 +697,11 @@
     var availLine = '';
     if (avWhen === '기타') availLine = '기타' + (avText ? ': ' + avText : '');
     else if (avWhen) availLine = avWhen;
-    var msgOut = (availLine ? '[상담 가능] ' + availLine + '\n' : '') + msg;
+    /* 유입 채널(인스타그램·네이버 블로그·카카오채널·유튜브 등)도 시트 열을 늘리지 않고
+       상담 내용 맨 끝 줄에 '[유입: 인스타그램]' 꼴로 붙인다. (src-track.js 가 기억해 둔 값) */
+    var srcTag = '';
+    try { srcTag = (window.DreamSrc && typeof window.DreamSrc.tag === 'function') ? window.DreamSrc.tag() : ''; } catch (err) {}
+    var msgOut = (availLine ? '[상담 가능] ' + availLine + '\n' : '') + msg + (srcTag ? '\n' + srcTag : '');
 
     if (!name){ showError('성함을 적어 주세요.'); nameEl.focus(); return; }
     if (digits(tel).length < 9){ showError('연락처를 정확히 적어 주세요.'); telEl.focus(); return; }
