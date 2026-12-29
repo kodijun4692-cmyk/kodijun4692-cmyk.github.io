@@ -130,26 +130,6 @@
     color: transparent;
     filter: drop-shadow(0 2px 0 #12256B) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
   }
-  .ht-seal {
-    width: 38px;
-    height: 38px;
-    margin-left: 1px;
-    border-radius: 8px;
-    background: #DC2626;
-    box-shadow: inset 0 0 0 2px #DC2626, inset 0 0 0 3.5px #FFE9A8, 0 3px 7px rgba(0, 0, 0, 0.32);
-    color: #FFF7D6;
-    font-family: "Black Han Sans", "Jua", "Pretendard", sans-serif;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 0.98;
-    letter-spacing: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transform: rotate(7deg);
-    flex-shrink: 0;
-  }
   .title-block p {
     font-size: clamp(11.5px, 3.35vw, 13.5px);
     color: rgba(255, 255, 255, 0.94);
@@ -913,7 +893,6 @@
 
   @media (max-width: 345px) {
     .title-block h1 { font-size: 29px; gap: 4px; }
-    .ht-seal { width: 32px; height: 32px; font-size: 13px; border-radius: 7px; }
     .title-block p { white-space: normal; }
     .mode-btn[data-mode="seotda"] .mode-name { font-size: 15px; }
   }
@@ -1446,7 +1425,7 @@
   <main class="wrap">
     <header>
       <div class="title-block">
-        <h1 aria-label="섰다 내기한판"><span class="ht-seot">섰다</span><span class="ht-main">내기한판</span><span class="ht-seal" aria-hidden="true"><span>커</span><span>피</span></span></h1>
+        <h1 aria-label="섰다 내기한판"><span class="ht-seot">섰다</span><span class="ht-main">내기한판</span></h1>
         <p>두 장 뽑아 커피 내기 · 블랙잭 대결!</p>
       </div>
       <button id="sound-btn" class="icon-btn" type="button" aria-label="소리 켜고 끄기">🔊 소리 켬</button>
