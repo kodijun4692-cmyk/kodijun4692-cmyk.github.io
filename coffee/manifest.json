@@ -1,6 +1,6 @@
 {
-  "name": "커피 내기 카드 뽑기",
-  "short_name": "커피 내기",
+  "name": "섰다 내기한판",
+  "short_name": "섰다 내기한판",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
